@@ -14,6 +14,7 @@ function openSheet(id,keepScroll=false){
   el.classList.add("open");
   box.scrollTop=(keepScroll&&wasOpen)?prevTop:0;
 }
+function dauBang(tieuDe){return `<div class="dauBang"><h3>${tieuDe}</h3><button type="button" class="ibtn" data-action="dongBang" aria-label="Đóng">${ic("close")}</button></div>`}
 function seg(label,key,opts){return `<div class="row"><span>${label}</span><div class="seg">${opts.map(([v,t])=>`<button class="${S[key]===v?"on":""}" data-action="datCaiDat" data-khoa="${escHtml(key)}" data-gt="${escHtml(typeof v==="boolean"?(v?"1":"0"):v)}"${typeof v==="boolean"?' data-loai="bool"':typeof v==="number"?' data-loai="so"':""}>${t}</button>`).join("")}</div></div>`}
 /* Hành động cho các nút chọn cài đặt */
 HANH_DONG.datCaiDat=el=>{const l=el.dataset.loai,g=el.dataset.gt;setS(el.dataset.khoa,l==="bool"?g==="1":l==="so"?+g:g)};
@@ -40,7 +41,7 @@ function openMenu(keepScroll=false){
   if(!partOpen)partOpen=new Set([curPartName()]);
   const real=LESSONS.slice(0,NREAL),n=real.filter(l=>l.id!=="free").length,k=[...done].filter(id=>real.some(l=>l.id===id&&id!=="free")).length;
   const due=dueItems().length,toolAlert=due>0||paperDue();
-  let h=`<div class="mHead"><h3>${menuTab==="cai"?"Hồ sơ":"Giáo trình"}</h3><div class="seg">${DS_KIEU_CHU.map(([v,t,m])=>`<button class="${SCRIPT===v?"on":""}" title="${m||t}" data-action="chonKieuChu" data-kieu="${escHtml(v)}">${t}</button>`).join("")}</div></div>`;
+  let h=`<div class="mHead"><h3>${menuTab==="cai"?"Hồ sơ":"Giáo trình"}</h3><div class="seg">${DS_KIEU_CHU.map(([v,t,m])=>`<button class="${SCRIPT===v?"on":""}" title="${m||t}" data-action="chonKieuChu" data-kieu="${escHtml(v)}">${t}</button>`).join("")}</div><button type="button" class="ibtn" data-action="dongBang" aria-label="Đóng">${ic("close")}</button></div>`;
   /* Chuyển giữa Giáo trình và Hồ sơ bằng thanh 4 khu (bản 0.14) */
   if(menuTab!=="cai"){
     const tile=(icon,title,sub,act,badge)=>`<button class="tile" data-action="${escHtml(act)}">${ic(icon)}<b>${title}</b><small>${sub}</small>${badge?`<span class="badge">${badge}</span>`:""}</button>`;
@@ -53,6 +54,7 @@ function openMenu(keepScroll=false){
     `</div>`;
     h+=`<div class="prog" style="margin-bottom:4px">${SC.name} · đã tập ${k}/${n} bài</div><div class="bar"><div style="width:${Math.round(k/n*100)}%"></div></div>`;
     h+=`<button class="hero" data-action="batDauBuoi"><span class="hIc">${ic("play")}</span><span><b>${sess?"Bắt đầu lại buổi tập":"Buổi tập hôm nay"}</b><small>15 phút · khởi động, bài mới, bài ôn</small></span></button>`;
+    if(cur.li<NREAL)h+=`<button type="button" class="btn ghost toiBai" data-action="toiBaiDangTap">Đang tập: Bài ${cur.li+1} · ${escHtml(LESSONS[cur.li].t)}</button>`;
     for(const p of COURSE)h+=partBlock(p,partOpen,"partOpen",false);
   }else if(false){
     const tile=(icon,title,sub,act,badge)=>`<button class="tile" data-action="${escHtml(act)}">${ic(icon)}<b>${title}</b><small>${sub}</small>${badge?`<span class="badge">${badge}</span>`:""}</button>`;
@@ -104,9 +106,9 @@ function openMenu(keepScroll=false){
   }
   h+=`<button class="btn" data-action="dongBang">Về trang viết</button>`;
   document.getElementById("menuBox").innerHTML=h;openSheet("menu",keepScroll);
-  if(!keepScroll&&menuTab==="bai")setTimeout(()=>{const c=document.querySelector("#menuBox .li.cur");if(c){const b=document.getElementById("menuBox"),r=c.getBoundingClientRect(),br=b.getBoundingClientRect();if(r.bottom>br.bottom-20)c.scrollIntoView({block:"center"})}},30);
 }
 /* Hành động cho các nút trong bảng Giáo trình và Hồ sơ */
+HANH_DONG.toiBaiDangTap=()=>{const c=document.querySelector("#menuBox .li.cur");if(!c)return;const d=c.closest("details");if(d&&!d.open)d.open=true;c.scrollIntoView({block:"center"})};
 HANH_DONG.chonKieuChu=el=>setScript(el.dataset.kieu);
 HANH_DONG.moBaiOn=()=>openLesson(REVIEW_I,"nho");
 HANH_DONG.moLuyenThem=()=>openLesson(LUYEN_I,"to");
@@ -128,9 +130,9 @@ HANH_DONG.saoLuuFile=()=>backup();
 HANH_DONG.chonFileKhoiPhuc=()=>document.getElementById("restoreFile").click();
 HANH_DONG.luuHinhPng=()=>savePng();
 function setS(k,v){S[k]=v;saveS();if(k==="leftHand"||k==="accent")applyTheme();if(["scale","trace","rowArrows","measure","arrowStyle","xBand","gridStyle"].includes(k))show(true);openMenu(true)}
-function openCustom(){closeSheets();document.getElementById("customText").value=store.get("custom","");
+function openCustom(){document.getElementById("customText").value=store.get("custom","");
   const pb=document.getElementById("customPrevBtn");if(pb)pb.style.display=store.get("customPrev","").trim()?"block":"none";
-  document.getElementById("custom").classList.add("open")}
+  openSheet("custom")}
 function restoreCustomPrev(){document.getElementById("customText").value=store.get("customPrev","");toast("Đã lấy lại nội dung trước — chạm “Lưu và tập” để dùng")}
 function saveCustom(){store.set("custom",document.getElementById("customText").value);closeSheets();const i=LESSONS.findIndex(l=>l.id==="free");if(i>=0)openLesson(i)}
 
