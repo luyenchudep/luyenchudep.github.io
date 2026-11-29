@@ -270,7 +270,7 @@ function veTrangGhiChep(ctx, W, H, mm, o) {
 
   const x0 = le.l;
   const x1 = W - le.r;
-  const y0 = tuy.dauTrang ? le.t + 10 * mm : le.t;
+  const y0 = tuy.dauTrang || tuy.chuaDauTrang ? le.t + 10 * mm : le.t;   /* chuaDauTrang: chừa chỗ, đầu trang vẽ riêng */
   const y1 = H - le.b;
   const buocMm = tuy.buoc > 0 ? tuy.buoc : (tuy.kieu === "cham" ? 5 : 8);
   const buocPx = buocMm * mm;
