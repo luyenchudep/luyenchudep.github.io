@@ -21,7 +21,7 @@ function drawQuizDirArrow(ctx,st,Tp,xh,dark,eink){
 }
 function drawQuizFrame(nowTs){
   const cv=document.getElementById("animCv");if(!cv||!animState.ch||animState.mode!=="quiz")return;
-  const Wc=cv.parentElement.clientWidth-2,Hc=(animState.big?440:330)+(SCRIPT==="td"?20:0),d=Math.min(devicePixelRatio||1,3);
+  const Wc=cv.parentElement.clientWidth-2,Hc=(animState.big?440:330)+(CO_DAM?20:0),d=Math.min(devicePixelRatio||1,3);
   const cwPx=Math.round(Wc*d),chPx=Math.round(Hc*d);
   if(cv.width!==cwPx||cv.height!==chPx){cv.width=cwPx;cv.height=chPx;cv.style.height=Hc+"px"}
   const ctx=cv.getContext("2d");ctx.setTransform(d,0,0,d,0,0);
@@ -202,8 +202,8 @@ function bindQuizCanvas(){
     quiz.hint=null;quiz.failPts=null;quiz.failUntil=0;
     const q=ptOf(e);q[2]=Math.min(q[2],(S.pFull||.38)*.45);
     const col=themeName()==="dark"?"#82B4FF":themeName()==="eink"?"#333333":"#184E9E";
-    const w=Math.max(2.8,Math.min(6.5,quiz.geom.xh*(SCRIPT!=="td"?0.11:0.085)));
-    quiz.live={tp:SCRIPT==="td"?"fountain":"gel",c:col,w,pr:SCRIPT==="td",ct:"med",na:38,tl:false,pf:S.pFull||.38,p:[q],pid:e.pointerId};
+    const w=Math.max(2.8,Math.min(6.5,quiz.geom.xh*(!CO_DAM?0.11:0.085)));
+    quiz.live={tp:CO_DAM?"fountain":"gel",c:col,w,pr:CO_DAM,ct:"med",na:38,tl:false,pf:S.pFull||.38,p:[q],pid:e.pointerId};
     drawQuizFrame();
   };
   cv.onpointermove=e=>{
@@ -336,7 +336,7 @@ HANH_DONG.chonChuHocNet=el=>initAnim(el.dataset.ch,true);
 HANH_DONG.roiTheHoc=el=>leaveCard(el.dataset.chedo);
 HANH_DONG.nhapMonTuThe=()=>openNhapMon();
 function openNhapMon(){LEGEND=S.arrowStyle==="full"?LEGEND_FULL:LEGEND_SIMPLE;
-  let h=`${dauBang(SC.nmTitle)}<div class="prog">${SCRIPT==="td"?"Tóm tắt từ giáo trình viết chữ của trường Pháp xưa và các nghiên cứu hiện đại về học viết.":SCRIPT==="th"?"Theo mẫu chữ viết trong trường tiểu học (Quyết định 31/2002/QĐ-BGD&ĐT). Phần cuối dành cho ba mẹ.":"Tóm tắt nguyên tắc viết chữ in rõ ràng và các nghiên cứu hiện đại về học viết."}</div>`;
+  let h=`${dauBang(SC.nmTitle)}<div class="prog">${SC.nmSub?SC.nmSub:SCRIPT==="td"?"Tóm tắt từ giáo trình viết chữ của trường Pháp xưa và các nghiên cứu hiện đại về học viết.":SCRIPT==="th"?"Theo mẫu chữ viết trong trường tiểu học (Quyết định 31/2002/QĐ-BGD&ĐT). Phần cuối dành cho ba mẹ.":"Tóm tắt nguyên tắc viết chữ in rõ ràng và các nghiên cứu hiện đại về học viết."}</div>`;
   NHAPMON.forEach((c,i)=>{h+=`<h4>${i+1}. ${c.t}</h4>`+c.p.map(p=>`<p>${p}</p>`).join("");if(c.demo)h+=LEGEND+`<canvas id="nmCv${i}"></canvas>`});
   h+=`<button class="btn primary" data-action="dongBang">Bắt đầu tập viết</button>`;
   document.getElementById("genBox").innerHTML=h;openSheet("gen");

@@ -80,7 +80,8 @@ function openMenu(keepScroll=false){
       `<div class="row"><span>Màu giấy</span><div class="seg">${[["sepia","Ấm"],["light","Sáng"],["dark","Tối"],["eink","Trắng đen"]].map(([v,t])=>`<button class="${S.theme===v?"on":""}" data-action="chonMauGiay" data-mau="${escHtml(v)}">${t}</button>`).join("")}</div></div>`+
       seg("Màu nhấn","accent",[["blue","Xanh mực"],["black","Đen"]])+
       `<div class="row"><span>Cỡ dòng kẻ</span><div class="stepRow" style="min-width:190px"><button data-action="doiCoDong" data-d="-1" aria-label="Thu nhỏ cỡ dòng">${ic("minus")}</button><b>${Math.round(S.scale*100)}%</b><button data-action="doiCoDong" data-d="1" aria-label="Phóng to cỡ dòng">${ic("plus")}</button></div></div>`+
-      (SCRIPT==="th"?"":seg("Kiểu dòng kẻ","gridStyle",[["french","Lưới xiên Pháp"],["oly4","4 ô li Việt Nam"]]))+
+      (SC.GOC?`<div class="row"><span>Độ nghiêng của chữ</span><div class="seg">${SC.GOC.map(g=>`<button class="${GOC_CHU===g?"on":""}" data-action="chonGocChu" data-goc="${g}">${g?"Nghiêng "+g+"°":"Đứng"}</button>`).join("")}</div></div>`:"")+
+      (VE_NET?"":seg("Kiểu dòng kẻ","gridStyle",[["french","Lưới xiên Pháp"],["oly4","4 ô li Việt Nam"]]))+
       seg("Tô dải màu thân chữ","xBand",[[true,"Bật"],[false,"Tắt"]])+
       seg("Độ đậm chữ tô","trace",[["normal","Vừa"],["dark","Đậm"]])+
       seg("Kiểu mũi tên","arrowStyle",[["simple","Đơn giản"],["full","Chi tiết"]])+
@@ -133,6 +134,7 @@ HANH_DONG.kiemTraSPen=()=>openPenTest();
 HANH_DONG.saoLuuFile=()=>backup();
 HANH_DONG.chonFileKhoiPhuc=()=>document.getElementById("restoreFile").click();
 HANH_DONG.luuHinhPng=()=>savePng();
+HANH_DONG.chonGocChu=el=>datGocChu(Number(el.dataset.goc));
 function setS(k,v){S[k]=v;saveS();if(k==="leftHand"||k==="accent")applyTheme();if(["scale","trace","rowArrows","measure","arrowStyle","xBand","gridStyle"].includes(k))show(true);openMenu(true)}
 function openCustom(){document.getElementById("customText").value=store.get("custom","");
   const pb=document.getElementById("customPrevBtn");if(pb)pb.style.display=store.get("customPrev","").trim()?"block":"none";

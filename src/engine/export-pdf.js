@@ -14,7 +14,7 @@ const TU_GO_TOI_DA = 2000;   // số ký tự tối đa của nội dung tự g�
 const PDF_CFG_MAC_DINH = { v: 1, scope: "bai", lessons: [], mode: "to", grid: "french", arrows: true, preset: "boox7", barSide: "left", mau: "tudong", dam: "vua", bia: false, ten: "", mauChu: false };
 
 /* Kiểm và điền giá trị mặc định. Sai thì báo lỗi bằng lời dễ hiểu. */
-const PDF_CFG_KHOA = ["v", "script", "scope", "lessons", "mode", "grid", "arrows", "preset", "barSide", "wMm", "hMm", "text", "trang", "buoc", "soTrang", "dauTrang", "a5x2", "mau", "dam", "bia", "ten", "mauChu"];
+const PDF_CFG_KHOA = ["v", "script", "scope", "lessons", "mode", "grid", "arrows", "preset", "barSide", "wMm", "hMm", "text", "trang", "buoc", "soTrang", "dauTrang", "a5x2", "mau", "dam", "bia", "ten", "mauChu", "goc"];
 /* Trang ghi chép (bản 0.15): kiểu trang, khoảng cách (mm) cho phép và mặc định */
 const KIEU_GHI_CHEP = { dong: { ten: "Kẻ dòng", min: 5, max: 15, md: 7 }, cham: { ten: "Kẻ chấm", min: 3, max: 10, md: 5 }, cornell: { ten: "Cornell", min: 5, max: 15, md: 7 }, oly4: { ten: "4 ô li trống", min: 2, max: 2, md: 2 } };
 const GHI_CHEP_TOI_DA = 100;   // số trang ghi chép tối đa một file
@@ -61,7 +61,8 @@ function chuanHoaPdfCfg(cfg) {
   /* Màu: theo máy, luôn màu, luôn trắng đen. Độ đậm chữ tô: nhạt, vừa, đậm */
   if (!["tudong", "mau", "den"].includes(c.mau)) throw new Error(`Lựa chọn màu không hợp lệ: "${String(c.mau).slice(0, 20)}"`);
   if (!["nhat", "vua", "dam"].includes(c.dam)) throw new Error(`Độ đậm chữ tô không hợp lệ: "${String(c.dam).slice(0, 20)}"`);
-  if (c.script === "th") c.grid = "oly4";   // Tiểu học luôn dùng lưới 4 ô li
+  if (SCRIPTS[c.script] && SCRIPTS[c.script].CHU) c.grid = "oly4";   // Tiểu học luôn dùng lưới 4 ô li
+  if (SCRIPTS[c.script] && SCRIPTS[c.script].GOC) { if (c.goc == null) c.goc = GOC_CHU; if (c.goc !== GOC_CHU) throw new Error("Cấu hình dùng độ nghiêng khác độ nghiêng đang chọn"); } else delete c.goc;
   return c;
 }
 
@@ -91,7 +92,7 @@ function chonBaiPdf(c) {
     /* Bài tạm từ nội dung tự gõ: mỗi dòng một dòng tập, dùng cỡ chữ và khoảng dòng của Bài tự do */
     const mau = LESSONS.find(l => l.id === "free") || {};
     const rows = c.text.split("\n").map(s => s.trim()).filter(Boolean).map(s => ["pair", s]);
-    return [{ id: "tugo", t: "Nội dung tự gõ", part: "Tự gõ", z: mau.z || (SCRIPT === "th" ? "thuong" : "M"), up: mau.up, dn: mau.dn, note: "", rows }];
+    return [{ id: "tugo", t: "Nội dung tự gõ", part: "Tự gõ", z: mau.z || (VE_NET ? "thuong" : "M"), up: mau.up, dn: mau.dn, note: "", rows }];
   }
   return [LESSONS.find(l => l.id === "free") || LESSONS[0]];   // "tudo"
 }
@@ -108,7 +109,7 @@ function kichThuocPdf(pr, barSide) {
   /* Thanh công cụ của máy: giấy in không có; máy khác theo số đo của khổ */
   const bar = giay ? g.le : Math.max(g.le, pr.bar / mm);
   return { mm, giay, dt, padL: (barSide === "left" ? bar : g.le) * mm, padR: (barSide === "right" ? bar : g.le) * mm,
-    vach: g.vach * mm, padT: (g.vach + (SCRIPT === "th" ? 1 : 1.4)) * mm, day: g.day * mm, coTieuDe: g.td * mm, coPhu: g.phu * mm, coGoiY: g.gy * mm, thanL: g.than, vien: .85 * mm };
+    vach: g.vach * mm, padT: (g.vach + (VE_NET ? 1 : 1.4)) * mm, day: g.day * mm, coTieuDe: g.td * mm, coPhu: g.phu * mm, coGoiY: g.gy * mm, thanL: g.than, vien: .85 * mm };
 }
 /* Chia các nhóm dòng thành trang; moi(i) là số dòng của trang thứ i (trang đầu có thể ít hơn vì có gợi ý).
    Còn dư đúng một dòng: nhóm 2 dòng đều có chữ thì tách qua hai trang. */
@@ -175,10 +176,10 @@ async function exportPdfMot(cfg, tuyChon = {}) {
     const xemGon = !!tuyChon.xemTruoc && targetLessons.length > 1;
     for (const l of (xemGon ? targetLessons.slice(0, 1) : targetLessons)) {
       /* Tiểu học: thân chữ tính theo mm thật (1 ô li = 2 mm), các dòng 4 ô li nối liền nhau */
-      const m = SCRIPT === "th" ? sizeForTHPdf(l, pr.pxW / pr.wMm) : sizeFor(l), F = m.F;
+      const m = VE_NET ? sizeForTHPdf(l, pr.pxW / pr.wMm) : sizeFor(l), F = m.F;
       let up = Math.max(l.up || F.asc + .25, F.asc + .05), dn = Math.max(l.dn || F.desc + .1, F.desc + .03);
       let unit = (up + dn) * m.fs + m.xh * (SCRIPT !== "td" ? .72 : .48);
-      if (SCRIPT === "th") { const bd = thBuocDong(m.co, m.hoa); unit = bd.unit * m.fs; up = bd.up; }
+      if (VE_NET) { const bd = thBuocDong(m.co, m.hoa); unit = bd.unit * m.fs; up = bd.up; }
       /* Gợi ý chỉ ghi ở trang đầu của bài, các trang sau để trọn chỗ viết */
       mctx.font = `500 ${kt.coGoiY}px 'QS',sans-serif`;
       const goiY = l.note ? tinhDongChu(mctx, "Gợi ý: " + l.note, W - padL - padR) : [], padT = kt.padT;
@@ -234,7 +235,7 @@ async function exportPdfMot(cfg, tuyChon = {}) {
         /* Vẽ dòng kẻ + chữ mẫu / tô / dấu chấm */
         const rows = job.pages[pi], padT = kt.padT, gx0 = padL, gx1 = W - padR;
         /* Vẽ hết lưới trước rồi mới vẽ chữ: lưới dòng dưới không đè lên đuôi chữ, mũi tên dòng trên. Các trang cùng cỡ dòng dùng chung một nền */
-        veNenChung(ctx, `luoi|${unit}|${up}|${m.xh}|${m.asc}|${m.desc}|${m.co}|${m.hoa}|${rows.length}`, cx => rows.forEach((row, ri) => guides(cx, padT + ri * unit + up * m.fs, m, gx0, gx1, { dau: ri === 0, cuoi: ri === rows.length - 1 })));
+        veNenChung(ctx, `luoi|${unit}|${up}|${m.xh}|${m.asc}|${m.desc}|${m.co}|${m.hoa}|${m.tan}|${rows.length}`, cx => rows.forEach((row, ri) => guides(cx, padT + ri * unit + up * m.fs, m, gx0, gx1, { dau: ri === 0, cuoi: ri === rows.length - 1 })));
         rows.forEach((row, ri) => drawRow(ctx, row, padT + ri * unit + up * m.fs, m, job.lesson.id === "review" ? "nho" : c.mode));
         if (job.lesson.cornell) { /* khung 3 ô: câu hỏi | ghi chép, tóm tắt ở dưới */
           const xL = gx0 + (gx1 - gx0) * .28, yT = padT - .5 * mmPx, yS = padT + Math.floor(rows.length * .72) * unit, yB = padT + rows.length * unit;

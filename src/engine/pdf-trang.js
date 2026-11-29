@@ -127,7 +127,7 @@ function veNetLuon(ctx, p, day, mm) {
   for (let i = 0; i <= N; i++) { const s = i / N, u = 1 - s; q.push([0, 1].map(k => u * u * u * p[0][k] + 3 * u * u * s * p[1][k] + 3 * u * s * s * p[2][k] + s * s * s * p[3][k])); }
   q.forEach((z, i) => {
     const n = q[Math.min(N, i + 1)], o = q[Math.max(0, i - 1)], L = Math.hypot(n[0] - o[0], n[1] - o[1]) || 1;
-    const w = (SCRIPT === "td" ? .1 + day * Math.pow(Math.sin(Math.PI * i / N), 1.6) : .24) * mm / 2, dx = -(n[1] - o[1]) / L * w, dy = (n[0] - o[0]) / L * w;
+    const w = (CO_DAM ? .1 + day * Math.pow(Math.sin(Math.PI * i / N), 1.6) : .24) * mm / 2, dx = -(n[1] - o[1]) / L * w, dy = (n[0] - o[0]) / L * w;
     a.push([z[0] + dx, z[1] + dy]); b.unshift([z[0] - dx, z[1] - dy]);
   });
   ctx.fillStyle = "#000000"; ctx.beginPath(); a.concat(b).forEach((z, i) => i ? ctx.lineTo(z[0], z[1]) : ctx.moveTo(z[0], z[1])); ctx.closePath(); ctx.fill();
@@ -144,7 +144,7 @@ function veHoaVan(ctx, cx, cy, r, lat, mm, k) {
 /* Chữ bằng kiểu chữ của tập, canh giữa, đường chân ở y, thân chữ cao xh (điểm ảnh), thu nhỏ cho vừa bề rộng */
 function chuBia(ctx, s, cx, y, xh, rong, mau) {
   const F = FONTS[SC.font], khung = fs => {   /* khung mực thật: nét đầu và nét cuối của chữ nghiêng vươn ra ngoài bề ngang chữ */
-    const w = mw(s, fs, SC.font); if (SCRIPT === "th") return [0, w];
+    const w = mw(s, fs, SC.font); if (VE_NET) return SC.dam ? VD.khung(s).map(v => v * fs) : [0, w];
     ctx.font = fnt(fs, SC.font); const q = ctx.measureText(s), n = F.skew ? Math.tan(F.slant * Math.PI / 180) : 0;
     return [-q.actualBoundingBoxLeft - n * Math.max(0, q.actualBoundingBoxDescent), q.actualBoundingBoxRight + n * q.actualBoundingBoxAscent];
   };
@@ -152,7 +152,7 @@ function chuBia(ctx, s, cx, y, xh, rong, mau) {
   text(ctx, s, cx - (a + b) / 2, y, fs, mau, SC.font);
 }
 function veTrangBia(ctx, pr, kt, o, coNut) {
-  const { mm } = kt, C = W / 2, k = Math.min(pr.wMm / 107, pr.hMm / 142), lk = [], le = 8 * mm * k, td = SCRIPT === "td";
+  const { mm } = kt, C = W / 2, k = Math.min(pr.wMm / 107, pr.hMm / 142), lk = [], le = 8 * mm * k, td = CO_DAM && !VE_NET;
   ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.strokeStyle = "#000000";
   ctx.lineWidth = .32 * mm * Math.max(.6, k); ctx.strokeRect(le, le, W - 2 * le, H - 2 * le);
   const le2 = le + 1.7 * mm * k; ctx.lineWidth = .13 * mm * Math.max(.6, k); ctx.strokeRect(le2, le2, W - 2 * le2, H - 2 * le2);
@@ -179,7 +179,7 @@ function veTrangBia(ctx, pr, kt, o, coNut) {
     for (const [s, dich] of ds) {
       const w = mw(s, xh / F.x, SC.font) + dem, r = Math.min(nutCao, w) / 2;
       ctx.strokeStyle = "#999999"; ctx.lineWidth = .18 * mm; ctx.beginPath(); ctx.moveTo(x + r, yNut); ctx.lineTo(x + w - r, yNut); ctx.arc(x + w - r, yNut + r, r, -Math.PI / 2, Math.PI / 2); ctx.lineTo(x + r, yNut + 2 * r); ctx.arc(x + r, yNut + r, r, Math.PI / 2, Math.PI * 1.5); ctx.closePath(); ctx.stroke();
-      chuBia(ctx, s, x + w / 2, yNut + r + xh * (SCRIPT === "th" ? .7 : .5), xh, w, "#333333");
+      chuBia(ctx, s, x + w / 2, yNut + r + xh * (VE_NET ? .7 : .5), xh, w, "#333333");
       lk.push({ rect: vungPdf(pr, x, yNut, x + w, yNut + 2 * r), lk: dich }); x += w + g;
     }
   }
@@ -197,11 +197,11 @@ function dungMauChu(jobs, kt, pr, H) {
   return ra;
 }
 function veTrangMauChu(ctx, pr, kt, ke, t, tayTrai, coNut) {
-  const { mm, padL } = kt, ds = ke.filter(x => x.loai === "mauchu"), i = ds.indexOf(t), F = FONTS[SC.font], cao = t.caoO, th = SCRIPT === "th";
+  const { mm, padL } = kt, ds = ke.filter(x => x.loai === "mauchu"), i = ds.indexOf(t), F = FONTS[SC.font], cao = t.caoO, th = VE_NET;
   const lk = veDauTrangPdf(ctx, pr, kt, { ten: "Mẫu chữ tra nhanh", phu: ds.length > 1 && !kt.dt ? `${i + 1}/${ds.length}` : "", nut: !coNut ? [] : [["truoc", i > 0 ? { loai: "mauchu", trang: ds[i - 1] } : null], ["mucluc", { loai: "mucluc" }], ["sau", i < ds.length - 1 ? { loai: "mauchu", trang: ds[i + 1] } : null]] }, tayTrai);
   /* Cỡ chữ chung: chữ cao nhất (có dấu) và chữ rộng nhất đều nằm trong ô */
   /* Thanh đậm, nét đều: đo khung mực thật vì nét nghiêng vươn ra ngoài bề ngang chữ; cỡ chữ chung cho mọi trang mẫu */
-  const khung = ch => { if (th) { const w = mw(ch, 100, SC.font); return [0, w]; } ctx.font = fnt(100, SC.font); const q = ctx.measureText(ch), n = F.skew ? Math.tan(F.slant * Math.PI / 180) : 0; return [-q.actualBoundingBoxLeft - n * Math.max(0, q.actualBoundingBoxDescent), q.actualBoundingBoxRight + n * q.actualBoundingBoxAscent]; };
+  const khung = ch => { if (th) { const w = mw(ch, 100, SC.font); return SC.dam ? VD.khung(ch).map(v => v * 100) : [0, w]; } ctx.font = fnt(100, SC.font); const q = ctx.measureText(ch), n = F.skew ? Math.tan(F.slant * Math.PI / 180) : 0; return [-q.actualBoundingBoxLeft - n * Math.max(0, q.actualBoundingBoxDescent), q.actualBoundingBoxRight + n * q.actualBoundingBoxAscent]; };
   const tren = th ? 3.6 : F.asc * 1.12, duoi = th ? 1.5 : F.desc;
   let fs = cao * .8 / (tren + duoi); for (const o of t.moi) { const [a, b] = khung(o.ch); fs = Math.min(fs, t.canh * .86 * 100 / (b - a)); }
   t.o.forEach((o, k) => {

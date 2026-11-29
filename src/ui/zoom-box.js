@@ -17,7 +17,7 @@ function toggleZBox(){
 function zboxToiDa(){
   if(!layout)return 3.6;
   const zh=Math.max(80,zboxStageRect().height);
-  return zh/(SCRIPT==="th"?layout.unit*1.04:layout.m.asc+layout.m.desc+6);
+  return zh/(VE_NET?layout.unit*1.04:layout.m.asc+layout.m.desc+6);
 }
 function zboxZoom(){return Math.min(zbox.zoom,zboxToiDa())}
 function zboxStageRect(){const st=document.getElementById("zboxStage");return(st||zboxCv).getBoundingClientRect()}
@@ -29,7 +29,7 @@ function zboxViewRect(){
   const ri=Math.min(Math.max(0,zbox.row),Math.max(0,rows.length-1));
   const {m,padT,unit,up}=layout;
   const b=padT+ri*unit+up*m.fs;
-  const th=SCRIPT==="th",cy=th?b-thTamDong(up,unit,m.fs):b-(m.asc-m.desc)/2;   /* Tiểu học: giữa dải dòng (có chữ hoa thì dải cao hơn) */
+  const th=VE_NET,cy=th?b-thTamDong(up,unit,m.fs):b-(m.asc-m.desc)/2;   /* Tiểu học: giữa dải dòng (có chữ hoa thì dải cao hơn) */
   const sy=Math.max(0,Math.min(Math.max(0,H-srcH),cy-srcH*0.5));
   const sx=Math.max(0,Math.min(Math.max(0,W-srcW),zbox.x));
   return {sx,sy,srcW,srcH,zw,zh,ri};

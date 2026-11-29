@@ -7,7 +7,7 @@ if(!ictx)ictx=ink.getContext("2d");
 let W=0,H=0,DPR=1,pages=[],layout=null;
 function fontOf(l){return FONTS[l.f||SC.font]}
 function sizeFor(l){const F=fontOf(l),xh=(XH[l.z]||XH[Z_MAC_DINH]||Object.values(XH)[0])*S.scale,fs=xh/F.x;
-  return {xh,fs,asc:fs*F.asc,desc:fs*F.desc,tan:Math.tan(F.slant*Math.PI/180),fam:F.fam,F,co:SCRIPT==="th"?thCo(l.z):undefined,hoa:SCRIPT==="th"?thCoHoa(l):undefined}}
+  return {xh,fs,asc:fs*F.asc,desc:fs*F.desc,tan:Math.tan(F.slant*Math.PI/180),fam:F.fam,F,co:VE_NET?thCo(l.z):undefined,hoa:VE_NET?thCoHoa(l):undefined}}
 function traceColor(){return T.trace[S.trace]||T.trace.dark}
 function fnt(fs,fam){const F=FONTS[fam||SC.font];return `${F.wt} ${fs}px '${F.fam}'`}
 function mw(t,fs,fam){if(laPhongTH(fam))return doRongTH(t)*fs;bctx.font=fnt(fs,fam);return bctx.measureText(t).width}
@@ -54,8 +54,8 @@ function buildReview(force=false){
     /* Chưa học chữ nào: ôn các nét của bài đã tập, hoặc của bài đầu tiên */
     if(!more.length&&!arr.length){const that=LESSONS.slice(0,NREAL),da=that.filter(l=>done.has(l.id)&&itemsOf(l).length);more=(da.length?da.flatMap(itemsOf):itemsOf(that.find(l=>itemsOf(l).length)||{})).filter((x,i,a)=>a.indexOf(x)===i)}
     const rnd=seeded(today());more.sort(()=>rnd()-.5);arr=arr.concat(more.slice(0,8-arr.length))}
-  const interleave=SCRIPT==="td"?[["pair","a d g q  a d g q"],["pair","n m u v  l b h k"]]:SCRIPT==="th"?[["pair","o a d q g"],["pair","i t u n m p"]]:[["pair","o c e a d q g p b"],["pair","i l t f j  n m u v"]];
-  const bangChu=SCRIPT==="th"?[["pair","a ă â b c d đ e ê g h i k l m"],["pair","n o ô ơ p q r s t u ư v x y"]]:[["pair","abcdefghijklm"],["pair","nopqrstuvwxyz"]];
+  const interleave=SCRIPT==="td"?[["pair","a d g q  a d g q"],["pair","n m u v  l b h k"]]:VE_NET?[["pair","o a d q g"],["pair","i t u n m p"]]:[["pair","o c e a d q g p b"],["pair","i l t f j  n m u v"]];
+  const bangChu=VE_NET?[["pair","a ă â b c d đ e ê g h i k l m"],["pair","n o ô ơ p q r s t u ư v x y"]]:[["pair","abcdefghijklm"],["pair","nopqrstuvwxyz"]];
   /* Dòng xen kẽ và bảng chữ cái chỉ gồm chữ đã học */
   const hoc=new Set();for(const l of LESSONS.slice(0,NREAL))if(done.has(l.id)&&!l.f)for(const r of l.rows||[])if(r[0]==="rep"&&[...r[1]].length===1)hoc.add(r[1]);
   const loc=ds=>ds.map(([,s])=>["pair",[...s].filter(c=>c===" "||hoc.has(c)).join("").replace(/ {2,}/g,"  ").trim(),"xen"]).filter(r=>r[1].replace(/ /g,"").length>=3);
@@ -73,7 +73,7 @@ function lessonRows(l){
   if(l.id==="luyen")buildLuyen(false);
   return l.rows;
 }
-function repGap(fs){return SCRIPT==="th"?fs*TH_KHOANG_TIENG:Math.max(fs*.25,16)}   /* Tiểu học: giữa hai lần lặp cách bằng một chữ o, như giữa hai tiếng */
+function repGap(fs){return VE_NET?fs*TH_KHOANG_TIENG:Math.max(fs*.25,16)}   /* Tiểu học: giữa hai lần lặp cách bằng một chữ o, như giữa hai tiếng */
 /* Thang luyện: Tô = tô rõ → tô mờ → chỉ còn chấm đặt bút → chữ trong từ; Nhớ = tên chữ + dòng trống */
 function groupsFor(r,m,avail,mode){
   const G=[],fit=s=>2*mw(s,m.fs,m.fam)+repGap(m.fs)<=avail,one=typeof r[1]==="string"&&[...r[1]].length===1;
@@ -107,7 +107,7 @@ function computePages(l,mode,scale,Hh,ppOverride,v3){
   let up=Math.max(l.up||F.asc+.25,F.asc+.05);const dn=Math.max(l.dn||F.desc+.1,F.desc+.03);
   if(v3){safeSide=14;padL=14+(l.f?0:m.xh*.35);padR=10;padT=8;padB=4;unit=(up+dn)*m.fs+m.xh*(SCRIPT!=="td"?.6:.35)}
   else{safeSide=W<520?24:18;padL=safeSide+(l.f?0:m.xh*.35);padR=safeSide;[padT,padB]=leTrang(Hh,mode);unit=(up+dn)*m.fs+m.xh*(SCRIPT!=="td"?.68:.44)}
-  if(SCRIPT==="th"){const bd=thBuocDong(m.co,m.hoa);unit=bd.unit*m.fs;up=bd.up}   /* Tiểu học: các dòng 4 ô li nối liền nhau */
+  if(VE_NET){const bd=thBuocDong(m.co,m.hoa);unit=bd.unit*m.fs;up=bd.up}   /* Tiểu học: các dòng 4 ô li nối liền nhau */
   const perPage=ppOverride||Math.max(1,Math.floor((Hh-padT-padB)/unit));
   const avail=Math.max(80,W-padL-padR-6);
   const lay={m,padL,padR,padT,unit,perPage,up,safeSide};

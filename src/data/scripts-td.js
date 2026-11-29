@@ -3,6 +3,7 @@ const SCRIPTS = {};
 SCRIPTS.td = {
   "name": "Thanh đậm",
   "font": "PS",
+  "dam": true,
   "XH": {"L":22,"M":16,"S":12},
   "COURSE": [
     {

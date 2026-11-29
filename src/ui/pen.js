@@ -42,7 +42,7 @@ function selectPenType(tp){
   const info=PEN_MAP[tp];if(!info)return;
   S.penType=tp;S.pressure=info.pr;S.width=info.defW;S.activeFav=-1;
   if(tp==="marker"&&(S.color==="k"||S.color==="nb"||S.color==="br"))S.color="y";
-  else if(tp!=="marker"&&S.color==="y")S.color=SCRIPT==="td"?"nb":"k";
+  else if(tp!=="marker"&&S.color==="y")S.color=CO_DAM?"nb":"k";
   saveS();updatePenBadge();penTap(true);
 }
 function setPen(k,v,reopen=true){
@@ -82,7 +82,7 @@ function penTap(forceOpen=false){
   <div class="saveFavBar">
     <span>Lưu viết đang chỉnh vào ô:</span>
     ${[0,1,2,3].map(i=>`<button class="${(S.targetFav||0)===i?"on":""}" data-action="luuVietYeuThich" data-i="${i}">${i+1}</button>`).join("")}
-    ${SCRIPT==="td"?`<button style="margin-left:auto" data-action="ngoiLaTre">${ic("fountain")} Ngòi lá tre</button>`:""}
+    ${CO_DAM?`<button style="margin-left:auto" data-action="ngoiLaTre">${ic("fountain")} Ngòi lá tre</button>`:""}
   </div>
 
   <div class="ph">1. Loại viết và ngòi</div>

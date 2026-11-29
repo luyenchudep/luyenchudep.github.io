@@ -7,6 +7,7 @@ function inkOrient(){return (window.innerWidth||W)>(window.innerHeight||H)?"L":"
 function strHash(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)}
 function key(){const l=LESSONS[cur.li];let id=l.id;
   if(l.nd)id+="~"+l.nd;   /* nội dung bài đã đổi (nd): nét viết trên nội dung cũ nằm ở khóa cũ, được cất lại chứ không xóa */
+  if(SC.GOC&&GOC_CHU!==SC.GOC[0])id+="~g"+GOC_CHU;   /* mỗi độ nghiêng giữ nét viết riêng */
   if(id==="review")id+="@"+today();else if(id==="luyen")id+="@"+strHash((frozenLuyen||[]).join("|"));else if(id==="free")id+="@"+strHash(store.get("custom",""));
   return `ink6:${id}:${cur.mode}`}
 function idbPutInk(k,v){
@@ -26,7 +27,7 @@ function idbGetInk(k){
   });
 }
 let inkCtx=null,inkOthers=[];
-function anchorsOf(lay,rows){const out=[];(rows||[]).forEach((r,i)=>{if(r.rid){const b=lay.padT+i*lay.unit+lay.up*lay.m.fs;out.push(SCRIPT==="th"?{rid:r.rid,rid0:r.rid0,b,t:b-thTamDong(lay.up,lay.unit,lay.m.fs)}:{rid:r.rid,rid0:r.rid0,b})}});return out}
+function anchorsOf(lay,rows){const out=[];(rows||[]).forEach((r,i)=>{if(r.rid){const b=lay.padT+i*lay.unit+lay.up*lay.m.fs;out.push(VE_NET?{rid:r.rid,rid0:r.rid0,b,t:b-thTamDong(lay.up,lay.unit,lay.m.fs)}:{rid:r.rid,rid0:r.rid0,b})}});return out}
 function normStroke(s,c){
   if(!c.anchors.length||!s.p||!s.p.length)return null;
   let y0=1e9,y1=-1e9;for(const q of s.p){if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1]}
@@ -411,7 +412,7 @@ function modelAt(e){
   const x=q[0]-padL;if(x<-m.xh*.3)return null;
   const stk=row.k==="stroke"?row.s:(row.src&&row.src.k==="stroke"?row.src.s:null);
   if(stk)return x<m.xh*3&&DUCTUS["~"+stk]?"~"+stk:null;
-  if(laPhongTH(m.fam)){const c=chuTaiTH(row.s,x/m.fs);return c&&DUCTUS[c.ch]?c.ch:null}
+  if(laPhongTH(m.fam)){const c=chuTaiTH(row.s,(x-(padT+ri*unit+up*m.fs-q[1])*m.tan)/m.fs);return c&&DUCTUS[c.ch]?c.ch:null}
   const chars=[...row.s];let acc=0;
   for(const ch of chars){const w=mw(ch,m.fs,m.fam);if(x<=acc+w+m.xh*.1)return DUCTUS[ch]?ch:null;acc+=w}
   return null;
