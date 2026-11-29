@@ -19,7 +19,11 @@ function khoTuNhap(wMm, hMm) {
   if (!(w >= 40 && w <= 500 && h >= 40 && h <= 500)) throw new Error("Khổ tự nhập phải từ 40 tới 500 mm mỗi chiều");
   return khoPdf({ ten: `Khổ ${w}×${h} mm`, wMm: w, hMm: h, pxW: Math.round(w * PX_MOI_MM), pxH: Math.round(h * PX_MOI_MM), barPx: 68, mono: false, links: true, moTa: `${w}×${h} mm · khổ tự nhập` });
 }
-const pdfOpt={preset:"boox7",wMm:null,hMm:null,scope:"cur",lessons:[],text:"",mode:"to",grid:null,barSide:"left",arrows:true,busy:false,trang:"dong",buoc:{dong:7,cham:5,cornell:7},soTrang:20,dauTrang:true,a5x2:false,mau:"tudong",dam:"vua"};
+const pdfOpt={preset:"boox7",wMm:null,hMm:null,scope:"cur",lessons:[],text:"",mode:"to",grid:null,barSide:"left",arrows:true,busy:false,trang:"dong",buoc:{dong:7,cham:5,cornell:7},soTrang:20,dauTrang:true,a5x2:false,mau:"tudong",dam:"vua",bia:null,mauChu:null,ten:""};
+/* Bìa và mẫu chữ: chưa chọn (null) thì Cả giáo trình có sẵn, tập khác thì không */
+function soBaiPhan(){const p=COURSE.find(x=>x.part===LESSONS[cur.li].part);return p?p.lessons.length:1}
+function laTapNhieuBai(){return (pdfOpt.scope==="part"&&soBaiPhan()>1)||pdfOpt.scope==="all"||(pdfOpt.scope==="pick"&&pdfOpt.lessons.length>1)}
+const coBiaPdf=()=>laTapNhieuBai()&&(pdfOpt.bia??pdfOpt.scope==="all"),coMauChuPdf=()=>laTapNhieuBai()&&(pdfOpt.mauChu??pdfOpt.scope==="all");
 /* Khổ đang chọn ở màn Tạo tập viết PDF (kể cả khổ tự nhập) */
 function khoDangChon(){return pdfOpt.preset==="tunhap"?khoTuNhap(pdfOpt.wMm,pdfOpt.hMm):PDF_PRESETS[pdfOpt.preset]}
 
@@ -29,7 +33,7 @@ function khoDangChon(){return pdfOpt.preset==="tunhap"?khoTuNhap(pdfOpt.wMm,pdfO
 function nutChon(ds,dangChon,hanhDong){return ds.map(([v,t])=>`<button class="${dangChon===v?"on":""}" data-action="${escHtml(hanhDong)}" data-gt="${typeof v==="boolean"?(v?"1":"0"):escHtml(v)}">${t}</button>`).join("")}
 function chonKhoTuNhap(){pdfOpt.preset="tunhap";if(!pdfOpt.wMm)pdfOpt.wMm=100;if(!pdfOpt.hMm)pdfOpt.hMm=150}
 function datKhoTuNhap(truong,gt){pdfOpt[truong]=Number(gt);const o=document.getElementById("pdfKhoMoTa");if(o){try{const k=khoTuNhap(pdfOpt.wMm,pdfOpt.hMm);o.innerHTML=`<b>${escHtml(k.name)}:</b> ${escHtml(k.desc)}`}catch(e){o.textContent=e.message}}veXemTruocPdf()}
-function chonBaiPdfUi(id,co){const s=new Set(pdfOpt.lessons);co?s.add(id):s.delete(id);pdfOpt.lessons=LESSONS.slice(0,NREAL).map(l=>l.id).filter(x=>s.has(x));const o=document.getElementById("pdfSoBai");if(o)o.textContent=`Đã chọn ${pdfOpt.lessons.length} bài`;veXemTruocPdf()}
+function chonBaiPdfUi(id,co){const truoc=laTapNhieuBai(),s=new Set(pdfOpt.lessons);co?s.add(id):s.delete(id);pdfOpt.lessons=LESSONS.slice(0,NREAL).map(l=>l.id).filter(x=>s.has(x));const o=document.getElementById("pdfSoBai");if(o)o.textContent=`Đã chọn ${pdfOpt.lessons.length} bài`;if(laTapNhieuBai()!==truoc){openPdfModal(true);return}veXemTruocPdf()}   /* qua mốc 2 bài thì hiện hoặc ẩn các mục Trang bìa, Mẫu chữ */
 function datChuTuGo(gt){pdfOpt.text=gt.slice(0,TU_GO_TOI_DA);const o=document.getElementById("pdfSoChu");if(o)o.textContent=`${pdfOpt.text.length}/${TU_GO_TOI_DA} ký tự`;veXemTruocPdf()}
 
 function openPdfModal(keepScroll=false){
@@ -41,7 +45,7 @@ function openPdfModal(keepScroll=false){
   const nd=pdfOpt.scope;
   const moTaNd=nd==="cur"?`Bài đang mở: <b>${escHtml(curL.t)}</b>`
     :nd==="pick"?`<span id="pdfSoBai">Đã chọn ${pdfOpt.lessons.length} bài</span>. Nhiều bài thì có trang mục lục.`
-    :nd==="part"?`Cả <b>${escHtml(curL.part)}</b>, kèm trang mục lục.`
+    :nd==="part"?`Cả <b>${escHtml(curL.part)}</b>${soBaiPhan()>1?", kèm trang mục lục":""}.`
     :nd==="all"?`Cả giáo trình <b>${escHtml(SC.name)}</b>, kèm trang mục lục (nhiều trang, chờ lâu hơn).`
     :nd==="weak"?`Các chữ trong Luyện thêm (${WEAK.length||"chưa có, sẽ lấy Bài ôn"}).`
     :nd==="free"?"Nội dung Bài tự do hoặc Tên riêng đã lưu."
@@ -68,6 +72,7 @@ function openPdfModal(keepScroll=false){
   ${oKho}<div class="prog" id="pdfKhoMoTa" style="margin:4px 0 8px">${pr?`<b>${escHtml(pr.name)}:</b> ${escHtml(pr.desc)}`:escHtml(loiKho)}</div>${oA5}
   ${!laBai?"":`<div class="row"><span>Cách tập trên dòng</span><div class="seg">${nutChon([["to","② Tô"],["nho","③ Chép"]],pdfOpt.mode,"pdfCachTap")}</div></div>`}
   ${SCRIPT==="th"||!laBai?"":`<div class="row"><span>Kiểu dòng kẻ</span><div class="seg">${nutChon([["french","Lưới xiên Pháp"],["oly4","4 ô li Việt Nam"]],pdfOpt.grid,"pdfDongKe")}</div></div>`}
+  ${!laTapNhieuBai()?"":`<div class="row"><span>Trang bìa</span><div class="seg">${nutChon([[true,"Bật"],[false,"Tắt"]],coBiaPdf(),"pdfBia")}</div></div>${coBiaPdf()?`<div class="row"><span>Tên người tập</span><input type="text" maxlength="40" value="${escHtml(pdfOpt.ten)}" placeholder="Để trống thì tự ghi tay" data-nhap="pdfTen" aria-label="Tên người tập" style="flex:1;min-width:0;max-width:100%;padding:10px 12px;border-radius:12px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit"></div>`:""}<div class="row"><span>Trang mẫu chữ tra nhanh</span><div class="seg">${nutChon([[true,"Bật"],[false,"Tắt"]],coMauChuPdf(),"pdfMauChu")}</div></div>`}
   ${!laBai?"":`<div class="row"><span>Màu</span><div class="seg">${nutChon([["tudong","Theo máy"],["mau","Màu"],["den","Trắng đen"]],pdfOpt.mau,"pdfMau")}</div></div><div class="row"><span>Độ đậm chữ tô</span><div class="seg">${nutChon([["nhat","Nhạt"],["vua","Vừa"],["dam","Đậm"]],pdfOpt.dam,"pdfDam")}</div></div>`}
   ${pr&&pr.giay?"":`<div class="row"><span>Chừa lề thanh công cụ</span><div class="seg">${nutChon([["left","Lề trái (tay phải)"],["right","Lề phải (tay trái)"]],pdfOpt.barSide,"pdfLeCongCu")}</div></div>`}
   ${!laBai?"":`<div class="row"><span>Mũi tên thứ tự nét ở chữ mẫu</span><div class="seg">${nutChon([[true,"Bật"],[false,"Tắt"]],pdfOpt.arrows,"pdfMuiTen")}</div></div>`}
@@ -84,6 +89,9 @@ HANH_DONG.pdfCachTap=el=>{pdfOpt.mode=el.dataset.gt;openPdfModal(true)};
 HANH_DONG.pdfDongKe=el=>{pdfOpt.grid=el.dataset.gt;openPdfModal(true)};
 HANH_DONG.pdfLeCongCu=el=>{pdfOpt.barSide=el.dataset.gt;openPdfModal(true)};
 HANH_DONG.pdfMuiTen=el=>{pdfOpt.arrows=el.dataset.gt==="1";openPdfModal(true)};
+HANH_DONG.pdfBia=el=>{pdfOpt.bia=el.dataset.gt==="1";openPdfModal(true)};
+HANH_DONG.pdfMauChu=el=>{pdfOpt.mauChu=el.dataset.gt==="1";openPdfModal(true)};
+HANH_DONG.pdfTen=el=>{pdfOpt.ten=el.value.slice(0,40)};   /* không lưu vào máy, không đưa vào đường link */
 HANH_DONG.pdfMau=el=>{pdfOpt.mau=el.dataset.gt;openPdfModal(true)};
 HANH_DONG.pdfDam=el=>{pdfOpt.dam=el.dataset.gt;openPdfModal(true)};
 HANH_DONG.pdfChonBai=el=>chonBaiPdfUi(el.dataset.id,el.checked);
@@ -102,7 +110,7 @@ HANH_DONG.chepLinkPdf=()=>chepLinkCfg();
 let _xemPdfLan=0;
 async function veXemTruocPdf(){
   const lan=++_xemPdfLan,cv=document.getElementById("pdfXemCv"),txt=document.getElementById("pdfXemTxt");if(!cv)return;
-  await new Promise(r=>setTimeout(r,220));if(lan!==_xemPdfLan)return;   /* chờ ngừng gõ; đang tạo PDF thì exportPdf tự xếp hàng chạy sau */
+  await new Promise(r=>setTimeout(r,220));if(lan!==_xemPdfLan||!document.getElementById("gen").classList.contains("open"))return;   /* chờ ngừng gõ; đang tạo PDF thì exportPdf tự xếp hàng chạy sau */
   try{const r=await exportPdf(pdfCfgTuManHinh(),{xemTruoc:(w,h)=>{cv.width=w;cv.height=h;return cv.getContext("2d")}});
     if(lan===_xemPdfLan&&txt)txt.textContent=!r||!r.xemTruoc?"":r.soBai>1?`${r.tenKho} · trang đầu của bài 1 trong ${r.soBai} bài (có mục lục)`:`${r.tenKho} · trang đầu trong ${r.soTrang} trang${r.soTo?`, in trên ${r.soTo} tờ A4`:""}`;}
   catch(e){if(lan===_xemPdfLan&&txt)txt.textContent="Chưa xem trước được: "+e.message}

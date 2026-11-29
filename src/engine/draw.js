@@ -153,7 +153,7 @@ function drawRow(ctx,row,b,m,mode){
   else if(row.k==="dots")repCopies(ctx,row,b,m,x=>startDot(ctx,row.s,x,b,m,dark));
   else if(row.k==="stroke"||row.k==="sdots"){
     const sw=STROKES[row.s].w*m.xh,stp=sw+Math.max(m.xh*.9,14);let n=0;
-    for(let x=padL+m.xh*.4;x+sw+2.2*m.xh*m.tan<W-padR||n<1;x+=stp,n++){
+    for(let x=padL+m.xh*.4,het=W-padR-chuaNhan(ctx,row,m);x+sw+2.2*m.xh*m.tan<het||n<1;x+=stp,n++){
       if(row.k==="sdots"){startDot(ctx,"~"+row.s,x,b,m,dark);continue}
       const mod=row.model&&!n;ctx.globalAlpha=mod?1:alpha;drawBasic(ctx,row.s,x,b,m.xh,mod?T.model:tc,m.tan);ctx.globalAlpha=1;
       if(mod&&S.rowArrows)drawGuide(ctx,"~"+row.s,x,b,m.xh,dark)}
