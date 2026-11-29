@@ -105,7 +105,7 @@ function computePages(l,mode,scale,Hh,ppOverride,v3){
     if(hideM&&row.k==="hint")row.hide=1});groups.push(g)}));
   const pgs=[];let pg=[];
   for(const g of groups){
-    if(g.length>perPage){if(pg.length){pgs.push(pg);pg=[]}for(let i=0;i<g.length;i+=perPage){const s=g.slice(i,i+perPage);if(i&&s.length===1&&s[0].k==="blank")continue;pgs.push(s)}continue}   /* dòng trống ngăn cách rơi một mình sang trang mới thì bỏ, không để thành trang trắng */
+    if(g.length>perPage){if(pg.length){pgs.push(pg);pg=[]}for(let i=0;i<g.length;i+=perPage){const s=g.slice(i,i+perPage);if(i&&perPage>1&&s.length===1&&s[0].k==="blank")continue;pgs.push(s)}continue}   /* dòng trống ngăn cách rơi một mình sang trang mới thì bỏ, không để thành trang trắng */
     /* Còn dư đúng một dòng: nhóm 2 dòng đều có chữ thì tách qua hai trang, không bỏ trống dòng cuối */
     if(perPage>=3&&pg.length===perPage-1&&g.length===2&&g.every(r=>r.k!=="blank"&&r.k!=="nblank")){pg.push(g[0]);pgs.push(pg);pg=[g[1]];continue}
     if(pg.length+g.length>perPage&&pg.length){pgs.push(pg);pg=[]}
