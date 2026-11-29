@@ -98,14 +98,18 @@ function startDot(ctx,s,x,b,m,dark){
   }else{ctx.fillStyle=green;ctx.fillRect(x,b-m.xh-1,3,m.xh*.28)}
 }
 function tagText(ctx,s,b,m){
-  /* Trên màn hình: nhãn nhỏ nằm ở khe trên đường đỉnh chữ, không đè lên chữ cuối dòng. Tiểu học (dòng liền nhau) và PDF: giữ chỗ cũ */
-  const tren=SCRIPT!=="th"&&!exporting,sz=tren?Math.max(11,Math.min(13,Math.round(m.xh*.42))):Math.max(13,Math.min(22,Math.round(m.xh*.42)));
+  /* Nhãn nhỏ nằm ở khe trên đường đỉnh chữ, không đè lên chữ cuối dòng. Tiểu học (dòng liền nhau): giữ chỗ cũ; trong PDF thì
+     chữ chừa chỗ cho nhãn ở cuối dòng (chuaNhan) */
+  const tren=SCRIPT!=="th",sz=tren?(exporting?Math.max(13,Math.min(22,Math.round(m.xh*.36))):Math.max(11,Math.min(13,Math.round(m.xh*.42)))):exporting?coNhanTH(m):Math.max(13,Math.min(22,Math.round(m.xh*.42)));
   const rx=W-(layout.padR!=null?layout.padR:layout.safeSide)+4;
   ctx.font=`600 ${sz}px 'QS',sans-serif`;ctx.fillStyle=T.hint;ctx.textAlign="right";ctx.textBaseline="alphabetic";
-  ctx.fillText(s,rx,tren?b-m.asc-3:b-m.asc+sz+1);ctx.textAlign="left";
+  ctx.fillText(s,rx,tren?b-m.asc-3:exporting?b-m.xh*.5+sz*.35:b-m.asc+sz+1);ctx.textAlign="left";
 }
+/* Tiểu học trong PDF: bề ngang chừa cho nhãn cuối dòng */
+const coNhanTH=m=>Math.max(13,Math.min(22,Math.round(m.xh*.42)));
+function chuaNhan(ctx,row,m){if(!exporting||SCRIPT!=="th"||!row.tag)return 0;ctx.font=`600 ${coNhanTH(m)}px 'QS',sans-serif`;return ctx.measureText(row.tag).width+m.xh*.3}
 function repCopies(ctx,row,b,m,fn){
-  const w=mw(row.s,m.fs,m.fam),stp=w+repGap(m.fs),lim=W-layout.padR;let n=0;
+  const w=mw(row.s,m.fs,m.fam),stp=w+repGap(m.fs),lim=W-layout.padR-chuaNhan(ctx,row,m);let n=0;
   const toiDa=SCRIPT==="th"&&[...row.s].length===1&&/\p{Lu}/u.test(row.s)?4:Infinity;   /* Sao Mai: dòng một chữ hoa chỉ 4 chữ, viết kỹ cho đỡ mỏi tay */
   for(let x=layout.padL;(x+w<=lim||n<1)&&n<toiDa;x+=stp,n++)fn(x,n)
 }
@@ -140,11 +144,12 @@ function drawRow(ctx,row,b,m,mode){
     return}
   /* Tăng ngưỡng độ mờ tối thiểu cho mắt 46+ không bị chìm chữ */
   const alpha=row.lv===2?.56:row.lv===3?.36:1,tc=traceColor();
-  if(row.k==="model"){text(ctx,row.s,padL,b,m.fs,T.model,fam);if(S.rowArrows)arrowsOnText(ctx,row.s,padL,b,m.fs,m.xh,fam)}
+  if(row.k==="model"){text(ctx,row.s,padL,b,m.fs,T.model,fam);if(S.rowArrows&&!(exporting&&[...row.s].length>1))arrowsOnText(ctx,row.s,padL,b,m.fs,m.xh,fam)}
   else if(row.k==="trace"){ctx.globalAlpha=alpha;text(ctx,row.s,padL,b,m.fs,tc,fam);ctx.globalAlpha=1}
   else if(row.k==="rep"){
+    const muiTen=S.rowArrows&&!(exporting&&[...row.s].length>1);   /* PDF: chỉ chữ đơn có mũi tên, từ dài thì mũi tên dồn thành cục */
     repCopies(ctx,row,b,m,(x,n)=>{const mod=row.model&&!n;ctx.globalAlpha=mod?1:alpha;text(ctx,row.s,x,b,m.fs,mod?T.model:tc,fam);ctx.globalAlpha=1;
-      if(mod&&S.rowArrows)arrowsOnText(ctx,row.s,x,b,m.fs,m.xh,fam)})}
+      if(mod&&muiTen)arrowsOnText(ctx,row.s,x,b,m.fs,m.xh,fam)})}
   else if(row.k==="dots")repCopies(ctx,row,b,m,x=>startDot(ctx,row.s,x,b,m,dark));
   else if(row.k==="stroke"||row.k==="sdots"){
     const sw=STROKES[row.s].w*m.xh,stp=sw+Math.max(m.xh*.9,14);let n=0;

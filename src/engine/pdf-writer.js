@@ -216,7 +216,7 @@ async function assembleVectorPdf(doc,pages,ptW,ptH,W,H,title,a5x2,danhDau){
     obj(rootId,`<< /Type /Outlines /First ${ids[0]} 0 R /Last ${ids[ids.length-1]} 0 R /Count ${dd.length} >>`);
     outl=` /Outlines ${rootId} 0 R /PageMode /UseOutlines`}
   obj(catId,`<< /Type /Catalog /Pages ${pagesId} 0 R${outl} >>`);
-  obj(infoId,`<< /Title <FEFF${pdfUtf16Hex(title||"Tập viết")}> /Creator <FEFF${pdfUtf16Hex("Tập viết S Pen "+APP_VER)}> /Producer (Tap viet S Pen ${APP_VER}) >>`);
+  obj(infoId,`<< /Title <FEFF${pdfUtf16Hex(title||"Tập viết")}> /Creator <FEFF${pdfUtf16Hex("Tập viết "+APP_VER)}> /Producer (Tap viet ${APP_VER}) >>`);
   const xref=byteLen,n=nextId;
   let x=`xref\n0 ${n}\n0000000000 65535 f \n`;for(let i=1;i<n;i++)x+=String(offsets[i]||0).padStart(10,"0")+" 00000 n \n";
   pushStr(x+`trailer\n<< /Size ${n} /Root ${catId} 0 R /Info ${infoId} 0 R >>\nstartxref\n${xref}\n%%EOF`);
@@ -235,6 +235,13 @@ function pdfCfgTuManHinh(){
   if(pdfOpt.preset==="a5"&&pdfOpt.a5x2)c.a5x2=true;
   return c;
 }
+/* Tên file dễ hiểu, không dấu: TapViet_Thanh-dam_Phan-4-Chu-hoa_BOOX-7_2026-11-29.pdf */
+function tenFilePdf(r,kho){
+  const bo=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/,/g,".").replace(/[^A-Za-z0-9.]+/g,"-").replace(/^[-.]+|[-.]+$/g,"");
+  const p=r.tieuDe.split(" · "),tap=p[0]==="Tập viết";
+  const ten=tap?["TapViet",bo(p[1]),bo(p.slice(2).join(" ")).slice(0,40)]:[bo(p[0]),bo(p.slice(1).join(" ")).slice(0,40)];
+  return [...ten,bo(kho),today()].filter(Boolean).join("_")+".pdf";
+}
 async function generateWorkbookPdf(){
   if(pdfOpt.busy)return;
   pdfOpt.busy=true;flushSave();let doneOk=false;
@@ -246,7 +253,7 @@ async function generateWorkbookPdf(){
     const r=await exportPdf(pdfCfgTuManHinh(),{onProgress:s=>{if(prog)prog.textContent=s}});
     const a=document.createElement("a");
     a.href=URL.createObjectURL(r.blob);
-    a.download=`Vo-luyen-chu-${SCRIPT}-${pdfOpt.preset}-${pdfOpt.scope}-${today()}.pdf`;
+    a.download=tenFilePdf(r,khoDangChon().ngan);
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),6000);
     toast(`Đã xuất xong tập viết PDF (${r.soTrang} trang) chuẩn ${khoDangChon().name}!`);
