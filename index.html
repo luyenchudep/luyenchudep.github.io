@@ -3,7 +3,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F22jd3W0WgdeCCBXLjEmoSFrLwrt+NUpmvC8XSlrb8w='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; manifest-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mCwX8A/OHj7vY7aCLYfPiKIXkQt1JLKhE7b62kBT2ic='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; manifest-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7156,6 +7156,7 @@ const FONTS = {
    - pxW, pxH: số điểm ảnh khi vẽ trang. Máy có độ phân giải công bố thì ghi đúng số đó;
      khổ giấy và khổ tự nhập tính theo PX_MOI_MM.
    - barPx: lề chừa cho thanh công cụ của máy (điểm ảnh).
+   - giay: khổ giấy in (không in nút bấm hay lời mời chạm);
    - mono: màn hình trắng đen; links: mục lục chạm được (Samsung Notes không mở được liên kết khi đang viết).
    Các hãng máy đọc sách không công bố khổ trang mẫu nên số đo ở đây do bên thứ ba đo; trang kiểm tra (sắp có) để người dùng đo lại. */
 const PX_MOI_MM = 8;
@@ -7163,9 +7164,9 @@ const KHO_TRANG = {
   rm2:   { ten: "reMarkable 2",              ngan: "reMarkable 2", wMm: 157,   hMm: 209,   pxW: 1404, pxH: 1872, barPx: 126, mono: true,  links: true,  moTa: "157×209 mm · màn hình mực điện tử đen trắng" },
   rmpp:  { ten: "reMarkable Paper Pro",      ngan: "Paper Pro",    wMm: 179.7, hMm: 239.6, pxW: 1620, pxH: 2160, barPx: 138, mono: false, links: true,  moTa: "179,7×239,6 mm · màn hình mực điện tử màu" },
   rmppm: { ten: "reMarkable Paper Pro Move", ngan: "Pro Move",     wMm: 91.8,  hMm: 163.2, pxW: 954,  pxH: 1696, barPx: 116, mono: false, links: true,  moTa: "91,8×163,2 mm · máy nhỏ tỷ lệ 9:16" },
-  a4:    { ten: "Giấy A4 (In ấn)",           ngan: "A4",           wMm: 210,   hMm: 297,   pxW: 1654, pxH: 2339, barPx: 76,  mono: false, links: true,  moTa: "210×297 mm · in sắc nét" },
-  a5:    { ten: "Sổ tay A5",                 ngan: "A5",           wMm: 148,   hMm: 210,   pxW: 1240, pxH: 1754, barPx: 64,  mono: false, links: true,  moTa: "148×210 mm · gọn nhẹ" },
-  sn:    { ten: "Samsung Notes",             ngan: "Samsung Notes", wMm: 70,   hMm: 140,   pxW: 560,  pxH: 1120, barPx: 34,  mono: false, links: false, moTa: "70×140 mm · mở bằng Samsung Notes để viết bằng S Pen; mục lục không chạm được" },
+  a4:    { ten: "Giấy A4",                    ngan: "A4",           wMm: 210,   hMm: 297,   pxW: 1654, pxH: 2339, barPx: 76,  giay: true, mono: false, links: true,  moTa: "210×297 mm · in sắc nét" },
+  a5:    { ten: "Giấy A5 (sổ tay)",          ngan: "A5",           wMm: 148,   hMm: 210,   pxW: 1240, pxH: 1754, barPx: 64,  giay: true, mono: false, links: true,  moTa: "148×210 mm · gọn nhẹ" },
+  sn:    { ten: "Galaxy S Ultra (Samsung Notes)", ngan: "Samsung Notes", wMm: 70,   hMm: 140,   pxW: 560,  pxH: 1120, barPx: 34,  mono: false, links: false, moTa: "70×140 mm · mở bằng Samsung Notes để viết bằng S Pen; mục lục không chạm được" },
   boox103:   { ten: "BOOX 10,3\" (Go 10.3, Note Air)",      ngan: "BOOX 10,3\"",  wMm: 157.5, hMm: 210,   pxW: 1860, pxH: 2480, barPx: 142, mono: true,  links: true,  moTa: "157,5×210 mm · màn hình mực điện tử 300 PPI (Go 10.3, Note Air3 C, Note Air4 C)" },
   boox133:   { ten: "BOOX 13,3\" (Note Max, Tab X C)",      ngan: "BOOX 13,3\"",  wMm: 203.2, hMm: 270.9, pxW: 2400, pxH: 3200, barPx: 150, mono: true,  links: true,  moTa: "203,2×270,9 mm · màn hình mực điện tử lớn 13,3\" 300 PPI (Note Max, Tab X C)" },
   boox7:     { ten: "BOOX 7\" (Go 7, Go Color 7)",          ngan: "BOOX 7\"",     wMm: 107,   hMm: 142.2, pxW: 1264, pxH: 1680, barPx: 118, mono: true,  links: true,  moTa: "107×142,2 mm · máy đọc sách nhỏ gọn 7\" 300 PPI (Go 7, Go Color 7)" },
@@ -7178,8 +7179,8 @@ const KHO_TRANG = {
   ipad13:    { ten: "iPad 13\" (Air 13\", Pro 12,9\"/13\")", ngan: "iPad 13\"",   wMm: 197,   hMm: 262.9, pxW: 2048, pxH: 2732, barPx: 114, mono: false, links: true,  moTa: "197×262,9 mm · iPad Air 13\", Pro 12,9\" và Pro 13\" (chuẩn 264 PPI)" },
   tab11:     { ten: "Galaxy Tab 11\" (Tab S9, S11)",        ngan: "Tab 11\"",     wMm: 147.4, hMm: 235.8, pxW: 1600, pxH: 2560, barPx: 108, mono: false, links: true,  moTa: "147,4×235,8 mm · máy tính bảng 11\" tỷ lệ 16:10 (Tab S9, S11)" },
   tab146:    { ten: "Galaxy Tab Ultra 14,6\"",              ngan: "Tab 14,6\"",   wMm: 195.9, hMm: 313.8, pxW: 1848, pxH: 2960, barPx: 104, mono: false, links: true,  moTa: "195,9×313,8 mm · màn hình lớn 14,6\" (Tab S9, S10, S11 Ultra)" },
-  b5:        { ten: "Giấy B5 (JIS)",                        ngan: "B5",           wMm: 182,   hMm: 257,   pxW: 1456, pxH: 2056, barPx: 72,  mono: false, links: true,  moTa: "182×257 mm · khổ vở B5 phổ biến, in sắc nét" },
-  letter:    { ten: "Giấy Letter (Mỹ)",                     ngan: "Letter",       wMm: 215.9, hMm: 279.4, pxW: 1727, pxH: 2235, barPx: 76,  mono: false, links: true,  moTa: "215,9×279,4 mm · khổ giấy chuẩn Bắc Mỹ (8,5×11 in)" },
+  b5:        { ten: "Giấy B5 (JIS)",                        ngan: "B5",           wMm: 182,   hMm: 257,   pxW: 1456, pxH: 2056, barPx: 72,  giay: true, mono: false, links: true,  moTa: "182×257 mm · khổ vở B5 phổ biến, in sắc nét" },
+  letter:    { ten: "Giấy Letter (Mỹ)",                     ngan: "Letter",       wMm: 215.9, hMm: 279.4, pxW: 1727, pxH: 2235, barPx: 76,  giay: true, mono: false, links: true,  moTa: "215,9×279,4 mm · khổ giấy chuẩn Bắc Mỹ (8,5×11 in)" },
 };
 const APP_VER="0.15.0";
 const VERSION="Phiên bản 0.15.0 · bản thử nghiệm công khai · 29/11/2026";
@@ -7235,7 +7236,8 @@ function simpleMarks(ch){return(DUCTUS[ch]||[]).map((st,k)=>{const arrows=[];
   const all=st.r.flatMap(r=>aCatmull(r));return[k+1,all[0],arrows,aLen(all)>.45&&!st.mark?all[all.length-1]:null]})}
 function drawSimple(ctx,ch,x0,b,xh,dark){
   if(!DUCTUS[ch])return;const eink=themeName()==="eink",paper=(THEMES[themeName()]||THEMES.sepia).paper;
-  const red=eink?"#000000":dark?ARROW.redDark:ARROW.red,green=eink?"#000000":dark?"#38D371":"#15803D";
+  const nhat=eink&&exporting;   /* PDF trắng đen: mũi tên xám, số trong vòng rỗng, để không lẫn với nét chữ */
+  const red=nhat?"#6E6E6E":eink?"#000000":dark?ARROW.redDark:ARROW.red,green=eink?"#000000":dark?"#38D371":"#15803D";
   const T=p=>[x0+p[0]*xh,b-p[1]*xh],lw=Math.max(1.5,.058*xh),marks=simpleMarks(ch);
   ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
   for(const[,,arrows,end]of marks){ctx.strokeStyle=red;ctx.fillStyle=red;ctx.lineWidth=lw;
@@ -7247,8 +7249,9 @@ function drawSimple(ctx,ch,x0,b,xh,dark){
   for(const[num,start]of marks){let[cx,cy]=T(start);
     for(let it=0;it<30;it++){const q=placed.find(q=>Math.hypot(cx-q[0],cy-q[1])<r*2.1);if(!q)break;let vx=cx-q[0],vy=cy-q[1],d=Math.hypot(vx,vy);if(d<1e-3){vx=-1;vy=-1;d=1.41}cx+=vx/d*r*.5;cy+=vy/d*r*.5}
     placed.push([cx,cy]);ctx.fillStyle=paper;ctx.beginPath();ctx.arc(cx,cy,r*1.2,0,7);ctx.fill();
-    ctx.fillStyle=green;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
-    ctx.fillStyle="#fff";ctx.font=`700 ${r*1.38}px 'QS',sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(num,cx,cy+r*.05)}
+    ctx.fillStyle=nhat?"#FFFFFF":green;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
+    if(nhat){ctx.strokeStyle="#000000";ctx.lineWidth=Math.max(1,r*.14);ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke()}
+    ctx.fillStyle=nhat?"#000000":"#fff";ctx.font=`700 ${r*1.38}px 'QS',sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(num,cx,cy+r*.05)}
   ctx.restore()}
 
 /* ================== KIỂU CHỮ ================== */
@@ -7613,14 +7616,18 @@ function startDot(ctx,s,x,b,m,dark){
   }else{ctx.fillStyle=green;ctx.fillRect(x,b-m.xh-1,3,m.xh*.28)}
 }
 function tagText(ctx,s,b,m){
-  /* Trên màn hình: nhãn nhỏ nằm ở khe trên đường đỉnh chữ, không đè lên chữ cuối dòng. Tiểu học (dòng liền nhau) và PDF: giữ chỗ cũ */
-  const tren=SCRIPT!=="th"&&!exporting,sz=tren?Math.max(11,Math.min(13,Math.round(m.xh*.42))):Math.max(13,Math.min(22,Math.round(m.xh*.42)));
+  /* Nhãn nhỏ nằm ở khe trên đường đỉnh chữ, không đè lên chữ cuối dòng. Tiểu học (dòng liền nhau): giữ chỗ cũ; trong PDF thì
+     chữ chừa chỗ cho nhãn ở cuối dòng (chuaNhan) */
+  const tren=SCRIPT!=="th",sz=tren?(exporting?Math.max(13,Math.min(22,Math.round(m.xh*.36))):Math.max(11,Math.min(13,Math.round(m.xh*.42)))):exporting?coNhanTH(m):Math.max(13,Math.min(22,Math.round(m.xh*.42)));
   const rx=W-(layout.padR!=null?layout.padR:layout.safeSide)+4;
   ctx.font=`600 ${sz}px 'QS',sans-serif`;ctx.fillStyle=T.hint;ctx.textAlign="right";ctx.textBaseline="alphabetic";
-  ctx.fillText(s,rx,tren?b-m.asc-3:b-m.asc+sz+1);ctx.textAlign="left";
+  ctx.fillText(s,rx,tren?b-m.asc-3:exporting?b-m.xh*.5+sz*.35:b-m.asc+sz+1);ctx.textAlign="left";
 }
+/* Tiểu học trong PDF: bề ngang chừa cho nhãn cuối dòng */
+const coNhanTH=m=>Math.max(13,Math.min(22,Math.round(m.xh*.42)));
+function chuaNhan(ctx,row,m){if(!exporting||SCRIPT!=="th"||!row.tag)return 0;ctx.font=`600 ${coNhanTH(m)}px 'QS',sans-serif`;return ctx.measureText(row.tag).width+m.xh*.3}
 function repCopies(ctx,row,b,m,fn){
-  const w=mw(row.s,m.fs,m.fam),stp=w+repGap(m.fs),lim=W-layout.padR;let n=0;
+  const w=mw(row.s,m.fs,m.fam),stp=w+repGap(m.fs),lim=W-layout.padR-chuaNhan(ctx,row,m);let n=0;
   const toiDa=SCRIPT==="th"&&[...row.s].length===1&&/\p{Lu}/u.test(row.s)?4:Infinity;   /* Sao Mai: dòng một chữ hoa chỉ 4 chữ, viết kỹ cho đỡ mỏi tay */
   for(let x=layout.padL;(x+w<=lim||n<1)&&n<toiDa;x+=stp,n++)fn(x,n)
 }
@@ -7655,11 +7662,12 @@ function drawRow(ctx,row,b,m,mode){
     return}
   /* Tăng ngưỡng độ mờ tối thiểu cho mắt 46+ không bị chìm chữ */
   const alpha=row.lv===2?.56:row.lv===3?.36:1,tc=traceColor();
-  if(row.k==="model"){text(ctx,row.s,padL,b,m.fs,T.model,fam);if(S.rowArrows)arrowsOnText(ctx,row.s,padL,b,m.fs,m.xh,fam)}
+  if(row.k==="model"){text(ctx,row.s,padL,b,m.fs,T.model,fam);if(S.rowArrows&&!(exporting&&[...row.s].length>1))arrowsOnText(ctx,row.s,padL,b,m.fs,m.xh,fam)}
   else if(row.k==="trace"){ctx.globalAlpha=alpha;text(ctx,row.s,padL,b,m.fs,tc,fam);ctx.globalAlpha=1}
   else if(row.k==="rep"){
+    const muiTen=S.rowArrows&&!(exporting&&[...row.s].length>1);   /* PDF: chỉ chữ đơn có mũi tên, từ dài thì mũi tên dồn thành cục */
     repCopies(ctx,row,b,m,(x,n)=>{const mod=row.model&&!n;ctx.globalAlpha=mod?1:alpha;text(ctx,row.s,x,b,m.fs,mod?T.model:tc,fam);ctx.globalAlpha=1;
-      if(mod&&S.rowArrows)arrowsOnText(ctx,row.s,x,b,m.fs,m.xh,fam)})}
+      if(mod&&muiTen)arrowsOnText(ctx,row.s,x,b,m.fs,m.xh,fam)})}
   else if(row.k==="dots")repCopies(ctx,row,b,m,x=>startDot(ctx,row.s,x,b,m,dark));
   else if(row.k==="stroke"||row.k==="sdots"){
     const sw=STROKES[row.s].w*m.xh,stp=sw+Math.max(m.xh*.9,14);let n=0;
@@ -10497,10 +10505,11 @@ function setTool(t){
 /* Khổ trang lấy từ src/data/presets.js (tính bằng mm); đổi ra pt cho file PDF: 1 mm = 72/25,4 pt */
 const MM_SANG_PT = 72 / 25.4;
 function khoPdf(k) {
-  return { name: k.ten, ptW: k.wMm * MM_SANG_PT, ptH: k.hMm * MM_SANG_PT, pxW: k.pxW, pxH: k.pxH, bar: k.barPx, mono: k.mono, links: k.links, desc: k.moTa, wMm: k.wMm, hMm: k.hMm };
+  return { name: k.ten, ptW: k.wMm * MM_SANG_PT, ptH: k.hMm * MM_SANG_PT, pxW: k.pxW, pxH: k.pxH, bar: k.barPx, mono: k.mono, links: k.links, giay: !!k.giay, ngan: k.ngan || k.ten, desc: k.moTa, wMm: k.wMm, hMm: k.hMm };
 }
-/* Chia khổ trang thành nhóm cho màn Tạo tập viết PDF; khổ chưa xếp nhóm thì vào nhóm cuối */
-const NHOM_KHO = [["Giấy in", ["a4", "a5", "b5", "letter"]], ["Máy đọc sách", ["boox7", "boox78", "rm2", "rmpp", "rmppm", "boox103", "boox133", "scribe102", "scribe11", "manta", "nomad"]], ["Máy tính bảng", ["sn", "ipad11", "ipad13", "tab11", "tab146"]]];
+/* Nhóm khổ trang trong ô chọn. Trong mỗi nhóm: xếp theo chữ cái của hãng, cùng hãng thì theo cỡ màn (7" trước 10,3").
+   Khổ chưa xếp nhóm thì vào nhóm cuối. */
+const NHOM_KHO = [["Giấy in", ["a4", "a5", "b5", "letter"]], ["Máy đọc sách", ["boox7", "boox78", "boox103", "boox133", "scribe102", "scribe11", "rm2", "rmpp", "rmppm", "nomad", "manta"]], ["Máy tính bảng", ["tab11", "tab146", "ipad11", "ipad13"]], ["Điện thoại", ["sn"]]];
 function nhomKho() {
   const da = new Set(), kq = NHOM_KHO.map(([ten, ds]) => [ten, ds.filter(v => KHO_TRANG[v] && !da.has(v) && da.add(v))]);
   kq[kq.length - 1][1].push(...Object.keys(KHO_TRANG).filter(v => !da.has(v)));
@@ -10595,7 +10604,7 @@ async function veXemTruocPdf(){
   const lan=++_xemPdfLan,cv=document.getElementById("pdfXemCv"),txt=document.getElementById("pdfXemTxt");if(!cv)return;
   await new Promise(r=>setTimeout(r,220));if(lan!==_xemPdfLan)return;   /* chờ ngừng gõ; đang tạo PDF thì exportPdf tự xếp hàng chạy sau */
   try{const r=await exportPdf(pdfCfgTuManHinh(),{xemTruoc:(w,h)=>{cv.width=w;cv.height=h;return cv.getContext("2d")}});
-    if(lan===_xemPdfLan&&txt)txt.textContent=!r||!r.xemTruoc?"":r.soBai>1?`${r.tenKho} · trang đầu của bài 1 trong ${r.soBai} bài (trang 1 là mục lục)`:`${r.tenKho} · trang đầu trong ${r.soTrang} trang${r.soTo?`, in trên ${r.soTo} tờ A4`:""}`;}
+    if(lan===_xemPdfLan&&txt)txt.textContent=!r||!r.xemTruoc?"":r.soBai>1?`${r.tenKho} · trang đầu của bài 1 trong ${r.soBai} bài (có mục lục)`:`${r.tenKho} · trang đầu trong ${r.soTrang} trang${r.soTo?`, in trên ${r.soTo} tờ A4`:""}`;}
   catch(e){if(lan===_xemPdfLan&&txt)txt.textContent="Chưa xem trước được: "+e.message}
 }
 const PDFF = {
@@ -10863,7 +10872,7 @@ async function assembleVectorPdf(doc,pages,ptW,ptH,W,H,title,a5x2,danhDau){
     obj(rootId,`<< /Type /Outlines /First ${ids[0]} 0 R /Last ${ids[ids.length-1]} 0 R /Count ${dd.length} >>`);
     outl=` /Outlines ${rootId} 0 R /PageMode /UseOutlines`}
   obj(catId,`<< /Type /Catalog /Pages ${pagesId} 0 R${outl} >>`);
-  obj(infoId,`<< /Title <FEFF${pdfUtf16Hex(title||"Tập viết")}> /Creator <FEFF${pdfUtf16Hex("Tập viết S Pen "+APP_VER)}> /Producer (Tap viet S Pen ${APP_VER}) >>`);
+  obj(infoId,`<< /Title <FEFF${pdfUtf16Hex(title||"Tập viết")}> /Creator <FEFF${pdfUtf16Hex("Tập viết "+APP_VER)}> /Producer (Tap viet ${APP_VER}) >>`);
   const xref=byteLen,n=nextId;
   let x=`xref\n0 ${n}\n0000000000 65535 f \n`;for(let i=1;i<n;i++)x+=String(offsets[i]||0).padStart(10,"0")+" 00000 n \n";
   pushStr(x+`trailer\n<< /Size ${n} /Root ${catId} 0 R /Info ${infoId} 0 R >>\nstartxref\n${xref}\n%%EOF`);
@@ -10882,6 +10891,13 @@ function pdfCfgTuManHinh(){
   if(pdfOpt.preset==="a5"&&pdfOpt.a5x2)c.a5x2=true;
   return c;
 }
+/* Tên file dễ hiểu, không dấu: TapViet_Thanh-dam_Phan-4-Chu-hoa_BOOX-7_2026-11-29.pdf */
+function tenFilePdf(r,kho){
+  const bo=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/,/g,".").replace(/[^A-Za-z0-9.]+/g,"-").replace(/^[-.]+|[-.]+$/g,"");
+  const p=r.tieuDe.split(" · "),tap=p[0]==="Tập viết";
+  const ten=tap?["TapViet",bo(p[1]),bo(p.slice(2).join(" ")).slice(0,40)]:[bo(p[0]),bo(p.slice(1).join(" ")).slice(0,40)];
+  return [...ten,bo(kho),today()].filter(Boolean).join("_")+".pdf";
+}
 async function generateWorkbookPdf(){
   if(pdfOpt.busy)return;
   pdfOpt.busy=true;flushSave();let doneOk=false;
@@ -10893,7 +10909,7 @@ async function generateWorkbookPdf(){
     const r=await exportPdf(pdfCfgTuManHinh(),{onProgress:s=>{if(prog)prog.textContent=s}});
     const a=document.createElement("a");
     a.href=URL.createObjectURL(r.blob);
-    a.download=`Vo-luyen-chu-${SCRIPT}-${pdfOpt.preset}-${pdfOpt.scope}-${today()}.pdf`;
+    a.download=tenFilePdf(r,khoDangChon().ngan);
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),6000);
     toast(`Đã xuất xong tập viết PDF (${r.soTrang} trang) chuẩn ${khoDangChon().name}!`);
@@ -11436,6 +11452,14 @@ function chonBaiPdf(c) {
   return [LESSONS.find(l => l.id === "free") || LESSONS[0]];   // "tudo"
 }
 
+/* Đặt cỡ chữ lớn nhất tới co mà chuỗi còn vừa bề rộng */
+function vuaRong(ctx, s, dam, co, rong) {
+  ctx.font = `${dam} ${co}px 'QS',sans-serif`; const w = ctx.measureText(s).width;
+  if (w > rong && rong > 0) ctx.font = `${dam} ${co * rong / w}px 'QS',sans-serif`;
+}
+/* Đổi một vùng trên trang (điểm ảnh, gốc trên trái) sang tọa độ PDF (pt, gốc dưới trái) */
+function vungPdf(pr, x1, y1, x2, y2) { const k = pr.ptW / pr.pxW, n = pr.ptH / pr.pxH; return [x1 * k, pr.ptH - y2 * n, x2 * k, pr.ptH - y1 * n]; }
+
 let _hangPdf = Promise.resolve();
 function exportPdf(cfg, tuyChon = {}) {
   const lan = _hangPdf.then(() => exportPdfMot(cfg, tuyChon));
@@ -11502,7 +11526,9 @@ async function exportPdfMot(cfg, tuyChon = {}) {
     }
 
     const needToc = targetLessons.length > 1;
-    const tocOffset = needToc ? 1 : 0;
+    /* Mục lục: mỗi dòng cao ít nhất 8,5 mm cho dễ chạm, nhiều bài thì sang trang mới */
+    const mmPx = pr.pxW / pr.wMm, mlDong = 9.5 * mmPx, mlDau = 24 * mmPx, mlMoiTrang = Math.max(1, Math.floor((H - mlDau - 8 * mmPx) / mlDong));
+    const tocOffset = needToc ? Math.ceil(lessonJobs.length / mlMoiTrang) : 0;
     let runningIdx = tocOffset;
     for (const job of lessonJobs) { job.startPageIdx = runningIdx; runningIdx += job.pages.length }
 
@@ -11511,39 +11537,30 @@ async function exportPdfMot(cfg, tuyChon = {}) {
     const tenNhom = c.scope === "tatca" ? "Cả giáo trình" : cungPhan ? lessonJobs[0].lesson.part : "Các bài đã chọn";
 
     const pdfPages = [];
-    /* Trang 1: Mục lục có link bấm nhảy trang (cho reMarkable & Tablet) */
     if (needToc && !tuyChon.xemTruoc) {
       baoTienDo("Đang vẽ trang mục lục…");
       await new Promise(r => setTimeout(r, 10));
-      ctx = new PdfCtx(doc, mctx);
-      ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = "#000000"; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-      ctx.font = `700 ${px(46)}px 'QS',sans-serif`;
-      ctx.fillText(`TẬP VIẾT · ${SC.name.toUpperCase()}`, padL, px(130));
-      ctx.font = `500 ${px(28)}px 'QS',sans-serif`; ctx.fillStyle = "#444444";
-      ctx.fillText(`${tenNhom}  ·  ${pr.name}${pr.links ? "  ·  Chạm vào bài để chuyển tới trang đó" : ""}`, padL, px(176));
-      ctx.strokeStyle = "#000000"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(padL, px(202)); ctx.lineTo(W - padR, px(202)); ctx.stroke();
-
-      const links = [];
-      const rowH = Math.min(px(82), Math.floor((H - px(300)) / Math.max(1, lessonJobs.length)));
-      lessonJobs.forEach((job, idx) => {
-        const yTop = px(230) + idx * rowH, yBase = yTop + rowH * 0.66;
-        ctx.fillStyle = idx % 2 === 0 ? "#F7F7F7" : "#FFFFFF";
-        ctx.fillRect(padL, yTop, W - padL - padR, rowH - 8);
-        ctx.strokeStyle = "#CCCCCC"; ctx.lineWidth = 1.5; ctx.strokeRect(padL, yTop, W - padL - padR, rowH - 8);
-        ctx.fillStyle = "#000000"; ctx.font = `700 ${px(28)}px 'QS',sans-serif`; ctx.textAlign = "left";
-        ctx.fillText(`${idx + 1}. ${job.lesson.t}`, padL + px(24), yBase);
-        ctx.fillStyle = "#444444"; ctx.font = `600 ${px(24)}px 'QS',sans-serif`; ctx.textAlign = "right";
-        ctx.fillText(`Trang ${job.startPageIdx + 1}${pr.links ? "  →" : ""}`, W - padR - px(24), yBase);
-        /* Chuyển tọa độ sang PDF (gốc dưới trái) cho Annotation Link */
-        const x1 = (padL / W) * pr.ptW, x2 = ((W - padR) / W) * pr.ptW;
-        const y2 = pr.ptH - (yTop / H) * pr.ptH, y1 = pr.ptH - ((yTop + rowH - 8) / H) * pr.ptH;
-        if (pr.links) links.push({ rect: [x1, y1, x2, y2], targetPage: job.startPageIdx });
-      });
-      ctx.textAlign = "center"; ctx.fillStyle = "#666666"; ctx.font = `500 ${px(22)}px 'QS',sans-serif`;
-      ctx.fillText(`Làm bằng ứng dụng Tập viết S Pen, bản ${APP_VER} · ${today()}`, W / 2, H - px(42));
-      ctx.textAlign = "left";
-      pdfPages.push({ content: ctx.out.join("\n"), links });
+      for (let tr = 0; tr < tocOffset; tr++) {
+        ctx = new PdfCtx(doc, mctx);
+        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#000000"; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+        ctx.font = `700 ${5 * mmPx}px 'QS',sans-serif`; ctx.fillText("Mục lục", padL, 12 * mmPx);
+        ctx.fillStyle = "#444444";
+        vuaRong(ctx, `Tập viết · ${SC.name} · ${tenNhom}`, 500, 2.8 * mmPx, W - padL - padR - 16 * mmPx);
+        ctx.fillText(`Tập viết · ${SC.name} · ${tenNhom}`, padL, 17.5 * mmPx);
+        if (tocOffset > 1) { ctx.textAlign = "right"; ctx.fillText(`${tr + 1}/${tocOffset}`, W - padR, 17.5 * mmPx); ctx.textAlign = "left"; }
+        ctx.strokeStyle = "#000000"; ctx.lineWidth = .3 * mmPx; ctx.beginPath(); ctx.moveTo(padL, 20 * mmPx); ctx.lineTo(W - padR, 20 * mmPx); ctx.stroke();
+        const links = [];
+        lessonJobs.slice(tr * mlMoiTrang, (tr + 1) * mlMoiTrang).forEach((job, j) => {
+          const yTop = mlDau + j * mlDong, yBase = yTop + mlDong * .62, so = String(job.startPageIdx + 1);
+          ctx.font = `600 ${3 * mmPx}px 'QS',sans-serif`; ctx.fillStyle = "#444444"; ctx.textAlign = "right"; ctx.fillText(so, W - padR, yBase);
+          const wSo = ctx.measureText(so).width, ten = `${LESSONS.indexOf(job.lesson) + 1}. ${job.lesson.t}`;
+          ctx.textAlign = "left"; ctx.fillStyle = "#000000"; vuaRong(ctx, ten, 600, 3.2 * mmPx, W - padL - padR - wSo - 4 * mmPx); ctx.fillText(ten, padL, yBase);
+          ctx.strokeStyle = "#D0D0D0"; ctx.lineWidth = .15 * mmPx; ctx.beginPath(); ctx.moveTo(padL, yTop + mlDong); ctx.lineTo(W - padR, yTop + mlDong); ctx.stroke();
+          if (pr.links) links.push({ rect: vungPdf(pr, padL, yTop + .5 * mmPx, W - padR, yTop + mlDong - .5 * mmPx), targetPage: job.startPageIdx });
+        });
+        pdfPages.push({ content: ctx.out.join("\n"), links });
+      }
     }
 
     let donePages = 0;
@@ -11562,14 +11579,16 @@ async function exportPdfMot(cfg, tuyChon = {}) {
         ctx.fillStyle = T.paper; ctx.fillRect(0, 0, W, H);
         /* Tiêu đề trang vở */
         ctx.fillStyle = "#000000"; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-        ctx.font = `700 ${px(32)}px 'QS',sans-serif`;
         const liIdx = LESSONS.indexOf(job.lesson);
         const hTitle = liIdx >= 0 && liIdx < NREAL ? `Bài ${liIdx + 1} · ${job.lesson.t}` : job.lesson.t;
-        ctx.fillText(hTitle, padL, px(66));
+        const coNut = needToc && pr.links && !pr.giay, soTr = `Trang ${donePages + tocOffset}/${xemGon ? "…" : totalContentPages + tocOffset}`, chuML = "Mục lục";
+        ctx.font = `500 ${px(22)}px 'QS',sans-serif`; const wML = coNut ? ctx.measureText(chuML).width : 0, wPhai = ctx.measureText(soTr).width + (coNut ? wML + px(34) : 0);
+        vuaRong(ctx, hTitle, 700, px(32), W - padL - padR - wPhai - 4 * mmPx); ctx.fillText(hTitle, padL, px(66));
         ctx.font = `500 ${px(22)}px 'QS',sans-serif`; ctx.fillStyle = "#444444";
         ctx.fillText(`${SC.name} · ${job.lesson.id === "review" ? "Bài ôn" : c.mode === "to" ? "Tô" : "Chép"} · ${c.grid === "oly4" ? "4 ô li Việt Nam" : "Lưới xiên Pháp"}`, padL, px(100));
         ctx.textAlign = "right";
-        ctx.fillText(`Trang ${donePages + tocOffset}/${xemGon ? "…" : totalContentPages + tocOffset}${needToc && pr.links ? "  ·  ↑ Mục lục" : ""}`, W - padR, px(66));
+        ctx.fillText(soTr, W - padR - (coNut ? wML + px(34) : 0), px(66));
+        if (coNut) ctx.fillText(chuML, W - padR, px(66));
         ctx.textAlign = "left";
         ctx.strokeStyle = "#CCCCCC"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(padL, px(116)); ctx.lineTo(W - padR, px(116)); ctx.stroke();
 
@@ -11588,18 +11607,19 @@ async function exportPdfMot(cfg, tuyChon = {}) {
           const xL = padL + (W - padL - padR) * .28, yT = padT - 6, yS = padT + Math.floor(rows.length * .72) * unit, yB = padT + rows.length * unit;
           ctx.strokeStyle = "#555555"; ctx.lineWidth = 2.4; ctx.beginPath();
           ctx.moveTo(xL, yT); ctx.lineTo(xL, yS); ctx.moveTo(padL - 10, yS); ctx.lineTo(W - padR + 10, yS); ctx.stroke();
-          ctx.fillStyle = "#666666"; ctx.font = "600 20px 'QS',sans-serif"; ctx.textAlign = "left";
+          ctx.fillStyle = "#666666"; ctx.font = `600 ${px(20)}px 'QS',sans-serif`; ctx.textAlign = "left";
           ctx.fillText("Câu hỏi", padL, yT - 6); ctx.fillText("Ghi chép", xL + 12, yT - 6); ctx.fillText("Tóm tắt", padL, yS + 26);
           ctx.strokeStyle = "#BBBBBB"; ctx.lineWidth = 1.5; ctx.strokeRect(padL - 10, yT, W - padL - padR + 20, yB - yT);
         }
         /* Ghi chú chân trang */
-        if (job.lesson.note) {
-          ctx.fillStyle = "#555555"; ctx.font = `500 ${px(20)}px 'QS',sans-serif`; ctx.textAlign = "left";
-          ctx.fillText("Gợi ý: " + job.lesson.note, padL, H - px(36));
+        if (job.lesson.note) {   /* dài thì xuống 2 dòng, vẫn dài thì nhỏ chữ lại */
+          ctx.fillStyle = "#555555"; ctx.textAlign = "left"; let co = px(20), dong;
+          for (;;) { ctx.font = `500 ${co}px 'QS',sans-serif`; dong = tinhDongChu(ctx, "Gợi ý: " + job.lesson.note, W - padL - padR); if (dong.length <= 2 || co < px(10)) break; co *= .94; }
+          dong.forEach((d, i) => ctx.fillText(d, padL, H - px(34) - (dong.length - 1 - i) * co * 1.3));
         }
-        /* Nút bấm góc trên phải để quay về Trang 1 Mục lục trên reMarkable */
         if (tuyChon.xemTruoc) return { xemTruoc: true, soTrang: xemGon ? 0 : totalContentPages + tocOffset, soTo: c.a5x2 && !xemGon ? Math.ceil((totalContentPages + tocOffset) / 2) : 0, soBai: targetLessons.length, coMucLuc: needToc, tenKho: pr.name };
-        const backLinks = needToc && pr.links ? [{ rect: [((W - padR - 220) / W) * pr.ptW, pr.ptH - (95 / H) * pr.ptH, ((W - padR) / W) * pr.ptW, pr.ptH - (25 / H) * pr.ptH], targetPage: 0 }] : [];
+        /* Vùng chạm của nút Mục lục: rộng theo chữ, cao ít nhất 8 mm, không xuống dưới đường kẻ đầu trang */
+        const dayVung = px(114), backLinks = coNut ? [{ rect: vungPdf(pr, W - padR - wML - px(24), Math.max(0, dayVung - Math.max(8 * mmPx, px(94))), Math.min(W, W - padR + px(24)), dayVung), targetPage: Math.floor(lessonJobs.indexOf(job) / mlMoiTrang) }] : [];
         pdfPages.push({ content: ctx.out.join("\n"), links: backLinks });
       }
     }

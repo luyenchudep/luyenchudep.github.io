@@ -50,7 +50,8 @@ function simpleMarks(ch){return(DUCTUS[ch]||[]).map((st,k)=>{const arrows=[];
   const all=st.r.flatMap(r=>aCatmull(r));return[k+1,all[0],arrows,aLen(all)>.45&&!st.mark?all[all.length-1]:null]})}
 function drawSimple(ctx,ch,x0,b,xh,dark){
   if(!DUCTUS[ch])return;const eink=themeName()==="eink",paper=(THEMES[themeName()]||THEMES.sepia).paper;
-  const red=eink?"#000000":dark?ARROW.redDark:ARROW.red,green=eink?"#000000":dark?"#38D371":"#15803D";
+  const nhat=eink&&exporting;   /* PDF trắng đen: mũi tên xám, số trong vòng rỗng, để không lẫn với nét chữ */
+  const red=nhat?"#6E6E6E":eink?"#000000":dark?ARROW.redDark:ARROW.red,green=eink?"#000000":dark?"#38D371":"#15803D";
   const T=p=>[x0+p[0]*xh,b-p[1]*xh],lw=Math.max(1.5,.058*xh),marks=simpleMarks(ch);
   ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
   for(const[,,arrows,end]of marks){ctx.strokeStyle=red;ctx.fillStyle=red;ctx.lineWidth=lw;
@@ -62,7 +63,8 @@ function drawSimple(ctx,ch,x0,b,xh,dark){
   for(const[num,start]of marks){let[cx,cy]=T(start);
     for(let it=0;it<30;it++){const q=placed.find(q=>Math.hypot(cx-q[0],cy-q[1])<r*2.1);if(!q)break;let vx=cx-q[0],vy=cy-q[1],d=Math.hypot(vx,vy);if(d<1e-3){vx=-1;vy=-1;d=1.41}cx+=vx/d*r*.5;cy+=vy/d*r*.5}
     placed.push([cx,cy]);ctx.fillStyle=paper;ctx.beginPath();ctx.arc(cx,cy,r*1.2,0,7);ctx.fill();
-    ctx.fillStyle=green;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
-    ctx.fillStyle="#fff";ctx.font=`700 ${r*1.38}px 'QS',sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(num,cx,cy+r*.05)}
+    ctx.fillStyle=nhat?"#FFFFFF":green;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
+    if(nhat){ctx.strokeStyle="#000000";ctx.lineWidth=Math.max(1,r*.14);ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke()}
+    ctx.fillStyle=nhat?"#000000":"#fff";ctx.font=`700 ${r*1.38}px 'QS',sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(num,cx,cy+r*.05)}
   ctx.restore()}
 

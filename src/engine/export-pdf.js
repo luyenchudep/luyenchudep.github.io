@@ -90,6 +90,14 @@ function chonBaiPdf(c) {
   return [LESSONS.find(l => l.id === "free") || LESSONS[0]];   // "tudo"
 }
 
+/* Đặt cỡ chữ lớn nhất tới co mà chuỗi còn vừa bề rộng */
+function vuaRong(ctx, s, dam, co, rong) {
+  ctx.font = `${dam} ${co}px 'QS',sans-serif`; const w = ctx.measureText(s).width;
+  if (w > rong && rong > 0) ctx.font = `${dam} ${co * rong / w}px 'QS',sans-serif`;
+}
+/* Đổi một vùng trên trang (điểm ảnh, gốc trên trái) sang tọa độ PDF (pt, gốc dưới trái) */
+function vungPdf(pr, x1, y1, x2, y2) { const k = pr.ptW / pr.pxW, n = pr.ptH / pr.pxH; return [x1 * k, pr.ptH - y2 * n, x2 * k, pr.ptH - y1 * n]; }
+
 let _hangPdf = Promise.resolve();
 function exportPdf(cfg, tuyChon = {}) {
   const lan = _hangPdf.then(() => exportPdfMot(cfg, tuyChon));
@@ -156,7 +164,9 @@ async function exportPdfMot(cfg, tuyChon = {}) {
     }
 
     const needToc = targetLessons.length > 1;
-    const tocOffset = needToc ? 1 : 0;
+    /* Mục lục: mỗi dòng cao ít nhất 8,5 mm cho dễ chạm, nhiều bài thì sang trang mới */
+    const mmPx = pr.pxW / pr.wMm, mlDong = 9.5 * mmPx, mlDau = 24 * mmPx, mlMoiTrang = Math.max(1, Math.floor((H - mlDau - 8 * mmPx) / mlDong));
+    const tocOffset = needToc ? Math.ceil(lessonJobs.length / mlMoiTrang) : 0;
     let runningIdx = tocOffset;
     for (const job of lessonJobs) { job.startPageIdx = runningIdx; runningIdx += job.pages.length }
 
@@ -165,39 +175,30 @@ async function exportPdfMot(cfg, tuyChon = {}) {
     const tenNhom = c.scope === "tatca" ? "Cả giáo trình" : cungPhan ? lessonJobs[0].lesson.part : "Các bài đã chọn";
 
     const pdfPages = [];
-    /* Trang 1: Mục lục có link bấm nhảy trang (cho reMarkable & Tablet) */
     if (needToc && !tuyChon.xemTruoc) {
       baoTienDo("Đang vẽ trang mục lục…");
       await new Promise(r => setTimeout(r, 10));
-      ctx = new PdfCtx(doc, mctx);
-      ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = "#000000"; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-      ctx.font = `700 ${px(46)}px 'QS',sans-serif`;
-      ctx.fillText(`TẬP VIẾT · ${SC.name.toUpperCase()}`, padL, px(130));
-      ctx.font = `500 ${px(28)}px 'QS',sans-serif`; ctx.fillStyle = "#444444";
-      ctx.fillText(`${tenNhom}  ·  ${pr.name}${pr.links ? "  ·  Chạm vào bài để chuyển tới trang đó" : ""}`, padL, px(176));
-      ctx.strokeStyle = "#000000"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(padL, px(202)); ctx.lineTo(W - padR, px(202)); ctx.stroke();
-
-      const links = [];
-      const rowH = Math.min(px(82), Math.floor((H - px(300)) / Math.max(1, lessonJobs.length)));
-      lessonJobs.forEach((job, idx) => {
-        const yTop = px(230) + idx * rowH, yBase = yTop + rowH * 0.66;
-        ctx.fillStyle = idx % 2 === 0 ? "#F7F7F7" : "#FFFFFF";
-        ctx.fillRect(padL, yTop, W - padL - padR, rowH - 8);
-        ctx.strokeStyle = "#CCCCCC"; ctx.lineWidth = 1.5; ctx.strokeRect(padL, yTop, W - padL - padR, rowH - 8);
-        ctx.fillStyle = "#000000"; ctx.font = `700 ${px(28)}px 'QS',sans-serif`; ctx.textAlign = "left";
-        ctx.fillText(`${idx + 1}. ${job.lesson.t}`, padL + px(24), yBase);
-        ctx.fillStyle = "#444444"; ctx.font = `600 ${px(24)}px 'QS',sans-serif`; ctx.textAlign = "right";
-        ctx.fillText(`Trang ${job.startPageIdx + 1}${pr.links ? "  →" : ""}`, W - padR - px(24), yBase);
-        /* Chuyển tọa độ sang PDF (gốc dưới trái) cho Annotation Link */
-        const x1 = (padL / W) * pr.ptW, x2 = ((W - padR) / W) * pr.ptW;
-        const y2 = pr.ptH - (yTop / H) * pr.ptH, y1 = pr.ptH - ((yTop + rowH - 8) / H) * pr.ptH;
-        if (pr.links) links.push({ rect: [x1, y1, x2, y2], targetPage: job.startPageIdx });
-      });
-      ctx.textAlign = "center"; ctx.fillStyle = "#666666"; ctx.font = `500 ${px(22)}px 'QS',sans-serif`;
-      ctx.fillText(`Làm bằng ứng dụng Tập viết S Pen, bản ${APP_VER} · ${today()}`, W / 2, H - px(42));
-      ctx.textAlign = "left";
-      pdfPages.push({ content: ctx.out.join("\n"), links });
+      for (let tr = 0; tr < tocOffset; tr++) {
+        ctx = new PdfCtx(doc, mctx);
+        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#000000"; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+        ctx.font = `700 ${5 * mmPx}px 'QS',sans-serif`; ctx.fillText("Mục lục", padL, 12 * mmPx);
+        ctx.fillStyle = "#444444";
+        vuaRong(ctx, `Tập viết · ${SC.name} · ${tenNhom}`, 500, 2.8 * mmPx, W - padL - padR - 16 * mmPx);
+        ctx.fillText(`Tập viết · ${SC.name} · ${tenNhom}`, padL, 17.5 * mmPx);
+        if (tocOffset > 1) { ctx.textAlign = "right"; ctx.fillText(`${tr + 1}/${tocOffset}`, W - padR, 17.5 * mmPx); ctx.textAlign = "left"; }
+        ctx.strokeStyle = "#000000"; ctx.lineWidth = .3 * mmPx; ctx.beginPath(); ctx.moveTo(padL, 20 * mmPx); ctx.lineTo(W - padR, 20 * mmPx); ctx.stroke();
+        const links = [];
+        lessonJobs.slice(tr * mlMoiTrang, (tr + 1) * mlMoiTrang).forEach((job, j) => {
+          const yTop = mlDau + j * mlDong, yBase = yTop + mlDong * .62, so = String(job.startPageIdx + 1);
+          ctx.font = `600 ${3 * mmPx}px 'QS',sans-serif`; ctx.fillStyle = "#444444"; ctx.textAlign = "right"; ctx.fillText(so, W - padR, yBase);
+          const wSo = ctx.measureText(so).width, ten = `${LESSONS.indexOf(job.lesson) + 1}. ${job.lesson.t}`;
+          ctx.textAlign = "left"; ctx.fillStyle = "#000000"; vuaRong(ctx, ten, 600, 3.2 * mmPx, W - padL - padR - wSo - 4 * mmPx); ctx.fillText(ten, padL, yBase);
+          ctx.strokeStyle = "#D0D0D0"; ctx.lineWidth = .15 * mmPx; ctx.beginPath(); ctx.moveTo(padL, yTop + mlDong); ctx.lineTo(W - padR, yTop + mlDong); ctx.stroke();
+          if (pr.links) links.push({ rect: vungPdf(pr, padL, yTop + .5 * mmPx, W - padR, yTop + mlDong - .5 * mmPx), targetPage: job.startPageIdx });
+        });
+        pdfPages.push({ content: ctx.out.join("\n"), links });
+      }
     }
 
     let donePages = 0;
@@ -216,14 +217,16 @@ async function exportPdfMot(cfg, tuyChon = {}) {
         ctx.fillStyle = T.paper; ctx.fillRect(0, 0, W, H);
         /* Tiêu đề trang vở */
         ctx.fillStyle = "#000000"; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-        ctx.font = `700 ${px(32)}px 'QS',sans-serif`;
         const liIdx = LESSONS.indexOf(job.lesson);
         const hTitle = liIdx >= 0 && liIdx < NREAL ? `Bài ${liIdx + 1} · ${job.lesson.t}` : job.lesson.t;
-        ctx.fillText(hTitle, padL, px(66));
+        const coNut = needToc && pr.links && !pr.giay, soTr = `Trang ${donePages + tocOffset}/${xemGon ? "…" : totalContentPages + tocOffset}`, chuML = "Mục lục";
+        ctx.font = `500 ${px(22)}px 'QS',sans-serif`; const wML = coNut ? ctx.measureText(chuML).width : 0, wPhai = ctx.measureText(soTr).width + (coNut ? wML + px(34) : 0);
+        vuaRong(ctx, hTitle, 700, px(32), W - padL - padR - wPhai - 4 * mmPx); ctx.fillText(hTitle, padL, px(66));
         ctx.font = `500 ${px(22)}px 'QS',sans-serif`; ctx.fillStyle = "#444444";
         ctx.fillText(`${SC.name} · ${job.lesson.id === "review" ? "Bài ôn" : c.mode === "to" ? "Tô" : "Chép"} · ${c.grid === "oly4" ? "4 ô li Việt Nam" : "Lưới xiên Pháp"}`, padL, px(100));
         ctx.textAlign = "right";
-        ctx.fillText(`Trang ${donePages + tocOffset}/${xemGon ? "…" : totalContentPages + tocOffset}${needToc && pr.links ? "  ·  ↑ Mục lục" : ""}`, W - padR, px(66));
+        ctx.fillText(soTr, W - padR - (coNut ? wML + px(34) : 0), px(66));
+        if (coNut) ctx.fillText(chuML, W - padR, px(66));
         ctx.textAlign = "left";
         ctx.strokeStyle = "#CCCCCC"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(padL, px(116)); ctx.lineTo(W - padR, px(116)); ctx.stroke();
 
@@ -242,18 +245,19 @@ async function exportPdfMot(cfg, tuyChon = {}) {
           const xL = padL + (W - padL - padR) * .28, yT = padT - 6, yS = padT + Math.floor(rows.length * .72) * unit, yB = padT + rows.length * unit;
           ctx.strokeStyle = "#555555"; ctx.lineWidth = 2.4; ctx.beginPath();
           ctx.moveTo(xL, yT); ctx.lineTo(xL, yS); ctx.moveTo(padL - 10, yS); ctx.lineTo(W - padR + 10, yS); ctx.stroke();
-          ctx.fillStyle = "#666666"; ctx.font = "600 20px 'QS',sans-serif"; ctx.textAlign = "left";
+          ctx.fillStyle = "#666666"; ctx.font = `600 ${px(20)}px 'QS',sans-serif`; ctx.textAlign = "left";
           ctx.fillText("Câu hỏi", padL, yT - 6); ctx.fillText("Ghi chép", xL + 12, yT - 6); ctx.fillText("Tóm tắt", padL, yS + 26);
           ctx.strokeStyle = "#BBBBBB"; ctx.lineWidth = 1.5; ctx.strokeRect(padL - 10, yT, W - padL - padR + 20, yB - yT);
         }
         /* Ghi chú chân trang */
-        if (job.lesson.note) {
-          ctx.fillStyle = "#555555"; ctx.font = `500 ${px(20)}px 'QS',sans-serif`; ctx.textAlign = "left";
-          ctx.fillText("Gợi ý: " + job.lesson.note, padL, H - px(36));
+        if (job.lesson.note) {   /* dài thì xuống 2 dòng, vẫn dài thì nhỏ chữ lại */
+          ctx.fillStyle = "#555555"; ctx.textAlign = "left"; let co = px(20), dong;
+          for (;;) { ctx.font = `500 ${co}px 'QS',sans-serif`; dong = tinhDongChu(ctx, "Gợi ý: " + job.lesson.note, W - padL - padR); if (dong.length <= 2 || co < px(10)) break; co *= .94; }
+          dong.forEach((d, i) => ctx.fillText(d, padL, H - px(34) - (dong.length - 1 - i) * co * 1.3));
         }
-        /* Nút bấm góc trên phải để quay về Trang 1 Mục lục trên reMarkable */
         if (tuyChon.xemTruoc) return { xemTruoc: true, soTrang: xemGon ? 0 : totalContentPages + tocOffset, soTo: c.a5x2 && !xemGon ? Math.ceil((totalContentPages + tocOffset) / 2) : 0, soBai: targetLessons.length, coMucLuc: needToc, tenKho: pr.name };
-        const backLinks = needToc && pr.links ? [{ rect: [((W - padR - 220) / W) * pr.ptW, pr.ptH - (95 / H) * pr.ptH, ((W - padR) / W) * pr.ptW, pr.ptH - (25 / H) * pr.ptH], targetPage: 0 }] : [];
+        /* Vùng chạm của nút Mục lục: rộng theo chữ, cao ít nhất 8 mm, không xuống dưới đường kẻ đầu trang */
+        const dayVung = px(114), backLinks = coNut ? [{ rect: vungPdf(pr, W - padR - wML - px(24), Math.max(0, dayVung - Math.max(8 * mmPx, px(94))), Math.min(W, W - padR + px(24)), dayVung), targetPage: Math.floor(lessonJobs.indexOf(job) / mlMoiTrang) }] : [];
         pdfPages.push({ content: ctx.out.join("\n"), links: backLinks });
       }
     }
