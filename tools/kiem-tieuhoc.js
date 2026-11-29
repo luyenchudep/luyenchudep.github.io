@@ -552,7 +552,8 @@ function main() {
         const B = ctx.thDauCuoi(c2.h);
         const diemDung = c1.x + A.dung[0];
         const diemDat = c2.x + B.dat[0];
-        if (diemDat < diemDung - 0.001) {
+        // Lia viết sau chữ hoa: nét cao của chữ hoa (V, N…) được vươn trên đầu chữ sau
+        if (diemDat < diemDung - 0.001 && !(/\p{Lu}/u.test(c1.ch) && !ctx.thNoiDuoc(c1, c2))) {
           loi.push(`${nguon} ("${chuoi}"), cặp "${c1.ch}${c2.ch}": điểm đặt chữ sau (${diemDat.toFixed(4)}) lùi quá điểm dừng chữ trước (${diemDung.toFixed(4)})`);
         }
       }
@@ -642,7 +643,7 @@ function main() {
   // Phép kiểm 10: kiểu nối chữ (nối liền hoặc lia viết) của các cặp mẫu
   kiem(10, 'Kiểu nối chữ của các cặp mẫu', () => {
     const CAP_NOI_LIEN = ['in', 'im', 'mi', 'tu', 'ti', 'nh', 've', 'em'];
-    const CAP_LIA_VIET = ['ba', 'ca', 'on', 'su', 'ra'];
+    const CAP_LIA_VIET = ['ba', 'ca', 'on', 'su', 'ra', 'xa', 'qu'];
     const loi = [];
 
     for (const cap of CAP_NOI_LIEN) {
@@ -687,8 +688,8 @@ function main() {
         loi.push(`"${cap}": phải lia viết nhưng lại có ${kq.noi.length} nét nối`);
       }
       const mA = ctx.thMepMuc(c1.h), mB = ctx.thMepMuc(c2.h), ho = (c2.x + mB.trai) - (c1.x + mA.phai);
-      if (ho < 0.2 || ho > 0.4) {
-        loi.push(`"${cap}": khoảng hở giữa mép mực = ${ho.toFixed(4)}, phải trong khoảng 0,2–0,4`);
+      if (ho < 0.08 || ho > 0.25) {
+        loi.push(`"${cap}": khoảng hở giữa mép mực = ${ho.toFixed(4)}, phải trong khoảng 0,08–0,25`);
       }
     }
 
@@ -907,7 +908,8 @@ function main() {
         const B = ctx.thDauCuoi(c2.h);
         const diemDung = c1.x + A.dung[0];
         const diemDat = c2.x + B.dat[0];
-        if (diemDat < diemDung - 0.001) {
+        // Lia viết sau chữ hoa: nét cao của chữ hoa (V, N…) được vươn trên đầu chữ sau
+        if (diemDat < diemDung - 0.001 && !(/\p{Lu}/u.test(c1.ch) && !ctx.thNoiDuoc(c1, c2))) {
           loi.push(`chuỗi "${chuoi}", cặp "${c1.ch}${c2.ch}": điểm đặt chữ sau (${diemDat.toFixed(4)}) lùi quá điểm dừng chữ trước (${diemDung.toFixed(4)})`);
         }
       }
@@ -1361,12 +1363,19 @@ function main() {
         }
 
         const vCuoi = [x3 - x2, y3 - y2];
-        if (Math.hypot(vCuoi[0], vCuoi[1]) >= TAY_DON_NHO) {
+        // Nét hất tới đỉnh rồi viết kéo thẳng xuống (i, u, t, r…): đổi hướng ở đỉnh là đúng
+        const tuDinhXuong = vCuoi[1] > 0 && dcSau.huongDat[1] < 0;
+        if (!tuDinhXuong && Math.hypot(vCuoi[0], vCuoi[1]) >= TAY_DON_NHO) {
           const gocCuoi = gocGiuaDo(vCuoi, dcSau.huongDat);
           if (!(gocCuoi < GOC_TOI_DA)) {
             loi.push(`${nguon} ("${chuoi}"), ${nhanCap}: góc lệch tiếp tuyến cuối = ${gocCuoi.toFixed(1)}° (>= ${GOC_TOI_DA}°)`);
           }
         }
+
+        // 5. Nét nối là một cung đơn: không đổi chiều cong (không uốn chữ S)
+        const vGiua = [x2 - x1, y2 - y1];
+        const c01 = vDau[0] * vGiua[1] - vDau[1] * vGiua[0], c12 = vGiua[0] * vCuoi[1] - vGiua[1] * vCuoi[0];
+        if (c01 < -1e-4 || c12 < -1e-4) loi.push(`${nguon} ("${chuoi}"), ${nhanCap}: nét nối đổi chiều cong (${c01.toFixed(4)}, ${c12.toFixed(4)})`);
 
         // 4. Nét nối không đi lùi: lấy mẫu 20 điểm dọc nét nối, hoành độ không giảm quá 0,02
         let maxX = x0;
@@ -1392,7 +1401,7 @@ function main() {
     }
     return {
       dat: true,
-      chiTiet: `đã kiểm ${tongNetNoi} nét nối trong ${dsChuoi.length} chuỗi: đều là đường cong bậc ba, lệch tiếp tuyến dưới ${GOC_TOI_DA}° ở hai đầu và không đi lùi`,
+      chiTiet: `đã kiểm ${tongNetNoi} nét nối trong ${dsChuoi.length} chuỗi: đều là đường cong bậc ba, lệch tiếp tuyến dưới ${GOC_TOI_DA}° ở hai đầu, là cung đơn và không đi lùi`,
     };
   });
 
