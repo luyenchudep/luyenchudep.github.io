@@ -24,19 +24,21 @@ Nên mở bằng Chrome hoặc Samsung Internet, rồi chọn **Thêm vào màn 
 </p>
 <p align="center"><sub>Tô · Chép · Xem viết chậm · Tự tô từng nét</sub></p>
 
-> **Bản 0.16.0, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới kiểm trên trình duyệt giả lập, chưa thử trên máy thật và chưa in thử trên giấy. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
+> **Bản 0.17.0, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới kiểm trên trình duyệt giả lập, chưa thử trên máy thật và chưa in thử trên giấy. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
 
 ---
 
 ## Ứng dụng có gì
 
-### Ba bộ bài tập, tổng cộng 130 bài
+### Ba bộ bài tập, tổng cộng 148 bài
 
-- **Chữ thanh đậm**, nghiêng 28 độ: 45 bài, chia làm 10 phần, có nét khuyết trên đầy đủ cho *l, h, k, b, f*. Bắt đầu từ các nét cơ bản, rồi tới chữ thường, cách nối chữ, chữ hoa và chữ có dấu, kể cả những chữ mang hai dấu chồng lên nhau như ẫ, Ở, Ữ. Tiếp đó là viết từ, viết câu, chép Truyện Kiều, và cuối cùng là viết nhanh, ghi chép trên trang chia ba ô.
-- **Chữ nét đều**, nghiêng 10 độ: 37 bài, chia làm 10 phần. Gồm chữ in dễ đọc, chữ số, ký hiệu, câu Việt – Anh và ghi chép hằng ngày.
-- **Sao Mai Tập Viết** (chữ tiểu học), chữ đứng nét đều: 48 bài, chia làm 11 phần, theo mẫu chữ viết dạy ở trường tiểu học (29 chữ thường, 29 chữ hoa, 10 chữ số và dấu thanh). Dùng lưới 4 ô li với cỡ Thường (2 ô li) và cỡ Nhỏ (1 ô li), dòng tô nét đứt, nối chữ mượt trong tiếng, và tập viết PDF in đúng 1 ô li = 2 mm.
+- **Chữ thanh đậm**, nghiêng 28 độ: 47 bài, chia làm 10 phần, có nét khuyết trên đầy đủ cho *l, h, k, b, f*. Bắt đầu từ các nét cơ bản, rồi tới chữ thường, chữ có dấu (kể cả những chữ mang hai dấu chồng lên nhau như ẫ, Ở, Ữ), cách nối chữ và chữ hoa. Tiếp đó là từ theo chủ đề, câu, số và dấu câu, chép Truyện Kiều, và cuối cùng là viết nhanh, ghi chép trên trang chia ba ô.
+- **Chữ nét đều**, nghiêng 10 độ: 40 bài, chia làm 10 phần. Gồm chữ thường và chữ hoa theo nhóm nét, dấu tiếng Việt, chữ số, tục ngữ, ca dao, ghi chép hằng ngày (ký hiệu, dàn ý, lịch tuần, biên bản, thư ngắn) và chép thơ.
+- **Sao Mai Tập Viết** (chữ tiểu học), chữ đứng nét đều: 61 bài, chia làm 11 phần, theo mẫu chữ viết dạy ở trường tiểu học (29 chữ thường, 29 chữ hoa, 10 chữ số và dấu thanh). Dùng lưới 4 ô li với cỡ Thường (2 ô li) và cỡ Nhỏ (1 ô li), dòng tô nét đứt, nối chữ mượt trong tiếng, và tập viết PDF in đúng 1 ô li = 2 mm.
 
 Cả ba kiểu chữ đều có hướng dẫn thứ tự nét và lưu tiến độ riêng (riêng Thanh đậm và Nét đều gồm 404 chữ và nét).
+
+Từ và dòng tập trong các bài đều có nghĩa và chỉ dùng những chữ đã học trước đó; cả ba bộ phủ đủ các vần tiếng Việt thường gặp.
 
 ### Tập từ dễ đến khó
 
@@ -48,7 +50,7 @@ Mỗi bài đi qua bốn bước: **Xem**, **Tô**, **Chép** và **Bài ôn**. 
   - Đang ở trang tập mà quên cách viết, chỉ cần chạm ngón tay vào chữ mẫu đầu dòng là xem lại được ngay.
 - **② Tô:** lúc đầu tô lên chữ rõ, sau đó chữ mờ dần, cuối cùng chỉ còn chấm xanh đánh dấu chỗ đặt viết. Tay quen dần, không cần dựa vào mẫu nữa.
 - **③ Chép:** nhìn chữ mẫu đầu dòng rồi viết tiếp cả dòng. Chạm **So sánh** để đặt chữ mẫu màu đỏ đè lên chữ bạn viết, rồi tự chấm **Đạt** hay **Luyện thêm**.
-- **Bài ôn:** chữ mẫu được giấu đi, bạn viết theo trí nhớ. Chữ nào đã đạt sẽ được nhắc ôn lại sau 1, 3, 7, 14 và 30 ngày.
+- **Bài ôn:** chữ mẫu được giấu đi, bạn viết theo trí nhớ, chỉ gồm những chữ và câu đã học. Chữ hay câu nào đã đạt sẽ được nhắc ôn lại sau 1, 3, 7, 14 và 30 ngày.
 
 ### Viết bằng S Pen như viết trên giấy
 

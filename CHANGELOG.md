@@ -1,5 +1,47 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.17.0 (29/11/2026): nội dung tập mới cho cả ba kiểu chữ, bài ôn đúng chữ đã học, trang bìa mới
+
+Bản này soạn lại **toàn bộ nội dung tập** của ba kiểu chữ: từ và dòng tập có nghĩa, chỉ dùng chữ đã học, và phủ đủ 118 vần thường gặp. Bài ôn, buổi tập và phần tự chấm cũng được chỉnh cho khớp, và tập viết PDF có trang bìa mới.
+
+### Nội dung tập
+
+- **Ba bộ bài tập nay có 148 bài** (trước đây 130): Thanh đậm 47, Nét đều 40, Sao Mai Tập Viết 61. Bài cũ vẫn giữ, chỉ soạn lại và xếp lại.
+- **Từ và dòng tập chỉ dùng chữ đã học**, có nghĩa và không trùng nhau. Bỏ các chuỗi ghép chữ vô nghĩa; luyện nối bằng tiếng thật như *tím, mùa, vườn, lành*.
+- **Dấu tiếng Việt dạy sớm hơn:** ở Thanh đậm và Nét đều là trước chữ hoa, ở Sao Mai Tập Viết là ngay sau nhóm chữ o và nhóm chữ a, nên sớm ghép được tiếng có nghĩa.
+- **Phủ đủ** 29 chữ cái, mọi dấu thanh trên mọi nguyên âm, mọi phụ âm đầu và 118 vần thường gặp ở cả ba kiểu chữ.
+- **Thanh đậm:** thêm bài chữ f, w, j, z và bài chữ số, dấu câu; từ theo chủ đề thiên nhiên, tên đất, đức tính. Truyện Kiều, tục ngữ và câu tiếng Pháp giữ nguyên.
+- **Nét đều:** chữ hoa chia theo nhóm nét; ghi chép thực tế gồm ký hiệu, dàn ý, lịch tuần, biên bản, thư ngắn; phần chép thơ dùng *Qua Đèo Ngang* và *Thu điếu*.
+- **Sao Mai Tập Viết:** thêm bài vần, cụm từ, câu cỡ Nhỏ, ca dao và đồng dao; luyện đủ các dấu . , : ? !; bỏ phần lớn dòng trống thừa cuối bài.
+- **Sổ tay, ghi chú và Nhập môn** viết lại theo đúng chỗ khó của từng bài, nhắc thêm Tự tô từng nét và Nhìn rồi tự viết.
+
+### Bài ôn, tự chấm và buổi tập
+
+- **Bài ôn chỉ gồm chữ đã học.** Người mới ôn nét của bài đầu, không còn gặp cả bảng chữ cái ngay ngày đầu.
+- **Từ, câu và thơ cũng tự chấm được** Đạt hay Luyện thêm, rồi vào lịch ôn như chữ đơn.
+- **Buổi tập hôm nay** khởi động bằng một bài nét đã tập; người mới thì tập bài mới rồi chép lại.
+- **Kiểm tra trên giấy** có câu riêng cho từng kiểu chữ. Nhắc lần đầu sau 10 bài (Sao Mai Tập Viết: sau khi ôn xong chữ thường) thay vì sau 2 bài.
+- **Phân tích nét viết:** lời khuyên về đường xiên và nét đậm chỉ hiện ở kiểu chữ có các nét đó.
+
+### Trang bìa và tập viết PDF
+
+- **Trang bìa mới** theo mẫu trang tựa sách xưa: khung đôi, hoa văn nét lượn, mọi chữ kể cả tên người viết đều dùng kiểu chữ đang tập. Tên dài tự xuống hai dòng. Bỏ dòng Bắt đầu ngày.
+
+### Sửa lỗi
+
+- Từ dài hơn bề ngang trang không còn tràn khỏi mép.
+- Câu dài xuống hàng không còn tạo trang trắng thừa, cả trên màn hình lẫn trong PDF khổ rất nhỏ.
+- Dòng có chữ hoa mang dấu ở Nét đều được chừa thêm chỗ, không chạm dòng trên.
+- Đường link cấu hình hỏng được báo lỗi mà không đổi kiểu chữ đang dùng.
+- Nhật ký và Kiểm tra trên giấy không còn chen vào bảng khác khi mở chậm.
+
+### Lưu ý khi lên bản này
+
+- **Nét viết cũ được cất lại, không bị xóa.** Bài có nội dung đổi (31 bài Thanh đậm, 30 bài Nét đều, 47 bài Sao Mai Tập Viết) mở ra trang trắng để tập từ đầu. Nét cũ vẫn nằm trong máy và trong file sao lưu, nhưng ứng dụng chưa có chỗ để xem lại. Bài không đổi thì nét hiện như cũ.
+- **Dấu "Đã tập" và hình trong Nhật ký giữ nguyên.** Buổi tập đang dở của bản trước được bỏ.
+- **Thứ tự bài đã đổi**, nên số thứ tự bài và số trang của tập viết PDF khác bản trước.
+- **Chưa thử trên máy thật và chưa in thử:** mọi thay đổi của bản này mới kiểm tự động và xem hình trên trình duyệt.
+
 ## Bản 0.16.0 (29/11/2026): làm mới tập viết PDF có điều hướng, trang bìa, mẫu chữ tra nhanh, đúng cỡ mm và file nhẹ hơn
 
 Bản này làm mới toàn bộ **Tập viết PDF**: thêm điều hướng bài trước / mục lục / bài sau cho máy đọc sách, máy tính bảng và điện thoại, bổ sung trang bìa, mẫu chữ tra nhanh, tính lại toàn bộ lề và cỡ chữ theo milimét thật, thêm tùy chọn màu và độ đậm chữ tô, đồng thời giảm mạnh dung lượng file và thêm khổ **BOOX 7,8" (Nova Air)**.
