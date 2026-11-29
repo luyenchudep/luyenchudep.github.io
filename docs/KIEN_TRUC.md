@@ -1,6 +1,6 @@
 # Kiến trúc và kế hoạch phát triển ứng dụng Tập viết S Pen
 
-Bản tài liệu 1.0 · Cập nhật 29/11/2026 · Áp dụng cho mã nguồn từ bản 0.16.0
+Bản tài liệu 1.1 · Cập nhật 29/11/2026 · Áp dụng cho mã nguồn từ bản 0.17.0
 
 Tài liệu này mô tả ứng dụng được tổ chức thế nào, dữ liệu nằm ở đâu, và các bản sắp tới sẽ làm gì. Ai muốn góp ý hay góp mã thì đọc tài liệu này trước.
 
@@ -245,7 +245,7 @@ Chưa làm: `font`, `z`, `gray`. Trường `links` chưa đọc từ `cfg` mà t
 - Mở link: nếu kiểu chữ trong link khác kiểu đang mở thì đổi kiểu rồi tải lại trang (giữ link); sau đó mở đúng bài, mở màn Tạo tập viết PDF đã điền sẵn tùy chọn, rồi xóa phần `#cfg=` khỏi thanh địa chỉ. Link hỏng hoặc cấu hình sai thì báo bằng lời dễ hiểu, app vẫn mở bình thường.
 - Màn **Tạo tập viết PDF** (`openPdfModal` trong `src/engine/pdf-export.js`) chọn được: nội dung (Bài này, Chọn bài, Cả phần, Cả giáo trình, Luyện thêm, Bài tự do, Tự gõ, Trang ghi chép, Trang kiểm tra), danh sách khổ chia 5 nhóm (và Tự nhập theo mm), Tô hay Chép, kiểu dòng kẻ, trang bìa, tên người tập, mẫu chữ tra nhanh, màu, độ đậm chữ tô, lề thanh công cụ, mũi tên. Có khung xem trước trang đầu, nút tạo PDF và nút chép đường link.
 
-### 5.4. Phông chữ của người dùng (bản 0.17)
+### 5.4. Phông chữ của người dùng (bản 0.18)
 
 | Mục | Cách làm |
 |---|---|
@@ -257,7 +257,7 @@ Chưa làm: `font`, `z`, `gray`. Trường `links` chưa đọc từ `cfg` mà t
 
 ### 5.5. Lưu nét viết và dòng đang tập (bản 0.15)
 
-- **Khóa lưu nét `ink6:<bài>:<chế độ>` (`src/engine/ink.js`):** mỗi bài × chế độ (`to` hoặc `nho`) lưu chung trong một bản ghi cho cả máy cầm dọc và xoay ngang (thay cho hai khóa riêng `ink5:…:P` và `ink5:…:L` ở bản 0.14 trở về trước). Các bài động gắn thêm định danh sau `@` (ngày cho `review`, mã băm nội dung cho `luyen` và `free`). Mỗi nét lưu mã dòng neo `a` và tọa độ theo đơn vị thân chữ (`xh`).
+- **Khóa lưu nét `ink6:<bài>:<chế độ>` (`src/engine/ink.js`):** mỗi bài × chế độ (`to` hoặc `nho`) lưu chung trong một bản ghi cho cả máy cầm dọc và xoay ngang (thay cho hai khóa riêng `ink5:…:P` và `ink5:…:L` ở bản 0.14 trở về trước). Các bài động gắn thêm định danh sau `@` (ngày cho `review`, mã băm nội dung cho `luyen` và `free`). Mỗi nét lưu mã dòng neo `a` và tọa độ theo đơn vị thân chữ (`xh`). Bài có số bản nội dung `nd` thì mã bài trong khóa thêm `~<nd>` (bản 0.17): mỗi lần đổi nội dung bài phải tăng `nd`, nét của nội dung cũ nằm yên ở khóa cũ.
 - **Gộp từ `ink5` (`gopNetHaiChieu` trong `src/engine/ink.js`):** khi mở bài lần đầu chưa có `ink6`, ứng dụng đọc hai khóa `ink5` cũ (chiều đang cầm và chiều kia), gắn chiều máy (`o`) vào từng nét, gộp lại vào `ink6` và giữ nguyên dữ liệu `ink5` cũ. Nếu một dòng từng có nét ở cả hai chiều thì lấy nét của chiều đang cầm cho khỏi chồng nét.
 - **Neo nét theo dòng và chữ trên dòng (`rid`, `rid0`):** mỗi dòng nội dung có mã `rid` cố định trong `computePages()`; với câu dài xuống hàng theo bề ngang, `rid` gắn thêm mã băm của chữ trên dòng (`~strHash`) nên khi xoay máy làm đổi chỗ xuống hàng, nét cũ tạm ẩn (giữ trong `inkOthers`) thay vì hiện nhầm dưới dòng chữ khác và sẽ hiện lại khi xoay về chiều cũ. Khi viết ở màn rộng rồi gập máy, `tinhMepNet()` đo `inkMaxX` để hiện vạch báo ở mép phải nếu còn nét nằm ngoài khung.
 - **Dòng đang tập (`neo` trong `src/engine/layout.js`):** biến `neo = { li, mode, rid }` nhớ dòng đang tập, cập nhật mỗi khi viết trong `saveInk()` (và lưu `cur.r` cho lần mở sau). Khi đổi cỡ trang (xoay máy, gập mở, bật hộp viết phóng to, vào Toàn trang viết, đổi cỡ dòng), `buildPages(true)` gọi `timTrangNeo()` tìm trang chứa đúng `rid` (hoặc cùng nhóm, cùng dòng gốc) để giữ đúng vị trí đang tập.
@@ -370,7 +370,10 @@ Người dùng vẫn nhận **một tệp HTML** như hiện nay.
 | **0.16** *(đã xong)* | Khổ giấy và số đo mm thật: thêm BOOX 7,8" (Nova Air), đặt khổ mặc định `boox7`, chia 5 nhóm khổ (chuyển Galaxy S Ultra sang Điện thoại và bật `links: true`), tính lề / đầu trang / cỡ chữ theo mm (`kichThuocPdf`), chia trang theo gợi ý và tách dòng lẻ (`chiaTrangPdf`), tùy chọn `mau` và `dam` | Cỡ chữ đúng mm thật trên mọi khổ, không lấn lề, không cắt phụ đề hay đè nhãn |
 | | Điều hướng, trang bìa và mẫu chữ tra nhanh (`engine/pdf-trang.js`): danh sách trang `ke`, liên kết theo ý nghĩa và `timTrangKe`, cụm nút `‹ ≡ ›`, mục lục cuối tập (máy) / đầu tập (giấy in), trang bìa (`bia`, `ten` không vào đường link) và mẫu chữ tra nhanh (`mauChu`) | Liên kết và mục lục khớp bản đồ trang `banDo` trên các khổ và kiểu chữ |
 | | Lõi PDF 1.7 nhẹ và chuẩn: nền dùng chung `veNenChung` (kẻ chấm A4 100 trang 8.757 KB → 154 KB, BOOX 7" 1.871 KB → 90 KB), đánh dấu trang nhiều cấp (Phần → Bài), `PrintScaling /None`, `PageMode /UseNone`, tên file mới, `exportPdf` trả thêm `banDo`, xem trước chạy liền mạch không đụng trang đang viết | File nhẹ rõ rệt, đúng chuẩn PDF 1.7, xem trước không ảnh hưởng trang luyện viết |
-| **0.17** | Nạp font của người dùng (.ttf, .otf) | Font đủ dấu xuất tập viết PDF đúng; font thiếu dấu được báo |
+| **0.17** *(đã xong)* | Nội dung sư phạm mới cho ba kiểu chữ (47 + 40 + 61 bài), trang bìa mới (`veTrangBia` trong `engine/pdf-trang.js`) | Từ và dòng tập chỉ dùng chữ đã học, phủ đủ 118 vần |
+| | Số bản nội dung `nd` của bài: khóa nét thành `ink6:<bài>~<nd>:<chế độ>` nên nét của nội dung cũ được cất lại; bài đang mở và buổi tập nhớ theo mã bài | Nét và tiến độ bản trước không mất |
+| | Bài ôn lọc theo chữ đã học và theo giáo trình (`mucTap` trong `engine/layout.js`), câu và thơ tự chấm được, buổi tập và kiểm tra trên giấy theo từng kiểu chữ | Người mới không gặp chữ chưa học |
+| **0.18** | Nạp font của người dùng (.ttf, .otf) | Font đủ dấu xuất tập viết PDF đúng; font thiếu dấu được báo |
 | | Thử nghiệm trên máy thật (điện thoại, máy đọc sách, máy tính bảng) và in giấy thật đo thước 50 mm | Đạt danh sách kiểm tra ở mục 10 trên máy thật và giấy in |
 | **1.0** | GitHub tự tạo bộ vở làm sẵn, trang cuối có link và mã QR | Releases có đủ tệp, đúng tên |
 | | Hướng dẫn dùng cho từng loại máy | |
