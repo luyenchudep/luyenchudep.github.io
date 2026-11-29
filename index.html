@@ -3,7 +3,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YPIvlW4tzfKfO5aMnXOQ6PZsSv6xmDDROGsOBlwye1g='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; manifest-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3gILf0SbOv9zWsaKyWcFQz9kxPz3VcpfC4Rj6FF1paI='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; manifest-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7147,8 +7147,8 @@ const KHO_TRANG = {
   b5:        { ten: "Giấy B5 (JIS)",                        ngan: "B5",           wMm: 182,   hMm: 257,   pxW: 1456, pxH: 2056, barPx: 72,  giay: true, mono: false, links: true,  moTa: "182×257 mm · khổ vở B5 phổ biến, in sắc nét" },
   letter:    { ten: "Giấy Letter (Mỹ)",                     ngan: "Letter",       wMm: 215.9, hMm: 279.4, pxW: 1727, pxH: 2235, barPx: 76,  giay: true, mono: false, links: true,  moTa: "215,9×279,4 mm · khổ giấy chuẩn Bắc Mỹ (8,5×11 in)" },
 };
-const APP_VER="0.17.0";
-const VERSION="Phiên bản 0.17.0 · bản thử nghiệm công khai · 29/11/2026";
+const APP_VER="0.17.1";
+const VERSION="Phiên bản 0.17.1 · bản thử nghiệm công khai · 29/11/2026";
 /* Mũi tên đỏ chỉ hướng viết — cùng thuật toán với vở PDF (arrows_pdf.py) */
 const ARROW={red:"#c91c17",redDark:"#ff7870",off:.27};
 function aCatmull(p,n=14){
@@ -7775,7 +7775,7 @@ const thSo = ch => /^[0-9]$/.test(ch);
 const thGoc = ch => ch.normalize("NFD").replace(/[\u0300\u0301\u0303\u0309\u0323]/g, "").normalize("NFC");
 /* Nhóm nối của chữ trước và chữ sau; không thuộc nhóm nào thì lia viết */
 function thNhomTruoc(g) {
-  return /^[aăâdđhiklmnprtuưKMRUƯLX]$/.test(g) ? "moc" : /^[bvw]$/.test(g) ? "that" : /^[gyjGY]$/.test(g) ? "khuyet" : /^[ceêx]$/.test(g) ? "cong" : "";
+  return /^[aăâdđhiklmnprtuưKMRUƯLX]$/.test(g) ? "moc" : /^[bvw]$/.test(g) ? "that" : /^[gyjGYJ]$/.test(g) ? "khuyet" : /^[ceêx]$/.test(g) ? "cong" : "";
 }
 function thNhomSau(g) {
   return /^[iturpyưjw]$/.test(g) ? "hat" : /^[hklbf]$/.test(g) ? "khuyet" : /^[nmv]$/.test(g) ? "moc" : /^[eê]$/.test(g) ? "e" : "";
@@ -7784,8 +7784,8 @@ function thNhomSau(g) {
 const TH_NOI = {
   moc:    { hat: [0.42, 0.287], khuyet: [0.5, 0.304], moc: [0.26, 0.25], e: [0.49, 1.152] },
   that:   { hat: [0.5, 0.9], e: [0.9, 0] },
-  khuyet: { hat: [0.3, 0.34], khuyet: [0.28, 0.304], moc: [0.12, 0.25], e: [0.24, 0] },
-  cong:   { hat: [0.28, 0.3], khuyet: [0.42, 0.304], moc: [0.155, 0.25], e: [0.49, 1.152] }
+  khuyet: { hat: [0.3, 0.34], khuyet: [0.28, 0.304], moc: [0.12, 0.25], e: [0.36, 0] },
+  cong:   { hat: [0.28, 0.3], khuyet: [0.26, 0.304], moc: [0.155, 0.25], e: [0.49, 1.152] }
 };
 function thDonVi(v) { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; }
 /* Điểm đặt viết, điểm dừng viết và hướng nét tại hai điểm đó (bỏ qua dấu phụ, dấu thanh) */
@@ -7865,7 +7865,7 @@ function thDiemMuc(h) {
 /* Vị trí chữ thường sau chữ hoa: thân chữ thường cách thân chữ hoa TH_LIA_HOA, mọi chỗ ngang nhau cách ít nhất 0,22 */
 function thSauHoa(a, b) {
   const A = thDiemMuc(a), B = thDiemMuc(b); let m = -1e9;
-  for (const p of A) if (p[1] >= -0.1 && p[1] <= 1.15) m = Math.max(m, p[0] + TH_LIA_HOA - thMepMuc(b).trai);
+  for (const p of A) if (p[1] >= -0.1 && p[1] <= 1.25) m = Math.max(m, p[0] + TH_LIA_HOA - thMepMuc(b).trai);
   for (const p of A) for (const q of B) if (Math.abs(p[1] - q[1]) < 0.15) m = Math.max(m, p[0] + 0.22 - q[0]);
   return m;
 }
@@ -7877,14 +7877,17 @@ function thNoi(truoc, c) {
   if (nA === "moc" || nA === "that" || (nA === "cong" && nB === "e")) truoc.h = thCatCuoi(truoc.h);
   const A = thDauCuoi(truoc.h), B = thDauCuoi(c.h);
   if (nA === "moc" && /\p{Lu}/u.test(gA)) dx += Math.max(0, cu[0] - A.dung[0] - 0.12);   // chữ hoa có đuôi móc dài hơn chữ thường
-  if (gB === "r" && nA === "moc") dx += 0.04;
-  if (gA === "c" && nB === "hat") dx = 0.42;
+  if (gB === "r") dx += nA === "that" ? 0.06 : 0.04;
+  if (gA === "c") dx = { hat: 0.42, khuyet: 0.42, moc: 0.22, e: 0.58 }[nB];
+  if (gB === "t" && (gA === "ư" || gA === "t")) dx += 0.08;   // râu ư, nét ngang chữ t đứng trước
   const P = [truoc.x + A.dung[0], A.dung[1]], X = [P[0] + dx, B.dat[1]];
   c.x = X[0] - B.dat[0];
   let P1, P2; const [ux, uy] = A.huongDung;
   if (nA === "that") {   /* cung võng: xuống rồi lên */
     if (nB === "e") { P1 = [P[0] + 0.25, P[1] - 0.33]; P2 = [X[0], 0.34]; }
-    else { P1 = [P[0] + 0.12, P[1] - 0.16]; P2 = [X[0] - 0.16, X[1] - 0.18]; }
+    else { P1 = [P[0] + 0.12, P[1] - 0.16]; P2 = gB === "r" ? [X[0] - 0.04, X[1] - 0.22] : [X[0] - 0.16, X[1] - 0.18]; }
+  } else if (nA === "khuyet" && nB === "e") {   /* y, g sang e, ê: vươn tới lưng trên của e rồi vòng lên */
+    P1 = [P[0] + ux * 0.18, P[1] + uy * 0.18]; P2 = [X[0], X[1] - 0.18];
   } else {   /* giao điểm hai tiếp tuyến cho một cung không đổi chiều cong */
     const t = ((X[0] - P[0]) - (X[1] - P[1]) * cot) / (ux - uy * cot), q = [P[0] + ux * t, P[1] + uy * t];
     P1 = thLerp(P, q, 0.65); P2 = thLerp(X, q, 0.65);
@@ -7897,7 +7900,7 @@ function thLia(truoc, c) {
   const g = thGoc(truoc.ch), A = thMepMuc(truoc.h), B = thMepMuc(c.h);
   if (/\p{Lu}/u.test(g)) return truoc.x + thSauHoa(truoc.h, c.h);
   /* Râu chữ ơ, ư vươn ra ngoài thân, hai đuôi chữ x mở ra hai phía: chừa thêm */
-  const ho = thNhomTruoc(g) === "that" ? TH_LIA_CAO : (A.congCuoi && B.congDau ? TH_LIA_CONG : TH_LIA) + ({ "ơ": 0.16, "ư": 0.08, x: 0.06 }[g] || 0);
+  const ho = thNhomTruoc(g) === "that" ? TH_LIA_CAO + (thNhomSau(thGoc(c.ch)) === "moc" ? 0.04 : 0) : (A.congCuoi && B.congDau ? TH_LIA_CONG : TH_LIA) + ({ "ơ": thGoc(c.ch) === "t" ? 0.16 : 0.12, "ư": 0.04, x: 0.03 }[g] || 0);
   return truoc.x + A.phai + ho - B.trai;
 }
 function danChuoiTH(s) {
