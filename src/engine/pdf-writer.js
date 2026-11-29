@@ -24,7 +24,7 @@ function pdfColor(c){
   _pdfColCache.set(c,r);return r;
 }
 class PdfDoc{
-  constructor(){this.fonts=new Map();this.gs=new Map();this.st=new Map()}
+  constructor(){this.fonts=new Map();this.gs=new Map();this.st=new Map();this.nen=new Map()}
   font(fam){let f=this.fonts.get(fam);if(!f){f={name:"F"+(this.fonts.size+1),fam,used:new Map()};this.fonts.set(fam,f)}return f}
   gsName(op,a){const k=op+a.toFixed(3);let g=this.gs.get(k);if(!g){g={name:"G"+(this.gs.size+1),op,a:+a.toFixed(3)};this.gs.set(k,g)}return g.name}
   /* Ký tự không có trong phông nhúng (ví dụ mũi tên ↑ →): vẽ bằng trình duyệt ở độ phân giải cao rồi nhúng dạng mặt nạ 1 bit */
@@ -40,6 +40,14 @@ class PdfDoc{
     for(let y=0;y<ph;y++)for(let i=0;i<pw;i++)if(d[(y*pw+i)*4+3]>=110)bits[y*rw+(i>>3)]&=~(0x80>>(i&7));
     const o={name:"S"+(this.st.size+1),pw,ph,bits,w,h,ox:-lft,top};this.st.set(key,o);return o;
   }
+}
+/* Vẽ một nền dùng chung cho nhiều trang (dòng kẻ, lưới, chấm): vào PDF thì vẽ một lần rồi trang nào cũng gọi lại (Form XObject),
+   file nhẹ hơn nhiều; canvas xem trước thì vẽ thẳng. Nền cùng khóa phải giống hệt nhau. */
+function veNenChung(ctx,khoa,ve){
+  if(!(ctx instanceof PdfCtx)){ve(ctx);return}
+  let n=ctx.doc.nen.get(khoa);
+  if(!n){const c=new PdfCtx(ctx.doc,ctx.mctx);ve(c);n={name:"N"+(ctx.doc.nen.size+1),content:c.out.join("\n")};ctx.doc.nen.set(khoa,n)}
+  ctx.out.push(`/${n.name} Do`);
 }
 const PDFCTX_KEYS=["fillStyle","strokeStyle","lineWidth","lineCap","lineJoin","miterLimit","globalAlpha","font","textAlign","textBaseline","globalCompositeOperation","lineDashOffset"];
 /* Bút vẽ giả lập canvas 2D: mọi lệnh vẽ được ghi thành lệnh PDF (tọa độ theo điểm ảnh của trang) */
@@ -152,7 +160,7 @@ async function pdfDeflate(u8){
 }
 function pdfUtf16Hex(s){let h="";for(let i=0;i<s.length;i++)h+=s.charCodeAt(i).toString(16).padStart(4,"0").toUpperCase();return h}
 function pdfB64(b64){const bin=atob(b64),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a}
-/* Đóng gói PDF 1.4: phông TrueType nhúng (Type0/Identity-H, có bảng ToUnicode để chọn và tìm được chữ), độ trong suốt, liên kết mục lục */
+/* Đóng gói PDF 1.7: phông TrueType nhúng (Type0/Identity-H, có bảng ToUnicode để chọn và tìm được chữ), độ trong suốt, liên kết mục lục */
 async function assembleVectorPdf(doc,pages,ptW,ptH,W,H,title,a5x2,danhDau){
   /* In 2 trang A5 trên 1 tờ A4 nằm ngang: gộp từng cặp trang (1-2, 3-4…) thành một tờ; bỏ link (giấy in không bấm được) */
   if(a5x2){const A4W=297*MM_SANG_PT,A4H=210*MM_SANG_PT,ox=(A4W-2*ptW)/2,oy=(A4H-ptH)/2,sx=ptW/W,sy=ptH/H,to=[];
@@ -160,7 +168,7 @@ async function assembleVectorPdf(doc,pages,ptW,ptH,W,H,title,a5x2,danhDau){
     for(let i=0;i<pages.length;i+=2){
       const cat=`q 0.6 G 0.4 w [3 3] 0 d ${pdfN4(A4W/2)} 0 m ${pdfN4(A4W/2)} ${pdfN4(A4H)} l S Q`;
       to.push({content:dat(pages[i].content,ox)+"\n"+(pages[i+1]?dat(pages[i+1].content,ox+ptW):"")+"\n"+cat,links:[],tho:true})}
-    pages=to;ptW=A4W;ptH=A4H;if(danhDau)danhDau=danhDau.map(d=>({...d,trang:Math.floor(d.trang/2)}))}
+    pages=to;ptW=A4W;ptH=A4H;const gap=ds=>ds&&ds.map(d=>({...d,trang:Math.floor(d.trang/2),con:gap(d.con)}));danhDau=gap(danhDau)}
   const te=new TextEncoder(),chunks=[],offsets=[];let byteLen=0,nextId=1;
   const push=u=>{chunks.push(u);byteLen+=u.length};
   const pushStr=s=>push(te.encode(s));
@@ -169,7 +177,7 @@ async function assembleVectorPdf(doc,pages,ptW,ptH,W,H,title,a5x2,danhDau){
   const stream=async(id,dict,u8,compress=true)=>{
     let data=u8,filt="";if(compress){const z=await pdfDeflate(u8);if(z&&z.length<u8.length){data=z;filt=" /Filter /FlateDecode"}}
     offsets[id]=byteLen;pushStr(`${id} 0 obj\n<< ${dict}${filt} /Length ${data.length} >>\nstream\n`);push(data);pushStr(`\nendstream\nendobj\n`)};
-  push(new Uint8Array([37,80,68,70,45,49,46,52,10,37,226,227,207,211,10]));
+  push(new Uint8Array([37,80,68,70,45,49,46,55,10,37,226,227,207,211,10]));
   const catId=alloc(),pagesId=alloc(),resId=alloc(),infoId=alloc();
   const pageIds=pages.map(()=>alloc());
   const FS=pdfFonts();
@@ -197,29 +205,39 @@ async function assembleVectorPdf(doc,pages,ptW,ptH,W,H,title,a5x2,danhDau){
   for(const st of doc.st.values()){if(!st)continue;const id=alloc();
     await stream(id,`/Type /XObject /Subtype /Image /Width ${st.pw} /Height ${st.ph} /ImageMask true /BitsPerComponent 1`,st.bits);
     xRefs.push(`/${st.name} ${id} 0 R`)}
+  for(const n of doc.nen.values()){const id=alloc();
+    await stream(id,`/Type /XObject /Subtype /Form /BBox [0 0 ${pdfN(W)} ${pdfN(H)}] /Resources ${resId} 0 R`,te.encode(n.content));
+    xRefs.push(`/${n.name} ${id} 0 R`)}
   const gsRefs=[...doc.gs.values()].map(g=>`/${g.name} << /Type /ExtGState /${g.op} ${g.a} >>`);
   obj(resId,`<< /ProcSet [/PDF /Text /ImageB] /Font << ${fontRefs.join(" ")} >> /ExtGState << ${gsRefs.join(" ")} >> /XObject << ${xRefs.join(" ")} >> >>`);
   /* Trang */
   const sx=ptW/W,sy=ptH/H;
   for(let i=0;i<pages.length;i++){const pg=pages[i],cId=alloc(),ann=[];
     for(const lk of (pg.links||[])){const aid=alloc();
-      obj(aid,`<< /Type /Annot /Subtype /Link /Rect [${lk.rect.map(v=>v.toFixed(1)).join(" ")}] /Border [0 0 0] /Dest [${pageIds[lk.targetPage]} 0 R /Fit] >>`);ann.push(`${aid} 0 R`)}
+      obj(aid,`<< /Type /Annot /Subtype /Link /Rect [${lk.rect.map(v=>v.toFixed(1)).join(" ")}] /Border [0 0 0] /H /N /Dest [${pageIds[lk.targetPage]} 0 R /Fit] >>`);ann.push(`${aid} 0 R`)}
     await stream(cId,"",te.encode(pg.tho?pg.content:`q ${pdfN4(sx)} 0 0 ${pdfN4(-sy)} 0 ${pdfN4(ptH)} cm\n${pg.content}\nQ`));
     obj(pageIds[i],`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${ptW.toFixed(2)} ${ptH.toFixed(2)}] /Resources ${resId} 0 R /Contents ${cId} 0 R${ann.length?` /Annots [${ann.join(" ")}]`:""} >>`);
   }
   obj(pagesId,`<< /Type /Pages /Count ${pages.length} /Kids [${pageIds.map(id=>id+" 0 R").join(" ")}] >>`);
-  /* Đánh dấu trang: mỗi mục một dòng (tiêu đề tiếng Việt mã UTF-16BE), bấm vào là tới trang đó */
+  /* Đánh dấu trang nhiều cấp: { ten, trang, con: [...] }. Tiêu đề tiếng Việt mã UTF-16BE, bấm vào là tới trang đó; mục có con thì đóng sẵn */
   let outl="";
-  const dd=(danhDau||[]).filter(d=>d&&d.ten&&d.trang>=0&&d.trang<pages.length);
-  if(dd.length){const rootId=alloc(),ids=dd.map(()=>alloc());
-    dd.forEach((d,i)=>obj(ids[i],`<< /Title <FEFF${pdfUtf16Hex(String(d.ten).slice(0,200))}> /Parent ${rootId} 0 R${i?` /Prev ${ids[i-1]} 0 R`:""}${i<dd.length-1?` /Next ${ids[i+1]} 0 R`:""} /Dest [${pageIds[d.trang]} 0 R /Fit] >>`));
+  const hop=ds=>(ds||[]).filter(d=>d&&d.ten&&d.trang>=0&&d.trang<pages.length);
+  const ghiMuc=(ds,cha)=>{const ids=ds.map(()=>alloc());
+    ds.forEach((d,k)=>{const con=hop(d.con),cid=con.length?ghiMuc(con,ids[k]):null;
+      obj(ids[k],`<< /Title <FEFF${pdfUtf16Hex(String(d.ten).slice(0,200))}> /Parent ${cha} 0 R${k?` /Prev ${ids[k-1]} 0 R`:""}${k<ds.length-1?` /Next ${ids[k+1]} 0 R`:""}${cid?` /First ${cid[0]} 0 R /Last ${cid[cid.length-1]} 0 R /Count -${con.length}`:""} /Dest [${pageIds[d.trang]} 0 R /Fit] >>`)});
+    return ids};
+  const dd=hop(danhDau);
+  if(dd.length){const rootId=alloc(),ids=ghiMuc(dd,rootId);
     obj(rootId,`<< /Type /Outlines /First ${ids[0]} 0 R /Last ${ids[ids.length-1]} 0 R /Count ${dd.length} >>`);
-    outl=` /Outlines ${rootId} 0 R /PageMode /UseOutlines`}
-  obj(catId,`<< /Type /Catalog /Pages ${pagesId} 0 R${outl} >>`);
-  obj(infoId,`<< /Title <FEFF${pdfUtf16Hex(title||"Tập viết")}> /Creator <FEFF${pdfUtf16Hex("Tập viết "+APP_VER)}> /Producer (Tap viet ${APP_VER}) >>`);
+    outl=` /Outlines ${rootId} 0 R`}
+  /* PrintScaling None: hộp thoại in chọn sẵn tỷ lệ 100% để 1 ô li in ra đúng 2 mm (trình in nào không hiểu thì bỏ qua) */
+  obj(catId,`<< /Type /Catalog /Pages ${pagesId} 0 R${outl} /PageMode /UseNone /Lang (vi) /ViewerPreferences << /DisplayDocTitle true /PrintScaling /None >> >>`);
+  const gio=new Date(),hai=v=>String(v).padStart(2,"0"),lech=-gio.getTimezoneOffset(),ngay=`D:${gio.getFullYear()}${hai(gio.getMonth()+1)}${hai(gio.getDate())}${hai(gio.getHours())}${hai(gio.getMinutes())}${hai(gio.getSeconds())}${lech<0?"-":"+"}${hai(Math.floor(Math.abs(lech)/60))}'${hai(Math.abs(lech)%60)}'`;
+  obj(infoId,`<< /Title <FEFF${pdfUtf16Hex(title||"Tập viết")}> /Creator <FEFF${pdfUtf16Hex("Tập viết "+APP_VER)}> /Producer (Tap viet ${APP_VER}) /CreationDate (${ngay}) /ModDate (${ngay}) >>`);
+  let ma="";for(const b of crypto.getRandomValues(new Uint8Array(16)))ma+=b.toString(16).padStart(2,"0").toUpperCase();
   const xref=byteLen,n=nextId;
   let x=`xref\n0 ${n}\n0000000000 65535 f \n`;for(let i=1;i<n;i++)x+=String(offsets[i]||0).padStart(10,"0")+" 00000 n \n";
-  pushStr(x+`trailer\n<< /Size ${n} /Root ${catId} 0 R /Info ${infoId} 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  pushStr(x+`trailer\n<< /Size ${n} /Root ${catId} 0 R /Info ${infoId} 0 R /ID [<${ma}> <${ma}>] >>\nstartxref\n${xref}\n%%EOF`);
   return new Blob(chunks,{type:"application/pdf"});
 }
 

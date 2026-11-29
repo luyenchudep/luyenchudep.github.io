@@ -256,15 +256,9 @@ async function exportPdfMot(cfg, tuyChon = {}) {
 
         /* Vẽ dòng kẻ + chữ mẫu / tô / dấu chấm */
         const rows = job.pages[pi], padT = kt.padT, gx0 = padL, gx1 = W - padR;
-        /* Vẽ hết lưới trước rồi mới vẽ chữ: lưới dòng dưới không đè lên đuôi chữ, mũi tên dòng trên */
-        if (SCRIPT === "th") {
-          rows.forEach((row, ri) => guides(ctx, padT + ri * unit + up * m.fs, m, gx0, gx1, { dau: ri === 0, cuoi: ri === rows.length - 1 }));
-          rows.forEach((row, ri) => drawRow(ctx, row, padT + ri * unit + up * m.fs, m, job.lesson.id === "review" ? "nho" : c.mode));
-        } else rows.forEach((row, ri) => {
-          const b = padT + ri * unit + up * m.fs;
-          guides(ctx, b, m, gx0, gx1);
-          drawRow(ctx, row, b, m, job.lesson.id === "review" ? "nho" : c.mode);
-        });
+        /* Vẽ hết lưới trước rồi mới vẽ chữ: lưới dòng dưới không đè lên đuôi chữ, mũi tên dòng trên. Các trang cùng cỡ dòng dùng chung một nền */
+        veNenChung(ctx, `luoi|${unit}|${up}|${m.xh}|${m.asc}|${m.desc}|${m.co}|${m.hoa}|${rows.length}`, cx => rows.forEach((row, ri) => guides(cx, padT + ri * unit + up * m.fs, m, gx0, gx1, { dau: ri === 0, cuoi: ri === rows.length - 1 })));
+        rows.forEach((row, ri) => drawRow(ctx, row, padT + ri * unit + up * m.fs, m, job.lesson.id === "review" ? "nho" : c.mode));
         if (job.lesson.cornell) { /* khung 3 ô: câu hỏi | ghi chép, tóm tắt ở dưới */
           const xL = gx0 + (gx1 - gx0) * .28, yT = padT - .5 * mmPx, yS = padT + Math.floor(rows.length * .72) * unit, yB = padT + rows.length * unit;
           ctx.strokeStyle = "#555555"; ctx.lineWidth = .25 * mmPx; ctx.beginPath();
@@ -289,7 +283,13 @@ async function exportPdfMot(cfg, tuyChon = {}) {
     await new Promise(r => setTimeout(r, 10));
     const tieuDe = `Tập viết · ${SC.name} · ${lessonJobs.length > 1 ? tenNhom : lessonJobs[0].lesson.t}`;
     /* Đánh dấu trang cho tập nhiều bài: Mục lục và từng bài (hiện ở khung bên của trình đọc PDF, máy đọc sách) */
-    const danhDau = needToc ? [{ ten: "Mục lục", trang: 0 }, ...lessonJobs.map(j => { const i = LESSONS.indexOf(j.lesson); return { ten: i >= 0 && i < NREAL ? `Bài ${i + 1} · ${j.lesson.t}` : j.lesson.t, trang: j.startPageIdx }; })] : null;
+    const tenBai = l => { const i = LESSONS.indexOf(l); return i >= 0 && i < NREAL ? `Bài ${i + 1} · ${l.t}` : l.t; };
+    let danhDau = null;
+    if (needToc) {
+      const phan = [];   /* Phần → Bài; tập chỉ có một phần thì để thẳng danh sách bài */
+      for (const j of lessonJobs) { const muc = { ten: tenBai(j.lesson), trang: j.startPageIdx }, p = phan.find(x => x.ten === j.lesson.part); if (p) p.con.push(muc); else phan.push({ ten: j.lesson.part, trang: j.startPageIdx, con: [muc] }); }
+      danhDau = [{ ten: "Mục lục", trang: 0 }, ...(phan.length > 1 ? phan : phan[0].con)];
+    }
     const blob = await assembleVectorPdf(doc, pdfPages, pr.ptW, pr.ptH, W, H, tieuDe, c.a5x2, danhDau);
     return { blob, soTrang: c.a5x2 ? Math.ceil(pdfPages.length / 2) : pdfPages.length, tieuDe, cfg: c };
   } finally {
@@ -313,7 +313,10 @@ async function xuatTrangKhongBai(c, pr, doc, mctx, le, tuyChon, baoTienDo) {
     if (tuyChon.xemTruoc) { const kx = Math.min(1, 900 / Math.max(W, H)); ctx = tuyChon.xemTruoc(Math.round(W * kx), Math.round(H * kx)); ctx.setTransform(kx, 0, 0, kx, 0, 0); }
     else ctx = new PdfCtx(doc, mctx);
     ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
-    if (ghiChep) veTrangGhiChep(ctx, W, H, mm, { kieu: c.trang, buoc: c.buoc, le: vung, dauTrang: c.dauTrang, so: i + 1, tong: n });
+    if (ghiChep) {   /* dòng kẻ giống nhau ở mọi trang: vẽ một lần; mỗi trang chỉ ghi ngày và số trang */
+      veNenChung(ctx, "ghichep", cx => veTrangGhiChep(cx, W, H, mm, { kieu: c.trang, buoc: c.buoc, le: vung, chuaDauTrang: c.dauTrang }));
+      if (c.dauTrang) veDauTrangGhiChep(ctx, W, mm, vung, i + 1, n);
+    }
     else veTrangKiemTra(ctx, W, H, mm, { le: vung, tenKho: pr.name, wMm: pr.wMm, hMm: pr.hMm });
     if (tuyChon.xemTruoc) return { xemTruoc: true, soTrang: n, soTo: c.a5x2 ? Math.ceil(n / 2) : 0, soBai: 0, coMucLuc: false, tenKho: pr.name };
     pdfPages.push({ content: ctx.out.join("\n"), links: [] });
