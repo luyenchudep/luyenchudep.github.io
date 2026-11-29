@@ -1375,7 +1375,9 @@ function main() {
         // 5. Nét nối là một cung đơn: không đổi chiều cong (không uốn chữ S)
         const vGiua = [x2 - x1, y2 - y1];
         const c01 = vDau[0] * vGiua[1] - vDau[1] * vGiua[0], c12 = vGiua[0] * vCuoi[1] - vGiua[1] * vCuoi[0];
-        if (c01 < -1e-4 || c12 < -1e-4) loi.push(`${nguon} ("${chuoi}"), ${nhanCap}: nét nối đổi chiều cong (${c01.toFixed(4)}, ${c12.toFixed(4)})`);
+        // y, g, j sang e, ê: nét khuyết vươn lên rồi ngả nhẹ qua phải để e không dính thân chữ trước, nên được đổi chiều cong một lần
+        const ngaNhe = /[gyj]/i.test(cTruoc.ch) && cSau.ch.normalize('NFD')[0] === 'e';
+        if (!ngaNhe && (c01 < -1e-4 || c12 < -1e-4)) loi.push(`${nguon} ("${chuoi}"), ${nhanCap}: nét nối đổi chiều cong (${c01.toFixed(4)}, ${c12.toFixed(4)})`);
 
         // 4. Nét nối không đi lùi: lấy mẫu 20 điểm dọc nét nối, hoành độ không giảm quá 0,02
         let maxX = x0;

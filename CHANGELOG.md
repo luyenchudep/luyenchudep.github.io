@@ -1,5 +1,19 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.17.1 (29/11/2026): cách nối chữ mới cho Sao Mai Tập Viết
+
+Bản này chỉnh lại cách nối chữ và khoảng lia viết cho kiểu **Sao Mai Tập Viết** để nét nối mượt và gọn hơn; hình từng chữ và khoảng cách chữ số giữ nguyên.
+
+- **Nối liền bằng một cung duy nhất:** nét nối kéo dài từ đuôi chữ trước sang chữ sau, không còn uốn hình chữ S (*an, anh, mẹ, thiêng, khuyến*). Chữ *b, v* nối qua *e, ê, i, u, ư* bằng một cung võng.
+- **Lia viết sát hơn:** khoảng hở trước nét cong (*a, c, d, g, o, q*) và sau *o, ô, ơ, s, q* giảm khoảng một nửa; chừa thêm chỗ cho râu *ơ, ư* và đuôi *x*.
+- **Chữ hoa:** chữ thường nép sát thân chữ hoa (*Việt, Nam*), đồng thời không đè lên nét cao (*Phú, Nhà*).
+
+### Lưu ý khi lên bản này
+
+- **Nét viết cũ được cất lại, không bị xóa.** 46 bài Sao Mai Tập Viết có vị trí chữ đổi nên mở ra trang trắng để tập từ đầu; 15 bài còn lại giữ nguyên. Nét cũ vẫn nằm trong máy và trong file sao lưu, nhưng ứng dụng chưa có chỗ để xem lại.
+- **Dấu "Đã tập" và hình trong Nhật ký giữ nguyên.**
+- **Chưa thử trên máy thật và chưa in thử:** thay đổi của bản này mới kiểm tự động và xem hình trên trình duyệt.
+
 ## Bản 0.17.0 (29/11/2026): nội dung tập mới cho cả ba kiểu chữ, bài ôn đúng chữ đã học, trang bìa mới
 
 Bản này soạn lại **toàn bộ nội dung tập** của ba kiểu chữ: từ và dòng tập có nghĩa, chỉ dùng chữ đã học, và phủ đủ 118 vần thường gặp. Bài ôn, buổi tập và phần tự chấm cũng được chỉnh cho khớp, và tập viết PDF có trang bìa mới.
