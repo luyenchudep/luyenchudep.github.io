@@ -100,7 +100,7 @@ for (const mq of [DT_DOC, NGANG_THAP, MAY_NGANG]) mq.addEventListener("change", 
 /* Ngăn kéo Xem (màn rộng): nổi đè lên trang viết, không làm hẹp trang; tự đóng khi đặt viết xuống trang; ghim được */
 const laManRong = () => document.body.classList.contains("split");
 function moNganXem(mo) {
-  const truoc = document.body.classList.contains("xemMo");
+  const truoc = document.body.classList.contains("xemMo"); if (mo) anToast();
   document.body.classList.toggle("xemMo", mo); if (mo) renderSidePane();
   const x = document.getElementById("mXem"); if (x) x.classList.toggle("on", mo);
   if (S.xemGhim && truoc !== mo) setTimeout(resize, 30);   /* bảng ghim nằm cạnh trang nên trang đổi bề ngang */
@@ -123,9 +123,17 @@ for (const id of ["ink", "zboxCv"]) { const c = document.getElementById(id); if 
 /* Toàn trang viết: ẩn thanh đầu, thanh bên, bảng Xem; công cụ thành thanh nổi; nút Thoát ở góc */
 HANH_DONG.tapTrung = () => {
   document.body.classList.toggle("tapTrung");
-  if (document.body.classList.contains("tapTrung")) moNganXem(false);
+  const vao = document.body.classList.contains("tapTrung");
+  if (vao) moNganXem(false);
+  /* Máy cảm ứng: ẩn luôn thanh địa chỉ và thanh hệ thống cho trang rộng nhất; trình duyệt không cho thì thôi */
+  try {
+    if (vao && matchMedia("(pointer:coarse)").matches && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().then(() => { if (!document.body.classList.contains("tapTrung")) document.exitFullscreen().catch(() => {}); }).catch(() => {});
+    else if (!vao && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  } catch (_) {}
   datCongCu(); setTimeout(resize, 30);
 };
+/* Thoát toàn màn hình bằng thao tác của máy (vuốt, nút Trở về) thì cũng thoát Toàn trang viết */
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.body.classList.contains("tapTrung")) HANH_DONG.tapTrung(); });
 HANH_DONG.anThanhKhu = () => { GS.set("navAn", true); apThanhKhu(); };
 HANH_DONG.hienThanhKhu = () => { GS.set("navAn", false); apThanhKhu(); };
 
@@ -144,7 +152,7 @@ let dangMoBang = false;
   const el = document.getElementById(id); if (!el) return;
   if (!el.classList.contains("open") && document.querySelector(".sheet.open") && pdfBusyFlag) { toast("Đang tạo PDF — chờ xong rồi mở"); return; }
   el.classList.remove("trang");
-  dangMoBang = true; try { moCu.call(this, id, ...a); } finally { dangMoBang = false; }
+  anToast(); dangMoBang = true; try { moCu.call(this, id, ...a); } finally { dangMoBang = false; }
   lopBang();
 }; }
 /* Vẽ lại nội dung khu (đổi lựa chọn trong Tập viết PDF, Giáo trình, Hồ sơ) thì giữ dạng trang */
@@ -163,7 +171,6 @@ function lopTren() {
   if (b.classList.contains("xemMo") && !S.xemGhim) return "xem";
   if (zbox.on) return "hopViet";
   if (b.classList.contains("tapTrung")) return "tapTrung";
-  if (focusOn) return "toanMan";
   return "";
 }
 function themMucTroVe() { if (!coMucTroVe && lopTren()) { try { window.history.pushState({ tapViet: 1 }, ""); coMucTroVe = true; } catch (_) {} } }
@@ -178,8 +185,7 @@ window.addEventListener("popstate", () => {
   else if (l === "bang") closeSheets();
   else if (l === "xem") moNganXem(false);
   else if (l === "hopViet") toggleZBox();
-  else if (l === "tapTrung") HANH_DONG.tapTrung();
-  else toggleFocus();
+  else HANH_DONG.tapTrung();
   themMucTroVe();
 });
 

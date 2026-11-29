@@ -119,7 +119,7 @@ function openScoreReport(){
   if(m.fluency<72)tips.push(`Nét viết hơi khựng (${m.fluency}/100) — bạn đưa tay đều hơn thay vì “vẽ” chậm từng đoạn ngắn.`);
   if(m.geo&&m.geo.baseDrift!=null&&m.geo.baseDrift>18)tips.push(`Chân chữ lệch đường chân trung bình ${m.geo.baseDrift}% thân chữ — chú ý chạm đúng đường chân đậm.`);
   if(!tips.length)tips.push("Nhịp tay rất đều, góc nghiêng chuẩn và lực nhấn vừa tay. Cứ giữ nhịp này nha!");
-  box.innerHTML=`<h3>${ic("chart")} Phân tích nét viết và dáng chữ</h3>
+  box.innerHTML=`${dauBang(ic("chart")+" Phân tích nét viết và dáng chữ")}
   <div class="scoreGrid">
     <div class="scCard"><b>${m.totalScore}/100</b><span>Tổng điểm trang</span></div>
     <div class="scCard"><b>${m.ang}° <small style="font-size:14px">±${m.sd}°</small></b><span>Độ nghiêng (mẫu ${m.target}°)</span></div>

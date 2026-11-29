@@ -99,5 +99,5 @@ function inkColor(c){if(laMauHex(c))return c;return laMaMau(c)&&Object.prototype
 let done=new Set(store.get("done",[]));
 let cur=Object.assign({li:0,page:0,mode:"to"},store.get("last",{}));
 if(!(cur.li>=0&&cur.li<LESSONS.length))cur={li:0,page:0,mode:"to"};
-let comparing=false,focusOn=false;
+let comparing=false;
 

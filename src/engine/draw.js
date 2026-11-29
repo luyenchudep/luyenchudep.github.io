@@ -98,10 +98,11 @@ function startDot(ctx,s,x,b,m,dark){
   }else{ctx.fillStyle=green;ctx.fillRect(x,b-m.xh-1,3,m.xh*.28)}
 }
 function tagText(ctx,s,b,m){
-  const sz=Math.max(13,Math.min(22,Math.round(m.xh*.42)));
+  /* Trên màn hình: nhãn nhỏ nằm ở khe trên đường đỉnh chữ, không đè lên chữ cuối dòng. Tiểu học (dòng liền nhau) và PDF: giữ chỗ cũ */
+  const tren=SCRIPT!=="th"&&!exporting,sz=tren?Math.max(11,Math.min(13,Math.round(m.xh*.42))):Math.max(13,Math.min(22,Math.round(m.xh*.42)));
   const rx=W-(layout.padR!=null?layout.padR:layout.safeSide)+4;
   ctx.font=`600 ${sz}px 'QS',sans-serif`;ctx.fillStyle=T.hint;ctx.textAlign="right";ctx.textBaseline="alphabetic";
-  ctx.fillText(s,rx,b-m.asc+sz+1);ctx.textAlign="left";
+  ctx.fillText(s,rx,tren?b-m.asc-3:b-m.asc+sz+1);ctx.textAlign="left";
 }
 function repCopies(ctx,row,b,m,fn){
   const w=mw(row.s,m.fs,m.fam),stp=w+repGap(m.fs),lim=W-layout.padR;let n=0;

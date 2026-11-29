@@ -49,11 +49,11 @@ async function journalSnap(snap){
 }
 async function openJournal(){
   if(!idb)await openIDB();const box=document.getElementById("genBox");
-  if(!idb){box.innerHTML=`<h3>Nhật ký luyện chữ</h3><p>Trình duyệt này không cho lưu nhật ký.</p><button class="btn" data-action="dongBang">Đóng</button>`;openSheet("gen");return}
+  if(!idb){box.innerHTML=`${dauBang("Nhật ký luyện chữ")}<p>Trình duyệt này không cho lưu nhật ký.</p><button class="btn" data-action="dongBang">Đóng</button>`;openSheet("gen");return}
   const all=[];await new Promise(res=>{const r=idb.transaction("j").objectStore("j").openCursor();
     r.onsuccess=()=>{const c=r.result;if(c){all.push(c.value);c.continue()}else res()};r.onerror=res});
   const days=[...new Set(all.filter(laBanGhiNhatKy).map(r=>r.d))].sort().reverse();
-  let h=`<h3>Nhật ký luyện chữ</h3><div class="prog">Mỗi ngày tập tự lưu thành một trang. Trang cũ không bị ghi đè — xem lại để thấy mình tiến bộ.</div>`;
+  let h=`${dauBang("Nhật ký luyện chữ")}<div class="prog">Mỗi ngày tập tự lưu thành một trang. Trang cũ không bị ghi đè — xem lại để thấy mình tiến bộ.</div>`;
   if(!days.length)h+=`<p>Chưa có trang nào. Cứ viết vài nét là nhật ký tự lưu.</p>`;
   for(const d of days){const [y,mo,da]=d.split("-");h+=`<div class="ph">${da}/${mo}/${y}</div><div class="jl">`;
     for(const r of all.filter(r=>r.d===d&&laBanGhiNhatKy(r)))h+=`<figure><img src="${r.img}" alt="" loading="lazy" decoding="async"><figcaption>${escHtml(r.t)}${r.p?" · trang "+(r.p|0):""}${r.m==="nho"?" · Chép":""}</figcaption></figure>`;h+=`</div>`}
@@ -71,7 +71,7 @@ async function papers(){if(!idb)await openIDB();if(!idb)return[];const all=[];
   await new Promise(res=>{const r=idb.transaction("j").objectStore("j").openCursor();r.onsuccess=()=>{const c=r.result;if(c){if(c.value&&c.value.m==="paper"&&c.value.s===SCRIPT&&laBanGhiNhatKy(c.value))all.push(c.value);c.continue()}else res()};r.onerror=res});
   return all.sort((a,b)=>a.d<b.d?1:-1)}
 async function openPaper(){const box=document.getElementById("genBox"),list=await papers(),l0=store.get("paperLast",null),last=laNgay(l0)?l0:null;
-  let h=`<h3>Kiểm tra trên giấy</h3><div class="prog">Cứ 2 tuần một lần, bạn viết câu dưới đây <b>bằng viết thật lên giấy</b> theo kiểu chữ ${SC.name.toLowerCase()}, rồi chụp hình lưu lại.</div>
+  let h=`${dauBang("Kiểm tra trên giấy")}<div class="prog">Cứ 2 tuần một lần, bạn viết câu dưới đây <b>bằng viết thật lên giấy</b> theo kiểu chữ ${SC.name.toLowerCase()}, rồi chụp hình lưu lại.</div>
   <div class="goal">${PAPER_TXT}</div>
   <div class="prog">${last?`Lần gần nhất: ${last.split("-").reverse().join("/")}`:"Chưa có lần kiểm tra nào."}${paperDue()?` · <span class="due">đã tới hạn</span>`:""}</div>
   <button class="btn primary" data-action="chupHinhGiay">Chụp hình trang giấy</button><div class="papers" style="margin-top:14px">`;

@@ -299,7 +299,7 @@ function openCard(focusCh,startMode){stopAnim();LEGEND=S.arrowStyle==="full"?LEG
   if(typeof focusCh==="string"&&DUCTUS[focusCh]&&l.f!=="AL"&&!animList.includes(focusCh))animList=[focusCh,...animList.slice(0,7)];
   if(startMode==="watch"||startMode==="quiz")animState.mode=startMode;
   animState.list=animList.slice();
-  let h=`<h3>${cur.li>=NREAL?l.t:"Bài "+(cur.li+1)+" · "+l.t}</h3>`;
+  let h=dauBang(cur.li>=NREAL?l.t:"Bài "+(cur.li+1)+" · "+l.t);
   if(st)h+=`<div class="goal">${st[0]}</div>`;
   if(animList.length){
     h+=`<h4>Học nét chữ</h4><div class="animBox">
@@ -336,7 +336,7 @@ HANH_DONG.chonChuHocNet=el=>initAnim(el.dataset.ch,true);
 HANH_DONG.roiTheHoc=el=>leaveCard(el.dataset.chedo);
 HANH_DONG.nhapMonTuThe=()=>openNhapMon();
 function openNhapMon(){LEGEND=S.arrowStyle==="full"?LEGEND_FULL:LEGEND_SIMPLE;
-  let h=`<h3>${SC.nmTitle}</h3><div class="prog">${SCRIPT==="td"?"Tóm tắt từ giáo trình viết chữ của trường Pháp xưa và các nghiên cứu hiện đại về học viết.":SCRIPT==="th"?"Theo mẫu chữ viết trong trường tiểu học (Quyết định 31/2002/QĐ-BGD&ĐT). Phần cuối dành cho ba mẹ.":"Tóm tắt nguyên tắc viết chữ in rõ ràng và các nghiên cứu hiện đại về học viết."}</div>`;
+  let h=`${dauBang(SC.nmTitle)}<div class="prog">${SCRIPT==="td"?"Tóm tắt từ giáo trình viết chữ của trường Pháp xưa và các nghiên cứu hiện đại về học viết.":SCRIPT==="th"?"Theo mẫu chữ viết trong trường tiểu học (Quyết định 31/2002/QĐ-BGD&ĐT). Phần cuối dành cho ba mẹ.":"Tóm tắt nguyên tắc viết chữ in rõ ràng và các nghiên cứu hiện đại về học viết."}</div>`;
   NHAPMON.forEach((c,i)=>{h+=`<h4>${i+1}. ${c.t}</h4>`+c.p.map(p=>`<p>${p}</p>`).join("");if(c.demo)h+=LEGEND+`<canvas id="nmCv${i}"></canvas>`});
   h+=`<button class="btn primary" data-action="dongBang">Bắt đầu tập viết</button>`;
   document.getElementById("genBox").innerHTML=h;openSheet("gen");

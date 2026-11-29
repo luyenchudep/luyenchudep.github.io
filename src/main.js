@@ -13,6 +13,8 @@ function resize(){
 }
 let rT=0;window.addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(resize,150)});
 document.addEventListener("contextmenu",e=>e.preventDefault());
+/* Mẹo: chờ tới khi không còn bảng nào mở rồi mới hiện, không đè lên bảng Nhập môn lần đầu */
+function meo(s){if(document.querySelector(".sheet.open")){setTimeout(()=>meo(s),3000);return}toast(s)}
 (async()=>{
   try{await Promise.all([document.fonts.load("400 20px 'PS'","Tập viết ỡ Ổ"),document.fonts.load("400 20px 'AL'","Tập viết ỡ"),document.fonts.load("500 20px 'QS'","Aăâđ Tập viết ỡ")]);await document.fonts.ready}catch(e){}
   if(SCRIPT==="qs"&&!store.get("importedV3",false)){try{
@@ -26,8 +28,8 @@ document.addEventListener("contextmenu",e=>e.preventDefault());
     const lk=document.createElement("link");lk.rel="manifest";lk.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(mf));
     document.head.appendChild(lk);
   }catch(_){}
-  if(!GS.get("v45Tip",false)){GS.set("v45Tip",true);setTimeout(()=>toast("Mẹo: mở ① Xem rồi chọn Tự tô từng nét để tập từng nét bằng S Pen"),3800)}
-  if(!GS.get("v42Init",false)){S.favBar=false;saveS();GS.set("v42Init",true);setTimeout(()=>toast("Mẹo: nhấn giữ nút Viết để chọn nhanh viết yêu thích"),1800)}
+  if(!GS.get("v45Tip",false)){GS.set("v45Tip",true);setTimeout(()=>meo("Mẹo: mở ① Xem rồi chọn Tự tô từng nét để tập từng nét bằng S Pen"),3800)}
+  if(!GS.get("v42Init",false)){S.favBar=false;saveS();GS.set("v42Init",true);setTimeout(()=>meo("Mẹo: nhấn giữ nút Viết để chọn nhanh viết yêu thích"),1800)}
   applyTheme();
   resize();
   if(paperDue()&&store.get("paperLast",null))setTimeout(()=>toast("Đã 2 tuần rồi — tới lúc kiểm tra chữ trên giấy (☰ → Công cụ → Kiểm tra trên giấy)"),2500);

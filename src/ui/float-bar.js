@@ -4,7 +4,7 @@ function closePop(){const L=document.getElementById("popLayer");if(L)L.classList
 function openPop(kind,html,anchor,dir){
   const L=document.getElementById("popLayer"),B=document.getElementById("popBox");
   B.innerHTML=html;L.classList.add("open");popKind=kind;
-  const tt=document.getElementById("toast");if(tt){tt.style.opacity=0;clearTimeout(tT)}
+  anToast();
   const r=anchor.getBoundingClientRect(),bw=B.offsetWidth,bh=B.offsetHeight,vw=innerWidth,vh=innerHeight;
   let x,y;
   const trongRail=document.body.classList.contains("congCuRail")&&anchor.closest&&anchor.closest("#navKhu");
@@ -25,7 +25,6 @@ function openAa(){
   <div class="popSeg">${[["blue","Xanh mực"],["black","Đen"]].map(([v,t])=>`<button class="${acc===v?"on":""}" data-action="aaMauNhan" data-mau="${escHtml(v)}">${t}</button>`).join("")}</div>`;
   if(isTablet())h+=`<div class="popT" style="margin-top:10px">Chia đôi màn hình (mẫu bên ${S.leftHand?"phải":"trái"})</div>
   <div class="popSeg">${[[true,"Bật"],[false,"Tắt"]].map(([v,t])=>`<button class="${!!S.split===v?"on":""}" data-action="aaChiaDoi" data-bat="${v?"1":"0"}">${t}</button>`).join("")}</div>`;
-  h+=`<button class="popBtn" data-action="aaToanMan">${ic(focusOn?"collapse":"expand")}${focusOn?"Thoát toàn màn hình":"Toàn màn hình, ẩn thanh chế độ"}</button>`;
   openPop("aa",h,document.getElementById("bAa"),"down");
 }
 /* Hành động cho bảng nổi cỡ dòng và màu giấy */
@@ -33,7 +32,6 @@ HANH_DONG.aaCoDong=el=>{stepScale(+el.dataset.buoc);openAa()};
 HANH_DONG.aaMauGiay=el=>{setTheme(el.dataset.mau);openAa()};
 HANH_DONG.aaMauNhan=el=>{S.accent=el.dataset.mau;saveS();applyTheme();openAa()};
 HANH_DONG.aaChiaDoi=el=>{const b=el.dataset.bat==="1";if(!!S.split!==b)toggleSplit();setTimeout(openAa,120)};
-HANH_DONG.aaToanMan=()=>{closePop();toggleFocus()};
 function openFavPop(){
   const h=`<div class="popT">Viết yêu thích</div><div class="favPick">${S.favs.map((f,idx)=>{const p=PEN_MAP[f.penType]||PEN_TYPES[0];
     return `<button class="${tool==="pen"&&S.activeFav===idx?"on":""}" data-action="popVietYeuThich" data-i="${idx}"><span class="fc">${ic(p.ic)}<em style="background:${inkColor(f.color)}"></em></span>${f.name}</button>`}).join("")}</div>
@@ -50,11 +48,13 @@ HANH_DONG.popChinhViet=()=>{closePop();penTap(true)};
 })();
 window.addEventListener("resize",closePop);
 
-function placeToast(t){try{const r=document.getElementById("canvasWrap").getBoundingClientRect();
-  const sheetOpen=!!document.querySelector(".sheet.open");
-  if(sheetOpen||r.height<60){t.style.top="calc(env(safe-area-inset-top) + 14px)";t.style.left="50%";t.style.right="auto";t.style.transform="translateX(-50%)";return}
-  t.style.transform="none";
-  let minL=r.right;for(const id of["redoBtn","grade","cmp"]){const e=document.getElementById(id);if(e&&e.classList.contains("on")){const q=e.getBoundingClientRect();if(q.width)minL=Math.min(minL,S.leftHand?r.right:q.left)}}
-  const room=minL-r.left-24;
-  if(room>=200){t.style.maxWidth=Math.min(520,room)+"px";t.style.top=(r.top+6)+"px"}else{t.style.maxWidth=Math.min(520,r.width-24)+"px";t.style.top=(r.top+58)+"px"}
-  if(S.leftHand){t.style.left="auto";t.style.right=(innerWidth-r.right+12)+"px"}else{t.style.right="auto";t.style.left=(r.left+12)+"px"}}catch(_){}}
+/* Thông báo nằm ở cạnh dưới: không che tiêu đề, nút góc trên hay dòng đầu; phía trên thanh công cụ nổi, thanh 4 khu */
+function anToast(){const t=document.getElementById("toast");if(t){t.style.opacity=0;clearTimeout(tT)}}
+function placeToast(t){try{
+  const b=document.body,bang=!!document.querySelector(".sheet.open"),r=document.getElementById("canvasWrap").getBoundingClientRect();
+  let day=innerHeight-r.bottom+10,trai=r.left,rong=r.width;
+  if(bang){day=b.classList.contains("coTrang")&&DT_DOC.matches?76:20;trai=0;rong=innerWidth}
+  else if(b.classList.contains("congCuNoi"))day+=72;
+  t.style.top="auto";t.style.right="auto";t.style.transform="translateX(-50%)";
+  t.style.bottom="calc("+Math.max(10,day)+"px + env(safe-area-inset-bottom))";
+  t.style.left=(trai+rong/2)+"px";t.style.maxWidth=Math.min(520,rong-24)+"px";t.style.width="max-content"}catch(_){}}

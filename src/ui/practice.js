@@ -58,7 +58,7 @@ function grade(ok){const its=pageItems();if(!its.length){toast("Trang này khôn
   document.getElementById("grade").classList.remove("on");
   renderInk()}
 function setCmpLabel(){const c=document.getElementById("cmp");if(c)c.innerHTML=ic(comparing?"eyeoff":"eye")+(comparing?"Ẩn mẫu":"So sánh")}
-function toggleCompare(){comparing=!comparing;document.getElementById("cmp").classList.toggle("act",comparing);
+function toggleCompare(){comparing=!comparing;anToast();document.getElementById("cmp").classList.toggle("act",comparing);
   setCmpLabel();
   document.getElementById("grade").classList.toggle("on",comparing&&pageItems().length>0);renderInk()}
 
@@ -70,15 +70,3 @@ function stepScale(delta){
   if(nv===S.scale){toast(delta>0?"Đã ở cỡ lớn nhất":"Đã ở cỡ nhỏ nhất");return}
   S.scale=nv;saveS();show(true);toast(`Cỡ dòng kẻ: ${Math.round(S.scale*100)}%`);
 }
-function toggleFocus(){
-  focusOn=!focusOn;
-  document.body.classList.toggle("focus",focusOn);
-
-  try{
-    if(focusOn&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
-    else if(!focusOn&&document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
-  }catch(_){}
-  setTimeout(resize,120);
-  toast(focusOn?"Toàn màn hình · chạm Aa để thoát":"Đã hiện lại thanh chế độ");
-}
-

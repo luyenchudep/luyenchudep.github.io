@@ -13,12 +13,13 @@ function toggleZBox(){
   zboxCancelAdv();
   setTimeout(()=>{resize();if(zbox.on)toast("Hộp viết phóng to: viết vào vùng xanh bên phải để tự trượt")},60);
 }
-/* Mức phóng đang dùng. Tiểu học: hạ mức phóng nếu cần để hộp chứa trọn một dòng 4 ô li (chữ cao 5 ô li, đuôi 3 ô li) */
-function zboxZoom(){
-  if(SCRIPT!=="th"||!layout)return zbox.zoom;
+/* Mức phóng lớn nhất mà hộp còn chứa trọn một dòng, từ đỉnh chữ hoa tới đuôi chữ (Tiểu học: trọn dòng 4 ô li) */
+function zboxToiDa(){
+  if(!layout)return 3.6;
   const zh=Math.max(80,zboxStageRect().height);
-  return Math.min(zbox.zoom,zh/(layout.unit*1.04));
+  return zh/(SCRIPT==="th"?layout.unit*1.04:layout.m.asc+layout.m.desc+6);
 }
+function zboxZoom(){return Math.min(zbox.zoom,zboxToiDa())}
 function zboxStageRect(){const st=document.getElementById("zboxStage");return(st||zboxCv).getBoundingClientRect()}
 function zboxViewRect(){
   const r=zboxStageRect();
@@ -28,8 +29,8 @@ function zboxViewRect(){
   const ri=Math.min(Math.max(0,zbox.row),Math.max(0,rows.length-1));
   const {m,padT,unit,up}=layout;
   const b=padT+ri*unit+up*m.fs;
-  const th=SCRIPT==="th",cy=th?b-thTamDong(up,unit,m.fs):b-m.xh*0.35;   /* Tiểu học: giữa dải dòng (có chữ hoa thì dải cao hơn) */
-  const sy=Math.max(0,Math.min(Math.max(0,H-srcH),cy-srcH*(th?0.5:0.54)));
+  const th=SCRIPT==="th",cy=th?b-thTamDong(up,unit,m.fs):b-(m.asc-m.desc)/2;   /* Tiểu học: giữa dải dòng (có chữ hoa thì dải cao hơn) */
+  const sy=Math.max(0,Math.min(Math.max(0,H-srcH),cy-srcH*0.5));
   const sx=Math.max(0,Math.min(Math.max(0,W-srcW),zbox.x));
   return {sx,sy,srcW,srcH,zw,zh,ri};
 }
@@ -68,7 +69,7 @@ function renderZBox(){
     zbCtx.beginPath();zbCtx.moveTo(advX,0);zbCtx.lineTo(advX,zh);zbCtx.stroke();zbCtx.setLineDash([]);
   }
   const ttl=document.getElementById("zbTitle");
-  if(ttl)ttl.innerHTML=ic("zbox")+`Dòng ${ri+1}/${(pages[cur.page]||[]).length} · ${zboxZoom().toFixed(1).replace(".",",")}×`;
+  if(ttl)ttl.innerHTML=ic("zbox")+`<span class="zbD">Dòng</span> ${ri+1}/${(pages[cur.page]||[]).length} · ${zboxZoom().toFixed(1).replace(".",",")}×`;
 }
 function zboxCancelAdv(){clearTimeout(zbox.advTimer);zbox.advArmed=false}
 function zboxMove(dir,auto){
@@ -88,7 +89,9 @@ function zboxNextLine(auto){
   else toast("Đã tới dòng cuối của trang");
 }
 function zboxScale(delta){
-  zbox.zoom=Math.round(Math.min(3.6,Math.max(1.6,zbox.zoom+delta))*10)/10;
+  const td=zboxToiDa();
+  if(delta>0&&zbox.zoom>=td-.05){toast("Hộp đã phóng hết mức mà chữ còn nằm trọn · thu nhỏ cỡ dòng để phóng thêm");return}
+  zbox.zoom=Math.round(Math.min(3.6,Math.max(Math.min(1.6,td),Math.min(zbox.zoom,td)+delta))*10)/10;
   renderInk();
 }
 function zboxPos(e){

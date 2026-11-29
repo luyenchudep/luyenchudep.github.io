@@ -73,7 +73,7 @@ function penTap(forceOpen=false){
   const showTilt=S.penType==="pencil"||S.penType==="brush"||S.penType==="callig";
   const showSens=(S.pressure&&S.penType!=="marker")||S.penType==="pencil"||S.penType==="brush";
 
-  document.getElementById("penBox").innerHTML=`<h3>${ic(info.ic)} ${info.name}</h3>
+  document.getElementById("penBox").innerHTML=`${dauBang(`${ic(info.ic)} ${info.name}`)}
   <div class="ph" style="margin-top:4px">Viết yêu thích · chạm để đổi</div>
   <div class="favRow">${S.favs.map((f,idx)=>{
     const fp=PEN_MAP[f.penType]||PEN_TYPES[0];
@@ -142,7 +142,7 @@ HANH_DONG.gomVeViet=el=>{S.gomVeViet=el.dataset.bat==="1";saveS();eraserTap(true
 function eraserTap(forceOpen=false){
   if(tool!=="eraser"&&!forceOpen){setTool("eraser");return}
   clearArm=false;
-  document.getElementById("eraserBox").innerHTML=`<h3>Gôm và xóa trang</h3>
+  document.getElementById("eraserBox").innerHTML=`${dauBang("Gôm và xóa trang")}
   <div class="row"><span>Kiểu xóa</span><div class="seg">${[["part","Xóa từng đoạn"],["stroke","Xóa cả nét"],["vung","Khoanh vùng"]].map(([v,t])=>`<button type="button" class="${S.eraseMode===v?"on":""}" data-action="kieuGom" data-kieu="${v}">${t}</button>`).join("")}</div></div>
   <div class="prog" style="margin-top:6px">${{part:"<b>Xóa từng đoạn</b>: đưa gôm tới đâu xóa tới đó, như cục gôm thật.",stroke:"<b>Xóa cả nét</b>: chạm vào nét nào là xóa trọn nét đó.",vung:"<b>Khoanh vùng</b>: vẽ một vòng quanh chỗ cần xóa, nhấc viết là các nét bên trong được xóa."}[S.eraseMode]||""}</div>
   <div class="row"><span>Cỡ đầu gôm</span><div class="stepper"><button data-action="tangGiamCoGom" data-buoc="-4">−</button><input id="eRange" type="range" min="8" max="36" step="2" value="${S.eraserR||16}" data-nhap="coGom"><button data-action="tangGiamCoGom" data-buoc="4">+</button><b id="ev">${S.eraserR||16}px</b></div></div>
@@ -179,7 +179,7 @@ function openPenTest(calib){
     pred:typeof PointerEvent!=="undefined"&&"getPredictedEvents" in PointerEvent.prototype,
     coal:typeof PointerEvent!=="undefined"&&"getCoalescedEvents" in PointerEvent.prototype};
   const box=document.getElementById("genBox");
-  box.innerHTML=calib?`<h3>Đo lực tay của tôi</h3><div class="prog">Viết vài chữ thanh đậm bằng lực tay <b>bình thường, thoải mái</b> như khi viết trên giấy. Đừng cố nhấn mạnh. Viết xong bấm <b>Dùng lực tay này</b>.</div>`:`<h3>Kiểm tra cảm biến S Pen</h3><div class="prog">Rê viết gần mặt kính, viết nhấn mạnh/nhẹ, nghiêng thân viết và thử bấm nút trên thân S Pen.</div>`;
+  box.innerHTML=calib?`${dauBang("Đo lực tay của tôi")}<div class="prog">Viết vài chữ thanh đậm bằng lực tay <b>bình thường, thoải mái</b> như khi viết trên giấy. Đừng cố nhấn mạnh. Viết xong bấm <b>Dùng lực tay này</b>.</div>`:`${dauBang("Kiểm tra cảm biến S Pen")}<div class="prog">Rê viết gần mặt kính, viết nhấn mạnh/nhẹ, nghiêng thân viết và thử bấm nút trên thân S Pen.</div>`;
   box.innerHTML+=`
   <canvas id="ptest"></canvas>
   <div style="font-size:13.5px;color:var(--muted)">Lực nhấn hiện tại: <b id="pLbl">0%</b></div><div class="meter"><div id="pBar" style="width:0%"></div></div>
