@@ -2055,10 +2055,10 @@ SCRIPTS.td = {
     {
       "t": "Cách tập: Xem, Tô, Chép và Bài ôn",
       "p": [
-        "<b>① Xem:</b> chạm nút ① Xem (hoặc tiêu đề bài). Chấm xanh có số là điểm đặt viết và thứ tự nét; mũi tên đỏ ngắn chỉ hướng viết; chấm đỏ nhỏ là điểm dừng viết.",
+        "<b>① Xem:</b> chạm nút ① Xem (hoặc tiêu đề bài). Chấm xanh có số là điểm đặt viết và thứ tự nét; mũi tên đỏ ngắn chỉ hướng viết; chấm đỏ nhỏ là điểm dừng viết. Xem xong, bấm <b>Tự tô từng nét</b> để app kiểm tra chiều viết, rồi <b>Nhìn rồi tự viết</b> để thử nhớ.",
         "<b>② Tô</b> theo thang 3 bậc, mẫu mờ dần: <b>tô rõ</b> (chữ xám đầy đủ) → <b>tô mờ</b> (chữ xám rất nhạt) → <b>gợi ý</b> (chỉ còn chấm xanh đặt viết). Khi đã học đủ chữ để ghép tiếng có nghĩa, sau mỗi chữ sẽ có từ ngắn minh họa.",
         "<b>③ Chép:</b> chữ mẫu đen đúng kiểu chữ đặt ở đầu dòng; nhìn mẫu rồi chép tiếp qua phải và xuống các dòng trống. Viết xong chạm <b>So sánh</b>, nét đỏ sẽ chồng lên để so; rồi tự chấm <b>Đạt</b> hoặc <b>Luyện thêm</b>.",
-        "<b>Bài ôn</b> (trong Danh mục) ẩn hẳn chữ mẫu, chỉ ghi tên chữ ở cuối dòng: đây mới là viết theo trí nhớ thật. Chữ <b>Đạt</b> sẽ tự quay lại trong Bài ôn sau 1, 3, 7, 14 và 30 ngày. Chữ chấm <b>Luyện thêm</b> vào mục Luyện thêm, tập tới khi đạt.",
+        "<b>Bài ôn</b> (trong Giáo trình) ẩn hẳn chữ mẫu, chỉ ghi tên chữ ở cuối dòng: đây mới là viết theo trí nhớ thật. Chữ <b>Đạt</b> sẽ tự quay lại trong Bài ôn sau 1, 3, 7, 14 và 30 ngày. Chữ chấm <b>Luyện thêm</b> vào mục Luyện thêm, tập tới khi đạt.",
         "Vì sao? Mũi tên có số kết hợp viết lại theo trí nhớ giúp tay lưu một \"chương trình chuẩn\" cho mỗi chữ; mẫu mờ dần giúp tay tự làm chủ thay vì chỉ tô theo nét xám.",
         "Thói quen gợi ý: 15 phút mỗi ngày qua nút <b>Buổi tập hôm nay</b>; cứ 2 tuần viết một câu lên giấy để thấy mình tiến bộ thật."
       ]

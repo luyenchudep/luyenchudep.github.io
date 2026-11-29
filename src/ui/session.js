@@ -6,12 +6,12 @@ if(sess&&(typeof sess!=="object"||!Number.isInteger(sess.i)||sess.i<0||sess.i>9|
 if(sess)for(const x of sess.steps){const i=x&&typeof x.id==="string"?LESSONS.findIndex(l=>l.id===x.id):-1;if(i<0){sess=null;break}x.li=i}
 function sessStart(){
   const real=LESSONS.slice(0,NREAL).filter(l=>l.id!=="free"&&l.rows&&l.rows.some(r=>r[0]!=="blank"));
-  const rnd=seeded(today()+"s"),warm=real.filter(l=>l.part.startsWith("Phần 1 "));
   const next=real.find(l=>!done.has(l.id))||real[0];
-  const doneL=real.filter(l=>done.has(l.id)&&l!==next&&!l.cornell);
-  const steps=[{li:LESSONS.indexOf(warm[Math.floor(rnd()*warm.length)]),mode:"to",label:"Khởi động 2 phút"},
-    {li:LESSONS.indexOf(next),mode:"to",label:"Bài mới"},
-    {li:REVIEW_I,mode:"nho",label:"Bài ôn"}];
+  /* Khởi động bằng một bài nét đã tập; chưa tập bài nét nào thì vào thẳng bài mới. Chưa có gì để ôn thì bước cuối là chép bài mới. */
+  const rnd=seeded(today()+"s"),warm=real.filter(l=>done.has(l.id)&&l!==next&&l.rows.some(r=>r[0]==="stroke"));
+  const coOn=real.some(l=>done.has(l.id))||dueItems().length;
+  const steps=[{li:LESSONS.indexOf(next),mode:"to",label:"Bài mới"},coOn?{li:REVIEW_I,mode:"nho",label:"Bài ôn"}:{li:LESSONS.indexOf(next),mode:"nho",label:"Chép lại bài mới"}];
+  if(warm.length)steps.unshift({li:LESSONS.indexOf(warm[Math.floor(rnd()*warm.length)]),mode:"to",label:"Khởi động 2 phút"});
   for(const x of steps)x.id=LESSONS[x.li].id;
   sess={steps,i:0,start:Date.now()};store.set("session",sess);closeSheets();
   openLesson(steps[0].li,steps[0].mode);
@@ -25,7 +25,7 @@ function sessUpdate(){const el=document.getElementById("session");
   if(sess&&(!sess.steps||!sess.steps[sess.i]||Date.now()-sess.start>6*3600e3)){sessEnd();return}
   if(!sess){el.classList.remove("on");return}
   const s=sess.steps[sess.i],mins=Math.floor((Date.now()-sess.start)/60000);
-  document.getElementById("sessTxt").innerHTML=`<b>Buổi tập ${sess.i+1}/3</b> · ${escHtml(s&&s.label||"")} · ${mins}/15 phút`;el.classList.add("on")}
+  document.getElementById("sessTxt").innerHTML=`<b>Buổi tập ${sess.i+1}/${sess.steps.length}</b> · ${escHtml(s&&s.label||"")} · ${mins}/15 phút`;el.classList.add("on")}
 setInterval(sessUpdate,30000);
 
 /* ================== VỞ KHÔNG XÉ (nhật ký) ================== */
@@ -71,15 +71,16 @@ const laHinhNhung=s=>typeof s==="string"&&/^data:image\/(jpeg|png|webp);base64,[
 function laBanGhiNhatKy(r){return r&&typeof r==="object"&&laNgay(r.d)&&laHinhNhung(r.img)&&typeof r.t==="string"}
 
 /* ================== KIỂM TRA TRÊN GIẤY (mỗi 2 tuần) ================== */
-const PAPER_TXT="Trăm năm trong cõi người ta, chữ tài chữ mệnh khéo là ghét nhau.";
-function paperDue(){const l0=store.get("paperLast",null),last=laNgay(l0)?l0:null;if(!last)return done.size>=2;return(new Date(today())-new Date(last))/864e5>=14}
+/* Câu kiểm tra hợp với từng kiểu chữ; bé chưa học chữ hoa thì dùng câu chỉ có chữ thường */
+function cauKiemTra(){return SCRIPT==="td"?"Trăm năm trong cõi người ta, chữ tài chữ mệnh khéo là ghét nhau.":SCRIPT==="qs"?"Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.":done.has("th-h12")?"Có công mài sắt, có ngày nên kim.":"mẹ nấu cơm, bà kể chuyện, bé đi học"}
+function paperDue(){const l0=store.get("paperLast",null),last=laNgay(l0)?l0:null;if(!last)return SCRIPT==="th"?done.has("th-c13"):done.size>=10;return(new Date(today())-new Date(last))/864e5>=14}
 async function papers(){if(!idb)await openIDB();if(!idb)return[];const all=[];
   await new Promise(res=>{const r=idb.transaction("j").objectStore("j").openCursor();r.onsuccess=()=>{const c=r.result;if(c){if(c.value&&c.value.m==="paper"&&c.value.s===SCRIPT&&laBanGhiNhatKy(c.value))all.push(c.value);c.continue()}else res()};r.onerror=res});
   return all.sort((a,b)=>a.d<b.d?1:-1)}
 async function openPaper(){const luot=++luotBang,box=document.getElementById("genBox"),list=await papers(),l0=store.get("paperLast",null),last=laNgay(l0)?l0:null;
   if(luot!==luotBang)return;
-  let h=`${dauBang("Kiểm tra trên giấy")}<div class="prog">Cứ 2 tuần một lần, bạn viết câu dưới đây <b>bằng viết thật lên giấy</b> theo kiểu chữ ${SC.name.toLowerCase()}, rồi chụp hình lưu lại.</div>
-  <div class="goal">${PAPER_TXT}</div>
+  let h=`${dauBang("Kiểm tra trên giấy")}<div class="prog">Cứ 2 tuần một lần, bạn viết câu dưới đây <b>bằng viết thật lên giấy</b> theo kiểu chữ ${SC.name}, rồi chụp hình lưu lại.</div>
+  <div class="goal">${cauKiemTra()}</div>
   <div class="prog">${last?`Lần gần nhất: ${last.split("-").reverse().join("/")}`:"Chưa có lần kiểm tra nào."}${paperDue()?` · <span class="due">đã tới hạn</span>`:""}</div>
   <button class="btn primary" data-action="chupHinhGiay">Chụp hình trang giấy</button><div class="papers" style="margin-top:14px">`;
   for(const r of list)h+=`<figure><img src="${r.img}" alt="" loading="lazy" decoding="async"><figcaption>${r.d.split("-").reverse().join("/")}</figcaption></figure>`;
