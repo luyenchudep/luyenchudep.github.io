@@ -53,6 +53,14 @@ async function duongLinkCfg(cfg) {
 /* Đường link gửi cho người khác không mang theo tên người tập */
 function cfgChoLink(cfg) { const c = Object.assign({}, cfg); delete c.ten; return c; }
 
+/* Bài ghi trong link phải có trong giáo trình của kiểu chữ đó (kiểm trước khi đổi kiểu chữ) */
+function kiemBaiTrongLink(c, kieu) {
+  if (c.scope !== "bai" && c.scope !== "phan") return;
+  const co = new Set(["review", "luyen"]); for (const p of SCRIPTS[kieu].COURSE) for (const l of p.lessons) co.add(l.id);
+  if (!c.lessons.length) throw new Error("Chưa chọn bài nào");
+  const thieu = c.lessons.find(id => !co.has(id)); if (thieu) throw new Error(`Không có bài "${thieu}" trong giáo trình ${SCRIPTS[kieu].name}`);
+}
+
 /* Lúc mở app: link có #cfg= thì đổi kiểu chữ nếu cần (tải lại trang, giữ link),
    mở đúng bài rồi mở màn Xuất PDF đã điền sẵn tùy chọn. */
 async function apDungCfgTuLink() {
@@ -63,13 +71,16 @@ async function apDungCfgTuLink() {
   try { cfg = await giaiMaCfg(m[1]); }
   catch (e) { boLink(); toast(e.message); return; }
   if (cfg.script && cfg.script !== SCRIPT) {
+    /* Link hỏng thì báo lỗi và giữ nguyên kiểu chữ đang dùng: kiểm hết các mục trước khi đổi kiểu và tải lại trang */
+    if (KIEU_CHU.includes(cfg.script)) try { kiemBaiTrongLink(chuanHoaPdfCfg(Object.assign({}, cfg, { script: SCRIPT })), cfg.script); }
+    catch (e) { boLink(); toast("Không mở được cấu hình: " + e.message); return; }
     /* Không lưu được (trình duyệt chặn bộ nhớ) thì không tải lại, tránh vòng tải lại mãi */
     if (KIEU_CHU.includes(cfg.script)) { if (GS.set("script", cfg.script)) { location.reload(); return; } boLink(); toast("Trình duyệt không cho lưu nên chưa đổi được kiểu chữ từ đường link"); return; }
     boLink(); toast("Bản này chưa có kiểu chữ trong đường link"); return;
   }
   boLink();
   let c;
-  try { c = chuanHoaPdfCfg(cfg); }
+  try { c = chuanHoaPdfCfg(cfg); kiemBaiTrongLink(c, SCRIPT); }
   catch (e) { toast("Không mở được cấu hình: " + e.message); return; }
   const id = c.lessons[0], i = id ? LESSONS.findIndex(l => l.id === id) : -1;
   if ((c.scope === "bai" || c.scope === "phan") && i >= 0 && i !== cur.li) openLesson(i);

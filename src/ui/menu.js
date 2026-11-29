@@ -2,14 +2,18 @@
 let animRAF=0,animInitT=0;
 function stopAnim(){if(typeof animState!=="undefined")animState.playing=false;if(animRAF){cancelAnimationFrame(animRAF);animRAF=0}if(animInitT){clearTimeout(animInitT);animInitT=0}if(typeof quiz!=="undefined"){if(quiz.timer){clearTimeout(quiz.timer);quiz.timer=0}quiz.live=null;quiz.hint=null}}
 var pdfBusyFlag=false;
+/* Lượt bảng: tăng mỗi lần mở hay đóng bảng. Bảng phải chờ đọc dữ liệu (Nhật ký, Kiểm tra trên giấy) nhớ lượt lúc bấm;
+   đọc xong mà lượt đã khác, tức người dùng đã qua chỗ khác, thì thôi không mở nữa. */
+let luotBang=0;
 function closeSheets(){if(pdfBusyFlag){toast("Đang tạo PDF — chờ xong rồi đóng");return}
   const cardEl=document.getElementById("card"),fromCard=cardEl&&cardEl.classList.contains("open");
   const jumpKey=fromCard?cardTarget():null;
-  stopAnim();clearArm=false;closePop();document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("open"));
+  luotBang++;stopAnim();clearArm=false;closePop();document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("open"));
   if(jumpKey)jumpToItem(jumpKey);}
 function openSheet(id,keepScroll=false){
   const el=document.getElementById(id),box=el.querySelector(".box");
   const wasOpen=el.classList.contains("open"),prevTop=wasOpen?box.scrollTop:0;
+  luotBang++;
   if(!wasOpen)closeSheets();
   el.classList.add("open");
   box.scrollTop=(keepScroll&&wasOpen)?prevTop:0;
