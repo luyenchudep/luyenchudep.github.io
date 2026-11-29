@@ -47,16 +47,18 @@ async function giaiMaCfg(ma) {
 }
 
 async function duongLinkCfg(cfg) {
-  return location.origin + location.pathname + "#cfg=" + await maHoaCfg(cfg);
+  return location.origin + location.pathname + "#cfg=" + await maHoaCfg(cfgChoLink(cfg));
 }
+
+/* Đường link gửi cho người khác không mang theo tên người tập */
+function cfgChoLink(cfg) { const c = Object.assign({}, cfg); delete c.ten; return c; }
 
 /* Lúc mở app: link có #cfg= thì đổi kiểu chữ nếu cần (tải lại trang, giữ link),
    mở đúng bài rồi mở màn Xuất PDF đã điền sẵn tùy chọn. */
 async function apDungCfgTuLink() {
   const m = location.hash.match(/^#cfg=([A-Za-z0-9_-]+)$/);
   if (!m) return;
-  const boLink = () => window.history.replaceState(   // phải ghi window.: app có biến history riêng cho Hoàn tác
-    null, "", location.pathname + location.search);
+  const boLink = () => { try { window.history.replaceState(null, "", location.pathname + location.search); } catch (_) {} };   // phải ghi window.: app có biến history riêng cho Hoàn tác
   let cfg;
   try { cfg = await giaiMaCfg(m[1]); }
   catch (e) { boLink(); toast(e.message); return; }
@@ -74,7 +76,7 @@ async function apDungCfgTuLink() {
   Object.assign(pdfOpt, {
     preset: c.preset, wMm: c.wMm, hMm: c.hMm, mode: c.mode, grid: c.grid, arrows: c.arrows, barSide: c.barSide,
     scope: c.scope === "bai" && c.lessons.length > 1 ? "pick" : { bai: "cur", phan: "part", tatca: "all", luyenthem: "weak", tudo: "free", tugo: "type", ghichep: "note", kiemtra: "test" }[c.scope],
-    lessons: c.lessons.slice(), text: c.text || "", a5x2: !!c.a5x2, mau: c.mau, dam: c.dam,
+    lessons: c.lessons.slice(), text: c.text || "", a5x2: !!c.a5x2, mau: c.mau, dam: c.dam, bia: c.bia, mauChu: c.mauChu,
   });
   if (c.scope === "ghichep") { pdfOpt.trang = c.trang; if (c.trang !== "oly4") pdfOpt.buoc[c.trang] = c.buoc; pdfOpt.soTrang = c.soTrang; pdfOpt.dauTrang = c.dauTrang; }
   openPdfModal();if(typeof datTrang==="function"){datTrang("gen");datKhu("pdf")}   /* mở thành trang Tập viết PDF */

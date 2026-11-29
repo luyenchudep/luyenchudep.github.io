@@ -60,7 +60,7 @@ const TH_DAU_CAU = ".,;:!?-–()\"'…";   // dấu câu: vẽ bằng phông gia
 const TH_RONG_DAU_CAU = 0.35;
 let _thBaoThieu = 0;
 function baoThieuTH(ch) {
-  if (TH_THIEU.has(ch)) return;
+  if (TH_THIEU.has(ch) || (typeof exporting !== "undefined" && exporting)) return;
   TH_THIEU.add(ch);
   /* Báo một lần sau khi vẽ xong (không báo lúc đang xuất PDF chạy ngầm) */
   if (typeof toast === "function" && typeof document !== "undefined" && !(typeof exporting !== "undefined" && exporting)) {

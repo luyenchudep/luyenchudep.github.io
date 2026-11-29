@@ -11,10 +11,10 @@
      r.blob, r.soTrang, r.tieuDe
 */
 const TU_GO_TOI_DA = 2000;   // số ký tự tối đa của nội dung tự gõ (để đường link không quá dài)
-const PDF_CFG_MAC_DINH = { v: 1, scope: "bai", lessons: [], mode: "to", grid: "french", arrows: true, preset: "boox7", barSide: "left", mau: "tudong", dam: "vua" };
+const PDF_CFG_MAC_DINH = { v: 1, scope: "bai", lessons: [], mode: "to", grid: "french", arrows: true, preset: "boox7", barSide: "left", mau: "tudong", dam: "vua", bia: false, ten: "", mauChu: false };
 
 /* Kiểm và điền giá trị mặc định. Sai thì báo lỗi bằng lời dễ hiểu. */
-const PDF_CFG_KHOA = ["v", "script", "scope", "lessons", "mode", "grid", "arrows", "preset", "barSide", "wMm", "hMm", "text", "trang", "buoc", "soTrang", "dauTrang", "a5x2", "mau", "dam"];
+const PDF_CFG_KHOA = ["v", "script", "scope", "lessons", "mode", "grid", "arrows", "preset", "barSide", "wMm", "hMm", "text", "trang", "buoc", "soTrang", "dauTrang", "a5x2", "mau", "dam", "bia", "ten", "mauChu"];
 /* Trang ghi chép (bản 0.15): kiểu trang, khoảng cách (mm) cho phép và mặc định */
 const KIEU_GHI_CHEP = { dong: { ten: "Kẻ dòng", min: 5, max: 15, md: 7 }, cham: { ten: "Kẻ chấm", min: 3, max: 10, md: 5 }, cornell: { ten: "Cornell", min: 5, max: 15, md: 7 }, oly4: { ten: "4 ô li trống", min: 2, max: 2, md: 2 } };
 const GHI_CHEP_TOI_DA = 100;   // số trang ghi chép tối đa một file
@@ -55,6 +55,9 @@ function chuanHoaPdfCfg(cfg) {
     if (c.text.length > TU_GO_TOI_DA) throw new Error(`Nội dung tự gõ dài quá ${TU_GO_TOI_DA} ký tự`);
   }
   c.arrows = c.arrows !== false;
+  /* Trang bìa, tên người tập, mẫu chữ tra nhanh: chỉ có ở tập nhiều bài */
+  c.bia = c.bia === true; c.mauChu = c.mauChu === true;
+  c.ten = typeof c.ten === "string" ? c.ten.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 40) : "";
   /* Màu: theo máy, luôn màu, luôn trắng đen. Độ đậm chữ tô: nhạt, vừa, đậm */
   if (!["tudong", "mau", "den"].includes(c.mau)) throw new Error(`Lựa chọn màu không hợp lệ: "${String(c.mau).slice(0, 20)}"`);
   if (!["nhat", "vua", "dam"].includes(c.dam)) throw new Error(`Độ đậm chữ tô không hợp lệ: "${String(c.dam).slice(0, 20)}"`);
@@ -115,7 +118,10 @@ function chiaTrangPdf(groups, moi) {
   for (const g of groups) {
     const n = moi(ra.length);
     if (pg.length + g.length <= n) { pg.push(...g); continue; }
-    if (g.length > Math.min(n, moi(ra.length + 1))) { if (pg.length) het(); for (const r of g) { if (pg.length >= moi(ra.length)) het(); pg.push(r); } continue; }
+    if (g.length > Math.min(n, moi(ra.length + 1))) { if (pg.length) het(); g.forEach((r, i) => {
+        if (pg.length >= moi(ra.length)) het();
+        if (!pg.length && i && i === g.length - 1 && r.k === "blank") return;   /* dòng trống ngăn cách rơi đầu trang mới thì bỏ, không để thành trang trắng */
+        pg.push(r); }); continue; }
     if (n >= 3 && pg.length === n - 1 && g.length === 2 && g.every(r => r.k !== "blank" && r.k !== "nblank")) { pg.push(g[0]); het(); pg.push(g[1]); continue; }
     if (pg.length) het();
     pg.push(...g);
@@ -144,7 +150,7 @@ async function exportPdfMot(cfg, tuyChon = {}) {
 
   /* Bộ vẽ còn đọc một số biến chung (khổ trang, giao diện, cài đặt). Tạm gán theo cfg rồi khôi phục nguyên vẹn. */
   const saveLR = luyenRounds, saveFL = frozenLuyen, saveFR = frozenReview, saveLRows = LUYEN.rows, saveRRows = REVIEW.rows;
-  const saveTheme = S.theme, saveW = W, saveH = H, saveLayout = layout, saveT = T, saveSGrid = S.gridStyle, saveSArrows = S.rowArrows, saveSXBand = S.xBand, saveScale = S.scale, saveSTrace = S.trace;
+  const saveTheme = S.theme, saveW = W, saveH = H, saveLayout = layout, saveT = T, saveSGrid = S.gridStyle, saveSArrows = S.rowArrows, saveSXBand = S.xBand, saveScale = S.scale, saveSTrace = S.trace, saveSMuiTen = S.arrowStyle;
   try {
     const pr0 = c.preset === "tunhap" ? khoTuNhap(c.wMm, c.hMm) : PDF_PRESETS[c.preset];
     const pr = c.a5x2 ? Object.assign({}, pr0, { links: false }) : pr0;   // giấy in ra không bấm được: bỏ link mục lục
@@ -157,7 +163,7 @@ async function exportPdfMot(cfg, tuyChon = {}) {
 
     /* Tạm gán thông số trang in */
     W = pr.pxW; H = pr.pxH; T = pdfTheme; S.theme = mono ? "eink" : "light";
-    S.gridStyle = c.grid; S.rowArrows = c.arrows; S.xBand = !mono; S.trace = "dark";
+    S.gridStyle = c.grid; S.rowArrows = c.arrows; S.arrowStyle = "simple"; S.xBand = !mono; S.trace = "dark";
     S.scale = kt.thanL * mmPx / 22;   /* cỡ L của chữ thanh đậm là 22 đơn vị; cỡ khác và kiểu nét đều theo tỷ lệ đó */
 
     if (c.scope === "ghichep" || c.scope === "kiemtra") return await xuatTrangKhongBai(c, pr, doc, mctx, { padL, padR, t: kt.giay ? 10 * mmPx : 5 * mmPx, b: kt.giay ? 10 * mmPx : 4 * mmPx }, tuyChon, baoTienDo);
@@ -190,8 +196,9 @@ async function exportPdfMot(cfg, tuyChon = {}) {
     /* Xếp trang của cả tập: trang bài và mục lục (tập một bài thì không có mục lục) */
     const needToc = targetLessons.length > 1, trangBai = [];
     for (const job of lessonJobs) job.pages.forEach((_, pi) => trangBai.push({ loai: "bai", job, pi, bai: job.lesson.id, stt: soTrongGiaoTrinh(job.lesson), so: pi + 1 }));
-    const mucLuc = needToc ? dungMucLuc(lessonJobs, kt, H) : [];
-    const ke = kt.giay ? [...mucLuc, ...trangBai] : [...trangBai, ...mucLuc];
+    const mauChu = needToc && c.mauChu ? dungMauChu(lessonJobs, kt, pr, H) : [], bia = needToc && c.bia ? [{ loai: "bia" }] : [];
+    const mucLuc = needToc ? dungMucLuc(lessonJobs, kt, H, mauChu.length) : [];
+    const ke = kt.giay ? [...bia, ...mucLuc, ...trangBai, ...mauChu] : [...bia, ...trangBai, ...mucLuc, ...mauChu];
     const coNut = needToc && pr.links && !kt.giay, tayTrai = c.barSide === "right" && !kt.giay;
 
     /* Tên nhóm bài ở trang mục lục và tên file: tên phần nếu mọi bài cùng một phần */
@@ -203,7 +210,7 @@ async function exportPdfMot(cfg, tuyChon = {}) {
       const t = ke[so];
       if (t.loai !== "bai" && tuyChon.xemTruoc) continue;
       baoTienDo(`Đang vẽ trang ${so + 1}/${ke.length}…`);
-      if (so % 4 === 0) await new Promise(r => setTimeout(r, 8));
+      if (so % 4 === 0 && !tuyChon.xemTruoc) await new Promise(r => setTimeout(r, 8));
       /* Xem trước: vẽ lên canvas thường (cùng lệnh vẽ như PDF) rồi dừng ở trang bài đầu */
       if (tuyChon.xemTruoc) {   /* canvas xem trước thu nhỏ, cạnh lớn nhất khoảng 900 px (đủ nét, đỡ tốn bộ nhớ) */
         const kx = Math.min(1, 900 / Math.max(W, H));
@@ -212,6 +219,8 @@ async function exportPdfMot(cfg, tuyChon = {}) {
       ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
       let lk = [];
       if (t.loai === "mucluc") lk = veTrangMucLuc(ctx, pr, kt, ke, t, tayTrai, coNut);
+      else if (t.loai === "bia") lk = veTrangBia(ctx, pr, kt, { ten: c.ten, nhom: tenNhom, soBai: lessonJobs.length, baiDau: lessonJobs[0].lesson.id }, coNut);
+      else if (t.loai === "mauchu") lk = veTrangMauChu(ctx, pr, kt, ke, t, tayTrai, coNut);
       else {
         const { job, pi } = t; layout = job.layout;
         const { m, unit, up } = layout, k = lessonJobs.indexOf(job), truoc = lessonJobs[k - 1], sau = lessonJobs[k + 1];
@@ -254,12 +263,13 @@ async function exportPdfMot(cfg, tuyChon = {}) {
       const phan = [];   /* Phần → Bài; tập chỉ có một phần thì để thẳng danh sách bài */
       for (const j of lessonJobs) { const muc = { ten: tenBaiPdf(j.lesson), trang: timTrangKe(ke, { loai: "bai", bai: j.lesson.id }) }, p = phan.find(x => x.ten === j.lesson.part); if (p) p.con.push(muc); else phan.push({ ten: j.lesson.part, trang: muc.trang, con: [muc] }); }
       danhDau = [{ ten: "Mục lục", trang: timTrangKe(ke, { loai: "mucluc" }) }, ...(phan.length > 1 ? phan : phan[0].con)];
+      if (mauChu.length) danhDau.push({ ten: "Mẫu chữ tra nhanh", trang: ke.indexOf(mauChu[0]) });
     }
     const blob = await assembleVectorPdf(doc, pdfPages, pr.ptW, pr.ptH, W, H, tieuDe, c.a5x2, danhDau);
-    const banDo = ke.map(t => ({ loai: t.loai, bai: t.bai, stt: t.stt, so: t.so, phan: t.phan, tong: !!t.tong, lk: (t.lk || []).map(l => ({ loai: l.loai, bai: l.bai, phan: l.phan })) }));   /* bản đồ trang, dùng để kiểm liên kết */
+    const banDo = ke.map(t => ({ loai: t.loai, bai: t.bai, stt: t.stt, so: t.so, dong: t.job ? t.job.pages[t.pi].filter(r => r.k !== "blank").length : 0, phan: t.phan, tong: !!t.tong, lk: (t.lk || []).map(l => ({ loai: l.loai, bai: l.bai, phan: l.phan })) }));   /* bản đồ trang, dùng để kiểm liên kết */
     return { blob, banDo, soTrang: c.a5x2 ? Math.ceil(pdfPages.length / 2) : pdfPages.length, tieuDe, cfg: c };
   } finally {
-    S.theme = saveTheme; W = saveW; H = saveH; layout = saveLayout; T = saveT; S.gridStyle = saveSGrid; S.rowArrows = saveSArrows; S.xBand = saveSXBand; S.scale = saveScale; S.trace = saveSTrace;
+    S.theme = saveTheme; W = saveW; H = saveH; layout = saveLayout; T = saveT; S.gridStyle = saveSGrid; S.rowArrows = saveSArrows; S.xBand = saveSXBand; S.scale = saveScale; S.trace = saveSTrace; S.arrowStyle = saveSMuiTen;
     luyenRounds = saveLR; frozenLuyen = saveFL; frozenReview = saveFR; LUYEN.rows = saveLRows; REVIEW.rows = saveRRows;
     pdfBusyFlag = false; exporting = false;
     /* Xem trước không đổi trang viết: chỉ dựng lại khi cửa sổ vừa đổi cỡ trong lúc chạy */
@@ -274,7 +284,7 @@ async function xuatTrangKhongBai(c, pr, doc, mctx, le, tuyChon, baoTienDo) {
   const vung = { l: le.padL, r: le.padR, t: le.t, b: le.b };
   const pdfPages = [];
   for (let i = 0; i < n; i++) {
-    if (n > 1) { baoTienDo(`Đang vẽ trang ${i + 1}/${n}…`); if (i % 10 === 0) await new Promise(r => setTimeout(r, 0)); }
+    if (n > 1 && !tuyChon.xemTruoc) { baoTienDo(`Đang vẽ trang ${i + 1}/${n}…`); if (i % 10 === 0) await new Promise(r => setTimeout(r, 0)); }
     let ctx;
     if (tuyChon.xemTruoc) { const kx = Math.min(1, 900 / Math.max(W, H)); ctx = tuyChon.xemTruoc(Math.round(W * kx), Math.round(H * kx)); ctx.setTransform(kx, 0, 0, kx, 0, 0); }
     else ctx = new PdfCtx(doc, mctx);

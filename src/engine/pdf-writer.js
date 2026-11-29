@@ -178,7 +178,7 @@ async function assembleVectorPdf(doc,pages,ptW,ptH,W,H,title,a5x2,danhDau){
     let data=u8,filt="";if(compress){const z=await pdfDeflate(u8);if(z&&z.length<u8.length){data=z;filt=" /Filter /FlateDecode"}}
     offsets[id]=byteLen;pushStr(`${id} 0 obj\n<< ${dict}${filt} /Length ${data.length} >>\nstream\n`);push(data);pushStr(`\nendstream\nendobj\n`)};
   push(new Uint8Array([37,80,68,70,45,49,46,55,10,37,226,227,207,211,10]));
-  const catId=alloc(),pagesId=alloc(),resId=alloc(),infoId=alloc();
+  const catId=alloc(),pagesId=alloc(),resId=alloc(),nenResId=alloc(),infoId=alloc();
   const pageIds=pages.map(()=>alloc());
   const FS=pdfFonts();
   /* Phông chữ */
@@ -205,10 +205,12 @@ async function assembleVectorPdf(doc,pages,ptW,ptH,W,H,title,a5x2,danhDau){
   for(const st of doc.st.values()){if(!st)continue;const id=alloc();
     await stream(id,`/Type /XObject /Subtype /Image /Width ${st.pw} /Height ${st.ph} /ImageMask true /BitsPerComponent 1`,st.bits);
     xRefs.push(`/${st.name} ${id} 0 R`)}
+  const xAnh=xRefs.slice();   /* nền dùng chung có bộ tài nguyên riêng, không trỏ vòng lại chính nó */
   for(const n of doc.nen.values()){const id=alloc();
-    await stream(id,`/Type /XObject /Subtype /Form /BBox [0 0 ${pdfN(W)} ${pdfN(H)}] /Resources ${resId} 0 R`,te.encode(n.content));
+    await stream(id,`/Type /XObject /Subtype /Form /BBox [0 0 ${pdfN(W)} ${pdfN(H)}] /Resources ${nenResId} 0 R`,te.encode(n.content));
     xRefs.push(`/${n.name} ${id} 0 R`)}
   const gsRefs=[...doc.gs.values()].map(g=>`/${g.name} << /Type /ExtGState /${g.op} ${g.a} >>`);
+  obj(nenResId,`<< /ProcSet [/PDF /Text /ImageB] /Font << ${fontRefs.join(" ")} >> /ExtGState << ${gsRefs.join(" ")} >> /XObject << ${xAnh.join(" ")} >> >>`);
   obj(resId,`<< /ProcSet [/PDF /Text /ImageB] /Font << ${fontRefs.join(" ")} >> /ExtGState << ${gsRefs.join(" ")} >> /XObject << ${xRefs.join(" ")} >> >>`);
   /* Trang */
   const sx=ptW/W,sy=ptH/H;
@@ -233,7 +235,7 @@ async function assembleVectorPdf(doc,pages,ptW,ptH,W,H,title,a5x2,danhDau){
   /* PrintScaling None: hộp thoại in chọn sẵn tỷ lệ 100% để 1 ô li in ra đúng 2 mm (trình in nào không hiểu thì bỏ qua) */
   obj(catId,`<< /Type /Catalog /Pages ${pagesId} 0 R${outl} /PageMode /UseNone /Lang (vi) /ViewerPreferences << /DisplayDocTitle true /PrintScaling /None >> >>`);
   const gio=new Date(),hai=v=>String(v).padStart(2,"0"),lech=-gio.getTimezoneOffset(),ngay=`D:${gio.getFullYear()}${hai(gio.getMonth()+1)}${hai(gio.getDate())}${hai(gio.getHours())}${hai(gio.getMinutes())}${hai(gio.getSeconds())}${lech<0?"-":"+"}${hai(Math.floor(Math.abs(lech)/60))}'${hai(Math.abs(lech)%60)}'`;
-  obj(infoId,`<< /Title <FEFF${pdfUtf16Hex(title||"Tập viết")}> /Creator <FEFF${pdfUtf16Hex("Tập viết "+APP_VER)}> /Producer (Tap viet ${APP_VER}) /CreationDate (${ngay}) /ModDate (${ngay}) >>`);
+  obj(infoId,`<< /Title <FEFF${pdfUtf16Hex(title||"Tập viết")}> /Creator <FEFF${pdfUtf16Hex("Tập viết "+APP_VER)}> /Producer <FEFF${pdfUtf16Hex("Tập viết "+APP_VER)}> /CreationDate (${ngay}) /ModDate (${ngay}) >>`);
   let ma="";for(const b of crypto.getRandomValues(new Uint8Array(16)))ma+=b.toString(16).padStart(2,"0").toUpperCase();
   const xref=byteLen,n=nextId;
   let x=`xref\n0 ${n}\n0000000000 65535 f \n`;for(let i=1;i<n;i++)x+=String(offsets[i]||0).padStart(10,"0")+" 00000 n \n";
@@ -245,7 +247,7 @@ async function assembleVectorPdf(doc,pages,ptW,ptH,W,H,title,a5x2,danhDau){
 function pdfCfgTuManHinh(){
   const l=LESSONS[cur.li];
   const scope={cur:"bai",pick:"bai",part:"phan",all:"tatca",weak:"luyenthem",free:"tudo",type:"tugo",note:"ghichep",test:"kiemtra"}[pdfOpt.scope];
-  const c={v:1,script:SCRIPT,scope,lessons:pdfOpt.scope==="pick"?pdfOpt.lessons.slice():[l.id],mode:pdfOpt.mode,grid:pdfOpt.grid||S.gridStyle||"french",arrows:pdfOpt.arrows,preset:pdfOpt.preset,barSide:pdfOpt.barSide,mau:pdfOpt.mau,dam:pdfOpt.dam};
+  const c={v:1,script:SCRIPT,scope,lessons:pdfOpt.scope==="pick"?pdfOpt.lessons.slice():[l.id],mode:pdfOpt.mode,grid:pdfOpt.grid||S.gridStyle||"french",arrows:pdfOpt.arrows,preset:pdfOpt.preset,barSide:pdfOpt.barSide,mau:pdfOpt.mau,dam:pdfOpt.dam,bia:coBiaPdf(),mauChu:coMauChuPdf(),ten:coBiaPdf()?pdfOpt.ten:""};
   if(pdfOpt.preset==="tunhap"){c.wMm=pdfOpt.wMm;c.hMm=pdfOpt.hMm}
   if(pdfOpt.scope==="type")c.text=pdfOpt.text;
   if(pdfOpt.scope==="note"||pdfOpt.scope==="test"){c.lessons=[];delete c.mode;delete c.arrows}
@@ -263,7 +265,8 @@ function tenFilePdf(r,kho){
 async function generateWorkbookPdf(){
   if(pdfOpt.busy)return;
   pdfOpt.busy=true;flushSave();let doneOk=false;
-  document.querySelectorAll("#genBox button").forEach(b=>b.disabled=true);
+  const oNhap="#genBox button,#genBox input,#genBox textarea,#genBox select",kho=khoDangChon();
+  document.querySelectorAll(oNhap).forEach(b=>b.disabled=true);
   const btn=document.getElementById("pdfGoBtn"),prog=document.getElementById("pdfProg");
   if(btn)btn.disabled=true;
   if(prog){prog.style.display="block";prog.textContent="Đang sắp xếp trang…"}
@@ -271,17 +274,17 @@ async function generateWorkbookPdf(){
     const r=await exportPdf(pdfCfgTuManHinh(),{onProgress:s=>{if(prog)prog.textContent=s}});
     const a=document.createElement("a");
     a.href=URL.createObjectURL(r.blob);
-    a.download=tenFilePdf(r,khoDangChon().ngan);
+    a.download=tenFilePdf(r,kho.ngan);
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),6000);
-    toast(`Đã xuất xong tập viết PDF (${r.soTrang} trang) chuẩn ${khoDangChon().name}!`);
+    toast(`Đã xuất xong tập viết PDF (${r.soTrang} trang) chuẩn ${kho.name}!`);
     doneOk=true;
   }catch(err){
     console.error(err);
     toast("Có lỗi khi xuất PDF: "+(err&&err.message?err.message:err));
   }finally{
     pdfOpt.busy=false;
-    document.querySelectorAll("#genBox button").forEach(b=>b.disabled=false);
+    document.querySelectorAll(oNhap).forEach(b=>b.disabled=false);
     if(btn)btn.disabled=false;
     if(doneOk)closeSheets();
   }
