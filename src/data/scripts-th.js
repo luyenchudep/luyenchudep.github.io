@@ -2206,9 +2206,10 @@ SCRIPTS.th = {
     {
       "t": "Bốn bước học mỗi bài",
       "p": [
-        "<b>Xem</b>: Xem viết chậm để biết điểm đặt viết, chiều đưa viết và thứ tự từng nét.",
-        "<b>Tô</b>: tô chậm theo nét đứt, hết một nét mới nhấc viết. Lỡ lệch thì dùng Gôm sửa lại.",
-        "<b>Chép</b> và <b>Bài ôn</b>: nhìn chữ mẫu tự viết, rồi ôn lại cả bài để tay nhớ nét."
+        "<b>Xem</b>: Xem viết chậm để biết điểm đặt viết, chiều đưa viết và thứ tự từng nét. Sau đó bấm <b>Tự tô từng nét</b> để app kiểm tra chiều viết, rồi <b>Nhìn rồi tự viết</b> để thử nhớ.",
+        "<b>Tô</b>: tô chậm theo nét đứt, hết một nét mới nhấc viết. Lỡ lệch thì dùng Gôm sửa lại. Chữ mẫu nhạt dần qua ba bậc: tô rõ, tô mờ, rồi chỉ còn chấm gợi ý chỗ đặt viết.",
+        "<b>Chép</b> và <b>Bài ôn</b>: nhìn chữ mẫu tự viết, rồi ôn lại cả bài để tay nhớ nét. Chép xong bấm <b>So sánh</b> để xem chữ lệch chỗ nào, rồi tự chấm <b>Đạt</b> hoặc <b>Luyện thêm</b>.",
+        "<b>Buổi tập hôm nay</b> trong Giáo trình xếp sẵn 15 phút: khởi động, bài mới, bài ôn."
       ]
     },
     {
