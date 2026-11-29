@@ -1,6 +1,6 @@
 # Kiến trúc và kế hoạch phát triển ứng dụng Tập viết S Pen
 
-Bản tài liệu 0.9 · Cập nhật 29/11/2026 · Áp dụng cho mã nguồn từ bản 0.15.0
+Bản tài liệu 1.0 · Cập nhật 29/11/2026 · Áp dụng cho mã nguồn từ bản 0.16.0
 
 Tài liệu này mô tả ứng dụng được tổ chức thế nào, dữ liệu nằm ở đâu, và các bản sắp tới sẽ làm gì. Ai muốn góp ý hay góp mã thì đọc tài liệu này trước.
 
@@ -165,45 +165,50 @@ Mỗi nét trong `DUCTUS` có dạng `{ r: [đoạn 1, đoạn 2, …], s: phía
 
 ### 5.2. Khổ trang (thay `PDF_PRESETS` ở bản 0.11)
 
-Mọi số đo tính bằng **mm**. Bộ máy tự đổi sang pt (1 mm = 2,8346 pt). Đã làm ở bản 0.11: `src/data/presets.js`. Máy có độ phân giải công bố thì vẽ trang đúng số điểm ảnh của máy; khổ giấy, Samsung Notes và khổ tự nhập vẽ ở 8 điểm ảnh mỗi mm. Trang hẹp hơn 1240 điểm ảnh thì chữ tiêu đề và lề thu nhỏ theo tỷ lệ. Khổ tự nhập nhận 40 tới 500 mm mỗi chiều (`cfg.preset = "tunhap"`, `cfg.wMm`, `cfg.hMm`).
+Mọi số đo tính bằng **mm**. Bộ máy tự đổi sang pt (1 mm = 2,8346 pt). Đã làm ở bản 0.11: `src/data/presets.js`. Máy có độ phân giải công bố thì vẽ trang đúng số điểm ảnh của máy; khổ giấy, Samsung Notes và khổ tự nhập vẽ ở 8 điểm ảnh mỗi mm. Từ bản 0.16, khổ mặc định là `boox7`, danh sách chọn chia 5 nhóm (**Giấy in**, **Máy đọc sách**, **Máy tính bảng**, **Điện thoại**, **Khác**), còn lề, đầu trang và cỡ chữ tính theo mm qua `kichThuocPdf(pr, barSide)` (4 nhóm: giấy in, điện thoại dưới 85 mm, máy nhỏ dưới 125 mm và máy lớn). Khổ tự nhập nhận 40 tới 500 mm mỗi chiều (`cfg.preset = "tunhap"`, `cfg.wMm`, `cfg.hMm`).
 
-| Mã | Tên | Khổ (mm) | Mục lục chạm được | Có trong bộ vở làm sẵn |
+| Mã | Tên | Khổ (mm) | Liên kết trong file | Có trong bộ vở làm sẵn |
 |---|---|---|---|---|
-| a4 | Giấy A4 | 210 × 297 | Có | ✔ |
-| a5 | Sổ tay A5 | 148 × 210 | Có | ✔ |
-| sn | Samsung Notes | 70 × 140 | **Không** (Samsung Notes không mở được liên kết khi đang viết) | ✔ |
-| boox7 *(mặc định)* | BOOX 7″ (Go 7, Go Color 7) | 107 × 142,2 | Có | |
-| boox78 | BOOX 7,8″ (Nova Air, Nova Air2) | 118,9 × 158,5 | Có | |
-| rm2 | reMarkable 2, Boox 10,3″ | 157 × 209 | Có | ✔ (đại diện tỷ lệ 3:4) |
-| rmpp | reMarkable Paper Pro | 179,7 × 239,6 | Có | |
-| rmppm | reMarkable Paper Pro Move | 91,8 × 163,2 | Có | ✔ (đại diện tỷ lệ 9:16) |
-| tunhap | Tự nhập | rộng × cao | Tùy chọn | |
+| a4 | Giấy A4 | 210 × 297 | Có *(mục lục ở đầu, không in nút)* | ✔ |
+| a5 | Sổ tay A5 | 148 × 210 | Có *(tắt khi bật `a5x2`; không in nút)* | ✔ |
+| sn | Galaxy S Ultra (Samsung Notes) | 70 × 140 | Có *(chưa thử chạm trên Samsung Notes thật)* | ✔ |
+| boox7 *(mặc định)* | BOOX 7″ (Go 7, Go Color 7) | 107 × 142,2 | Có *(chưa thử trên máy thật)* | |
+| boox78 | BOOX 7,8″ (Nova Air, Nova Air2) | 118,9 × 158,5 | Có *(chưa thử trên máy thật)* | |
+| rm2 | reMarkable 2, Boox 10,3″ | 157 × 209 | Có *(chưa thử trên máy thật)* | ✔ (đại diện tỷ lệ 3:4) |
+| rmpp | reMarkable Paper Pro | 179,7 × 239,6 | Có *(chưa thử trên máy thật)* | |
+| rmppm | reMarkable Paper Pro Move | 91,8 × 163,2 | Có *(chưa thử trên máy thật)* | ✔ (đại diện tỷ lệ 9:16) |
+| tunhap | Tự nhập | rộng × cao | Có | |
 
-Các hãng máy đọc sách không công bố khổ trang mẫu, nên số đo ở đây là do bên thứ ba đo. Mỗi khổ sẽ kèm một **trang kiểm tra** (thước 50 mm và 5 mức xám) để người dùng đo lại trên máy thật.
+Các hãng máy đọc sách không công bố khổ trang mẫu, nên số đo ở đây là do bên thứ ba đo. Mỗi khổ có sẵn **trang kiểm tra** (thước 50 mm và 5 mức xám) để người dùng đo lại trên máy thật.
 
-### 5.3. Gói cấu hình vở `cfg` (bản 0.11)
+### 5.3. Gói cấu hình vở `cfg` (bản 0.11, mở rộng ở 0.15–0.16)
 
 ```
 cfg = {
-  v: 1,                         // phiên bản cấu trúc cfg
-  script: "td" | "qs" | "th",   // kiểu chữ
+  v: 1,                          // phiên bản cấu trúc cfg
+  script: "td" | "qs" | "th",    // kiểu chữ
   font: "PS" | "AL" | "QS" | "PW" | "user:<tên>",
-  scope: "bai" | "phan" | "tatca" | "luyenthem" | "tudo" | "tugo" | "ghichep",
-  lessons: ["n1", "n2"],        // khi chọn bài hoặc phần
-  text: "…",                    // khi tự gõ nội dung
-  mode: "to" | "nho",           // tô mờ dần / chép theo mẫu
+  scope: "bai" | "phan" | "tatca" | "luyenthem" | "tudo" | "tugo" | "ghichep" | "kiemtra",
+  lessons: ["n1", "n2"],         // khi chọn bài hoặc phần
+  text: "…",                     // khi tự gõ nội dung
+  mode: "to" | "nho",            // tô mờ dần / chép theo mẫu
   grid: "french" | "oly4" | "dong" | "cham" | "tron",
-  z: "L" | "M" | "S",           // hoặc xhMm: 4.0 (cỡ tính theo mm)
-  gray: 0..1,                   // độ đậm chữ mờ
+  z: "L" | "M" | "S",            // hoặc xhMm: 4.0 (cỡ tính theo mm)
+  gray: 0..1,                    // độ đậm chữ mờ
   arrows: true | false,
-  preset: "a4" | … | "tunhap", wMm, hMm,
+  preset: "boox7" | "a4" | … | "tunhap", wMm, hMm,
   barSide: "left" | "right",
   links: true | false,
-  a5x2: true | false            // in 2 trang A5 trên 1 tờ A4
+  a5x2: true | false,            // in 2 trang A5 trên 1 tờ A4
+  mau: "tudong" | "mau" | "den", // màu trang PDF (mặc định "tudong")
+  dam: "nhat" | "vua" | "dam",   // độ đậm chữ tô (mặc định "vua")
+  bia: true | false,             // trang bìa cho tập nhiều bài (mặc định false; màn Tạo PDF bật sẵn cho "tatca")
+  ten: "…",                      // tên người tập in lên bìa, tối đa 40 ký tự (mặc định ""; không đưa vào link)
+  mauChu: true | false           // trang mẫu chữ tra nhanh cho tập nhiều bài (mặc định false; màn Tạo PDF bật sẵn cho "tatca")
 }
 ```
 
-**Đã làm (bản 0.11):** hàm `exportPdf(cfg)` ở `src/engine/export-pdf.js`, trả về `{ blob, soTrang, tieuDe, cfg }`. Đang đọc các trường `v`, `script`, `scope`, `lessons`, `mode`, `grid` (`french`, `oly4`), `arrows`, `preset` (`rm2`, `rmpp`, `rmppm`, `a4`, `a5`, `sn`, `tunhap` kèm `wMm`, `hMm`), `barSide`; trường nào thiếu thì lấy mặc định, trường nào sai thì báo lỗi bằng lời dễ hiểu.
+**Đã làm (bản 0.11):** hàm `exportPdf(cfg)` ở `src/engine/export-pdf.js`, trả về `{ blob, banDo, soTrang, tieuDe, cfg }` (riêng `ghichep` và `kiemtra` trả `{ blob, soTrang, tieuDe, cfg }`; từ bản 0.16 thêm `banDo` — bản đồ trang và liên kết của tập bài). Đang đọc các trường `v`, `script`, `scope`, `lessons`, `mode`, `grid` (`french`, `oly4`), `arrows`, `preset` (mặc định `boox7`; gồm mọi khổ trong `KHO_TRANG` và `tunhap` kèm `wMm`, `hMm`), `barSide`, `mau`, `dam`, `bia`, `ten`, `mauChu`; trường nào thiếu thì lấy mặc định, trường nào sai thì báo lỗi bằng lời dễ hiểu.
 
 | `scope` | Xuất gì |
 |---|---|
@@ -214,18 +219,33 @@ cfg = {
 | `tudo` | Bài tự do |
 | `tugo` | Nội dung tự gõ trong `text` (tối đa 2.000 ký tự), mỗi dòng một dòng tập |
 
-Bản 0.15 thêm `scope: "ghichep"` (trang ghi chép; các trường `trang`: `dong` | `cham` | `cornell` | `oly4`, `buoc` tính bằng mm, `soTrang` 1–100, `dauTrang`), `scope: "kiemtra"` (trang kiểm tra: thước 50 mm, 5 mức xám, dấu tiếng Việt, mẫu 4 ô li) và `a5x2` (chỉ với khổ A5: ghép từng cặp trang lên tờ A4 nằm ngang theo thứ tự, bỏ link). Phần vẽ nằm ở `src/engine/trang-ghi-chep.js` (`veTrangGhiChep`, `veTrangKiemTra`, vẽ theo mm thật); phần ghép tờ ở `assembleVectorPdf`. Chưa làm: `font`, `z`, `gray`. Trường `links` chưa đọc từ cfg mà theo khổ trang (Samsung Notes tắt). `cfg.script` phải trùng kiểu chữ app đang mở, vì dữ liệu kiểu chữ chỉ nạp một lần lúc khởi động. Bên trong, hàm vẫn tạm đổi vài biến chung của bộ vẽ (khổ trang, giao diện) rồi khôi phục; gỡ hẳn khi viết lại bộ vẽ theo mm. Nút "Tạo và tải file PDF" nay chỉ dựng `cfg` từ màn Xuất PDF rồi gọi `exportPdf(cfg)`.
+Bản 0.15 thêm `scope: "ghichep"` (trang ghi chép; các trường `trang`: `dong` | `cham` | `cornell` | `oly4`, `buoc` tính bằng mm, `soTrang` 1–100, `dauTrang`), `scope: "kiemtra"` (trang kiểm tra: thước 50 mm, 5 mức xám, dấu tiếng Việt, mẫu 4 ô li) và `a5x2` (chỉ với khổ A5: ghép từng cặp trang lên tờ A4 nằm ngang theo thứ tự, bỏ link). Phần vẽ nằm ở `src/engine/trang-ghi-chep.js` (`veTrangGhiChep`, `veTrangKiemTra`, vẽ theo mm thật); phần ghép tờ ở `assembleVectorPdf`.
+
+**Bản 0.16** nâng cấp toàn bộ bộ xuất PDF theo mm thật và làm gọn lõi PDF:
+
+- **Cấu hình mới:** `mau` (`"tudong"` | `"mau"` | `"den"`, mặc định `"tudong"`), `dam` (`"nhat"` | `"vua"` | `"dam"`, mặc định `"vua"`), `bia` (`true` | `false`, mặc định `false`, màn Tạo PDF bật sẵn cho `tatca`), `ten` (tối đa 40 ký tự, mặc định `""`; không lưu vào máy và `cfgChoLink` trong `src/engine/cfg-link.js` bỏ trường này trước khi mã hóa đường link), `mauChu` (`true` | `false`, mặc định `false`, màn Tạo PDF bật sẵn cho `tatca`). Khổ mặc định là `boox7`. `exportPdf(cfg)` trả thêm `banDo` ghi danh sách trang và liên kết của tập bài.
+- **Số đo và phân trang (`src/engine/export-pdf.js`):**
+  - `kichThuocPdf(pr, barSide)` tính lề, đường kẻ đầu trang một dòng, đầu vùng viết, lề dưới, cỡ tiêu đề / phụ đề / gợi ý và thân chữ cỡ lớn (`thanL`) theo mm thật cho 4 nhóm (giấy in, điện thoại < 85 mm, máy nhỏ < 125 mm, máy lớn); giấy in không chừa lề thanh công cụ.
+  - `chiaTrangPdf(groups, moi)` chia nhóm dòng thành trang theo số dòng riêng của trang đầu (có gợi ý ở chân trang) và các trang sau (không lặp gợi ý), tách nhóm hai dòng có chữ khi cuối trang dư một dòng và bỏ dòng trống ngăn cách nếu rơi sang đầu trang mới.
+- **Các trang và liên kết (`src/engine/pdf-trang.js`):** cả tập được xếp thành danh sách trang `ke` gồm các loại `bia`, `bai`, `mucluc`, `mauchu` (giấy in xếp bìa → mục lục → bài → mẫu chữ; máy đọc sách / máy tính bảng / điện thoại xếp bìa → bài → mục lục → mẫu chữ). Liên kết ghi theo ý nghĩa (VD `{ loai: "bai", bai }`, `{ loai: "mucluc", bai | phan | trang }`, `{ loai: "mauchu" }`), sau khi xếp xong mới đổi ra số trang bằng `timTrangKe(ke, lk)` nên mục lục đặt đầu hay cuối tập đều không lệch.
+- **Lõi PDF 1.7 nhẹ và chuẩn (`src/engine/pdf-writer.js`):**
+  - **Nền dùng chung `veNenChung(ctx, khoa, ve)`:** lưới dòng kẻ và nền trang ghi chép giống nhau chỉ ghi một lần thành Form XObject (`/N1`, `/N2`…) dùng bộ tài nguyên riêng (`nenResId`, tránh trỏ vòng), các trang gọi lại bằng `/<tên> Do`.
+  - **Đánh dấu trang nhiều cấp:** `assembleVectorPdf` dựng cây `/Outlines` hai cấp **Phần → Bài** (mục cha đóng sẵn bằng `/Count -n`), kèm Mục lục và Mẫu chữ tra nhanh; tập một phần để thẳng danh sách bài.
+  - **Cờ hiển thị và in ấn:** ghi `/PageMode /UseNone` (không tự mở khung bên), `/Lang (vi)`, `/ViewerPreferences << /DisplayDocTitle true /PrintScaling /None >>` (gợi ý trình in chọn sẵn tỷ lệ 100% nếu trình in hỗ trợ), `/CreationDate`, `/ModDate`, `/ID` ngẫu nhiên; liên kết đặt `/H /N` để không chớp đen.
+- **Xem trước chạy liền mạch:** khi gọi `exportPdf(cfg, { xemTruoc })`, hàm chạy liền một mạch (không chèn `setTimeout`), chỉ dựng trang bài đầu tiên và không gọi `resize()` ở khối `finally` (trừ khi `pendingResize` được bật do cửa sổ đổi cỡ), nên không đụng tới trang đang viết.
+
+Chưa làm: `font`, `z`, `gray`. Trường `links` chưa đọc từ `cfg` mà theo khổ trang (mọi khổ trong `KHO_TRANG`, kể cả `sn`, đều bật `links: true`; chế độ `a5x2` tự tắt `links`). `cfg.script` phải trùng kiểu chữ app đang mở, vì dữ liệu kiểu chữ chỉ nạp một lần lúc khởi động. Bên trong, hàm vẫn tạm đổi vài biến chung của bộ vẽ (khổ trang, giao diện, kiểu mũi tên) rồi khôi phục nguyên vẹn ở `finally`. Nút "Tạo và tải file PDF" nay chỉ dựng `cfg` từ màn Tạo tập viết PDF rồi gọi `exportPdf(cfg)`.
 
 **Đường link:** `…/index.html#cfg=<JSON nén, mã base64url>`. Phần nằm sau dấu `#` không được trình duyệt gửi lên máy chủ, nên nội dung người dùng tự gõ không lọt ra ngoài.
 
 Đã làm ở bản 0.11 (`src/engine/cfg-link.js`):
 
-- Mã bắt đầu bằng `z` là JSON nén kiểu deflate-raw; bắt đầu bằng `j` là JSON không nén (dùng khi trình duyệt không có `CompressionStream`). Mã dài quá 8.000 ký tự hoặc có ký tự lạ thì bị từ chối.
-- Màn Xuất PDF có nút **Chép đường link cấu hình này**. Không chép tự động được thì hiện đường link trong ô để người dùng tự chép.
-- Mở link: nếu kiểu chữ trong link khác kiểu đang mở thì đổi kiểu rồi tải lại trang (giữ link); sau đó mở đúng bài, mở màn Xuất PDF đã điền sẵn tùy chọn, rồi xóa phần `#cfg=` khỏi thanh địa chỉ. Link hỏng hoặc cấu hình sai thì báo bằng lời dễ hiểu, app vẫn mở bình thường.
-- Màn **Tạo tập viết PDF** (thay màn Xuất PDF cũ, `openPdfModal` trong `src/engine/pdf-export.js`) chọn được: nội dung (Bài này, Chọn bài, Cả phần, Cả giáo trình, Luyện thêm, Bài tự do, Tự gõ), khổ giấy (6 khổ có sẵn và Tự nhập theo mm), Tô hay Chép, kiểu dòng kẻ, lề thanh công cụ, mũi tên. Có nút tạo PDF và nút chép đường link.
+- Mã bắt đầu bằng `z` là JSON nén kiểu deflate-raw; bắt đầu bằng `j` là JSON không nén (dùng khi trình duyệt không có `CompressionStream`). Mã dài quá 8.000 ký tự hoặc có ký tự lạ thì bị từ chối. Hàm `cfgChoLink(cfg)` xóa trường `ten` trước khi mã hóa nên đường link không mang theo tên người tập.
+- Màn Tạo tập viết PDF có nút **Chép đường link cấu hình này**. Không chép tự động được thì hiện đường link trong ô để người dùng tự chép.
+- Mở link: nếu kiểu chữ trong link khác kiểu đang mở thì đổi kiểu rồi tải lại trang (giữ link); sau đó mở đúng bài, mở màn Tạo tập viết PDF đã điền sẵn tùy chọn, rồi xóa phần `#cfg=` khỏi thanh địa chỉ. Link hỏng hoặc cấu hình sai thì báo bằng lời dễ hiểu, app vẫn mở bình thường.
+- Màn **Tạo tập viết PDF** (`openPdfModal` trong `src/engine/pdf-export.js`) chọn được: nội dung (Bài này, Chọn bài, Cả phần, Cả giáo trình, Luyện thêm, Bài tự do, Tự gõ, Trang ghi chép, Trang kiểm tra), danh sách khổ chia 5 nhóm (và Tự nhập theo mm), Tô hay Chép, kiểu dòng kẻ, trang bìa, tên người tập, mẫu chữ tra nhanh, màu, độ đậm chữ tô, lề thanh công cụ, mũi tên. Có khung xem trước trang đầu, nút tạo PDF và nút chép đường link.
 
-### 5.4. Phông chữ của người dùng (bản 0.16)
+### 5.4. Phông chữ của người dùng (bản 0.17)
 
 | Mục | Cách làm |
 |---|---|
@@ -289,11 +309,12 @@ src/
   engine/ink.js            // mực, lực nhấn S Pen, Gôm
   engine/audio.js          // âm thanh giấy
   engine/measure.js        // đo nét viết
-  engine/pdf-export.js     // xuất vở PDF
-  engine/pdf-writer.js     // ghi PDF vectơ, nhúng phông, ghép 2 trang A5/A4, đánh dấu trang; nút "Tạo và tải file PDF"
+  engine/pdf-export.js     // màn Tạo tập viết PDF, nhóm khổ trang, xem trước
+  engine/pdf-writer.js     // ghi PDF 1.7 vectơ, nhúng phông, veNenChung, ghép 2 trang A5/A4, đánh dấu trang nhiều cấp, PrintScaling, PageMode; nút "Tạo và tải file PDF"
   engine/trang-ghi-chep.js // vẽ trang ghi chép (kẻ dòng, kẻ chấm, Cornell, 4 ô li) và trang kiểm tra theo mm
-  engine/export-pdf.js     // exportPdf(cfg): xuất vở PDF từ một gói cấu hình
-  engine/cfg-link.js       // lưu và đọc cấu hình tập viết qua đường link
+  engine/pdf-trang.js      // danh sách trang ke (bìa, bài, mục lục, mẫu chữ), liên kết theo ý nghĩa và timTrangKe
+  engine/export-pdf.js     // exportPdf(cfg), kichThuocPdf, chiaTrangPdf: xuất tập viết PDF từ một gói cấu hình
+  engine/cfg-link.js       // lưu và đọc cấu hình tập viết qua đường link (cfgChoLink bỏ tên người tập)
   ui/zoom-box.js           // hộp viết phóng to
   ui/split-view.js         // chia đôi màn hình máy tính bảng
   ui/name-lab.js           // luyện tên riêng, chữ ký
@@ -346,7 +367,10 @@ Người dùng vẫn nhận **một tệp HTML** như hiện nay.
 | | Cải tiến dễ dùng: hộp viết tự canh mức phóng, thông báo ở cạnh dưới, nút ✕ ở đầu các khu và hầu hết các bảng, nhãn dòng ở khe trên dòng, Toàn trang viết ẩn thanh hệ thống trên máy cảm ứng (bỏ nút Toàn màn hình trong bảng Aa), tay trái đảo thanh đầu và hàng chế độ, nút Đang tập trong Giáo trình, xem trước PDF gọn/2 cột | Không tràn bảng hay che nút trên màn hẹp 344 px và máy xoay ngang |
 | | Vẽ thêm khuyết trên cho l, h, k ở chữ thanh đậm (màn hình và PDF), vẽ lại thứ tự nét và đổi tên bài 10 | Chữ mẫu đúng kiểu viết thanh đậm truyền thống, đồng bộ với b và f |
 | | Trang ghi chép (Kẻ dòng, Kẻ chấm, Cornell, 4 ô li trống), trang kiểm tra (thước 50 mm, 5 mức xám, dấu tiếng Việt, mẫu 4 ô li), in 2 trang A5 trên 1 tờ A4 có đường cắt, đánh dấu trang (bookmark) cho tập viết PDF nhiều bài | Xuất đúng khổ mm, ghép A5 trên A4 ngang đúng thứ tự, đánh dấu trang trỏ đúng bài/tờ |
-| **0.16** | Nạp font của người dùng (.ttf, .otf) | Font đủ dấu xuất tập viết PDF đúng; font thiếu dấu được báo |
+| **0.16** *(đã xong)* | Khổ giấy và số đo mm thật: thêm BOOX 7,8" (Nova Air), đặt khổ mặc định `boox7`, chia 5 nhóm khổ (chuyển Galaxy S Ultra sang Điện thoại và bật `links: true`), tính lề / đầu trang / cỡ chữ theo mm (`kichThuocPdf`), chia trang theo gợi ý và tách dòng lẻ (`chiaTrangPdf`), tùy chọn `mau` và `dam` | Cỡ chữ đúng mm thật trên mọi khổ, không lấn lề, không cắt phụ đề hay đè nhãn |
+| | Điều hướng, trang bìa và mẫu chữ tra nhanh (`engine/pdf-trang.js`): danh sách trang `ke`, liên kết theo ý nghĩa và `timTrangKe`, cụm nút `‹ ≡ ›`, mục lục cuối tập (máy) / đầu tập (giấy in), trang bìa (`bia`, `ten` không vào đường link) và mẫu chữ tra nhanh (`mauChu`) | Liên kết và mục lục khớp bản đồ trang `banDo` trên các khổ và kiểu chữ |
+| | Lõi PDF 1.7 nhẹ và chuẩn: nền dùng chung `veNenChung` (kẻ chấm A4 100 trang 8.757 KB → 154 KB, BOOX 7" 1.871 KB → 90 KB), đánh dấu trang nhiều cấp (Phần → Bài), `PrintScaling /None`, `PageMode /UseNone`, tên file mới, `exportPdf` trả thêm `banDo`, xem trước chạy liền mạch không đụng trang đang viết | File nhẹ rõ rệt, đúng chuẩn PDF 1.7, xem trước không ảnh hưởng trang luyện viết |
+| **0.17** | Nạp font của người dùng (.ttf, .otf) | Font đủ dấu xuất tập viết PDF đúng; font thiếu dấu được báo |
 | | Thử nghiệm trên máy thật (điện thoại, máy đọc sách, máy tính bảng) và in giấy thật đo thước 50 mm | Đạt danh sách kiểm tra ở mục 10 trên máy thật và giấy in |
 | **1.0** | GitHub tự tạo bộ vở làm sẵn, trang cuối có link và mã QR | Releases có đủ tệp, đúng tên |
 | | Hướng dẫn dùng cho từng loại máy | |
@@ -369,6 +393,6 @@ Người dùng vẫn nhận **một tệp HTML** như hiện nay.
 | 4 | Chữ nối thanh đậm | So với màn hình ứng dụng | Giống nhau |
 | 5 | Độ xám | Xem trang kiểm tra trên máy đọc sách | Thấy rõ ít nhất 4 trong 5 mức xám |
 | 6 | Vùng thanh công cụ | Mở trên reMarkable, Boox | Thanh công cụ không che dòng viết |
-| 7 | Mục lục | Chạm vào tên bài | Tới đúng trang (trừ khổ Samsung Notes) |
+| 7 | Mục lục | Chạm vào tên bài | Tới đúng trang (gồm kiểm chứng trên máy đọc sách và Samsung Notes) |
 | 8 | Dung lượng | Xem kích thước tệp | Trọn bộ một kiểu chữ dưới 10 MB |
 | 9 | Tên tệp | Xem tên | Đúng mẫu, có số phiên bản |

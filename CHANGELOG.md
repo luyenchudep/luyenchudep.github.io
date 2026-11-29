@@ -1,5 +1,64 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.16.0 (29/11/2026): làm mới tập viết PDF có điều hướng, trang bìa, mẫu chữ tra nhanh, đúng cỡ mm và file nhẹ hơn
+
+Bản này làm mới toàn bộ **Tập viết PDF**: thêm điều hướng bài trước / mục lục / bài sau cho máy đọc sách, máy tính bảng và điện thoại, bổ sung trang bìa, mẫu chữ tra nhanh, tính lại toàn bộ lề và cỡ chữ theo milimét thật, thêm tùy chọn màu và độ đậm chữ tô, đồng thời giảm mạnh dung lượng file và thêm khổ **BOOX 7,8" (Nova Air)**.
+
+### Điều hướng trong tập viết PDF
+
+- **Máy đọc sách, máy tính bảng và điện thoại:**
+  - Trong tập nhiều bài, đầu mỗi trang bài có cụm ba nút **‹ ≡ ›** (bài trước, mục lục, bài sau) nằm trên đường kẻ đầu trang, rộng 9 mm (8 mm trên điện thoại), cao 8,2 mm, không lấn xuống vùng viết. Chọn **Lề phải (tay trái)** thì cụm nút chuyển qua bên trái.
+  - **Mục lục nằm ở cuối tập** để không chắn trước trang viết (khi tắt trang bìa, mở file là vào ngay trang viết đầu tiên). Với tập nhiều phần (như **Cả giáo trình**), có mục lục tổng theo từng phần rồi tới mục lục chi tiết của từng phần; nút **≡** liên kết về đúng trang mục lục chứa bài đang tập, còn các trang mục lục có nút lật qua lại và nút về mục lục tổng.
+  - Mục lục tự sang trang mới khi nhiều bài, mỗi dòng cao tối thiểu 8,6 mm (mặc định 9,5 mm, tự dồn nhẹ khi bớt được trang thừa). Trước mỗi bài có **ô vuông nhỏ** để đánh dấu khi tập xong; vùng liên kết chừa ô vuông ra để khi tô ô bằng viết không vướng vào liên kết.
+- **Giấy in (A4, A5, B5, Letter):** mục lục đặt ở đầu tập, có chấm dẫn tới số trang; không in cụm nút điều hướng hay lời mời chạm.
+- **Tập một bài:** không tạo mục lục.
+
+### Trang bìa, tên người tập, mẫu chữ tra nhanh
+
+- **Trang bìa tối giản** (dành cho tập nhiều bài): in chữ **"Tập viết"** bằng chính kiểu chữ của tập, kèm tên kiểu chữ, phạm vi bài, dòng **Họ và tên** và dòng **Bắt đầu ngày**. Bản cho máy (không phải giấy in) có thêm hai nút liên kết **Bắt đầu viết** và **Mục lục**. Với **Cả giáo trình**, trang bìa bật sẵn; các tập nhiều bài khác tắt sẵn và đều Bật / Tắt được.
+- **Tên người tập** (không bắt buộc, tối đa 40 ký tự): hiện khi bật **Trang bìa** để in sẵn lên dòng Họ và tên (để trống thì tự ghi tay). Tên chỉ dùng lúc tạo file, không lưu vào máy và không nằm trong đường link cấu hình khi chia sẻ.
+- **Trang mẫu chữ tra nhanh** (dành cho tập nhiều bài có từ 4 chữ đơn trở lên): gom toàn bộ các chữ đơn trong tập vào từng ô đều nhau, tự sang trang khi nhiều chữ; mỗi ô gắn liên kết tới bài dạy chữ đó (bản có liên kết), có dòng trong mục lục và có mục trong danh sách đánh dấu trang. Bật sẵn ở **Cả giáo trình**, các tập nhiều bài khác tắt sẵn và Bật / Tắt được.
+
+### Trang tập rõ và đúng cỡ
+
+- **Lề, đầu trang, cỡ chữ và khung ba ô tính theo mm thật:** chia riêng cho 4 nhóm kích thước (giấy in, điện thoại, máy nhỏ và máy lớn). Đầu trang rút gọn còn một dòng; giấy in không chừa lề thanh công cụ nên hai lề trái phải bằng nhau.
+- **Cỡ chữ thanh đậm và nét đều đúng mm:** thân chữ cỡ lớn (L) của chữ thanh đậm là **4 mm** ở BOOX 7" và 7,8", **5 mm** ở A4 và **3,6 mm** ở điện thoại (trước đây lần lượt là 3,45 mm, 3,45 mm, 6 mm và 5,1 mm); các cỡ nhỏ hơn và chữ nét đều đổi theo tỷ lệ tương ứng. Kiểu **Sao Mai Tập Viết** giữ đúng 1 ô li = 2 mm.
+- **Gợi ý và tên bài gọn gàng:** gợi ý dài tự xuống nhiều dòng và chỉ ghi ở chân trang đầu của bài, dành trọn các trang sau cho dòng viết (VD chữ **Sao Mai Tập Viết** trên BOOX 7" tăng từ 7 lên 8 dòng ở các trang sau). Tên bài dài tự thu nhỏ cho vừa bề rộng.
+- **Tận dụng dòng lẻ cuối trang:** khi cuối trang còn dư một dòng, nhóm hai dòng đều có chữ được tách qua hai trang thay vì bỏ trống.
+- **Nhãn dòng ("tô rõ", "tô mờ", "mẫu"…):** nằm ở khe phía trên dòng cho kiểu thanh đậm và nét đều; kiểu **Sao Mai Tập Viết** chừa khoảng ở cuối dòng cho nhãn.
+- **Mũi tên thứ tự nét trong PDF:** chỉ vẽ ở chữ đơn (và nét cơ bản), không vẽ ở từ ghép dài để tránh mũi tên dồn lên nhau. Ở bản trắng đen, mũi tên chuyển sang màu xám và số thứ tự nằm trong vòng rỗng để không lẫn với nét chữ.
+- **Tùy chọn mới Màu và Độ đậm chữ tô** (có lưu trong đường link cấu hình): chọn **Màu** (**Theo máy**, **Màu**, **Trắng đen**) và **Độ đậm chữ tô** (**Nhạt**, **Vừa**, **Đậm**). Lưới xiên không còn lấn ra lề trái.
+
+### Khổ giấy
+
+- **Thêm khổ BOOX 7,8" (Nova Air):** 118,9 × 158,5 mm (1404 × 1872 điểm ảnh, 300 PPI, lề thanh công cụ 10 mm như BOOX 7"), dùng cho Nova Air và Nova Air2, đặt ngay sau BOOX 7" trong nhóm Máy đọc sách.
+- **Đổi khổ mặc định sang BOOX 7"** (trước đây là reMarkable 2).
+- **Chia danh sách khổ thành 5 nhóm:** **Giấy in**, **Máy đọc sách**, **Máy tính bảng**, **Điện thoại** và **Khác** (Tự nhập kích thước theo mm). Trong từng nhóm xếp theo chữ cái của hãng, cùng hãng xếp theo cỡ màn hình.
+- **Galaxy S Ultra (Samsung Notes)** chuyển từ nhóm Máy tính bảng sang nhóm **Điện thoại**, đồng thời file PDF xuất cho khổ này nay có sẵn liên kết trong file.
+
+### File nhẹ và chuẩn hơn
+
+- **Dùng chung nền dòng kẻ giữa các trang:** phần lưới và dòng kẻ giống nhau chỉ lưu một lần rồi dùng chung cho mọi trang (kể cả trang ghi chép), giúp file nhẹ hơn rất nhiều — VD tập **Kẻ chấm A4 (100 trang)** giảm từ **8.757 KB** còn **154 KB**, **Kẻ chấm BOOX 7" (100 trang)** giảm từ **1.871 KB** còn **90 KB**.
+- **Đánh dấu trang (bookmark) nhiều cấp:** tập nhiều phần gom thành hai cấp **Phần → Bài** (các phần đóng sẵn cho gọn), kèm **Mục lục** và **Mẫu chữ tra nhanh** (khi bật); tập một phần để thẳng danh sách bài.
+- **Gợi ý in tỷ lệ 100%:** ghi sẵn tùy chọn không tự co giãn trang trong file PDF (trình in nào hiểu được thì chọn sẵn tỷ lệ 100%, giúp 1 ô li in ra đúng 2 mm).
+- **Chuẩn hóa file PDF (PDF 1.7):** không tự bật khung bên khi mở file, tắt hiệu ứng chớp đen ở liên kết; ghi đầy đủ ngôn ngữ tiếng Việt, ngày tạo và mã nhận dạng riêng cho từng file.
+- **Tên file tải về dễ nhận biết:** đặt theo kiểu chữ, nội dung, khổ giấy và ngày tạo (VD `TapViet_Thanh-dam_Phan-4-Chu-hoa_BOOX-7_2026-11-29.pdf`).
+
+### Sửa lỗi
+
+- **Phụ đề bị cắt ở mép phải:** đầu trang một dòng đo lại bề rộng cho tên bài và phần phụ đề, không còn cắt chữ ở mép phải.
+- **Mục lục dồn vào một trang:** sửa lỗi tập nhiều bài bị ép toàn bộ danh sách vào một trang duy nhất; nay mục lục tự sang trang với chiều cao dòng đều nhau.
+- **Trang trắng xen giữa khi câu dài xuống hàng:** bỏ dòng trống ngăn cách khi dòng đó rơi sang đầu trang mới, không còn tạo trang trắng thừa giữa bài.
+- **Nhãn đè lên chữ:** nhãn dòng không còn đè lên chữ ở cuối dòng (cả chữ thường lẫn nét cơ bản của kiểu Sao Mai Tập Viết).
+- **Chọn kiểu mũi tên trên màn hình ảnh hưởng file PDF:** file PDF luôn dùng kiểu mũi tên tối giản ổn định, không còn đổi theo tùy chọn kiểu mũi tên trên màn hình luyện viết.
+- **Xem trước PDF đụng vào trang đang viết:** khung xem trước nay chạy liền một mạch và không dựng lại trang luyện viết đang mở (trừ khi cửa sổ đổi cỡ lúc đang chạy).
+
+### Lưu ý
+
+- **Số trang và cỡ chữ khác bản trước:** do toàn bộ lề, đầu trang, gợi ý và cỡ chữ được tính lại theo mm thật, tập viết PDF xuất từ bản 0.16.0 sẽ có số trang và cỡ chữ khác với bản 0.15.0 trở về trước.
+- **Đường link cấu hình cũ vẫn dùng được:** mã các khổ giấy cũ không đổi, nên đường link đã chia sẻ trước đây (kể cả link ghi reMarkable 2) vẫn mở đúng khổ và lựa chọn cũ.
+- **Chưa thử trên máy thật và chưa in thử:** mọi thay đổi của bản này — bao gồm liên kết trong Samsung Notes và trên máy đọc sách, lề thanh công cụ của BOOX 7,8" và tỷ lệ in trên giấy — mới được kiểm tra tự động và xem hình trên trình duyệt, chưa thử trên máy thật và chưa in thử.
+
 ## Bản 0.15.0 (29/11/2026): thêm chỗ viết trên điện thoại và máy gập, giữ nét khi xoay máy, khuyết trên l h k, trang ghi chép và in 2 trang A5 trên A4
 
 Bản này mở rộng rõ rệt chỗ viết trên điện thoại và máy gập, giữ nguyên nét viết lẫn dòng đang tập khi xoay hoặc gập mở máy, dùng được nút Trở về của Android và có nhiều tinh chỉnh cho dễ thao tác hơn. Chữ thanh đậm nay có nét khuyết trên cho *l, h, k*, còn khu **Tập viết PDF** bổ sung trang ghi chép, trang kiểm tra, tùy chọn in 2 trang A5 trên 1 tờ A4 và đánh dấu trang cho tập nhiều bài.
