@@ -24,7 +24,7 @@ Nên mở bằng Chrome hoặc Samsung Internet, rồi chọn **Thêm vào màn 
 </p>
 <p align="center"><sub>Tô · Chép · Xem viết chậm · Tự tô từng nét</sub></p>
 
-> **Bản 0.15.0, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới thử trên trình duyệt giả lập. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
+> **Bản 0.16.0, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới kiểm trên trình duyệt giả lập, chưa thử trên máy thật và chưa in thử trên giấy. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
 
 ---
 
@@ -67,10 +67,11 @@ Mỗi bài đi qua bốn bước: **Xem**, **Tô**, **Chép** và **Bài ôn**. 
 
 ### In tập viết và theo dõi việc tập
 
-- Khu **Tập viết PDF** chạy ngay trên máy mà không cần mạng, có **xem trước trang đầu tiên** và mở nhanh được từ nút tải xuống trên từng bài trong Giáo trình. Danh sách khổ chia theo nhóm: giấy in (A4, A5, B5, Letter), máy đọc sách (BOOX, reMarkable, Kindle Scribe, Supernote), máy tính bảng (iPad, Galaxy Tab, Samsung Notes) và **Tự nhập** kích thước theo mm. Bạn có thể chọn một bài, **Chọn bài** theo ý, xuất cả phần, **Cả giáo trình** vào một file có mục lục, **Tự gõ** nội dung riêng, hoặc xuất **trang ghi chép** (Kẻ dòng, Kẻ chấm, Cornell, 4 ô li trống) và **trang kiểm tra** (thước 50 mm, 5 mức xám, dấu tiếng Việt, mẫu 4 ô li).
-- Khi chọn khổ A5, có tùy chọn **in 2 trang A5 trên 1 tờ A4** nằm ngang kèm đường cắt giữa tờ (dùng được cho cả bài tập viết lẫn trang ghi chép). Tập viết nhiều bài có sẵn **đánh dấu trang** ở khung bên của trình đọc PDF và máy đọc sách.
-- Bấm **Chép đường link cấu hình này** để gửi nguyên bộ lựa chọn (khổ giấy, bài tập, kiểu dòng kẻ, kể cả nội dung Tự gõ, trang ghi chép hay ghép 2 trang A5) cho người khác. Người nhận mở đường link là tạo được đúng tập viết đó; mọi lựa chọn nằm ngay trong đường link, không gửi lên máy chủ nào.
-- Tập viết xuất ra là PDF dạng vectơ, có nhúng phông chữ. In ra hay phóng to cỡ nào nét cũng sắc, file lại nhẹ, và tìm được chữ trong tập.
+- Khu **Tập viết PDF** chạy ngay trên máy mà không cần mạng, có **xem trước trang đầu tiên** và mở nhanh được từ nút tải xuống trên từng bài trong Giáo trình. Khổ mặc định là **BOOX 7"**; danh sách khổ chia thành 5 nhóm: **Giấy in** (A4, A5, B5, Letter), **Máy đọc sách** (BOOX 7", 7,8" Nova Air, 10,3", 13,3"; Kindle Scribe; reMarkable; Supernote), **Máy tính bảng** (Galaxy Tab, iPad), **Điện thoại** (Galaxy S Ultra · Samsung Notes) và **Khác** (**Tự nhập** kích thước theo mm). Bạn có thể chọn một bài, **Chọn bài** theo ý, xuất cả phần, **Cả giáo trình**, **Tự gõ** nội dung riêng, hoặc xuất **trang ghi chép** (Kẻ dòng, Kẻ chấm, Cornell, 4 ô li trống) và **trang kiểm tra** (thước 50 mm, 5 mức xám, dấu tiếng Việt, mẫu 4 ô li).
+- Mọi số đo và cỡ chữ trong tập viết tính theo mm thật; bạn chọn được **Màu** (**Theo máy**, **Màu**, **Trắng đen**) và **Độ đậm chữ tô** (**Nhạt**, **Vừa**, **Đậm**). Khi chọn khổ A5, có tùy chọn **in 2 trang A5 trên 1 tờ A4** nằm ngang kèm đường cắt giữa tờ (dùng được cho cả bài tập viết lẫn trang ghi chép).
+- **Điều hướng, trang bìa và mẫu chữ tra nhanh** cho tập nhiều bài: bản cho máy đọc sách, máy tính bảng và điện thoại đặt **mục lục ở cuối tập** (có ô vuông đánh dấu bài đã tập) cùng cụm nút **‹ ≡ ›** (bài trước, mục lục, bài sau) ở đầu mỗi trang bài; bản cho giấy in đặt mục lục ở đầu tập và không in nút. Tập nhiều bài có thêm tùy chọn **Trang bìa** (in sẵn **Tên người tập** nếu nhập, tên không lưu vào máy), **Trang mẫu chữ tra nhanh** gom các chữ đơn trong tập, cùng **đánh dấu trang** hai cấp (Phần → Bài) ở khung bên của trình đọc PDF.
+- Bấm **Chép đường link cấu hình này** để gửi nguyên bộ lựa chọn (khổ giấy, bài tập, kiểu dòng kẻ, màu, độ đậm, trang bìa, mẫu chữ, kể cả nội dung Tự gõ, trang ghi chép hay ghép 2 trang A5) cho người khác — riêng **Tên người tập** không nằm trong đường link. Người nhận mở đường link là tạo được đúng tập viết đó; mọi lựa chọn nằm ngay trong đường link, không gửi lên máy chủ nào.
+- Tập viết xuất ra là PDF dạng vectơ, dùng chung nền dòng kẻ giữa các trang nên file nhẹ, có nhúng phông chữ và ghi sẵn gợi ý in tỷ lệ 100% (cho trình in hỗ trợ). In ra hay phóng to cỡ nào nét cũng sắc, và tìm được chữ trong tập.
 - Ngoài ra còn có buổi tập 15 phút mỗi ngày, luyện viết tên và chữ ký, bài tự soạn, nhật ký luyện chữ, và lời nhắc tự kiểm tra chữ viết trên giấy hai tuần một lần.
 
 ---
