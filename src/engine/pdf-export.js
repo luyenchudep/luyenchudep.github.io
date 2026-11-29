@@ -5,7 +5,7 @@ function khoPdf(k) {
   return { name: k.ten, ptW: k.wMm * MM_SANG_PT, ptH: k.hMm * MM_SANG_PT, pxW: k.pxW, pxH: k.pxH, bar: k.barPx, mono: k.mono, links: k.links, desc: k.moTa, wMm: k.wMm, hMm: k.hMm };
 }
 /* Chia khổ trang thành nhóm cho màn Tạo tập viết PDF; khổ chưa xếp nhóm thì vào nhóm cuối */
-const NHOM_KHO = [["Giấy in", ["a4", "a5", "b5", "letter"]], ["Máy đọc sách", ["boox7", "rm2", "rmpp", "rmppm", "boox103", "boox133", "scribe102", "scribe11", "manta", "nomad"]], ["Máy tính bảng", ["sn", "ipad11", "ipad13", "tab11", "tab146"]]];
+const NHOM_KHO = [["Giấy in", ["a4", "a5", "b5", "letter"]], ["Máy đọc sách", ["boox7", "boox78", "rm2", "rmpp", "rmppm", "boox103", "boox133", "scribe102", "scribe11", "manta", "nomad"]], ["Máy tính bảng", ["sn", "ipad11", "ipad13", "tab11", "tab146"]]];
 function nhomKho() {
   const da = new Set(), kq = NHOM_KHO.map(([ten, ds]) => [ten, ds.filter(v => KHO_TRANG[v] && !da.has(v) && da.add(v))]);
   kq[kq.length - 1][1].push(...Object.keys(KHO_TRANG).filter(v => !da.has(v)));
@@ -18,7 +18,7 @@ function khoTuNhap(wMm, hMm) {
   if (!(w >= 40 && w <= 500 && h >= 40 && h <= 500)) throw new Error("Khổ tự nhập phải từ 40 tới 500 mm mỗi chiều");
   return khoPdf({ ten: `Khổ ${w}×${h} mm`, wMm: w, hMm: h, pxW: Math.round(w * PX_MOI_MM), pxH: Math.round(h * PX_MOI_MM), barPx: 68, mono: false, links: true, moTa: `${w}×${h} mm · khổ tự nhập` });
 }
-const pdfOpt={preset:"rm2",wMm:null,hMm:null,scope:"cur",lessons:[],text:"",mode:"to",grid:null,barSide:"left",arrows:true,busy:false,trang:"dong",buoc:{dong:7,cham:5,cornell:7},soTrang:20,dauTrang:true,a5x2:false};
+const pdfOpt={preset:"boox7",wMm:null,hMm:null,scope:"cur",lessons:[],text:"",mode:"to",grid:null,barSide:"left",arrows:true,busy:false,trang:"dong",buoc:{dong:7,cham:5,cornell:7},soTrang:20,dauTrang:true,a5x2:false};
 /* Khổ đang chọn ở màn Tạo tập viết PDF (kể cả khổ tự nhập) */
 function khoDangChon(){return pdfOpt.preset==="tunhap"?khoTuNhap(pdfOpt.wMm,pdfOpt.hMm):PDF_PRESETS[pdfOpt.preset]}
 
