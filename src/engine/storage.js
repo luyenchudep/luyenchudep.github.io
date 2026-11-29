@@ -98,6 +98,9 @@ let T=THEMES[themeName()];
 function inkColor(c){if(laMauHex(c))return c;return laMaMau(c)&&Object.prototype.hasOwnProperty.call(T.ink,c)?T.ink[c]:T.ink.k}
 let done=new Set(store.get("done",[]));
 let cur=Object.assign({li:0,page:0,mode:"to"},store.get("last",{}));
+/* Bài đang mở nhớ theo mã bài (id) vì thứ tự bài có thể đổi giữa các bản */
+if(typeof cur.id==="string"){const i=LESSONS.findIndex(l=>l.id===cur.id);if(i>=0)cur.li=i;else cur={li:0,page:0,mode:"to"}}
+delete cur.id;
 if(!(cur.li>=0&&cur.li<LESSONS.length))cur={li:0,page:0,mode:"to"};
 let comparing=false;
 

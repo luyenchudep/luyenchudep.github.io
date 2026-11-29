@@ -2,6 +2,8 @@
 let sess=store.get("session",null);
 /* Bảo mật: buổi tập lưu trong máy có thể bị sửa; sai cấu trúc thì bỏ */
 if(sess&&(typeof sess!=="object"||!Number.isInteger(sess.i)||sess.i<0||sess.i>9||!Array.isArray(sess.steps)||!Number.isFinite(sess.start)))sess=null;
+/* Thứ tự bài có thể đổi giữa các bản: tìm lại bài của buổi tập theo mã bài; không có mã (bản cũ) hay không còn bài thì bỏ buổi tập dở */
+if(sess)for(const x of sess.steps){const i=x&&typeof x.id==="string"?LESSONS.findIndex(l=>l.id===x.id):-1;if(i<0){sess=null;break}x.li=i}
 function sessStart(){
   const real=LESSONS.slice(0,NREAL).filter(l=>l.id!=="free"&&l.rows&&l.rows.some(r=>r[0]!=="blank"));
   const rnd=seeded(today()+"s"),warm=real.filter(l=>l.part.startsWith("Phần 1 "));
@@ -10,6 +12,7 @@ function sessStart(){
   const steps=[{li:LESSONS.indexOf(warm[Math.floor(rnd()*warm.length)]),mode:"to",label:"Khởi động 2 phút"},
     {li:LESSONS.indexOf(next),mode:"to",label:"Bài mới"},
     {li:REVIEW_I,mode:"nho",label:"Bài ôn"}];
+  for(const x of steps)x.id=LESSONS[x.li].id;
   sess={steps,i:0,start:Date.now()};store.set("session",sess);closeSheets();
   openLesson(steps[0].li,steps[0].mode);
 }

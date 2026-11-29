@@ -21,7 +21,7 @@ function show(giuCho){   /* giuCho: chỉ dàn lại trang, ở yên dòng đang
   document.getElementById("bPrev").disabled=cur.page===0&&(cur.li===0||cur.li>=NREAL);
   document.getElementById("bNext").disabled=cur.page===pages.length-1&&(cur.li===NREAL-1||l.id==="review"||l.id==="luyen"&&!WEAK.length);
   updatePenBadge();renderSidePane();
-  store.set("last",Object.assign({},cur,{r:neo.rid}));sessUpdate();
+  store.set("last",Object.assign({},cur,{r:neo.rid,id:LESSONS[cur.li].id}));sessUpdate();
   requestAnimationFrame(()=>{const rh=document.querySelector("header").offsetHeight;if(Math.abs(rh-lastHeader)>2){lastHeader=rh;resize()}});
 }
 let lastHeader=0;
