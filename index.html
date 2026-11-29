@@ -3,7 +3,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SrDBRVOG9csAmdUkrk384BTIxGRZ6ZEVmsu/PfiCOQI='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; manifest-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zDMGn9WufH0u2p65UbpKnV9/hiLItyIj95dEfVt68wg='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; manifest-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7360,7 +7360,7 @@ function groupsFor(r,m,avail,mode){
     if(r[0]==="rep"&&fit(r[1])){const src={k:"rep",s:r[1]};
       G.push([{k:"hint",s:r[1],src,item:r[1]},{k:"nblank",src}].concat(one?[{k:"nblank",src}]:[]));
       if(one)for(const w of WORDS[r[1]]||[])G.push([{k:"hint",s:w,src:{k:"rep",s:w}}]);return G}
-    for(const ln of wrap(r[1],avail,m.fs,m.fam))G.push([{k:"hint",s:ln,src:{k:"model",s:ln},item:r[0]==="rep"?r[1]:null},{k:"nblank",src:{k:"model",s:ln}}]);return G}
+    for(const ln of wrap(r[1],avail,m.fs,m.fam))G.push([{k:"hint",s:ln,ngat:ln,src:{k:"model",s:ln},item:r[0]==="rep"?r[1]:null},{k:"nblank",ngat:ln,src:{k:"model",s:ln}}]);return G}
   if(r[0]==="stroke"){G.push([{k:"stroke",s:r[1],model:1,lv:1,tag:"tô rõ"},{k:"stroke",s:r[1],lv:1}]);
     G.push([{k:"stroke",s:r[1],lv:2,tag:"tô mờ"},{k:"sdots",s:r[1],tag:"gợi ý"}]);return G}
   if(r[0]==="rep"&&fit(r[1])){
@@ -7368,7 +7368,7 @@ function groupsFor(r,m,avail,mode){
     G.push([{k:"rep",s:r[1],lv:2,tag:"tô mờ"},{k:"rep",s:r[1],lv:3}]);
     G.push([{k:"dots",s:r[1],tag:"gợi ý"}].concat(one?[{k:"dots",s:r[1]}]:[{k:"blank"}]));
     if(one)for(const w of WORDS[r[1]]||[])G.push([{k:"rep",s:w,model:1,lv:1,tag:"trong từ"},{k:"blank"}]);return G}
-  const g=[];for(const ln of wrap(r[1],avail,m.fs,m.fam))g.push({k:"model",s:ln},{k:"trace",s:ln},{k:"trace",s:ln,lv:2});g.push({k:"blank"});G.push(g);return G
+  const g=[];for(const ln of wrap(r[1],avail,m.fs,m.fam))g.push({k:"model",s:ln,ngat:ln},{k:"trace",s:ln,ngat:ln},{k:"trace",s:ln,lv:2,ngat:ln});g.push({k:"blank",ngat:""});G.push(g);return G
 }
 /* Phân trang thuần: không đổi biến toàn cục. Mỗi dòng nội dung có mã rid cố định (dòng gốc.nhóm.dòng),
    nên nét viết được neo theo dòng chứ không theo số trang — đổi cỡ, bật hộp phóng to hay chế độ tập trung không làm "mất" nét. */
@@ -7384,7 +7384,10 @@ function computePages(l,mode,scale,Hh,ppOverride,v3){
   const lay={m,padL,padR,padT,unit,perPage,up,safeSide};
   const groups=[];
   const hideM=l.id==="review";
-  lessonRows(l).forEach((r,i)=>groupsFor(r,m,avail,mode).forEach((g,j)=>{g.forEach((row,k)=>{row.rid=i+"."+j+"."+k;if(hideM&&row.k==="hint")row.hide=1});groups.push(g)}));
+  lessonRows(l).forEach((r,i)=>groupsFor(r,m,avail,mode).forEach((g,j)=>{g.forEach((row,k)=>{row.rid=i+"."+j+"."+k;
+    /* Dòng xuống hàng theo bề ngang: mã dòng gồm cả chữ trên dòng, để xoay máy thì nét không nằm nhầm dưới dòng chữ khác */
+    if(row.ngat!=null){row.rid0=row.rid;row.rid=row.ngat===""?i+"."+j+".cuoi":row.rid+"~"+strHash(row.ngat)}
+    if(hideM&&row.k==="hint")row.hide=1});groups.push(g)}));
   const pgs=[];let pg=[];
   for(const g of groups){
     if(g.length>perPage){if(pg.length){pgs.push(pg);pg=[]}for(let i=0;i<g.length;i+=perPage)pgs.push(g.slice(i,i+perPage));continue}
@@ -7393,13 +7396,25 @@ function computePages(l,mode,scale,Hh,ppOverride,v3){
   }
   if(pg.length)pgs.push(pg);
   if(!pgs.length)pgs.push([]);
-  for(const pgx of pgs){let lr="top";for(const r of pgx)if(r.rid)lr=r.rid;let n=0;while(pgx.length<perPage)pgx.push({k:"blank",rid:"pad:"+lr+":"+(++n)})}
+  for(const pgx of pgs){let lr="top",lr0=null;for(const r of pgx)if(r.rid){lr=r.rid;lr0=r.rid0}let n=0;while(pgx.length<perPage){n++;pgx.push({k:"blank",rid:"pad:"+lr+":"+n,rid0:lr0?"pad:"+lr0+":"+n:undefined})}}
   return {lay,pages:pgs};
 }
-function buildPages(){
+/* Dòng đang tập (neo): đổi cỡ trang (xoay máy, gập mở, hộp viết, Toàn trang, cỡ dòng) thì mở đúng trang có dòng này */
+let neo=null;
+function timTrangNeo(pgs,rid){
+  for(const p of [rid,rid.split(".").slice(0,2).join(".")+".",rid.split(".")[0]+"."]){
+    const i=pgs.findIndex(pg=>pg.some(r=>r.rid&&(r.rid===p||(p.endsWith(".")&&r.rid.startsWith(p)))));if(i>=0)return i}
+  return -1;
+}
+function buildPages(giuCho){
+  if(!neo&&typeof cur.r==="string")neo={li:cur.li,mode:cur.mode,rid:cur.r};
+  delete cur.r;
   const r=computePages(LESSONS[cur.li],cur.mode,S.scale,H,0,false);
   layout=r.lay;pages=r.pages;
+  const giu=giuCho&&neo&&neo.rid&&neo.li===cur.li&&neo.mode===cur.mode,p=giu?timTrangNeo(pages,neo.rid):-1;
+  if(p>=0)cur.page=p;
   cur.page=Math.max(0,Math.min(pages.length-1,cur.page|0));
+  if(p<0){const d=(pages[cur.page]||[]).find(r=>r.rid&&!r.rid.startsWith("pad:"));neo={li:cur.li,mode:cur.mode,rid:d?d.rid:""}}
 }
 
 /* ================== VẼ NỀN (DỊU MẮT & DẢI THÂN CHỮ) ================== */
@@ -7931,12 +7946,12 @@ dungDuctusTH();
 let exporting=false,pendingResize=false,inkLoading=false,journalDirty=false,restoring=false;
 let strokes=[],history=[],redoStack=[],live=null,tool="pen",clearArm=false,lastPalmToast=0,inkDirty=false,loadSeq=0;
 /* ---- Lưu nét theo dòng ----
-   Khóa: một bản ghi cho mỗi bài × chế độ × chiều máy. Mỗi nét lưu mã dòng neo (a) và tọa độ theo đơn vị thân chữ. */
+   Khóa: một bản ghi cho mỗi bài × chế độ, dùng chung cho máy cầm dọc và xoay ngang. Mỗi nét lưu mã dòng neo (a) và tọa độ theo đơn vị thân chữ. */
 function inkOrient(){return (window.innerWidth||W)>(window.innerHeight||H)?"L":"P"}
 function strHash(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)}
 function key(){const l=LESSONS[cur.li];let id=l.id;
   if(id==="review")id+="@"+today();else if(id==="luyen")id+="@"+strHash((frozenLuyen||[]).join("|"));else if(id==="free")id+="@"+strHash(store.get("custom",""));
-  return `ink5:${id}:${cur.mode}:${inkOrient()}`}
+  return `ink6:${id}:${cur.mode}`}
 function idbPutInk(k,v){
   if(idb&&idb.objectStoreNames.contains("ink")){
     try{const tx=idb.transaction("ink","readwrite");tx.onerror=tx.onabort=()=>{if(!store.set(k,v))toast("Không lưu được nét viết — bạn sao lưu rồi xóa bớt bài cũ")};
@@ -7954,7 +7969,7 @@ function idbGetInk(k){
   });
 }
 let inkCtx=null,inkOthers=[];
-function anchorsOf(lay,rows){const out=[];(rows||[]).forEach((r,i)=>{if(r.rid){const b=lay.padT+i*lay.unit+lay.up*lay.m.fs;out.push(SCRIPT==="th"?{rid:r.rid,b,t:b-thTamDong(lay.up,lay.unit,lay.m.fs)}:{rid:r.rid,b})}});return out}
+function anchorsOf(lay,rows){const out=[];(rows||[]).forEach((r,i)=>{if(r.rid){const b=lay.padT+i*lay.unit+lay.up*lay.m.fs;out.push(SCRIPT==="th"?{rid:r.rid,rid0:r.rid0,b,t:b-thTamDong(lay.up,lay.unit,lay.m.fs)}:{rid:r.rid,rid0:r.rid0,b})}});return out}
 function normStroke(s,c){
   if(!c.anchors.length||!s.p||!s.p.length)return null;
   let y0=1e9,y1=-1e9;for(const q of s.p){if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1]}
@@ -7986,6 +8001,18 @@ async function migrateLegacy(c){
     return out;
   }catch(e){return []}
 }
+/* Bản 0.14 trở về trước lưu riêng nét lúc máy cầm dọc (:P) và xoay ngang (:L). Lần đầu mở bài thì gộp hai phần vào khóa chung.
+   Nét cũ ghi thêm chiều máy (o). Một dòng có nét ở cả hai chiều thì lấy chiều đang cầm, cho nét khỏi chồng nhau. Khóa cũ không bị xóa. */
+async function gopNetHaiChieu(c){
+  const cu="ink5"+c.key.slice(4)+":",doc=async o=>{const d=await idbGetInk(cu+o)||store.get(cu+o,null);return Array.isArray(d)?d.filter(s=>s&&s.a!=null):[]};
+  const o=inkOrient(),k=o==="L"?"P":"L",day=await doc(o),kia=await doc(k);
+  if(!day.length&&!kia.length)return null;
+  const coNet=new Set(day.map(s=>s.a));
+  return day.map(s=>Object.assign({},s,{o})).concat(kia.filter(s=>!coNet.has(s.a)).map(s=>Object.assign({},s,{o:k})));
+}
+/* Mép phải xa nhất của nét trên trang: viết ở màn rộng rồi gập máy thì nét có thể nằm ngoài mép, khi đó cho kéo trang qua xem */
+let inkMaxX=0,daBaoNetNgoai=false;
+function tinhMepNet(){inkMaxX=0;for(const s of strokes)if(s.p)for(const q of s.p)if(q[0]>inkMaxX)inkMaxX=q[0]}
 async function loadInk(){
   flushSave(false);
   const seq=++loadSeq,c=makeInkCtx();inkCtx=c;inkLoading=true;
@@ -7993,21 +8020,28 @@ async function loadInk(){
   if(!idb)await openIDB();
   let data=await idbGetInk(c.key);
   if(!data)data=store.get(c.key,null);
+  let moiGop=false;
+  if(!data){data=await gopNetHaiChieu(c);moiGop=!!data}
   if(!data)data=await migrateLegacy(c);
   if(seq!==loadSeq)return;
-  const byRid=new Map(c.anchors.map(a=>[a.rid,a.b])),mine=[],others=[];
+  if(moiGop)idbPutInk(c.key,data);
+  const byRid=new Map(c.anchors.map(a=>[a.rid,a.b])),cuRid=new Map(c.anchors.filter(a=>a.rid0).map(a=>[a.rid0,a.b])),o0=inkOrient(),mine=[],others=[];
   for(const s of (Array.isArray(data)?data:[])){
-    if(s&&s.a!=null&&byRid.has(s.a)&&Array.isArray(s.p)){const b=byRid.get(s.a),o=Object.assign({},s);delete o.a;
+    const b=s&&s.a!=null&&Array.isArray(s.p)?byRid.get(s.a)??(s.o===o0?cuRid.get(s.a):undefined):undefined;
+    if(b!==undefined){const o=Object.assign({},s);delete o.a;delete o.o;
       o.p=s.p.map(q=>[c.padL+q[0]*c.xh,b+q[1]*c.xh,q[2],q[3]||0]);mine.push(o)}
     else if(s)others.push(s);
   }
   /* Nét viết trong lúc đang nạp được giữ lại và gộp vào, không ghi đè dữ liệu cũ */
   inkLoading=false;const early=strokes;strokes=mine.concat(early);inkOthers=others;
-  if(early.length)saveInk();renderInk();measure();
+  if(early.length)saveInk();tinhMepNet();renderInk();measure();
+  if(inkMaxX>W+2&&!daBaoNetNgoai&&!zbox.on){daBaoNetNgoai=true;toast("Còn nét ở ngoài mép phải · kéo 2 ngón qua trái để xem")}
 }
 let saveT=0,jT=0;
 function saveInk(){
-  inkDirty=true;const c=inkCtx;
+  inkDirty=true;const c=inkCtx;tinhMepNet();
+  /* Nhớ dòng vừa viết: đổi cỡ trang thì ở lại dòng này */
+  if(c&&neo&&neo.li===c.li&&neo.mode===c.mode&&strokes.length){const n=normStroke(strokes[strokes.length-1],c);if(n&&!n.a.startsWith("pad:")&&n.a!==neo.rid){neo.rid=n.a;store.set("last",Object.assign({},cur,{r:n.a}))}}
   clearTimeout(saveT);
   journalDirty=true;
   saveT=setTimeout(()=>{if(c!==inkCtx||!c||inkLoading)return;idbPutInk(c.key,serializeInk(c,strokes,inkOthers));inkDirty=false},220);
@@ -8159,15 +8193,16 @@ let view={z:1,x:0,y:0},zoomRAF=0;
 function setViewTransform(ctx){ctx.setTransform(DPR*view.z,0,0,DPR*view.z,view.x*DPR,view.y*DPR)}
 function clampView(z,x,y){
   z=Math.min(3,Math.max(1,z));
-  if(z<=1.01)return {z:1,x:0,y:0};
-  x=Math.min(0,Math.max(W-W*z,x));
+  const wx=inkMaxX>W+2&&!zbox.on?inkMaxX+24:W;
+  if(z<=1.01)return {z:1,x:Math.min(0,Math.max(W-wx,x)),y:0};
+  x=Math.min(0,Math.max(W-wx*z,x));
   y=Math.min(0,Math.max(H-H*z,y));
   return {z,x,y};
 }
 function updZoomUI(){
   const pill=document.getElementById("zoomPill"),val=document.getElementById("zoomVal");
   if(!pill)return;
-  const on=view.z>1.01;
+  const on=view.z>1.01||view.x<0;
   pill.classList.toggle("on",on);
   if(val)val.textContent=Math.round(view.z*100)+"% · ✕";
 }
@@ -8193,7 +8228,7 @@ function zoomStep(delta){
 }
 function renderInk(){
   if(exporting)return;
-  if(view.z<=1.01){
+  if(view.z<=1.01&&!view.x){
     ictx.setTransform(1,0,0,1,0,0);if(bg.width&&bg.height)ictx.drawImage(bg,0,0);
     ictx.setTransform(DPR,0,0,DPR,0,0);
   }else{
@@ -8204,6 +8239,7 @@ function renderInk(){
   }
   for(const s of strokes)drawStroke(ictx,s);
   if(comparing)drawCompare(ictx);
+  if(inkMaxX>W+2&&!view.x&&!zbox.on){ictx.save();ictx.setTransform(DPR,0,0,DPR,0,0);ictx.globalAlpha=.55;ictx.fillStyle=themeName()==="eink"?"#000":themeName()==="dark"?"#82B4FF":"#184E9E";ictx.fillRect(W-4,0,4,H);ictx.restore()}   /* vạch mép phải: còn nét ngoài màn */
   if(zbox.on)drawZBoxHighlight(ictx);
   if(zbox.on)renderZBox();
   updUndo();
@@ -9043,7 +9079,7 @@ function stepScale(delta){
   if(Math.abs(SCALES[k]-S.scale)<.001)k+=delta>0?1:-1;else if((delta>0)!==(SCALES[k]>S.scale))k+=delta>0?1:-1;
   const nv=SCALES[Math.max(0,Math.min(SCALES.length-1,k))];
   if(nv===S.scale){toast(delta>0?"Đã ở cỡ lớn nhất":"Đã ở cỡ nhỏ nhất");return}
-  S.scale=nv;saveS();show();toast(`Cỡ dòng kẻ: ${Math.round(S.scale*100)}%`);
+  S.scale=nv;saveS();show(true);toast(`Cỡ dòng kẻ: ${Math.round(S.scale*100)}%`);
 }
 function toggleFocus(){
   focusOn=!focusOn;
@@ -9058,11 +9094,11 @@ function toggleFocus(){
 }
 
 /* ================== ĐIỀU HƯỚNG ================== */
-function show(){
+function show(giuCho){   /* giuCho: chỉ dàn lại trang, ở yên dòng đang tập */
   if(exporting)return;
   view={z:1,x:0,y:0};updZoomUI();zboxCancelAdv();
   const l=LESSONS[cur.li];
-  buildPages();if(zbox.on){zbox.row=0;zbox.x=Math.max(0,layout.padL-10)}drawBg();loadInk();measure();
+  buildPages(giuCho===true);if(zbox.on){zbox.row=giuCho===true?Math.max(0,pages[cur.page].findIndex(r=>r.rid===neo.rid)):0;zbox.x=Math.max(0,layout.padL-10)}drawBg();loadInk();measure();
   if(cur.li<NREAL){const k=pageItemOf(pages,cur.page);POS[l.id]={m:cur.mode,k,p:cur.page};store.set("pos",POS)}
   document.getElementById("partTxt").textContent=l.part;
   const special=cur.li>=NREAL;
@@ -9080,7 +9116,7 @@ function show(){
   document.getElementById("bPrev").disabled=cur.page===0&&(cur.li===0||cur.li>=NREAL);
   document.getElementById("bNext").disabled=cur.page===pages.length-1&&(cur.li===NREAL-1||l.id==="review"||l.id==="luyen"&&!WEAK.length);
   updatePenBadge();renderSidePane();
-  store.set("last",cur);sessUpdate();
+  store.set("last",Object.assign({},cur,{r:neo.rid}));sessUpdate();
   requestAnimationFrame(()=>{const rh=document.querySelector("header").offsetHeight;if(Math.abs(rh-lastHeader)>2){lastHeader=rh;resize()}});
 }
 let lastHeader=0;
@@ -9237,6 +9273,8 @@ function restoreBackup(inp){const f=inp.files[0];if(!f)return;
         for(const sn of ["j","ink"]){
           if(j.idb[sn]&&idb.objectStoreNames.contains(sn)){
             const tx=idb.transaction(sn,"readwrite"),st=tx.objectStore(sn);
+            /* File sao lưu của bản 0.14 trở về trước: bỏ bản gộp hiện có của bài đó để lần mở bài tới gộp lại từ file */
+            if(sn==="ink")for(const k of Object.keys(j.idb.ink)){const m=k.match(/^(.*)ink5(:.*):[PL]$/);if(m&&!j.idb.ink[m[1]+"ink6"+m[2]])st.delete(m[1]+"ink6"+m[2])}
             for(const[k,v]of Object.entries(j.idb[sn]))st.put(v,k);
             await new Promise((res,rej)=>{tx.oncomplete=res;tx.onerror=tx.onabort=()=>rej(tx.error||new Error("IDB"))});
           }
@@ -9375,7 +9413,7 @@ HANH_DONG.kiemTraSPen=()=>openPenTest();
 HANH_DONG.saoLuuFile=()=>backup();
 HANH_DONG.chonFileKhoiPhuc=()=>document.getElementById("restoreFile").click();
 HANH_DONG.luuHinhPng=()=>savePng();
-function setS(k,v){S[k]=v;saveS();if(k==="leftHand"||k==="accent")applyTheme();if(["scale","trace","rowArrows","measure","arrowStyle","xBand","gridStyle"].includes(k))show();openMenu(true)}
+function setS(k,v){S[k]=v;saveS();if(k==="leftHand"||k==="accent")applyTheme();if(["scale","trace","rowArrows","measure","arrowStyle","xBand","gridStyle"].includes(k))show(true);openMenu(true)}
 function openCustom(){closeSheets();document.getElementById("customText").value=store.get("custom","");
   const pb=document.getElementById("customPrevBtn");if(pb)pb.style.display=store.get("customPrev","").trim()?"block":"none";
   document.getElementById("custom").classList.add("open")}
@@ -11861,6 +11899,36 @@ let dangMoBang = false;
 /* Nút ☰ trên thanh đầu mở khu Giáo trình */
 { const b = document.getElementById("bMenu"); if (b) { b.removeAttribute("onclick"); b.dataset.action = "moKhu"; b.dataset.khu = "giaotrinh"; } }
 
+/* Nút Trở về của Android: đóng lớp đang mở trên cùng; không có lớp nào thì rời app như thường.
+   Chỉ thêm một mục vào lịch sử, thêm ngay sau thao tác chạm vì trình duyệt bỏ qua mục không do người dùng tạo ra.
+   Biến history của app là lịch sử nét nên phải gọi window.history. */
+let coMucTroVe = false;
+function lopTren() {
+  const b = document.body;
+  if (document.getElementById("popLayer").classList.contains("open")) return "pop";
+  if (document.querySelector(".sheet.open")) return "bang";
+  if (b.classList.contains("xemMo") && !S.xemGhim) return "xem";
+  if (zbox.on) return "hopViet";
+  if (b.classList.contains("tapTrung")) return "tapTrung";
+  if (focusOn) return "toanMan";
+  return "";
+}
+function themMucTroVe() { if (!coMucTroVe && lopTren()) { try { window.history.pushState({ tapViet: 1 }, ""); coMucTroVe = true; } catch (_) {} } }
+for (const loai of ["click", "pointerup"]) document.addEventListener(loai, () => setTimeout(themMucTroVe, 0), true);
+window.addEventListener("popstate", () => {
+  if (!coMucTroVe) return;
+  coMucTroVe = false;
+  const l = lopTren();
+  if (!l) { window.history.back(); return; }
+  if (l === "pop") closePop();
+  else if (l === "bang") closeSheets();
+  else if (l === "xem") moNganXem(false);
+  else if (l === "hopViet") toggleZBox();
+  else if (l === "tapTrung") HANH_DONG.tapTrung();
+  else toggleFocus();
+  themMucTroVe();
+});
+
 dungThanhKhu();
 apGhimXem();
 apThanhKhu();
@@ -11873,7 +11941,7 @@ function resize(){
   DPR=Math.min(window.devicePixelRatio||1,3);W=Math.max(200,Math.floor(st.width));H=Math.max(120,Math.floor(st.height));
   for(const c of [bg,ink,fx]){c.width=W*DPR;c.height=H*DPR;c.style.width=W+"px";c.style.height=H+"px"}
   bctx=bg.getContext("2d");
-  show();
+  show(true);
   const card=document.getElementById("card");
   if(card&&card.classList.contains("open")&&animState.ch)(animState.mode==="quiz"?drawQuizFrame():drawAnimFrame());
 }

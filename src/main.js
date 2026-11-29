@@ -7,7 +7,7 @@ function resize(){
   DPR=Math.min(window.devicePixelRatio||1,3);W=Math.max(200,Math.floor(st.width));H=Math.max(120,Math.floor(st.height));
   for(const c of [bg,ink,fx]){c.width=W*DPR;c.height=H*DPR;c.style.width=W+"px";c.style.height=H+"px"}
   bctx=bg.getContext("2d");
-  show();
+  show(true);
   const card=document.getElementById("card");
   if(card&&card.classList.contains("open")&&animState.ch)(animState.mode==="quiz"?drawQuizFrame():drawAnimFrame());
 }

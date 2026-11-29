@@ -133,6 +133,8 @@ function restoreBackup(inp){const f=inp.files[0];if(!f)return;
         for(const sn of ["j","ink"]){
           if(j.idb[sn]&&idb.objectStoreNames.contains(sn)){
             const tx=idb.transaction(sn,"readwrite"),st=tx.objectStore(sn);
+            /* File sao lưu của bản 0.14 trở về trước: bỏ bản gộp hiện có của bài đó để lần mở bài tới gộp lại từ file */
+            if(sn==="ink")for(const k of Object.keys(j.idb.ink)){const m=k.match(/^(.*)ink5(:.*):[PL]$/);if(m&&!j.idb.ink[m[1]+"ink6"+m[2]])st.delete(m[1]+"ink6"+m[2])}
             for(const[k,v]of Object.entries(j.idb[sn]))st.put(v,k);
             await new Promise((res,rej)=>{tx.oncomplete=res;tx.onerror=tx.onabort=()=>rej(tx.error||new Error("IDB"))});
           }

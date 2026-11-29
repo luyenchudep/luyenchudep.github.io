@@ -2,12 +2,12 @@
 let exporting=false,pendingResize=false,inkLoading=false,journalDirty=false,restoring=false;
 let strokes=[],history=[],redoStack=[],live=null,tool="pen",clearArm=false,lastPalmToast=0,inkDirty=false,loadSeq=0;
 /* ---- Lưu nét theo dòng ----
-   Khóa: một bản ghi cho mỗi bài × chế độ × chiều máy. Mỗi nét lưu mã dòng neo (a) và tọa độ theo đơn vị thân chữ. */
+   Khóa: một bản ghi cho mỗi bài × chế độ, dùng chung cho máy cầm dọc và xoay ngang. Mỗi nét lưu mã dòng neo (a) và tọa độ theo đơn vị thân chữ. */
 function inkOrient(){return (window.innerWidth||W)>(window.innerHeight||H)?"L":"P"}
 function strHash(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)}
 function key(){const l=LESSONS[cur.li];let id=l.id;
   if(id==="review")id+="@"+today();else if(id==="luyen")id+="@"+strHash((frozenLuyen||[]).join("|"));else if(id==="free")id+="@"+strHash(store.get("custom",""));
-  return `ink5:${id}:${cur.mode}:${inkOrient()}`}
+  return `ink6:${id}:${cur.mode}`}
 function idbPutInk(k,v){
   if(idb&&idb.objectStoreNames.contains("ink")){
     try{const tx=idb.transaction("ink","readwrite");tx.onerror=tx.onabort=()=>{if(!store.set(k,v))toast("Không lưu được nét viết — bạn sao lưu rồi xóa bớt bài cũ")};
@@ -25,7 +25,7 @@ function idbGetInk(k){
   });
 }
 let inkCtx=null,inkOthers=[];
-function anchorsOf(lay,rows){const out=[];(rows||[]).forEach((r,i)=>{if(r.rid){const b=lay.padT+i*lay.unit+lay.up*lay.m.fs;out.push(SCRIPT==="th"?{rid:r.rid,b,t:b-thTamDong(lay.up,lay.unit,lay.m.fs)}:{rid:r.rid,b})}});return out}
+function anchorsOf(lay,rows){const out=[];(rows||[]).forEach((r,i)=>{if(r.rid){const b=lay.padT+i*lay.unit+lay.up*lay.m.fs;out.push(SCRIPT==="th"?{rid:r.rid,rid0:r.rid0,b,t:b-thTamDong(lay.up,lay.unit,lay.m.fs)}:{rid:r.rid,rid0:r.rid0,b})}});return out}
 function normStroke(s,c){
   if(!c.anchors.length||!s.p||!s.p.length)return null;
   let y0=1e9,y1=-1e9;for(const q of s.p){if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1]}
@@ -57,6 +57,18 @@ async function migrateLegacy(c){
     return out;
   }catch(e){return []}
 }
+/* Bản 0.14 trở về trước lưu riêng nét lúc máy cầm dọc (:P) và xoay ngang (:L). Lần đầu mở bài thì gộp hai phần vào khóa chung.
+   Nét cũ ghi thêm chiều máy (o). Một dòng có nét ở cả hai chiều thì lấy chiều đang cầm, cho nét khỏi chồng nhau. Khóa cũ không bị xóa. */
+async function gopNetHaiChieu(c){
+  const cu="ink5"+c.key.slice(4)+":",doc=async o=>{const d=await idbGetInk(cu+o)||store.get(cu+o,null);return Array.isArray(d)?d.filter(s=>s&&s.a!=null):[]};
+  const o=inkOrient(),k=o==="L"?"P":"L",day=await doc(o),kia=await doc(k);
+  if(!day.length&&!kia.length)return null;
+  const coNet=new Set(day.map(s=>s.a));
+  return day.map(s=>Object.assign({},s,{o})).concat(kia.filter(s=>!coNet.has(s.a)).map(s=>Object.assign({},s,{o:k})));
+}
+/* Mép phải xa nhất của nét trên trang: viết ở màn rộng rồi gập máy thì nét có thể nằm ngoài mép, khi đó cho kéo trang qua xem */
+let inkMaxX=0,daBaoNetNgoai=false;
+function tinhMepNet(){inkMaxX=0;for(const s of strokes)if(s.p)for(const q of s.p)if(q[0]>inkMaxX)inkMaxX=q[0]}
 async function loadInk(){
   flushSave(false);
   const seq=++loadSeq,c=makeInkCtx();inkCtx=c;inkLoading=true;
@@ -64,21 +76,28 @@ async function loadInk(){
   if(!idb)await openIDB();
   let data=await idbGetInk(c.key);
   if(!data)data=store.get(c.key,null);
+  let moiGop=false;
+  if(!data){data=await gopNetHaiChieu(c);moiGop=!!data}
   if(!data)data=await migrateLegacy(c);
   if(seq!==loadSeq)return;
-  const byRid=new Map(c.anchors.map(a=>[a.rid,a.b])),mine=[],others=[];
+  if(moiGop)idbPutInk(c.key,data);
+  const byRid=new Map(c.anchors.map(a=>[a.rid,a.b])),cuRid=new Map(c.anchors.filter(a=>a.rid0).map(a=>[a.rid0,a.b])),o0=inkOrient(),mine=[],others=[];
   for(const s of (Array.isArray(data)?data:[])){
-    if(s&&s.a!=null&&byRid.has(s.a)&&Array.isArray(s.p)){const b=byRid.get(s.a),o=Object.assign({},s);delete o.a;
+    const b=s&&s.a!=null&&Array.isArray(s.p)?byRid.get(s.a)??(s.o===o0?cuRid.get(s.a):undefined):undefined;
+    if(b!==undefined){const o=Object.assign({},s);delete o.a;delete o.o;
       o.p=s.p.map(q=>[c.padL+q[0]*c.xh,b+q[1]*c.xh,q[2],q[3]||0]);mine.push(o)}
     else if(s)others.push(s);
   }
   /* Nét viết trong lúc đang nạp được giữ lại và gộp vào, không ghi đè dữ liệu cũ */
   inkLoading=false;const early=strokes;strokes=mine.concat(early);inkOthers=others;
-  if(early.length)saveInk();renderInk();measure();
+  if(early.length)saveInk();tinhMepNet();renderInk();measure();
+  if(inkMaxX>W+2&&!daBaoNetNgoai&&!zbox.on){daBaoNetNgoai=true;toast("Còn nét ở ngoài mép phải · kéo 2 ngón qua trái để xem")}
 }
 let saveT=0,jT=0;
 function saveInk(){
-  inkDirty=true;const c=inkCtx;
+  inkDirty=true;const c=inkCtx;tinhMepNet();
+  /* Nhớ dòng vừa viết: đổi cỡ trang thì ở lại dòng này */
+  if(c&&neo&&neo.li===c.li&&neo.mode===c.mode&&strokes.length){const n=normStroke(strokes[strokes.length-1],c);if(n&&!n.a.startsWith("pad:")&&n.a!==neo.rid){neo.rid=n.a;store.set("last",Object.assign({},cur,{r:n.a}))}}
   clearTimeout(saveT);
   journalDirty=true;
   saveT=setTimeout(()=>{if(c!==inkCtx||!c||inkLoading)return;idbPutInk(c.key,serializeInk(c,strokes,inkOthers));inkDirty=false},220);
@@ -230,15 +249,16 @@ let view={z:1,x:0,y:0},zoomRAF=0;
 function setViewTransform(ctx){ctx.setTransform(DPR*view.z,0,0,DPR*view.z,view.x*DPR,view.y*DPR)}
 function clampView(z,x,y){
   z=Math.min(3,Math.max(1,z));
-  if(z<=1.01)return {z:1,x:0,y:0};
-  x=Math.min(0,Math.max(W-W*z,x));
+  const wx=inkMaxX>W+2&&!zbox.on?inkMaxX+24:W;
+  if(z<=1.01)return {z:1,x:Math.min(0,Math.max(W-wx,x)),y:0};
+  x=Math.min(0,Math.max(W-wx*z,x));
   y=Math.min(0,Math.max(H-H*z,y));
   return {z,x,y};
 }
 function updZoomUI(){
   const pill=document.getElementById("zoomPill"),val=document.getElementById("zoomVal");
   if(!pill)return;
-  const on=view.z>1.01;
+  const on=view.z>1.01||view.x<0;
   pill.classList.toggle("on",on);
   if(val)val.textContent=Math.round(view.z*100)+"% · ✕";
 }
@@ -264,7 +284,7 @@ function zoomStep(delta){
 }
 function renderInk(){
   if(exporting)return;
-  if(view.z<=1.01){
+  if(view.z<=1.01&&!view.x){
     ictx.setTransform(1,0,0,1,0,0);if(bg.width&&bg.height)ictx.drawImage(bg,0,0);
     ictx.setTransform(DPR,0,0,DPR,0,0);
   }else{
@@ -275,6 +295,7 @@ function renderInk(){
   }
   for(const s of strokes)drawStroke(ictx,s);
   if(comparing)drawCompare(ictx);
+  if(inkMaxX>W+2&&!view.x&&!zbox.on){ictx.save();ictx.setTransform(DPR,0,0,DPR,0,0);ictx.globalAlpha=.55;ictx.fillStyle=themeName()==="eink"?"#000":themeName()==="dark"?"#82B4FF":"#184E9E";ictx.fillRect(W-4,0,4,H);ictx.restore()}   /* vạch mép phải: còn nét ngoài màn */
   if(zbox.on)drawZBoxHighlight(ictx);
   if(zbox.on)renderZBox();
   updUndo();

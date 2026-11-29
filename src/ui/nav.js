@@ -1,9 +1,9 @@
 /* ================== ĐIỀU HƯỚNG ================== */
-function show(){
+function show(giuCho){   /* giuCho: chỉ dàn lại trang, ở yên dòng đang tập */
   if(exporting)return;
   view={z:1,x:0,y:0};updZoomUI();zboxCancelAdv();
   const l=LESSONS[cur.li];
-  buildPages();if(zbox.on){zbox.row=0;zbox.x=Math.max(0,layout.padL-10)}drawBg();loadInk();measure();
+  buildPages(giuCho===true);if(zbox.on){zbox.row=giuCho===true?Math.max(0,pages[cur.page].findIndex(r=>r.rid===neo.rid)):0;zbox.x=Math.max(0,layout.padL-10)}drawBg();loadInk();measure();
   if(cur.li<NREAL){const k=pageItemOf(pages,cur.page);POS[l.id]={m:cur.mode,k,p:cur.page};store.set("pos",POS)}
   document.getElementById("partTxt").textContent=l.part;
   const special=cur.li>=NREAL;
@@ -21,7 +21,7 @@ function show(){
   document.getElementById("bPrev").disabled=cur.page===0&&(cur.li===0||cur.li>=NREAL);
   document.getElementById("bNext").disabled=cur.page===pages.length-1&&(cur.li===NREAL-1||l.id==="review"||l.id==="luyen"&&!WEAK.length);
   updatePenBadge();renderSidePane();
-  store.set("last",cur);sessUpdate();
+  store.set("last",Object.assign({},cur,{r:neo.rid}));sessUpdate();
   requestAnimationFrame(()=>{const rh=document.querySelector("header").offsetHeight;if(Math.abs(rh-lastHeader)>2){lastHeader=rh;resize()}});
 }
 let lastHeader=0;
