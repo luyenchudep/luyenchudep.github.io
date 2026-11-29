@@ -19,7 +19,7 @@ function khoTuNhap(wMm, hMm) {
   if (!(w >= 40 && w <= 500 && h >= 40 && h <= 500)) throw new Error("Khổ tự nhập phải từ 40 tới 500 mm mỗi chiều");
   return khoPdf({ ten: `Khổ ${w}×${h} mm`, wMm: w, hMm: h, pxW: Math.round(w * PX_MOI_MM), pxH: Math.round(h * PX_MOI_MM), barPx: 68, mono: false, links: true, moTa: `${w}×${h} mm · khổ tự nhập` });
 }
-const pdfOpt={preset:"boox7",wMm:null,hMm:null,scope:"cur",lessons:[],text:"",mode:"to",grid:null,barSide:"left",arrows:true,busy:false,trang:"dong",buoc:{dong:7,cham:5,cornell:7},soTrang:20,dauTrang:true,a5x2:false};
+const pdfOpt={preset:"boox7",wMm:null,hMm:null,scope:"cur",lessons:[],text:"",mode:"to",grid:null,barSide:"left",arrows:true,busy:false,trang:"dong",buoc:{dong:7,cham:5,cornell:7},soTrang:20,dauTrang:true,a5x2:false,mau:"tudong",dam:"vua"};
 /* Khổ đang chọn ở màn Tạo tập viết PDF (kể cả khổ tự nhập) */
 function khoDangChon(){return pdfOpt.preset==="tunhap"?khoTuNhap(pdfOpt.wMm,pdfOpt.hMm):PDF_PRESETS[pdfOpt.preset]}
 
@@ -68,7 +68,8 @@ function openPdfModal(keepScroll=false){
   ${oKho}<div class="prog" id="pdfKhoMoTa" style="margin:4px 0 8px">${pr?`<b>${escHtml(pr.name)}:</b> ${escHtml(pr.desc)}`:escHtml(loiKho)}</div>${oA5}
   ${!laBai?"":`<div class="row"><span>Cách tập trên dòng</span><div class="seg">${nutChon([["to","② Tô"],["nho","③ Chép"]],pdfOpt.mode,"pdfCachTap")}</div></div>`}
   ${SCRIPT==="th"||!laBai?"":`<div class="row"><span>Kiểu dòng kẻ</span><div class="seg">${nutChon([["french","Lưới xiên Pháp"],["oly4","4 ô li Việt Nam"]],pdfOpt.grid,"pdfDongKe")}</div></div>`}
-  <div class="row"><span>Chừa lề thanh công cụ</span><div class="seg">${nutChon([["left","Lề trái (tay phải)"],["right","Lề phải (tay trái)"]],pdfOpt.barSide,"pdfLeCongCu")}</div></div>
+  ${!laBai?"":`<div class="row"><span>Màu</span><div class="seg">${nutChon([["tudong","Theo máy"],["mau","Màu"],["den","Trắng đen"]],pdfOpt.mau,"pdfMau")}</div></div><div class="row"><span>Độ đậm chữ tô</span><div class="seg">${nutChon([["nhat","Nhạt"],["vua","Vừa"],["dam","Đậm"]],pdfOpt.dam,"pdfDam")}</div></div>`}
+  ${pr&&pr.giay?"":`<div class="row"><span>Chừa lề thanh công cụ</span><div class="seg">${nutChon([["left","Lề trái (tay phải)"],["right","Lề phải (tay trái)"]],pdfOpt.barSide,"pdfLeCongCu")}</div></div>`}
   ${!laBai?"":`<div class="row"><span>Mũi tên thứ tự nét ở chữ mẫu</span><div class="seg">${nutChon([[true,"Bật"],[false,"Tắt"]],pdfOpt.arrows,"pdfMuiTen")}</div></div>`}
   <div id="pdfProg" class="prog" style="display:none;color:var(--accent);font-weight:700;margin-top:8px"></div>
   <button class="btn primary" id="pdfGoBtn" data-action="taoPdf">${ic("download")}Tạo và tải file PDF</button>
@@ -83,6 +84,8 @@ HANH_DONG.pdfCachTap=el=>{pdfOpt.mode=el.dataset.gt;openPdfModal(true)};
 HANH_DONG.pdfDongKe=el=>{pdfOpt.grid=el.dataset.gt;openPdfModal(true)};
 HANH_DONG.pdfLeCongCu=el=>{pdfOpt.barSide=el.dataset.gt;openPdfModal(true)};
 HANH_DONG.pdfMuiTen=el=>{pdfOpt.arrows=el.dataset.gt==="1";openPdfModal(true)};
+HANH_DONG.pdfMau=el=>{pdfOpt.mau=el.dataset.gt;openPdfModal(true)};
+HANH_DONG.pdfDam=el=>{pdfOpt.dam=el.dataset.gt;openPdfModal(true)};
 HANH_DONG.pdfChonBai=el=>chonBaiPdfUi(el.dataset.id,el.checked);
 /* Trang ghi chép và in 2 trang A5 trên 1 tờ A4 */
 HANH_DONG.pdfKieuTrang=el=>{pdfOpt.trang=el.dataset.gt;openPdfModal(true)};
