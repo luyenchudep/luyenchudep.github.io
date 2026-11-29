@@ -45,7 +45,8 @@ function setMode(m){chotThaoTac();
   if(m!==cur.mode&&pages.length){const key=pageItemOf(pages,cur.page);
     if(key){const r=computePages(LESSONS[cur.li],m,S.scale,H,0,false),pi=findItemPage(r.pages,key);if(pi>=0)cur.page=pi}}
   flushSave();cur.mode=m;comparing=false;show();if(m==="nho")toast(LESSONS[cur.li].id==="review"?"Viết theo trí nhớ · xong chạm So sánh":"Nhìn mẫu đầu dòng rồi chép tiếp · xong chạm So sánh")}
-function pageItems(){return[...new Set((pages[cur.page]||[]).filter(r=>r.item).map(r=>r.item))]}
+/* Mục để chấm trên trang: chữ, nét, và cả từ hay câu (bài tự do thì không chấm) */
+function pageItems(){const l=LESSONS[cur.li],co=mucTap();return[...new Set((pages[cur.page]||[]).map(r=>r.item||r.cau).filter(x=>x&&l.id!=="free"&&co.has(x)))]}
 function grade(ok){const its=pageItems();if(!its.length){toast("Trang này không có chữ để chấm");return}
   for(const it of its){const v=SR[it]||{lv:0};
     if(ok){if(!SR[it])v.lv=0;else if(!v.due||v.due<=today())v.lv=Math.min(v.lv+1,GAP.length-1);v.due=addDays(GAP[v.lv]);WEAK=WEAK.filter(w=>w!==it)}

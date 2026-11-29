@@ -114,7 +114,8 @@ function kichThuocPdf(pr, barSide) {
    Còn dư đúng một dòng: nhóm 2 dòng đều có chữ thì tách qua hai trang. */
 function chiaTrangPdf(groups, moi) {
   const ra = []; let pg = [];
-  const het = () => { const n = moi(ra.length); while (pg.length < n) pg.push({ k: "blank" }); ra.push(pg); pg = []; };
+  const coChu = groups.some(g => g.some(r => r.k !== "blank" && r.k !== "nblank"));   /* bài có chữ thì không để trang chỉ toàn dòng trống (gặp ở khổ rất nhỏ) */
+  const het = () => { if (coChu && pg.every(r => r.k === "blank")) { pg = []; return; } const n = moi(ra.length); while (pg.length < n) pg.push({ k: "blank" }); ra.push(pg); pg = []; };
   for (const g of groups) {
     const n = moi(ra.length);
     if (pg.length + g.length <= n) { pg.push(...g); continue; }

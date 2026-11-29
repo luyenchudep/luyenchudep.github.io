@@ -29,28 +29,42 @@ function seeded(seed){let s=0;for(const c of seed)s=(s*31+c.charCodeAt(0))>>>0;r
 const GAP=[1,3,7,14,30];
 let SR=store.get("sr",{}),WEAK=store.get("weak",[]);   /* Bảo mật: dữ liệu lưu có thể bị sửa; ép đúng kiểu */
 if(!SR||typeof SR!=="object"||Array.isArray(SR))SR={};
-WEAK=Array.isArray(WEAK)?WEAK.filter(w=>typeof w==="string"&&w.length<=24).slice(0,40):[];
+WEAK=Array.isArray(WEAK)?WEAK.filter(w=>typeof w==="string"&&w.length<=120).slice(0,40):[];
 function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function itemsOf(l){const out=[];for(const r of l.rows||[]){if(r[0]==="rep")out.push(r[1]);else if(r[0]==="stroke")out.push("~"+r[1])}return out}
-function schedule(l){if(l.f)return;for(const it of itemsOf(l))if(!SR[it])SR[it]={lv:0,due:addDays(1)};store.set("sr",SR)}
-function dueItems(){const td=today();return Object.entries(SR).filter(([,v])=>v&&v.due&&v.due<=td).sort((a,b)=>a[1].due<b[1].due?-1:a[1].due>b[1].due?1:0).map(([k])=>k)}
-function itemRow(it){return it[0]==="~"?["stroke",it.slice(1)]:["rep",it]}
+/* Mọi mục tập có trong giáo trình của kiểu chữ này: mã mục -> loại dòng. Mục của bản trước không còn trong giáo trình thì không đưa vào bài ôn. */
+let bangMuc=null;
+function mucTap(){
+  if(!bangMuc){bangMuc=new Map();
+    for(const l of LESSONS.slice(0,NREAL)){if(l.f)continue;for(const r of l.rows||[]){const k=r[0]==="stroke"?"~"+r[1]:r[1];if(r[0]!=="blank"&&!bangMuc.has(k))bangMuc.set(k,r[0])}}}
+  return bangMuc;
+}
+/* Bài chỉ có từ, câu: lấy hai dòng ngắn nhất làm mục ôn */
+function cauOn(l){return (l.rows||[]).filter(r=>r[0]==="pair").map(r=>r[1]).sort((a,b)=>a.length-b.length).slice(0,2)}
+function schedule(l){if(l.f)return;const its=itemsOf(l);for(const it of its.length?its:l.cornell?[]:cauOn(l))if(!SR[it])SR[it]={lv:0,due:addDays(1)};store.set("sr",SR)}
+function dueItems(){const td=today();const muc=mucTap();return Object.entries(SR).filter(([k,v])=>muc.has(k)&&v&&v.due&&v.due<=td).sort((a,b)=>a[1].due<b[1].due?-1:a[1].due>b[1].due?1:0).map(([k])=>k)}
+function itemRow(it){return it[0]==="~"?["stroke",it.slice(1)]:[mucTap().get(it)==="pair"?"pair":"rep",it]}
 let frozenReview=null,frozenLuyen=null;
 function buildReview(force=false){
   if(frozenReview&&!force){REVIEW.rows=frozenReview;return}
   let arr=dueItems().slice(0,8);
   if(arr.length<4){const pool=new Set();
     for(const l of LESSONS.slice(0,NREAL)){if(!done.has(l.id)||!l.rows||l.f)continue;for(const r of l.rows)if(r[0]==="rep"&&[...r[1]].length===1)pool.add(r[1])}
-    let more=[...pool].filter(c=>!arr.includes(c));if(!more.length&&!arr.length)more=[..."aoeiu"];
+    let more=[...pool].filter(c=>!arr.includes(c));
+    /* Chưa học chữ nào: ôn các nét của bài đã tập, hoặc của bài đầu tiên */
+    if(!more.length&&!arr.length){const that=LESSONS.slice(0,NREAL),da=that.filter(l=>done.has(l.id)&&itemsOf(l).length);more=(da.length?da.flatMap(itemsOf):itemsOf(that.find(l=>itemsOf(l).length)||{})).filter((x,i,a)=>a.indexOf(x)===i)}
     const rnd=seeded(today());more.sort(()=>rnd()-.5);arr=arr.concat(more.slice(0,8-arr.length))}
   const interleave=SCRIPT==="td"?[["pair","a d g q  a d g q"],["pair","n m u v  l b h k"]]:SCRIPT==="th"?[["pair","o a d q g"],["pair","i t u n m p"]]:[["pair","o c e a d q g p b"],["pair","i l t f j  n m u v"]];
   const bangChu=SCRIPT==="th"?[["pair","a ă â b c d đ e ê g h i k l m"],["pair","n o ô ơ p q r s t u ư v x y"]]:[["pair","abcdefghijklm"],["pair","nopqrstuvwxyz"]];
-  REVIEW.rows=arr.map(itemRow).concat(interleave,bangChu);
+  /* Dòng xen kẽ và bảng chữ cái chỉ gồm chữ đã học */
+  const hoc=new Set();for(const l of LESSONS.slice(0,NREAL))if(done.has(l.id)&&!l.f)for(const r of l.rows||[])if(r[0]==="rep"&&[...r[1]].length===1)hoc.add(r[1]);
+  const loc=ds=>ds.map(([,s])=>["pair",[...s].filter(c=>c===" "||hoc.has(c)).join("").replace(/ {2,}/g,"  ").trim(),"xen"]).filter(r=>r[1].replace(/ /g,"").length>=3);
+  REVIEW.rows=arr.map(itemRow).concat(loc(interleave),loc(bangChu));
   frozenReview=REVIEW.rows.slice();
 }
 let luyenRounds=1;
 function buildLuyen(force=false){
-  if(!frozenLuyen||force)frozenLuyen=WEAK.slice(0,8);
+  if(!frozenLuyen||force)frozenLuyen=WEAK.filter(w=>mucTap().has(w)).slice(0,8);
   const w=frozenLuyen;const rows=[];for(let i=0;i<luyenRounds;i++)rows.push(...w.map(itemRow));LUYEN.rows=rows;
 }
 function lessonRows(l){
@@ -69,7 +83,7 @@ function groupsFor(r,m,avail,mode){
     if(r[0]==="rep"&&fit(r[1])){const src={k:"rep",s:r[1]};
       G.push([{k:"hint",s:r[1],src,item:r[1]},{k:"nblank",src}].concat(one?[{k:"nblank",src}]:[]));
       if(one)for(const w of WORDS[r[1]]||[])if(mw(w,m.fs,m.fam)<=avail)G.push([{k:"hint",s:w,src:{k:"rep",s:w}}]);return G}
-    for(const ln of wrap(r[1],avail,m.fs,m.fam))G.push([{k:"hint",s:ln,ngat:ln,src:{k:"model",s:ln},item:r[0]==="rep"?r[1]:null},{k:"nblank",ngat:ln,src:{k:"model",s:ln}}]);return G}
+    for(const ln of wrap(r[1],avail,m.fs,m.fam))G.push([{k:"hint",s:ln,ngat:ln,src:{k:"model",s:ln},item:r[0]==="rep"?r[1]:null,cau:r[0]==="pair"&&!r[2]?r[1]:null},{k:"nblank",ngat:ln,src:{k:"model",s:ln}}]);return G}
   if(r[0]==="stroke"){G.push([{k:"stroke",s:r[1],model:1,lv:1,tag:"tô rõ"},{k:"stroke",s:r[1],lv:1}]);
     G.push([{k:"stroke",s:r[1],lv:2,tag:"tô mờ"},{k:"sdots",s:r[1],tag:"gợi ý"}]);return G}
   if(r[0]==="rep"&&fit(r[1])){
