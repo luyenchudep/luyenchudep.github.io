@@ -3,7 +3,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4g1+s6X2pocsPKbm84FGgVocFJDPrIgJ3h+mxygw9Uo='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; manifest-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x+MUaKpV11qsq4eUZPweplWFs1x9YFx2qbLzLcOr3oc='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; manifest-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11521,25 +11521,69 @@ function veTrangMucLuc(ctx, pr, kt, ke, t, tayTrai, coNut) {
   return lk;
 }
 
-/* Trang bìa: tên tập viết bằng chính kiểu chữ của tập, chỗ ghi tên và ngày bắt đầu; máy đọc sách có thêm hai nút */
+/* ---- Trang bìa ----
+   Kiểu trang tựa sách xưa: khung đôi, hoa văn nét lượn, mọi chữ (kể cả tên người tập) viết bằng chính kiểu chữ của tập. */
+/* Một nét lượn theo đường cong Bézier: thanh đậm thì mảnh hai đầu, dày giữa; nét đều và Sao Mai thì dày như nhau */
+function veNetLuon(ctx, p, day, mm) {
+  const q = [], a = [], b = [], N = 40;
+  for (let i = 0; i <= N; i++) { const s = i / N, u = 1 - s; q.push([0, 1].map(k => u * u * u * p[0][k] + 3 * u * u * s * p[1][k] + 3 * u * s * s * p[2][k] + s * s * s * p[3][k])); }
+  q.forEach((z, i) => {
+    const n = q[Math.min(N, i + 1)], o = q[Math.max(0, i - 1)], L = Math.hypot(n[0] - o[0], n[1] - o[1]) || 1;
+    const w = (SCRIPT === "td" ? .1 + day * Math.pow(Math.sin(Math.PI * i / N), 1.6) : .24) * mm / 2, dx = -(n[1] - o[1]) / L * w, dy = (n[0] - o[0]) / L * w;
+    a.push([z[0] + dx, z[1] + dy]); b.unshift([z[0] - dx, z[1] - dy]);
+  });
+  ctx.fillStyle = "#000000"; ctx.beginPath(); a.concat(b).forEach((z, i) => i ? ctx.lineTo(z[0], z[1]) : ctx.moveTo(z[0], z[1])); ctx.closePath(); ctx.fill();
+}
+/* Hoa văn đối xứng: hai cánh nét lượn và một hình thoi ở giữa; lat = true thì lật ngược */
+function veHoaVan(ctx, cx, cy, r, lat, mm, k) {
+  const s = lat ? -1 : 1;
+  for (const h of [-1, 1]) {
+    veNetLuon(ctx, [[cx, cy], [cx + h * r * .35, cy - s * r * .16], [cx + h * r * .62, cy + s * r * .14], [cx + h * r, cy]], .55 * k, mm);
+    veNetLuon(ctx, [[cx + h * r * .12, cy], [cx + h * r * .3, cy + s * r * .2], [cx + h * r * .5, cy + s * r * .02], [cx + h * r * .36, cy - s * r * .07]], .4 * k, mm);
+  }
+  const d = mm * k; ctx.fillStyle = "#000000"; ctx.beginPath(); ctx.moveTo(cx, cy - d); ctx.lineTo(cx + d, cy); ctx.lineTo(cx, cy + d); ctx.lineTo(cx - d, cy); ctx.closePath(); ctx.fill();
+}
+/* Chữ bằng kiểu chữ của tập, canh giữa, đường chân ở y, thân chữ cao xh (điểm ảnh), thu nhỏ cho vừa bề rộng */
+function chuBia(ctx, s, cx, y, xh, rong, mau) {
+  const F = FONTS[SC.font], khung = fs => {   /* khung mực thật: nét đầu và nét cuối của chữ nghiêng vươn ra ngoài bề ngang chữ */
+    const w = mw(s, fs, SC.font); if (SCRIPT === "th") return [0, w];
+    ctx.font = fnt(fs, SC.font); const q = ctx.measureText(s), n = F.skew ? Math.tan(F.slant * Math.PI / 180) : 0;
+    return [-q.actualBoundingBoxLeft - n * Math.max(0, q.actualBoundingBoxDescent), q.actualBoundingBoxRight + n * q.actualBoundingBoxAscent];
+  };
+  let fs = xh / F.x, [a, b] = khung(fs); if (!(b > a)) return; if (b - a > rong) { const h = rong / (b - a); fs *= h; a *= h; b *= h; }
+  text(ctx, s, cx - (a + b) / 2, y, fs, mau, SC.font);
+}
 function veTrangBia(ctx, pr, kt, o, coNut) {
-  const { mm, padL, padR } = kt, rong = W - padL - padR, lk = [], qs = (dam, co) => `${dam} ${co * mm}px 'QS',sans-serif`, kx = Math.min(1.6, pr.wMm / 107, pr.hMm / 120);
-  ctx.textBaseline = "alphabetic"; ctx.textAlign = "left"; ctx.fillStyle = "#000000";
-  const s = "Tập viết", fs = 100 * Math.min(.62 * rong, 95 * mm, .5 * H) / mw(s, 100, SC.font), y = H * .33;
-  text(ctx, s, padL, y, fs, "#000000", SC.font);
-  ctx.strokeStyle = "#000000"; ctx.lineWidth = .3 * mm; ctx.beginPath(); ctx.moveTo(padL, y + 11 * mm * kx); ctx.lineTo(padL + 18 * mm * kx, y + 11 * mm * kx); ctx.stroke();
-  ctx.fillStyle = "#000000"; let t = chuVua(ctx, SC.name, 600, 4 * mm * kx, rong); ctx.fillText(t, padL, y + 18.5 * mm * kx);
-  ctx.fillStyle = "#555555"; t = chuVua(ctx, `${o.nhom} · ${o.soBai} bài`, 500, 3 * mm * kx, rong); ctx.fillText(t, padL, y + 24.5 * mm * kx);
-  const yT = H * .68, ke = (nhan, gt, yy) => {
-    ctx.font = qs(500, 2.8 * kx); ctx.fillStyle = "#555555"; ctx.fillText(nhan, padL, yy); const x = padL + ctx.measureText(nhan).width + 2 * mm, xc = Math.min(W - padR, padL + 82 * mm * kx);
-    if (gt) { ctx.fillStyle = "#000000"; const g = chuVua(ctx, gt, 600, 3.4 * mm * kx, xc - x); ctx.fillText(g, x, yy); }
-    ctx.strokeStyle = "#999999"; ctx.lineWidth = .2 * mm; ctx.beginPath(); ctx.moveTo(x, yy + 1.4 * mm); ctx.lineTo(xc, yy + 1.4 * mm); ctx.stroke(); };
-  ke("Họ và tên", o.ten, yT); ke("Bắt đầu ngày", "", yT + 10 * mm * kx);
+  const { mm } = kt, C = W / 2, k = Math.min(pr.wMm / 107, pr.hMm / 142), lk = [], le = 8 * mm * k, td = SCRIPT === "td";
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.strokeStyle = "#000000";
+  ctx.lineWidth = .32 * mm * Math.max(.6, k); ctx.strokeRect(le, le, W - 2 * le, H - 2 * le);
+  const le2 = le + 1.7 * mm * k; ctx.lineWidth = .13 * mm * Math.max(.6, k); ctx.strokeRect(le2, le2, W - 2 * le2, H - 2 * le2);
+  /* Khối chữ cao theo k, đặt giữa phần khung phía trên hai nút, nên khổ hẹp cao hay vuông đều cân */
+  const nutCao = coNut ? Math.max(9.5 * mm * k, Math.min(8.2 * mm, H * .1)) : 0, yNut = H - le2 - 6 * mm * k - nutCao;
+  const tren = le2 + 4 * mm * k, duoi = coNut ? yNut - 4 * mm * k : H - le2 - 6 * mm * k, co = Math.min(1, (duoi - tren) / (103 * mm * k)), u = mm * k * co, y0 = tren + Math.max(0, (duoi - tren - 103 * u) / 2);
+  const rong = W - 2 * le2 - 8 * mm * k, phan = /^(Phần \d+) · (.+)$/.exec(o.nhom), dong1 = phan ? phan[2].replace(/\s*\(.*\)$/, "") : o.nhom, dong2 = (phan ? phan[1] + ", " : "") + o.soBai + " bài";
+  veHoaVan(ctx, C, y0 + 10 * u, 27 * u, true, mm, k * co);
+  chuBia(ctx, "Tập viết", C, y0 + 35 * u, (td ? 9 : 7.2) * u, rong * .9, "#000000");
+  veHoaVan(ctx, C, y0 + 51 * u, 27 * u, false, mm, k * co);
+  chuBia(ctx, dong1, C, y0 + 66.5 * u, 3.2 * u, rong * .9, "#222222");
+  chuBia(ctx, dong2, C, y0 + 75.5 * u, 2.3 * u, rong * .8, "#555555");
+  chuBia(ctx, "của", C, y0 + 82.5 * u, 1.9 * u, rong * .5, "#777777");
+  if (o.ten) {   /* tên dài quá thì chia hai dòng cho khỏi bị thu nhỏ */
+    const tu = o.ten.trim().split(/\s+/), dai = mw(o.ten, 3.8 * u / FONTS[SC.font].x, SC.font) > rong * 1.25 && tu.length > 2, n = Math.ceil(tu.length / 2);
+    if (dai) { chuBia(ctx, tu.slice(0, n).join(" "), C, y0 + 90.2 * u, 2.3 * u, rong * .92, "#000000"); chuBia(ctx, tu.slice(n).join(" "), C, y0 + 98.4 * u, 2.3 * u, rong * .92, "#000000"); }
+    else chuBia(ctx, o.ten, C, y0 + 97 * u, 3.8 * u, rong * .92, "#000000");
+  }
+  ctx.strokeStyle = "#999999"; ctx.lineWidth = .14 * mm; ctx.beginPath(); const gach = Math.min(rong * .36, 36 * u); ctx.moveTo(C - gach, y0 + 100 * u); ctx.lineTo(C + gach, y0 + 100 * u); ctx.stroke();
   if (coNut) {
-    ctx.font = qs(600, 2.9); const can = ctx.measureText("Bắt đầu viết").width + ctx.measureText("Mục lục").width + 20 * mm, kn = Math.min(1, rong / can, kx * 1.6), cao = 10 * mm * kn, yN = H - kt.day - cao - 2 * mm * kn; let x = padL; ctx.font = qs(600, 2.9 * kn);
-    for (const [chu, dich] of [["Bắt đầu viết", { loai: "bai", bai: o.baiDau }], ["Mục lục", { loai: "mucluc" }]]) {
-      const w = ctx.measureText(chu).width + 8 * mm * kn; ctx.strokeStyle = "#777777"; ctx.lineWidth = .25 * mm; ctx.strokeRect(x, yN, w, cao);
-      ctx.fillStyle = "#000000"; ctx.fillText(chu, x + 4 * mm * kn, yN + cao / 2 + 1 * mm * kn); lk.push({ rect: vungPdf(pr, x, yN, x + w, yN + cao), lk: dich }); x += w + 4 * mm * kn; }
+    const ds = [["Bắt đầu viết", { loai: "bai", bai: o.baiDau }], ["Mục lục", { loai: "mucluc" }]], F = FONTS[SC.font], g = 4 * mm * k;
+    let xh = 2.4 * mm * k, dem = 10 * mm * k; const tong = () => ds.reduce((a, d) => a + mw(d[0], xh / F.x, SC.font) + dem, g); if (tong() > rong) { const h = rong / tong(); xh *= h; dem *= h; }
+    let x = C - tong() / 2;
+    for (const [s, dich] of ds) {
+      const w = mw(s, xh / F.x, SC.font) + dem, r = Math.min(nutCao, w) / 2;
+      ctx.strokeStyle = "#999999"; ctx.lineWidth = .18 * mm; ctx.beginPath(); ctx.moveTo(x + r, yNut); ctx.lineTo(x + w - r, yNut); ctx.arc(x + w - r, yNut + r, r, -Math.PI / 2, Math.PI / 2); ctx.lineTo(x + r, yNut + 2 * r); ctx.arc(x + r, yNut + r, r, Math.PI / 2, Math.PI * 1.5); ctx.closePath(); ctx.stroke();
+      chuBia(ctx, s, x + w / 2, yNut + r + xh * (SCRIPT === "th" ? .7 : .5), xh, w, "#333333");
+      lk.push({ rect: vungPdf(pr, x, yNut, x + w, yNut + 2 * r), lk: dich }); x += w + g;
+    }
   }
   return lk;
 }
