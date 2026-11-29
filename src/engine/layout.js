@@ -68,7 +68,7 @@ function groupsFor(r,m,avail,mode){
     if(r[0]==="stroke"){G.push([{k:"hint",s:STROKE_NAME[r[1]]||r[1],src:{k:"stroke",s:r[1]},item:"~"+r[1]},{k:"nblank",src:{k:"stroke",s:r[1]}}]);return G}
     if(r[0]==="rep"&&fit(r[1])){const src={k:"rep",s:r[1]};
       G.push([{k:"hint",s:r[1],src,item:r[1]},{k:"nblank",src}].concat(one?[{k:"nblank",src}]:[]));
-      if(one)for(const w of WORDS[r[1]]||[])G.push([{k:"hint",s:w,src:{k:"rep",s:w}}]);return G}
+      if(one)for(const w of WORDS[r[1]]||[])if(mw(w,m.fs,m.fam)<=avail)G.push([{k:"hint",s:w,src:{k:"rep",s:w}}]);return G}
     for(const ln of wrap(r[1],avail,m.fs,m.fam))G.push([{k:"hint",s:ln,ngat:ln,src:{k:"model",s:ln},item:r[0]==="rep"?r[1]:null},{k:"nblank",ngat:ln,src:{k:"model",s:ln}}]);return G}
   if(r[0]==="stroke"){G.push([{k:"stroke",s:r[1],model:1,lv:1,tag:"tô rõ"},{k:"stroke",s:r[1],lv:1}]);
     G.push([{k:"stroke",s:r[1],lv:2,tag:"tô mờ"},{k:"sdots",s:r[1],tag:"gợi ý"}]);return G}
@@ -76,7 +76,7 @@ function groupsFor(r,m,avail,mode){
     G.push([{k:"rep",s:r[1],model:1,lv:1,tag:"tô rõ"},{k:"rep",s:r[1],lv:1}]);
     G.push([{k:"rep",s:r[1],lv:2,tag:"tô mờ"},{k:"rep",s:r[1],lv:3}]);
     G.push([{k:"dots",s:r[1],tag:"gợi ý"}].concat(one?[{k:"dots",s:r[1]}]:[{k:"blank"}]));
-    if(one)for(const w of WORDS[r[1]]||[])G.push([{k:"rep",s:w,model:1,lv:1,tag:"trong từ"},{k:"blank"}]);return G}
+    if(one)for(const w of WORDS[r[1]]||[])if(mw(w,m.fs,m.fam)<=avail)G.push([{k:"rep",s:w,model:1,lv:1,tag:"trong từ"},{k:"blank"}]);return G}
   const g=[];for(const ln of wrap(r[1],avail,m.fs,m.fam))g.push({k:"model",s:ln,ngat:ln},{k:"trace",s:ln,ngat:ln},{k:"trace",s:ln,lv:2,ngat:ln});g.push({k:"blank",ngat:""});G.push(g);return G
 }
 /* Lề trên và lề dưới của trang viết. Lề trên chỉ chừa chỗ khi góc trên có nút (So sánh ở chế độ Chép, thanh viết yêu thích);
@@ -105,7 +105,7 @@ function computePages(l,mode,scale,Hh,ppOverride,v3){
     if(hideM&&row.k==="hint")row.hide=1});groups.push(g)}));
   const pgs=[];let pg=[];
   for(const g of groups){
-    if(g.length>perPage){if(pg.length){pgs.push(pg);pg=[]}for(let i=0;i<g.length;i+=perPage)pgs.push(g.slice(i,i+perPage));continue}
+    if(g.length>perPage){if(pg.length){pgs.push(pg);pg=[]}for(let i=0;i<g.length;i+=perPage){const s=g.slice(i,i+perPage);if(i&&s.length===1&&s[0].k==="blank")continue;pgs.push(s)}continue}   /* dòng trống ngăn cách rơi một mình sang trang mới thì bỏ, không để thành trang trắng */
     /* Còn dư đúng một dòng: nhóm 2 dòng đều có chữ thì tách qua hai trang, không bỏ trống dòng cuối */
     if(perPage>=3&&pg.length===perPage-1&&g.length===2&&g.every(r=>r.k!=="blank"&&r.k!=="nblank")){pg.push(g[0]);pgs.push(pg);pg=[g[1]];continue}
     if(pg.length+g.length>perPage&&pg.length){pgs.push(pg);pg=[]}

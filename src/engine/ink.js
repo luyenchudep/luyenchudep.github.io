@@ -6,6 +6,7 @@ let strokes=[],history=[],redoStack=[],live=null,tool="pen",clearArm=false,lastP
 function inkOrient(){return (window.innerWidth||W)>(window.innerHeight||H)?"L":"P"}
 function strHash(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)}
 function key(){const l=LESSONS[cur.li];let id=l.id;
+  if(l.nd)id+="~"+l.nd;   /* nội dung bài đã đổi (nd): nét viết trên nội dung cũ nằm ở khóa cũ, được cất lại chứ không xóa */
   if(id==="review")id+="@"+today();else if(id==="luyen")id+="@"+strHash((frozenLuyen||[]).join("|"));else if(id==="free")id+="@"+strHash(store.get("custom",""));
   return `ink6:${id}:${cur.mode}`}
 function idbPutInk(k,v){
@@ -97,7 +98,7 @@ let saveT=0,jT=0;
 function saveInk(){
   inkDirty=true;const c=inkCtx;tinhMepNet();
   /* Nhớ dòng vừa viết: đổi cỡ trang thì ở lại dòng này */
-  if(c&&neo&&neo.li===c.li&&neo.mode===c.mode&&strokes.length){const n=normStroke(strokes[strokes.length-1],c);if(n&&!n.a.startsWith("pad:")&&n.a!==neo.rid){neo.rid=n.a;store.set("last",Object.assign({},cur,{r:n.a}))}}
+  if(c&&neo&&neo.li===c.li&&neo.mode===c.mode&&strokes.length){const n=normStroke(strokes[strokes.length-1],c);if(n&&!n.a.startsWith("pad:")&&n.a!==neo.rid){neo.rid=n.a;store.set("last",Object.assign({},cur,{r:n.a,id:LESSONS[cur.li].id}))}}
   clearTimeout(saveT);
   journalDirty=true;
   saveT=setTimeout(()=>{if(c!==inkCtx||!c||inkLoading)return;idbPutInk(c.key,serializeInk(c,strokes,inkOthers));inkDirty=false},220);
