@@ -26,7 +26,7 @@ function idbGetInk(k){
   });
 }
 let inkCtx=null,inkOthers=[];
-function anchorsOf(lay,rows){const out=[];(rows||[]).forEach((r,i)=>{if(r.rid){const b=lay.padT+i*lay.unit+lay.up*lay.m.fs;out.push(SCRIPT==="th"?{rid:r.rid,rid0:r.rid0,b,t:b-thTamDong(lay.up,lay.unit,lay.m.fs)}:{rid:r.rid,rid0:r.rid0,b})}});return out}
+function anchorsOf(lay,rows){const out=[];(rows||[]).forEach((r,i)=>{if(r.rid){const b=lay.padT+i*lay.unit+lay.up*lay.m.fs;out.push(VE_NET?{rid:r.rid,rid0:r.rid0,b,t:b-thTamDong(lay.up,lay.unit,lay.m.fs)}:{rid:r.rid,rid0:r.rid0,b})}});return out}
 function normStroke(s,c){
   if(!c.anchors.length||!s.p||!s.p.length)return null;
   let y0=1e9,y1=-1e9;for(const q of s.p){if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1]}

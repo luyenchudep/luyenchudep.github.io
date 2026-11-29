@@ -2,9 +2,9 @@
 function guides(ctx,b,m,x0,x1,vien){
   const gx0=x0!=null?x0:(layout?Math.max(12,layout.safeSide-6):16);
   const gx1=x1!=null?x1:(W-(layout?Math.max(12,layout.safeSide-6):16));
-  if(SCRIPT==="th")return guidesTH(ctx,b,m,gx0,gx1,vien);
+  if(VE_NET)return guidesTH(ctx,b,m,gx0,gx1,vien);
   if(S.xBand&&T.xBand){ctx.fillStyle=T.xBand;ctx.fillRect(gx0,b-m.xh,gx1-gx0,m.xh)}
-  if(S.gridStyle==="oly4"||SCRIPT==="th"){
+  if(S.gridStyle==="oly4"||VE_NET){
     /* Hệ 4 ô ly chuẩn vở tiểu học Việt Nam (1 ly = xh / 2) */
     const ly=m.xh/2,topY=b-Math.max(m.asc,ly*5),botY=b+Math.max(m.desc,ly*3);
     ctx.strokeStyle=T.slant;ctx.lineWidth=0.85;ctx.setLineDash([]);
@@ -69,7 +69,7 @@ function drawBasicQS(ctx,kind,x,b,xh,color,tan){
   ctx.stroke();ctx.restore()}
 function drawBasic(ctx,kind,x0,b,xh,color,tan){
   if(SCRIPT==="qs")return drawBasicQS(ctx,kind,x0,b,xh,color,tan);
-  if(SCRIPT==="th")return veNetCoBanTH(ctx,kind,x0,b,xh,color,color===traceColor());
+  if(VE_NET)return veNetCoBanTH(ctx,kind,x0,b,xh,color,color===traceColor());
   if(!STROKES[kind])return;
   const pts=samplePath(STROKES[kind].d),n=pts.length,thick=.24*xh,thin=Math.max(.05*xh,1.1);
   let ws=pts.map((p,i)=>{const a=pts[Math.max(0,i-1)],c=pts[Math.min(n-1,i+1)];const dx=c[0]-a[0],dy=c[1]-a[1];
@@ -100,17 +100,17 @@ function startDot(ctx,s,x,b,m,dark){
 function tagText(ctx,s,b,m){
   /* Nhãn nhỏ nằm ở khe trên đường đỉnh chữ, không đè lên chữ cuối dòng. Tiểu học (dòng liền nhau): giữ chỗ cũ; trong PDF thì
      chữ chừa chỗ cho nhãn ở cuối dòng (chuaNhan) */
-  const tren=SCRIPT!=="th",sz=tren?(exporting?Math.max(13,Math.min(22,Math.round(m.xh*.36))):Math.max(11,Math.min(13,Math.round(m.xh*.42)))):exporting?coNhanTH(m):Math.max(13,Math.min(22,Math.round(m.xh*.42)));
+  const tren=!VE_NET,sz=tren?(exporting?Math.max(13,Math.min(22,Math.round(m.xh*.36))):Math.max(11,Math.min(13,Math.round(m.xh*.42)))):exporting?coNhanTH(m):Math.max(13,Math.min(22,Math.round(m.xh*.42)));
   const rx=W-(layout.padR!=null?layout.padR:layout.safeSide)+4;
   ctx.font=`600 ${sz}px 'QS',sans-serif`;ctx.fillStyle=T.hint;ctx.textAlign="right";ctx.textBaseline="alphabetic";
   ctx.fillText(s,rx,tren?b-m.asc-3:exporting?b-m.xh*.5+sz*.35:b-m.asc+sz+1);ctx.textAlign="left";
 }
 /* Tiểu học trong PDF: bề ngang chừa cho nhãn cuối dòng */
 const coNhanTH=m=>Math.max(13,Math.min(22,Math.round(m.xh*.42)));
-function chuaNhan(ctx,row,m){if(!exporting||SCRIPT!=="th"||!row.tag)return 0;ctx.font=`600 ${coNhanTH(m)}px 'QS',sans-serif`;return ctx.measureText(row.tag).width+m.xh*.3}
+function chuaNhan(ctx,row,m){if(!exporting||!VE_NET||!row.tag)return 0;ctx.font=`600 ${coNhanTH(m)}px 'QS',sans-serif`;return ctx.measureText(row.tag).width+m.xh*.3}
 function repCopies(ctx,row,b,m,fn){
   const w=mw(row.s,m.fs,m.fam),stp=w+repGap(m.fs),lim=W-layout.padR-chuaNhan(ctx,row,m);let n=0;
-  const toiDa=SCRIPT==="th"&&[...row.s].length===1&&/\p{Lu}/u.test(row.s)?4:Infinity;   /* Sao Mai: dòng một chữ hoa chỉ 4 chữ, viết kỹ cho đỡ mỏi tay */
+  const toiDa=VE_NET&&[...row.s].length===1&&/\p{Lu}/u.test(row.s)?4:Infinity;   /* Sao Mai: dòng một chữ hoa chỉ 4 chữ, viết kỹ cho đỡ mỏi tay */
   for(let x=layout.padL;(x+w<=lim||n<1)&&n<toiDa;x+=stp,n++)fn(x,n)
 }
 function drawRow(ctx,row,b,m,mode){
@@ -162,7 +162,7 @@ function drawRow(ctx,row,b,m,mode){
 function drawBgTo(ctx){
   ctx.fillStyle=T.paper;ctx.fillRect(0,0,W,H);
   const {m,padT,unit,up,padL}=layout;const rows=pages[cur.page],l=LESSONS[cur.li];
-  if(SCRIPT==="th"){   /* Tiểu học: lưới liền nhau, vẽ hết lưới trước rồi mới vẽ chữ */
+  if(VE_NET){   /* Tiểu học: lưới liền nhau, vẽ hết lưới trước rồi mới vẽ chữ */
     rows.forEach((row,i)=>guides(ctx,padT+i*unit+up*m.fs,m,null,null,{dau:i===0,cuoi:i===rows.length-1}));
     rows.forEach((row,i)=>drawRow(ctx,row,padT+i*unit+up*m.fs,m,cur.mode));
   }else rows.forEach((row,i)=>{const b=padT+i*unit+up*m.fs;guides(ctx,b,m);drawRow(ctx,row,b,m,cur.mode)});

@@ -33,7 +33,7 @@ const S=Object.assign({
   scale:1.25,trace:"dark",penOnly:true,theme:"sepia",lowLat:true,
   rowArrows:false,arrowStyle:"simple",measure:true,predict:true,hover:true,
   xBand:true,fingerSwipe:false,eraseMode:"part",eraserR:16,
-  penType:SCRIPT==="td"?"fountain":"gel",nibAngle:38,tiltOn:true,stab:0.32,sens:"vua",pFull:.38,
+  penType:CO_DAM?"fountain":"gel",nibAngle:38,tiltOn:true,stab:0.32,sens:"vua",pFull:.38,
   sideBtn:"eraser",favBar:true,activeFav:0,targetFav:0,gridStyle:"french",leftHand:false,sound:false,split:true,autoAdv:true,
   favs:DEFAULT_FAVS.map(f=>Object.assign({},f))
 },SC.pen,gset,store.get("pen",{}));
@@ -53,7 +53,7 @@ S.favs=S.favs.map((f,i)=>{const d=DEFAULT_FAVS[i]||DEFAULT_FAVS[0];if(!f||typeof
 const FAV_RENAME={"Bi nước đen":"Gel đen","Bút chì":"Viết chì","Bút máy":"Viết máy","Bút lông":"Viết lông","Bút bi nước":"Viết gel"};
 for(const f of S.favs)if(f&&FAV_RENAME[f.name])f.name=FAV_RENAME[f.name];
 if(S.accent!=="black")S.accent="blue";
-if(!PEN_MAP[S.penType])S.penType=SCRIPT==="td"?"fountain":"gel";
+if(!PEN_MAP[S.penType])S.penType=CO_DAM?"fountain":"gel";
 // Nâng cấp mặc định nhẹ cho người dùng bản cũ chưa chọn màu giấy
 if(!GS.get("v31Init",false)){
   if(gset.theme==="auto"||!gset.theme)S.theme="sepia";

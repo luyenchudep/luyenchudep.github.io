@@ -36,7 +36,7 @@ function scoreGeometry(){
     const b=padT+ri*unit+up*m.fs;
     const rs=validStrokes.filter(s=>{
       const ys=s.p.map(q=>q[1]),midY=(Math.min(...ys)+Math.max(...ys))/2;
-      return Math.abs(midY-(SCRIPT==="th"?b-thTamDong(up,unit,m.fs):b-m.xh*0.5))<unit*0.48;
+      return Math.abs(midY-(VE_NET?b-thTamDong(up,unit,m.fs):b-m.xh*0.5))<unit*0.48;
     });
     if(!rs.length)return;
     for(const s of rs){
@@ -105,17 +105,17 @@ function measure(){
   const totalScore=geo&&geo.shapeScore?Math.round(geo.shapeScore*0.45+slantScore*0.35+fluency*0.2):Math.round(slantScore*0.65+fluency*0.35);
   lastMetrics={ang,target:Math.round(target),diff,sd:Math.round(sd*10)/10,ratio,avgP,fluency,geo,slantScore,totalScore};
   const sdTxt=`±${lastMetrics.sd}°`;
-  el.innerHTML=`${ic("chart")}<b>${totalScore}đ</b> · Nghiêng ${ang}° (${sdTxt})${Math.abs(diff)<=5&&sd<=6?" ✓":diff>5?(SCRIPT==="th"?" · ngả trái":" · đứng"):diff<-5?(SCRIPT==="th"?" · ngả phải":" · ngả"):" · chưa đều"}`+(ratio&&SCRIPT==="td"?` · ${ratio.toFixed(1).replace(".",",")}×`:"");
+  el.innerHTML=`${ic("chart")}<b>${totalScore}đ</b> · Nghiêng ${ang}° (${sdTxt})${Math.abs(diff)<=5&&sd<=6?" ✓":diff>5?(laChuDung()?" · ngả trái":" · đứng"):diff<-5?(laChuDung()?" · ngả phải":" · ngả"):" · chưa đều"}`+(ratio&&CO_DAM?` · ${ratio.toFixed(1).replace(".",",")}×`:"");
   el.classList.add("on");
 }
 function openScoreReport(){
   if(!lastMetrics){toast("Bạn viết vài chữ trước để ứng dụng phân tích nha");return}
   const m=lastMetrics,box=document.getElementById("genBox");
   const tips=[];
-  if(Math.abs(m.diff)>5&&SCRIPT==="th")tips.push(m.diff>0?`Nét đang ngả qua trái (${m.ang}° so với ${m.target}°): giữ thân chữ thẳng đứng theo đường kẻ dọc.`:`Nét đang ngả qua phải (${m.ang}° so với ${m.target}°): giữ thân chữ thẳng đứng theo đường kẻ dọc.`);
+  if(Math.abs(m.diff)>5&&laChuDung())tips.push(m.diff>0?`Nét đang ngả qua trái (${m.ang}° so với ${m.target}°): giữ thân chữ thẳng đứng theo đường kẻ dọc.`:`Nét đang ngả qua phải (${m.ang}° so với ${m.target}°): giữ thân chữ thẳng đứng theo đường kẻ dọc.`);
   else if(Math.abs(m.diff)>5)tips.push(m.diff>0?`Độ nghiêng trung bình đang đứng hơn mẫu (${m.ang}° so với ${m.target}°) — thử xoay nhẹ máy qua trái.`:`Nét đang nghiêng nhiều hơn mẫu (${m.ang}° so với ${m.target}°).`);
-  if(m.sd>6.5)tips.push(`Góc nghiêng các nét chênh nhau ±${m.sd}° (nên trong khoảng 5°): có nét đứng, có nét nghiêng. ${SCRIPT==="th"?"Bạn canh thân chữ theo các đường kẻ dọc.":"Bạn để mắt canh theo các đường xiên mờ."}`);
-  if(m.avgP>1)tips.push(`Bạn đang nhấn mạnh hơn mức cần${SCRIPT==="td"?" để ra nét đậm":""} (${Math.round(m.avgP*100)}% mức vừa tay). Nhấn nhẹ lại cho đỡ mỏi tay và đỡ mòn ngòi viết.`);
+  if(m.sd>6.5)tips.push(`Góc nghiêng các nét chênh nhau ±${m.sd}° (nên trong khoảng 5°): có nét đứng, có nét nghiêng. ${laChuDung()?"Bạn canh thân chữ theo các đường kẻ dọc.":"Bạn để mắt canh theo các đường xiên mờ."}`);
+  if(m.avgP>1)tips.push(`Bạn đang nhấn mạnh hơn mức cần${CO_DAM?" để ra nét đậm":""} (${Math.round(m.avgP*100)}% mức vừa tay). Nhấn nhẹ lại cho đỡ mỏi tay và đỡ mòn ngòi viết.`);
   if(m.fluency<72)tips.push(`Nét viết hơi khựng (${m.fluency}/100) — bạn đưa tay đều hơn thay vì “vẽ” chậm từng đoạn ngắn.`);
   if(m.geo&&m.geo.baseDrift!=null&&m.geo.baseDrift>18)tips.push(`Chân chữ lệch đường chân trung bình ${m.geo.baseDrift}% thân chữ — chú ý chạm đúng đường chân đậm.`);
   if(!tips.length)tips.push("Nhịp tay rất đều, góc nghiêng chuẩn và lực nhấn vừa tay. Cứ giữ nhịp này nha!");
@@ -127,8 +127,8 @@ function openScoreReport(){
     <div class="scCard"><b>${m.fluency}/100</b><span>Độ mượt nét viết</span></div>
   </div>
   <div class="kv">
-    <b>Độ đều góc nghiêng</b>${m.sd<=5?"Rất đều ✓":m.sd<=8?"Khá đều":(SCRIPT==="th"?"Chưa đều (cần bám đường kẻ dọc)":"Chưa đều (cần bám đường xiên)")}<br>
-    ${SCRIPT==="td"?`<b>Tỉ lệ đậm / mảnh</b>${m.ratio?m.ratio.toFixed(2).replace(".",",")+"×":"(Viết nét đều)"}<br>`:""}
+    <b>Độ đều góc nghiêng</b>${m.sd<=5?"Rất đều ✓":m.sd<=8?"Khá đều":(laChuDung()?"Chưa đều (cần bám đường kẻ dọc)":"Chưa đều (cần bám đường xiên)")}<br>
+    ${CO_DAM?`<b>Tỉ lệ đậm / mảnh</b>${m.ratio?m.ratio.toFixed(2).replace(".",",")+"×":"(Viết nét đều)"}<br>`:""}
     <b>Lực nhấn trung bình</b>${Math.round(m.avgP*100)}% mức vừa tay ${m.avgP>1?"(Hơi gồng tay)":"(Thả lỏng tốt ✓)"}<br>
     <b>Bám đường chân</b>${m.geo&&m.geo.baseDrift!=null?`Lệch ${m.geo.baseDrift}% thân chữ`:"Chưa đủ dữ liệu"}
   </div>

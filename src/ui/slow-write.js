@@ -15,7 +15,7 @@ function cardItems(l){
   return out}
 function drawCard(cv,items,fam){
   if(!cv.parentElement||cv.parentElement.clientWidth<80)return;   /* khung đang ẩn hoặc quá hẹp: không vẽ */
-  const Wc=cv.parentElement.clientWidth-2,d=Math.min(devicePixelRatio||1,3),F=FONTS[fam||SC.font],th=SCRIPT==="th";
+  const Wc=cv.parentElement.clientWidth-2,d=Math.min(devicePixelRatio||1,3),F=FONTS[fam||SC.font],th=VE_NET;
   let xh=Math.min(44,Wc/7.5);
   /* Tiểu học: từ dài (tên riêng) thì thu nhỏ cho vừa khung; có chữ hoa thì dòng cao hơn cho dấu mũ, dấu thanh */
   const hoa=th&&items.some(it=>it[0]!=="~"&&/\p{Lu}/u.test(it)),coTH=th?thCoBaiDangMo()||2:0;
@@ -71,8 +71,8 @@ function buildAnimData(ch){
   }
   const F=FONTS[SC.font];
   /* Tiểu học: khung bám sát chữ (tối thiểu thân chữ và một chút trên dưới) để chữ thấp như a, o không bị nhỏ; hai kiểu kia giữ khung theo phông */
-  minY=Math.min(minY,SCRIPT==="th"?-0.3:-F.desc/F.x);
-  maxY=Math.max(maxY,SCRIPT==="th"?1.3:F.asc/F.x);
+  minY=Math.min(minY,VE_NET?-0.3:-F.desc/F.x);
+  maxY=Math.max(maxY,VE_NET?1.3:F.asc/F.x);
   if(minX>maxX){minX=0;maxX=1}
   return {list,bounds:{minX,maxX,minY,maxY}};
 }
@@ -168,8 +168,8 @@ function bindMemCanvas(cv){
     e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
     const q=ptOf(e);q[2]=Math.min(q[2],(S.pFull||.38)*.45);
     const tn=themeName(),col=tn==="dark"?"#82B4FF":tn==="eink"?"#000000":"#184E9E";
-    const w=Math.max(2.4,Math.min(5.5,animState.memGeom.xh*(SCRIPT!=="td"?0.095:0.08)));
-    animState.memLive={tp:SCRIPT==="td"?"fountain":"gel",c:col,w,pr:SCRIPT==="td",ct:"med",na:38,tl:false,pf:S.pFull||.38,p:[q],pid:e.pointerId};
+    const w=Math.max(2.4,Math.min(5.5,animState.memGeom.xh*(!CO_DAM?0.095:0.08)));
+    animState.memLive={tp:CO_DAM?"fountain":"gel",c:col,w,pr:CO_DAM,ct:"med",na:38,tl:false,pf:S.pFull||.38,p:[q],pid:e.pointerId};
     drawAnimFrame();
   });
   cv.addEventListener("pointermove",e=>{

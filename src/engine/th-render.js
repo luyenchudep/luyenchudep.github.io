@@ -1,14 +1,15 @@
 /* ================== VẼ CHỮ MẪU TIỂU HỌC TỪ ĐƯỜNG TÂM NÉT ==================
    Kiểu Tiểu học không dùng phông: chữ mẫu vẽ từ đường tâm nét trong SC.CHU (docs/KIEN_TRUC.md mục 5.1.1).
    Chữ có dấu thanh được ghép lúc vẽ: chữ gốc + một nét dấu trong SC.STROKES (dausac, dauhuyen, dauhoi, daunga, daunang).
-   Bộ vẽ chỉ chạy khi SCRIPT === "th"; hai kiểu kia không đổi gì.
+   Bộ vẽ chỉ chạy khi kiểu chữ có bảng CHU (VE_NET, script-select.js); các kiểu dùng phông không đổi gì.
 
    Các chỗ nối vào app: text(), mw(), arrowsOnText(), drawBasic() trong draw.js và layout.js gọi các hàm ở đây
    khi phông là "TH". DUCTUS (mũi tên, chấm đặt viết, So sánh) được dựng từ CHU lúc khởi động. */
 
 /* Phông giả "TH": đơn vị chữ = cỡ chữ (x = 1); phần trên đường chân 2,5 đơn vị, phần dưới 1,5 */
 FONTS.TH = { x: 1, asc: 2.5, desc: 1.5, slant: 0, fam: "TH", wt: 500 };   // trùng đường kẻ 5 ô li trên, 3 ô li dưới (cỡ Thường)
-const TH_LA = () => SCRIPT === "th";
+const TH_LA = () => !!SC.CHU;   // cùng nghĩa với VE_NET; tính lúc gọi vì phép kiểm nạp riêng file này
+const laChuDung = () => TH_LA() && !FONTS[SC.font].slant;   // chữ đứng: đo độ nghiêng theo đường kẻ dọc
 const laPhongTH = fam => (fam || SC.font) === "TH";
 
 const TH_KHOANG_CHU = 0.2;   // khoảng giữa hai chữ khi có chữ chưa có hình xen giữa (đơn vị chữ)
@@ -290,12 +291,12 @@ function muiTenChuoiTH(ctx, s, x, b, xh) {
 const TH_O_LI_MM = 2;   // 1 ô li in ra = 2 mm
 function thCo(z) { return (SC.CO && SC.CO[z]) || 2; }
 /* Cỡ của bài đang mở (dùng cho bảng Xem, Xem viết chậm, Tự tô); hai kiểu chữ kia trả undefined */
-function thCoBaiDangMo() { return SCRIPT === "th" && typeof cur !== "undefined" && LESSONS[cur.li] ? thCo(LESSONS[cur.li].z) : undefined; }
+function thCoBaiDangMo() { return TH_LA() && typeof cur !== "undefined" && LESSONS[cur.li] ? thCo(LESSONS[cur.li].z) : undefined; }
 /* Bài có chữ hoa: chữ hoa cao 5 ô li, dấu mũ và dấu thanh trên chữ hoa lên tới khoảng 7 ô li, G, Y xuống 3 ô li,
    nên mỗi dòng chừa 8 ô li trên đường chân (cỡ Nhỏ: 4) và 4 ô li dưới; bước dòng vẫn là bội của 4 ô li để đường chân luôn ở đường kẻ đậm */
 function thDongOLi(co, hoa) { return hoa ? (co === 1 ? { tren: 4, cao: 8 } : { tren: 8, cao: 12 }) : co === 1 ? { tren: 2.5, cao: 4 } : { tren: 5, cao: 8 }; }
 /* Bài (hay nội dung tự gõ) có chữ hoa không */
-const thCoHoa = l => SCRIPT === "th" && !!l && (l.id === "free" ? [["pair", store.get("custom", "")]] : l.rows || []).some(r => typeof r[1] === "string" && /\p{Lu}/u.test(r[1]));
+const thCoHoa = l => TH_LA() && !!l && (l.id === "free" ? [["pair", store.get("custom", "")]] : l.rows || []).some(r => typeof r[1] === "string" && /\p{Lu}/u.test(r[1]));
 /* Tâm dải dòng tính từ đường chân lên (điểm ảnh): dùng để gán nét viết, chọn dòng; dòng thường của Tiểu học là 0,5 thân chữ */
 const thTamDong = (up, unit, fs) => (2 * up * fs - unit) / 2;
 /* Khoảng cách hai dòng tập và vị trí đường chân trong dòng, tính theo thân chữ (đơn vị chữ) */
@@ -322,8 +323,8 @@ function guidesTH(ctx, b, m, gx0, gx1, vien) {
 }
 /* Số đo chữ cho tập viết PDF: thân chữ tính từ mm thật (1 ô li = 2 mm), không theo cỡ màn hình */
 function sizeForTHPdf(l, pxMoiMm) {
-  const co = thCo(l.z), xh = TH_O_LI_MM * co * pxMoiMm, F = FONTS.TH;
-  return { xh, fs: xh, asc: xh * F.asc, desc: xh * F.desc, tan: 0, fam: "TH", F, co, hoa: thCoHoa(l) };
+  const co = thCo(l.z), xh = TH_O_LI_MM * co * pxMoiMm, F = FONTS[SC.font];
+  return { xh, fs: xh, asc: xh * F.asc, desc: xh * F.desc, tan: Math.tan(F.slant * Math.PI / 180), fam: F.fam, F, co, hoa: thCoHoa(l) };
 }
 
 /* DUCTUS cho Tiểu học: mỗi nét một lượt, lấy điểm cách đều dọc đường tâm nét (samplePath ở draw.js) */
