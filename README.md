@@ -24,7 +24,7 @@ Nên mở bằng Chrome hoặc Samsung Internet, rồi chọn **Thêm vào màn 
 </p>
 <p align="center"><sub>Tô · Chép · Xem viết chậm · Tự tô từng nét</sub></p>
 
-> **Bản 0.14.0, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên Chrome nhưng chưa được nhiều người dùng thử trên máy thật. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
+> **Bản 0.15.0, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới thử trên trình duyệt giả lập. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
 
 ---
 
@@ -32,7 +32,7 @@ Nên mở bằng Chrome hoặc Samsung Internet, rồi chọn **Thêm vào màn 
 
 ### Ba bộ bài tập, tổng cộng 130 bài
 
-- **Chữ thanh đậm**, nghiêng 28 độ: 45 bài, chia làm 10 phần. Bắt đầu từ các nét cơ bản, rồi tới chữ thường, cách nối chữ, chữ hoa và chữ có dấu, kể cả những chữ mang hai dấu chồng lên nhau như ẫ, Ở, Ữ. Tiếp đó là viết từ, viết câu, chép Truyện Kiều, và cuối cùng là viết nhanh, ghi chép trên trang chia ba ô.
+- **Chữ thanh đậm**, nghiêng 28 độ: 45 bài, chia làm 10 phần, có nét khuyết trên đầy đủ cho *l, h, k, b, f*. Bắt đầu từ các nét cơ bản, rồi tới chữ thường, cách nối chữ, chữ hoa và chữ có dấu, kể cả những chữ mang hai dấu chồng lên nhau như ẫ, Ở, Ữ. Tiếp đó là viết từ, viết câu, chép Truyện Kiều, và cuối cùng là viết nhanh, ghi chép trên trang chia ba ô.
 - **Chữ nét đều**, nghiêng 10 độ: 37 bài, chia làm 10 phần. Gồm chữ in dễ đọc, chữ số, ký hiệu, câu Việt – Anh và ghi chép hằng ngày.
 - **Sao Mai Tập Viết** (chữ tiểu học), chữ đứng nét đều: 48 bài, chia làm 11 phần, theo mẫu chữ viết dạy ở trường tiểu học (29 chữ thường, 29 chữ hoa, 10 chữ số và dấu thanh). Dùng lưới 4 ô li với cỡ Thường (2 ô li) và cỡ Nhỏ (1 ô li), dòng tô nét đứt, nối chữ mượt trong tiếng, và tập viết PDF in đúng 1 ô li = 2 mm.
 
@@ -57,16 +57,19 @@ Mỗi bài đi qua bốn bước: **Xem**, **Tô**, **Chép** và **Bài ôn**. 
 - Có 12 màu mực, muốn thì tự pha thêm. Lưu được 4 cây viết hay dùng, nhấn giữ nút Viết để đổi cho nhanh. Nét được làm mượt khi tay hơi run.
 - Bật **Chỉ nhận S Pen** thì tựa cả bàn tay lên màn hình cũng không vẽ bậy. Nút trên thân S Pen đặt được làm gôm, hoàn tác hoặc đổi viết.
 - **Gôm** hỗ trợ 3 kiểu xóa: **Xóa từng đoạn**, **Xóa cả nét** và **Khoanh vùng** (vẽ vòng quanh chỗ cần xóa); có tùy chọn **Gôm xong tự quay về viết** và **Xóa cả trang**, dùng được cả trong hộp viết phóng to.
-- **Hộp viết phóng to:** viết chữ to ở nửa dưới màn hình cho dễ. Viết tới mép thì hộp tự dịch sang phải, và chờ đủ lâu để bạn quay lại bỏ dấu.
-- Giao diện chia 4 khu (**Luyện viết**, **Giáo trình**, **Tập viết PDF**, **Hồ sơ**) với thanh bên ẩn hiện được trên máy tính bảng và máy tính, chế độ **Toàn trang viết**, bảng **Xem** dạng ngăn kéo (tự đóng khi đặt viết, ghim được cạnh trang), và chế độ dành cho người thuận tay trái.
+- **Hộp viết phóng to:** viết chữ lớn ở nửa dưới màn hình cho dễ, tự canh mức phóng để chữ hoa và đuôi chữ luôn nằm trọn trong khung ở cả ba kiểu chữ (xoay ngang thì hàng nút dời qua bên cho khung viết cao hơn). Viết tới mép thì hộp tự dịch qua phải, và chờ đủ lâu để bạn quay lại bỏ dấu.
+- Giao diện chia 4 khu (**Luyện viết**, **Giáo trình**, **Tập viết PDF**, **Hồ sơ**): trên máy tính bảng và máy tính là thanh bên ẩn hiện được; trên điện thoại, thanh 4 khu ẩn khi đang luyện viết để chừa thêm chỗ và mở bằng nút **☰** (hiện sẵn ở ba khu kia), còn khi xoay ngang 5 công cụ viết chuyển thành cột bên. Ghi chú của bài mở gọn qua nút **(i)** nổi trên trang.
+- Chế độ **Toàn trang viết** ẩn thanh đầu, thanh bên và bảng Xem (trên máy cảm ứng ẩn luôn thanh địa chỉ và thanh hệ thống), nút **Thoát** nằm ngay trong thanh công cụ và xoay ngang tự đổi sang cột bên. Bảng **Xem** dạng ngăn kéo tự đóng khi đặt viết, ghim được cạnh trang; hỗ trợ chế độ tay trái và nút **Trở về** trên Android.
+- Xoay máy hay gập mở máy vẫn giữ nguyên nét viết và đứng đúng dòng đang tập.
 - Chọn lưới kẻ xiên kiểu Pháp hoặc tập 4 ô li như ở trường.
 - Có 4 màu giấy: Ấm, Sáng, Tối và Trắng đen (hợp với máy đọc sách).
 - Ứng dụng đo được chữ bạn nghiêng bao nhiêu độ, nghiêng có đều không, nét có trơn tay không và giống chữ mẫu đến đâu. Mọi phép đo đều làm ngay trên máy.
 
 ### In tập viết và theo dõi việc tập
 
-- Khu **Tập viết PDF** chạy ngay trên máy mà không cần mạng, có **xem trước trang đầu tiên** và mở nhanh được từ nút tải xuống trên từng bài trong Giáo trình. Danh sách khổ chia theo nhóm: giấy in (A4, A5, B5, Letter), máy đọc sách (BOOX, reMarkable, Kindle Scribe, Supernote), máy tính bảng (iPad, Galaxy Tab, Samsung Notes) và **Tự nhập** kích thước theo mm. Bạn có thể chọn một bài, **Chọn bài** theo ý, xuất cả phần, **Cả giáo trình** vào một file có mục lục, hoặc **Tự gõ** nội dung riêng.
-- Bấm **Chép đường link cấu hình này** để gửi nguyên bộ lựa chọn (khổ giấy, bài tập, kiểu dòng kẻ, kể cả nội dung Tự gõ) cho người khác. Người nhận mở đường link là tạo được đúng tập viết đó; mọi lựa chọn nằm ngay trong đường link, không gửi lên máy chủ nào.
+- Khu **Tập viết PDF** chạy ngay trên máy mà không cần mạng, có **xem trước trang đầu tiên** và mở nhanh được từ nút tải xuống trên từng bài trong Giáo trình. Danh sách khổ chia theo nhóm: giấy in (A4, A5, B5, Letter), máy đọc sách (BOOX, reMarkable, Kindle Scribe, Supernote), máy tính bảng (iPad, Galaxy Tab, Samsung Notes) và **Tự nhập** kích thước theo mm. Bạn có thể chọn một bài, **Chọn bài** theo ý, xuất cả phần, **Cả giáo trình** vào một file có mục lục, **Tự gõ** nội dung riêng, hoặc xuất **trang ghi chép** (Kẻ dòng, Kẻ chấm, Cornell, 4 ô li trống) và **trang kiểm tra** (thước 50 mm, 5 mức xám, dấu tiếng Việt, mẫu 4 ô li).
+- Khi chọn khổ A5, có tùy chọn **in 2 trang A5 trên 1 tờ A4** nằm ngang kèm đường cắt giữa tờ (dùng được cho cả bài tập viết lẫn trang ghi chép). Tập viết nhiều bài có sẵn **đánh dấu trang** ở khung bên của trình đọc PDF và máy đọc sách.
+- Bấm **Chép đường link cấu hình này** để gửi nguyên bộ lựa chọn (khổ giấy, bài tập, kiểu dòng kẻ, kể cả nội dung Tự gõ, trang ghi chép hay ghép 2 trang A5) cho người khác. Người nhận mở đường link là tạo được đúng tập viết đó; mọi lựa chọn nằm ngay trong đường link, không gửi lên máy chủ nào.
 - Tập viết xuất ra là PDF dạng vectơ, có nhúng phông chữ. In ra hay phóng to cỡ nào nét cũng sắc, file lại nhẹ, và tìm được chữ trong tập.
 - Ngoài ra còn có buổi tập 15 phút mỗi ngày, luyện viết tên và chữ ký, bài tự soạn, nhật ký luyện chữ, và lời nhắc tự kiểm tra chữ viết trên giấy hai tuần một lần.
 
@@ -119,7 +122,7 @@ Lệnh `node tools/build.js --check` cho biết `index.html` có đúng là bả
 
 - **Mã nguồn** theo giấy phép MIT: bạn được tự do dùng, chia sẻ và sửa. Xem file [`LICENSE`](LICENSE).
 - **Phông chữ:** ứng dụng nhúng ba phông chữ mở, cùng theo giấy phép SIL Open Font License 1.1:
-  - Pinyon Script cho chữ thanh đậm.
+  - Pinyon Script cho chữ thanh đậm (đã vẽ thêm khuyết trên cho *l, h, k*).
   - Allura cho chữ viết nhanh.
   - Quicksand cho chữ nét đều và giao diện. Vì đã được cắt bớt nên phông này phải đổi tên thành TV Sans, theo đúng quy định của giấy phép.
 

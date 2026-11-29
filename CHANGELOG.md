@@ -1,5 +1,85 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.15.0 (29/11/2026): thêm chỗ viết trên điện thoại và máy gập, giữ nét khi xoay máy, khuyết trên l h k, trang ghi chép và in 2 trang A5 trên A4
+
+Bản này mở rộng rõ rệt chỗ viết trên điện thoại và máy gập, giữ nguyên nét viết lẫn dòng đang tập khi xoay hoặc gập mở máy, dùng được nút Trở về của Android và có nhiều tinh chỉnh cho dễ thao tác hơn. Chữ thanh đậm nay có nét khuyết trên cho *l, h, k*, còn khu **Tập viết PDF** bổ sung trang ghi chép, trang kiểm tra, tùy chọn in 2 trang A5 trên 1 tờ A4 và đánh dấu trang cho tập nhiều bài.
+
+### Thêm chỗ viết trên điện thoại và Z Fold
+
+- **Điện thoại dọc:** thanh 4 khu ẩn khi đang luyện viết để nhường chỗ cho trang, bấm **☰** thì nổi lên, chạm vào trang thì tự đóng. Khi đang ở **Giáo trình**, **Tập viết PDF** hoặc **Hồ sơ**, thanh 4 khu vẫn hiện sẵn.
+- **Điện thoại xoay ngang:** 5 công cụ viết thành một cột bên có tên và nút lớn, dễ bấm hơn (thay cho 10 nút nhỏ chen trong một cột trước đây). Thanh 4 khu mở bằng **☰**.
+- **Ghi chú của bài** rút gọn thành nút **(i)**, bấm vào thì nổi đè lên trang, không làm trang thấp lại.
+- **Lề trang gọn hơn:** lề trên chỉ chừa chỗ khi góc trên có nút; lề dưới chừa chỗ cho thanh công cụ nổi để dòng cuối không bị che.
+- **Toàn trang viết:** nút **Thoát** chuyển vào trong thanh công cụ, không còn đè lên dòng đầu. Khi máy xoay ngang, thanh công cụ thành cột bên để tăng thêm dòng viết.
+- **Màn trong Z Fold:** khổ 690 px dùng bố cục thanh bên như khổ 750 px; tên bài không còn bị ép còn một chữ; nút **☰** chỉ hiện khi thanh bên đang ẩn (thay cho tai nhỏ đè lên chữ).
+- **Tận dụng dòng lẻ cuối trang:** nhóm hai dòng đều có chữ được tách qua hai trang thay vì bỏ trống dòng cuối.
+- **Bảng Xem:** trên điện thoại xoay ngang mở giống điện thoại dọc; trên màn hình rộng, nút **Xem viết chậm** và **Tự tô nét** được đưa lên đầu bảng.
+
+Số dòng viết được (Bài 21, cỡ dòng 125%, đo trên giả lập trình duyệt):
+
+| Khổ màn hình | Đang Tô | Toàn trang viết |
+|---|---|---|
+| Galaxy Ultra dọc (412 × 891) | 4 → 5 (68% → 79% màn) | 6 → 6 |
+| Galaxy Ultra dọc, có thanh địa chỉ (412 × 750) | 3 → 4 | 5 → 5 |
+| Galaxy Ultra ngang (891 × 412) | 2 → 2 | 2 → 3 |
+| Galaxy Ultra ngang, có thanh địa chỉ (891 × 336) | 1 → 2 | 2 → 2, không bị đè |
+| Z Fold màn ngoài hẹp (344 × 882) | 4 → 5 | 6 → 6 |
+| Z Fold màn ngoài hẹp, có thanh địa chỉ (344 × 740) | 3 → 4 | 4 → 5 |
+| Z Fold màn ngoài rộng (411 × 960) | 4 → 6 | 6 → 7 |
+| Z Fold màn ngoài xoay ngang (882 × 344) | 1 → 2 | 2 → 2, không bị đè |
+| Z Fold màn trong 690 × 829 | 3 → 6 | 5 → 6 |
+| Z Fold màn trong 750 × 832 | 5 → 6 | 6 → 6, không bị đè |
+| Z Fold màn trong 829 × 690 | 4 → 5 | 5 → 5, không bị đè |
+| Z Fold màn trong 884 × 720 | 4 → 5 | 5 → 5 |
+
+### Nét viết và chỗ đang tập không bị lạc khi xoay, gập máy; nút Trở về
+
+- **Xoay máy hay gập mở máy không làm mất nét:** trước đây ứng dụng lưu riêng nét lúc cầm dọc và lúc xoay ngang; nay dùng chung một chỗ lưu cho cả hai chiều máy.
+- **Giữ đúng dòng đang tập:** khi xoay máy, gập mở máy, bật hộp viết phóng to, vào Toàn trang viết, đổi cỡ dòng hay mở lại ứng dụng ở chiều khác, trang vẫn mở đúng dòng đang tập. Hộp viết phóng to mở ngay dòng vừa viết.
+- **Nét viết ở màn rộng rồi gập máy:** nếu còn nét nằm ngoài mép phải, trang hiện vạch báo ở mép phải kèm lời nhắc để bạn kéo 2 ngón xem phần nét nằm ngoài.
+- **Nút Trở về trên Android** không làm thoát thẳng ứng dụng mà đóng lần lượt từng lớp: bảng nổi, bảng hoặc khu đang mở, thanh 4 khu, bảng Xem, hộp viết phóng to, Toàn trang viết. Không còn lớp nào mở thì mới rời ứng dụng như thường.
+- **Khôi phục file sao lưu** của bản 0.14.0 trở về trước vẫn ra đúng các nét đã lưu trong file.
+
+### Dễ dùng hơn
+
+- **Hộp viết phóng to** tự chọn mức phóng để chữ hoa và đuôi chữ luôn nằm trọn trong khung ở cả ba kiểu chữ. Trên điện thoại xoay ngang, hàng nút của hộp dời qua bên giúp khung viết cao gần gấp đôi. Bấm phóng thêm khi đã hết mức sẽ hiện lời giải thích.
+- **Thông báo** nằm ở cạnh dưới trang để không che tên bài, nút Thoát, nút So sánh hay dòng đầu; tự tắt khi mở bảng. Mẹo lần đầu chờ đóng bảng Nhập môn mới hiện.
+- **Nút ✕ ở đầu các khu và hầu hết các bảng**; trong bảng, nút vẫn hiện khi đã cuộn xuống.
+- **Nhãn "tô rõ", "tô mờ", "mẫu"** trên màn hình nằm ở khe phía trên dòng, không đè lên chữ (file PDF giữ nguyên).
+- **Toàn trang viết** trên máy cảm ứng ẩn luôn thanh địa chỉ và thanh hệ thống; bỏ nút **Toàn màn hình** trong bảng **Aa** vì trùng việc.
+- **Chế độ tay trái:** thanh đầu và hàng chế độ (Xem, Tô, Chép) đảo chiều cho thuận tay.
+- **Giáo trình** mở từ đầu trang, có nút **Đang tập** để đi thẳng tới bài đang học.
+- **Tập viết PDF:** khung xem trước gọn hơn trên điện thoại, chia hai cột trên máy xoay ngang và Z Fold khi mở ra.
+- **Màn hình hẹp (344 px):** bảng Gôm, Giáo trình và Hồ sơ không còn bị cắt; các nút nhỏ được nới rộng; nhấn giữ không còn bôi xanh chữ giao diện.
+
+### Chữ l, h, k thanh đậm có khuyết trên
+
+- Ba chữ **l, h, k** của kiểu thanh đậm nay có **nét khuyết trên** đúng kiểu viết thanh đậm truyền thống (trước đây thân thẳng), lấy theo khuyết của chữ *b* trong chính phông Pinyon Script (nét lên mảnh, quay gọn ở đỉnh, kéo thân đậm xuống) để cả năm chữ *l, h, k, b, f* cùng một dáng.
+- Cập nhật đồng bộ cho cả phông trên màn hình lẫn phông nhúng trong file PDF; các chữ khác, bề ngang chữ và khoảng cách chữ giữ nguyên nên chữ nối không bị lệch.
+- Thứ tự nét của *l, h, k* (Xem viết chậm, mũi tên, Tự tô từng nét) được vẽ lại kèm nét khuyết, khớp đúng hình chữ mới.
+- Bài 10 chữ thanh đậm đổi tên thành **Khuyết trên: l h k b f**; lời ghi chú và sổ tay được sửa cho khớp. File giấy phép phông (`LICENSE-FONTS.md`) ghi rõ Pinyon Script đã được sửa theo đúng giấy phép OFL 1.1.
+
+### Trang ghi chép, trang kiểm tra, 2 trang A5 trên 1 tờ A4 và đánh dấu trang PDF
+
+- **Trang ghi chép** (trong mục Nội dung của **Tập viết PDF**): gồm 4 kiểu trang **Kẻ dòng**, **Kẻ chấm**, **Cornell** (3 ô Câu hỏi, Ghi chép, Tóm tắt) và **4 ô li trống** (1 ô li = 2 mm như vở tiểu học). Chọn được khoảng cách dòng (Kẻ dòng và Cornell: 6, 7, 8, 10 mm, mặc định 7 mm; Kẻ chấm: 4, 5, 6 mm, mặc định 5 mm), số trang từ 1 tới 100 (mặc định 20), và Bật / Tắt dòng "Ngày … / … / …" kèm số trang ở đầu trang. Trang kẻ theo mm thật và vẫn chừa lề cho thanh công cụ máy đọc sách.
+- **Trang kiểm tra:** có thước ngang và thước dọc 50 mm, 5 ô mức xám, chữ có dấu khó ở 3 cỡ và mẫu 4 ô li, để bạn tự kiểm tra máy in có in đúng tỷ lệ 100% không và máy đọc sách hiện được mấy mức xám.
+- **In 2 trang A5 trên 1 tờ A4** (hiện khi chọn khổ A5): file xuất ra là khổ A4 nằm ngang, 2 trang A5 đặt cạnh nhau theo thứ tự (1–2, 3–4…) có đường cắt nét đứt ở giữa tờ, dùng được cho cả bài tập viết lẫn trang ghi chép. Ở chế độ này, mục lục trong trang không bấm chuyển trang được. Khung xem trước ghi rõ số trang lẫn số tờ A4; đường link cấu hình lưu và mở lại đủ các lựa chọn mới; các mục chỉ dành cho bài tập (Cách tập, Kiểu dòng kẻ, Mũi tên) tự ẩn khi chọn trang ghi chép hoặc trang kiểm tra.
+- **Đánh dấu trang (bookmark) trong PDF:** tập viết nhiều bài có danh sách **Mục lục** và từng bài ở khung bên của trình đọc PDF và máy đọc sách, bấm là tới đúng bài (khi in 2 trang A5 trên 1 tờ A4, mỗi mục trỏ đúng tờ). Tập một bài không thêm đánh dấu trang.
+
+### Sửa lỗi
+
+- **Bảng bị lệch qua phải trên điện thoại dọc (lỗi của bản 0.14.0):** ở bản 0.14.0, mọi bảng như Giáo trình, Hồ sơ, Tập viết PDF, Viết, Gôm, Xem và Nhập môn trên điện thoại cầm dọc (kể cả màn ngoài của máy gập) bị đẩy qua phải 76 px, mất gần 1/4 bề ngang. Lỗi này do quy tắc chừa chỗ cho thanh bên lấn quy tắc điện thoại dọc và đã được sửa dứt điểm.
+
+### Lưu ý khi lên bản mới
+
+- **Nên sao lưu bài viết trước khi nâng cấp** (vào **Hồ sơ → Dữ liệu → Sao lưu bài viết ra file**).
+- **Nét viết từ bản cũ** sẽ tự gộp khi bạn mở bài lần đầu; dữ liệu cũ trên máy vẫn được giữ nguyên, không bị xóa.
+- Nếu một dòng từng có nét ở cả hai chiều máy (cầm dọc và xoay ngang), trang sẽ hiện nét của chiều đang cầm để tránh chồng nét; nét của chiều kia không hiện.
+- Với các câu dài xuống hàng khác nhau khi xoay máy, nét viết ở chiều cũ tạm ẩn đi để không nằm nhầm dưới dòng chữ khác; xoay lại chiều cũ nét sẽ hiện lại.
+- Nét viết ở các dòng trống thêm cuối trang có thể tạm ẩn khi đổi cỡ trang.
+- **Cách dùng mới:** nút **☰** trên thanh đầu nay mở **thanh 4 khu** (trước đây mở thẳng Giáo trình); nút **Toàn màn hình** trong bảng **Aa** được bỏ vì chế độ **Toàn trang viết** đã ẩn luôn thanh địa chỉ và thanh hệ thống trên máy cảm ứng.
+- Những thay đổi của bản này mới kiểm trên trình duyệt giả lập, chưa thử trên máy thật và chưa in thử trên giấy.
+
 ## Bản 0.14.0 (29/11/2026): giao diện mới 4 khu, gôm nhanh và khoanh vùng, xem trước PDF, tăng cường bảo mật
 
 Bản này làm mới toàn bộ giao diện thành 4 khu rõ ràng (**Luyện viết**, **Giáo trình**, **Tập viết PDF**, **Hồ sơ**) để dành tối đa chỗ cho trang viết, thêm chế độ **Toàn trang viết** và bảng **Xem** dạng ngăn kéo. Công cụ **Gôm** được viết lại cho nhanh hơn rõ rệt kèm kiểu xóa **Khoanh vùng**, màn **Tập viết PDF** có thêm khung xem trước trang và nút tải nhanh trên từng bài. Đồng thời, ứng dụng tăng cường nhiều lớp bảo mật cho đường link cấu hình, file sao lưu và dữ liệu lưu trên máy.

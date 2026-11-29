@@ -1,6 +1,6 @@
 # Kiến trúc và kế hoạch phát triển ứng dụng Tập viết S Pen
 
-Bản tài liệu 0.8 · Cập nhật 29/11/2026 · Áp dụng cho mã nguồn từ bản 0.14.0
+Bản tài liệu 0.9 · Cập nhật 29/11/2026 · Áp dụng cho mã nguồn từ bản 0.15.0
 
 Tài liệu này mô tả ứng dụng được tổ chức thế nào, dữ liệu nằm ở đâu, và các bản sắp tới sẽ làm gì. Ai muốn góp ý hay góp mã thì đọc tài liệu này trước.
 
@@ -94,6 +94,16 @@ Thay đổi chính ở bản 0.11: **lớp 2 nhận một gói cấu hình `cfg`
 - Không được viết thuộc tính `on…=` trong HTML hay chuỗi HTML; `node tools/kiem-hanh-dong.js` (chạy trong CI) báo lỗi nếu còn `on…=` hoặc nếu có tên hành động chưa có hàm (hay gán trùng).
 - Khi gộp file, `tools/build.js` tính mã băm SHA-256 của khối `<script>` duy nhất và ghi thẻ CSP vào vị trí `<!-- @csp -->` trong `src/app.html`.
 - Ứng dụng phải giữ đúng một khối `<script>` để mã băm hợp lệ; `style="…"` viết trực tiếp vẫn được phép.
+
+### 4.2. Bố cục thanh công cụ và nút Trở về (bản 0.15)
+
+- **Ba kiểu bố cục thanh công cụ (`datCongCu()` trong `src/ui/khu.js`):** hàm đặt phần tử `<footer>` (5 nút công cụ viết và nút Thoát) vào đúng vị trí và bật một trong ba class trên `document.body`:
+  - `congCuRail`: `<footer>` nằm trong thanh bên `#navKhu` (máy tính bảng và máy tính khi thanh bên đang hiện).
+  - `congCuNoi`: `<footer>` nằm ở `document.body` dưới dạng thanh nhỏ nổi cạnh dưới trang (khi ẩn thanh bên, hoặc khi vào Toàn trang viết ở chiều dọc).
+  - `congCuBen`: `<footer>` nằm ở `document.body` dưới dạng cột bên cạnh trang (điện thoại xoay ngang có chiều cao ≤ 520 px, hoặc Toàn trang viết khi máy xoay ngang để tăng thêm dòng viết).
+  - Trên điện thoại cầm dọc (`max-width: 600px`), `<footer>` ở trong `#app` làm hàng dưới trang (cả ba class trên đều tắt).
+- **Class `gon` trên `document.body`:** bật trên điện thoại dọc (`max-width: 600px`) và màn xoay ngang thấp (`max-height: 520px`). Ở trạng thái `gon`, thanh 4 khu ẩn khi đang luyện viết để nhường chỗ cho trang, mở/đóng bằng nút **☰** (`HANH_DONG.moThanh`, class `moNav`), chạm ra ngoài thì tự đóng.
+- **Nút Trở về trên Android (`popstate` trong `src/ui/khu.js`):** chỉ đẩy một mục vào `window.history` sau thao tác chạm khi có lớp đang mở (`lopTren()`). Khi người dùng bấm Trở về, trình lắng nghe `popstate` đóng lần lượt từng lớp từ trên xuống: bảng nổi (`#popLayer`), bảng hoặc khu đang mở (`.sheet.open`), thanh 4 khu (`moNav`), bảng Xem chưa ghim (`xemMo`), hộp viết phóng to (`zbox.on`), Toàn trang viết (`tapTrung`). Không còn lớp nào mở thì để trình duyệt rời ứng dụng bình thường.
 
 ## 5. Dữ liệu
 
@@ -213,15 +223,22 @@ Bản 0.15 thêm `scope: "ghichep"` (trang ghi chép; các trường `trang`: `d
 - Mở link: nếu kiểu chữ trong link khác kiểu đang mở thì đổi kiểu rồi tải lại trang (giữ link); sau đó mở đúng bài, mở màn Xuất PDF đã điền sẵn tùy chọn, rồi xóa phần `#cfg=` khỏi thanh địa chỉ. Link hỏng hoặc cấu hình sai thì báo bằng lời dễ hiểu, app vẫn mở bình thường.
 - Màn **Tạo tập viết PDF** (thay màn Xuất PDF cũ, `openPdfModal` trong `src/engine/pdf-export.js`) chọn được: nội dung (Bài này, Chọn bài, Cả phần, Cả giáo trình, Luyện thêm, Bài tự do, Tự gõ), khổ giấy (6 khổ có sẵn và Tự nhập theo mm), Tô hay Chép, kiểu dòng kẻ, lề thanh công cụ, mũi tên. Có nút tạo PDF và nút chép đường link.
 
-### 5.4. Phông chữ của người dùng (bản 0.15)
+### 5.4. Phông chữ của người dùng (bản 0.16)
 
 | Mục | Cách làm |
 |---|---|
-| Nạp phông | Người dùng chọn tệp .ttf hoặc .otf; tệp lưu trong bộ nhớ trình duyệt, không gửi đi đâu |
+| Nạp phông | Người dùng chọn file .ttf hoặc .otf; file lưu trong bộ nhớ trình duyệt, không gửi đi đâu |
 | Đọc phông | Cần thêm một thư viện đọc phông để lấy số đo chữ và dựng dữ liệu nhúng vào PDF |
 | Kiểm tra đủ dấu | Trước khi dùng, kiểm tra phông có đủ 134 chữ cái tiếng Việt có dấu; thiếu chữ nào thì báo rõ |
 | Mũi tên hướng nét | **Tắt**, vì đường đi của nét được làm riêng cho hình chữ của từng phông mẫu |
 | Bộ vở làm sẵn | Không dùng phông của người dùng |
+
+### 5.5. Lưu nét viết và dòng đang tập (bản 0.15)
+
+- **Khóa lưu nét `ink6:<bài>:<chế độ>` (`src/engine/ink.js`):** mỗi bài × chế độ (`to` hoặc `nho`) lưu chung trong một bản ghi cho cả máy cầm dọc và xoay ngang (thay cho hai khóa riêng `ink5:…:P` và `ink5:…:L` ở bản 0.14 trở về trước). Các bài động gắn thêm định danh sau `@` (ngày cho `review`, mã băm nội dung cho `luyen` và `free`). Mỗi nét lưu mã dòng neo `a` và tọa độ theo đơn vị thân chữ (`xh`).
+- **Gộp từ `ink5` (`gopNetHaiChieu` trong `src/engine/ink.js`):** khi mở bài lần đầu chưa có `ink6`, ứng dụng đọc hai khóa `ink5` cũ (chiều đang cầm và chiều kia), gắn chiều máy (`o`) vào từng nét, gộp lại vào `ink6` và giữ nguyên dữ liệu `ink5` cũ. Nếu một dòng từng có nét ở cả hai chiều thì lấy nét của chiều đang cầm cho khỏi chồng nét.
+- **Neo nét theo dòng và chữ trên dòng (`rid`, `rid0`):** mỗi dòng nội dung có mã `rid` cố định trong `computePages()`; với câu dài xuống hàng theo bề ngang, `rid` gắn thêm mã băm của chữ trên dòng (`~strHash`) nên khi xoay máy làm đổi chỗ xuống hàng, nét cũ tạm ẩn (giữ trong `inkOthers`) thay vì hiện nhầm dưới dòng chữ khác và sẽ hiện lại khi xoay về chiều cũ. Khi viết ở màn rộng rồi gập máy, `tinhMepNet()` đo `inkMaxX` để hiện vạch báo ở mép phải nếu còn nét nằm ngoài khung.
+- **Dòng đang tập (`neo` trong `src/engine/layout.js`):** biến `neo = { li, mode, rid }` nhớ dòng đang tập, cập nhật mỗi khi viết trong `saveInk()` (và lưu `cur.r` cho lần mở sau). Khi đổi cỡ trang (xoay máy, gập mở, bật hộp viết phóng to, vào Toàn trang viết, đổi cỡ dòng), `buildPages(true)` gọi `timTrangNeo()` tìm trang chứa đúng `rid` (hoặc cùng nhóm, cùng dòng gốc) để giữ đúng vị trí đang tập.
 
 ## 6. Hai cách dùng: tải vở làm sẵn và tự tạo vở
 
@@ -271,7 +288,8 @@ src/
   engine/audio.js          // âm thanh giấy
   engine/measure.js        // đo nét viết
   engine/pdf-export.js     // xuất vở PDF
-  engine/pdf-writer.js     // ghi PDF vectơ, nhúng phông; nút "Tạo và tải file PDF"
+  engine/pdf-writer.js     // ghi PDF vectơ, nhúng phông, ghép 2 trang A5/A4, đánh dấu trang; nút "Tạo và tải file PDF"
+  engine/trang-ghi-chep.js // vẽ trang ghi chép (kẻ dòng, kẻ chấm, Cornell, 4 ô li) và trang kiểm tra theo mm
   engine/export-pdf.js     // exportPdf(cfg): xuất vở PDF từ một gói cấu hình
   engine/cfg-link.js       // lưu và đọc cấu hình tập viết qua đường link
   ui/zoom-box.js           // hộp viết phóng to
@@ -285,11 +303,15 @@ src/
   ui/trace-quiz.js         // tự tô từng nét
   ui/pen.js                // viết S Pen, viết yêu thích, kiểm tra S Pen
   ui/float-bar.js          // bảng nổi
+  ui/nut-chung.js          // hàm xử lý HANH_DONG cho các nút cố định trong app.html
+  ui/khu.js                // khung 4 khu, gắn sự kiện data-action, datCongCu (congCuRail/Noi/Ben, gon), nút Trở về (popstate)
 font/                      // font Sao Mai Tập Viết (.ttf nét liền, nét đứt), mau.html, README.md, OFL.txt
 tools/build.js             // gộp src/ thành index.html (--check để kiểm)
-tools/kiem-tieuhoc.js      // 13 phép kiểm dữ liệu, chữ hoa, bộ vẽ và độ mượt chỗ nối Sao Mai
+tools/kiem-hanh-dong.js    // kiểm tra sự kiện data-action / HANH_DONG và chặn on…= trong mã
+tools/kiem-tieuhoc.js      // kiểm dữ liệu, chữ hoa, bộ vẽ và độ mượt chỗ nối Sao Mai
 tools/font/sinh-font.js    // sinh hai file font Sao Mai Tập Viết từ dữ liệu nét trong src/data/scripts-th.js
-index.html                 // tệp phát hành, chạy được không cần mạng; không sửa tay
+tools/font/khuyet-pinyon.js // vẽ khuyết trên cho l, h, k từ phông Pinyon Script gốc (tools/font/goc/)
+index.html                 // file phát hành, chạy được không cần mạng; không sửa tay
 ```
 
 Sắp thêm: `release/bo-chuan.json` (bộ tập viết làm sẵn).
@@ -317,10 +339,13 @@ Người dùng vẫn nhận **một tệp HTML** như hiện nay.
 | | Viết lại Gôm cho nhanh hơn, thêm kiểu Khoanh vùng, tùy chọn Gôm xong tự quay về viết và Xóa cả trang (dùng chung cả trong hộp viết phóng to) | Trang 400 nét, 240 điểm gôm giảm từ khoảng 24 giây xuống khoảng 30 mili giây |
 | | Giáo trình, Hồ sơ, Tập viết PDF mở thành trang đầy đủ; xem trước trang PDF đầu tiên, nút tải PDF trên từng bài, danh sách khổ chia nhóm (BOOX 7" lên đầu nhóm Máy đọc sách) | Xem trước cập nhật theo mọi lựa chọn, xếp hàng không chạy chồng khi tạo PDF |
 | | Bảo mật: kiểm đường link cấu hình, file sao lưu và dữ liệu trong máy; chuyển toàn bộ 148 thuộc tính `on…=` sang `data-action`/`HANH_DONG`; bật CSP bằng mã băm SHA-256 và kiểm tự động (`tools/kiem-hanh-dong.js`) | Trình duyệt chặn mã chèn qua link, sao lưu hay `onclick`; `kiem-hanh-dong.js` và `build.js --check` đạt |
-| **0.15** | Vẽ thêm khuyết trên cho l, h, k ở chữ thanh đậm | Chữ mẫu đúng kiểu viết thanh đậm truyền thống |
-| | Nạp font của người dùng (.ttf, .otf) | Font đủ dấu xuất tập viết PDF đúng; font thiếu dấu được báo |
-| | Trang ghi chép (kẻ dòng, kẻ chấm, kiểu Cornell) | Đạt danh sách kiểm tra ở mục 10 trên các khổ chuẩn |
-| | Trang kiểm tra; in 2 trang A5 trên 1 tờ A4; thử trên reMarkable, Boox, iPad | Đạt mục 10, cắt đôi đúng khổ A5 |
+| **0.15** *(đã xong)* | Thêm chỗ viết trên điện thoại và Z Fold: ẩn thanh 4 khu khi luyện viết (mở bằng ☰), cột công cụ bên khi xoay ngang, ghi chú dạng nút (i), ba kiểu bố cục `congCuRail`/`congCuNoi`/`congCuBen` và class `gon`, tách nhóm 2 dòng khi dư dòng lẻ, sửa lỗi lệch bảng trên điện thoại dọc | Tăng số dòng viết trên các khổ điện thoại và Z Fold (đo trên giả lập trình duyệt), không còn bảng bị lệch |
+| | Lưu nét chung hai chiều máy (`ink6:<bài>:<chế độ>`, tự gộp từ `ink5`), giữ đúng dòng đang tập (`neo` trong `layout.js`), vạch báo nét ngoài mép phải, nút Trở về (`popstate` trong `khu.js`), khôi phục file sao lưu bản cũ | Xoay/gập máy không mất nét, không lạc dòng; bấm Trở về đóng từng lớp rồi mới rời ứng dụng |
+| | Cải tiến dễ dùng: hộp viết tự canh mức phóng, thông báo ở cạnh dưới, nút ✕ ở đầu các khu và hầu hết các bảng, nhãn dòng ở khe trên dòng, Toàn trang viết ẩn thanh hệ thống trên máy cảm ứng (bỏ nút Toàn màn hình trong bảng Aa), tay trái đảo thanh đầu và hàng chế độ, nút Đang tập trong Giáo trình, xem trước PDF gọn/2 cột | Không tràn bảng hay che nút trên màn hẹp 344 px và máy xoay ngang |
+| | Vẽ thêm khuyết trên cho l, h, k ở chữ thanh đậm (màn hình và PDF), vẽ lại thứ tự nét và đổi tên bài 10 | Chữ mẫu đúng kiểu viết thanh đậm truyền thống, đồng bộ với b và f |
+| | Trang ghi chép (Kẻ dòng, Kẻ chấm, Cornell, 4 ô li trống), trang kiểm tra (thước 50 mm, 5 mức xám, dấu tiếng Việt, mẫu 4 ô li), in 2 trang A5 trên 1 tờ A4 có đường cắt, đánh dấu trang (bookmark) cho tập viết PDF nhiều bài | Xuất đúng khổ mm, ghép A5 trên A4 ngang đúng thứ tự, đánh dấu trang trỏ đúng bài/tờ |
+| **0.16** | Nạp font của người dùng (.ttf, .otf) | Font đủ dấu xuất tập viết PDF đúng; font thiếu dấu được báo |
+| | Thử nghiệm trên máy thật (điện thoại, máy đọc sách, máy tính bảng) và in giấy thật đo thước 50 mm | Đạt danh sách kiểm tra ở mục 10 trên máy thật và giấy in |
 | **1.0** | GitHub tự tạo bộ vở làm sẵn, trang cuối có link và mã QR | Releases có đủ tệp, đúng tên |
 | | Hướng dẫn dùng cho từng loại máy | |
 
