@@ -172,6 +172,8 @@ Mọi số đo tính bằng **mm**. Bộ máy tự đổi sang pt (1 mm = 2,8346
 | a4 | Giấy A4 | 210 × 297 | Có | ✔ |
 | a5 | Sổ tay A5 | 148 × 210 | Có | ✔ |
 | sn | Samsung Notes | 70 × 140 | **Không** (Samsung Notes không mở được liên kết khi đang viết) | ✔ |
+| boox7 *(mặc định)* | BOOX 7″ (Go 7, Go Color 7) | 107 × 142,2 | Có | |
+| boox78 | BOOX 7,8″ (Nova Air, Nova Air2) | 118,9 × 158,5 | Có | |
 | rm2 | reMarkable 2, Boox 10,3″ | 157 × 209 | Có | ✔ (đại diện tỷ lệ 3:4) |
 | rmpp | reMarkable Paper Pro | 179,7 × 239,6 | Có | |
 | rmppm | reMarkable Paper Pro Move | 91,8 × 163,2 | Có | ✔ (đại diện tỷ lệ 9:16) |
