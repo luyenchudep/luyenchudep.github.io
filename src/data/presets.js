@@ -4,7 +4,7 @@
      khổ giấy và khổ tự nhập tính theo PX_MOI_MM.
    - barPx: lề chừa cho thanh công cụ của máy (điểm ảnh).
    - giay: khổ giấy in (không in nút bấm hay lời mời chạm);
-   - mono: màn hình trắng đen; links: mục lục chạm được (Samsung Notes không mở được liên kết khi đang viết).
+   - mono: màn hình trắng đen; links: có liên kết trong file.
    Các hãng máy đọc sách không công bố khổ trang mẫu nên số đo ở đây do bên thứ ba đo; trang kiểm tra (sắp có) để người dùng đo lại. */
 const PX_MOI_MM = 8;
 const KHO_TRANG = {
@@ -13,7 +13,7 @@ const KHO_TRANG = {
   rmppm: { ten: "reMarkable Paper Pro Move", ngan: "Pro Move",     wMm: 91.8,  hMm: 163.2, pxW: 954,  pxH: 1696, barPx: 116, mono: false, links: true,  moTa: "91,8×163,2 mm · máy nhỏ tỷ lệ 9:16" },
   a4:    { ten: "Giấy A4",                    ngan: "A4",           wMm: 210,   hMm: 297,   pxW: 1654, pxH: 2339, barPx: 76,  giay: true, mono: false, links: true,  moTa: "210×297 mm · in sắc nét" },
   a5:    { ten: "Giấy A5 (sổ tay)",          ngan: "A5",           wMm: 148,   hMm: 210,   pxW: 1240, pxH: 1754, barPx: 64,  giay: true, mono: false, links: true,  moTa: "148×210 mm · gọn nhẹ" },
-  sn:    { ten: "Galaxy S Ultra (Samsung Notes)", ngan: "Samsung Notes", wMm: 70,   hMm: 140,   pxW: 560,  pxH: 1120, barPx: 34,  mono: false, links: false, moTa: "70×140 mm · mở bằng Samsung Notes để viết bằng S Pen; mục lục không chạm được" },
+  sn:    { ten: "Galaxy S Ultra (Samsung Notes)", ngan: "Samsung Notes", wMm: 70,   hMm: 140,   pxW: 560,  pxH: 1120, barPx: 34,  mono: false, links: true,  moTa: "70×140 mm · mở bằng Samsung Notes để viết bằng S Pen" },
   boox103:   { ten: "BOOX 10,3\" (Go 10.3, Note Air)",      ngan: "BOOX 10,3\"",  wMm: 157.5, hMm: 210,   pxW: 1860, pxH: 2480, barPx: 142, mono: true,  links: true,  moTa: "157,5×210 mm · màn hình mực điện tử 300 PPI (Go 10.3, Note Air3 C, Note Air4 C)" },
   boox133:   { ten: "BOOX 13,3\" (Note Max, Tab X C)",      ngan: "BOOX 13,3\"",  wMm: 203.2, hMm: 270.9, pxW: 2400, pxH: 3200, barPx: 150, mono: true,  links: true,  moTa: "203,2×270,9 mm · màn hình mực điện tử lớn 13,3\" 300 PPI (Note Max, Tab X C)" },
   boox7:     { ten: "BOOX 7\" (Go 7, Go Color 7)",          ngan: "BOOX 7\"",     wMm: 107,   hMm: 142.2, pxW: 1264, pxH: 1680, barPx: 118, mono: true,  links: true,  moTa: "107×142,2 mm · máy đọc sách nhỏ gọn 7\" 300 PPI (Go 7, Go Color 7)" },
