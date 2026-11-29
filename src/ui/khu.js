@@ -145,6 +145,36 @@ let dangMoBang = false;
 /* Nút ☰ trên thanh đầu mở khu Giáo trình */
 { const b = document.getElementById("bMenu"); if (b) { b.removeAttribute("onclick"); b.dataset.action = "moKhu"; b.dataset.khu = "giaotrinh"; } }
 
+/* Nút Trở về của Android: đóng lớp đang mở trên cùng; không có lớp nào thì rời app như thường.
+   Chỉ thêm một mục vào lịch sử, thêm ngay sau thao tác chạm vì trình duyệt bỏ qua mục không do người dùng tạo ra.
+   Biến history của app là lịch sử nét nên phải gọi window.history. */
+let coMucTroVe = false;
+function lopTren() {
+  const b = document.body;
+  if (document.getElementById("popLayer").classList.contains("open")) return "pop";
+  if (document.querySelector(".sheet.open")) return "bang";
+  if (b.classList.contains("xemMo") && !S.xemGhim) return "xem";
+  if (zbox.on) return "hopViet";
+  if (b.classList.contains("tapTrung")) return "tapTrung";
+  if (focusOn) return "toanMan";
+  return "";
+}
+function themMucTroVe() { if (!coMucTroVe && lopTren()) { try { window.history.pushState({ tapViet: 1 }, ""); coMucTroVe = true; } catch (_) {} } }
+for (const loai of ["click", "pointerup"]) document.addEventListener(loai, () => setTimeout(themMucTroVe, 0), true);
+window.addEventListener("popstate", () => {
+  if (!coMucTroVe) return;
+  coMucTroVe = false;
+  const l = lopTren();
+  if (!l) { window.history.back(); return; }
+  if (l === "pop") closePop();
+  else if (l === "bang") closeSheets();
+  else if (l === "xem") moNganXem(false);
+  else if (l === "hopViet") toggleZBox();
+  else if (l === "tapTrung") HANH_DONG.tapTrung();
+  else toggleFocus();
+  themMucTroVe();
+});
+
 dungThanhKhu();
 apGhimXem();
 apThanhKhu();

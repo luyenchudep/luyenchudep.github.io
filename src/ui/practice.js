@@ -68,7 +68,7 @@ function stepScale(delta){
   if(Math.abs(SCALES[k]-S.scale)<.001)k+=delta>0?1:-1;else if((delta>0)!==(SCALES[k]>S.scale))k+=delta>0?1:-1;
   const nv=SCALES[Math.max(0,Math.min(SCALES.length-1,k))];
   if(nv===S.scale){toast(delta>0?"Đã ở cỡ lớn nhất":"Đã ở cỡ nhỏ nhất");return}
-  S.scale=nv;saveS();show();toast(`Cỡ dòng kẻ: ${Math.round(S.scale*100)}%`);
+  S.scale=nv;saveS();show(true);toast(`Cỡ dòng kẻ: ${Math.round(S.scale*100)}%`);
 }
 function toggleFocus(){
   focusOn=!focusOn;
