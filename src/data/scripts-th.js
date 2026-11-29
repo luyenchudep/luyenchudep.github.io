@@ -138,7 +138,7 @@ SCRIPTS.th = {
           "id": "th-c3",
           "t": "Nhóm nét móc: n, m, p",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Ba chữ đều kết thúc bằng nét móc hai đầu. Chữ p cao 4 ô li, kéo xuống dưới đường chân 2 ô li.",
           "rows": [["rep","n"],["rep","m"],["rep","p"],["pair","in tin im tim pin"]]
         },
@@ -146,7 +146,7 @@ SCRIPTS.th = {
           "id": "th-c4",
           "t": "Nhóm nét cong kín: o, ô, ơ",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Nét cong kín tròn đều như quả trứng, cao 2 ô li. Dấu mũ canh giữa, dấu râu viết từ trên xuống.",
           "rows": [["rep","o"],["rep","ô"],["rep","ơ"],["pair","tô tôm to"],["pair","mơ non nơ to"]]
         },
@@ -154,7 +154,7 @@ SCRIPTS.th = {
           "id": "th-d1",
           "t": "Dấu sắc, dấu huyền",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Viết xong cả tiếng mới đặt dấu, gọn trong 1 ô li trên âm chính. Chữ i thêm sắc, huyền thì bỏ dấu chấm đầu.",
           "rows": [["stroke","dausac"],["stroke","dauhuyen"],["rep","ó ò ú ù"],["pair","nón mới tô mì"],["pair","túi tím múi mít"],["pair","mời mứt mít"]]
         },
@@ -162,7 +162,7 @@ SCRIPTS.th = {
           "id": "th-c5",
           "t": "Nhóm nét cong kín: a, ă, â",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Viết nét cong kín tròn như chữ o, rồi lia lên đường kẻ 3 viết nét móc ngược sát bên phải.",
           "rows": [["rep","a"],["rep","ă"],["rep","â"],["pair","má mua táo"],["pair","mầm non áo ấm"],["pair","mắt nai tắm mát"]]
         },
@@ -170,7 +170,7 @@ SCRIPTS.th = {
           "id": "th-d2",
           "t": "Dấu hỏi, dấu ngã, dấu nặng",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Dấu hỏi, dấu ngã gọn trong 1 ô li trên âm chính. Dấu nặng là một chấm nhỏ ngay dưới âm chính.",
           "rows": [["stroke","dauhoi"],["stroke","daunga"],["stroke","daunang"],["rep","ỏ õ ọ"],["pair","tủ mới mũ tím"],["pair","nụ mận nở to"],["pair","mạ non mũi tàu"]]
         }
@@ -183,7 +183,7 @@ SCRIPTS.th = {
           "id": "th-c6",
           "t": "Nhóm nét cong kín: d, đ, q",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Ba chữ đều cao 4 ô li: d, đ vươn lên đường kẻ 5; q kéo thẳng xuống dưới đường chân 2 ô li.",
           "rows": [["rep","d"],["rep","đ"],["rep","q"],["pair","dưa đỏ đàn nai"],["pair","đôi đũa quạt nan"]]
         },
@@ -191,7 +191,7 @@ SCRIPTS.th = {
           "id": "th-c7",
           "t": "Nhóm nét cong hở: c, x",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Chữ c cong mở qua phải. Chữ x gồm hai nét cong tựa lưng nhẹ vào nhau ở đường kẻ 2.",
           "rows": [["rep","c"],["rep","x"],["pair","cô tư mua xôi"],["pair","cỏ non xóm núi"]]
         },
@@ -199,7 +199,7 @@ SCRIPTS.th = {
           "id": "th-c8",
           "t": "Nhóm nét cong hở: e, ê",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Đặt viết dưới đường kẻ 2 một chút, đưa lên tạo vòng nhỏ trên lưng rồi uốn cong xuống. Chữ ê thêm dấu mũ.",
           "rows": [["rep","e"],["rep","ê"],["pair","mẹ đi xe đạp"],["pair","em đếm đèn nến"]]
         },
@@ -207,7 +207,7 @@ SCRIPTS.th = {
           "id": "th-c9",
           "t": "Nhóm nét khuyết: l, b",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Nét khuyết trên cao 5 ô li (chạm đường kẻ 6), giao nhau ở đường kẻ 3. Chữ b kết thúc bằng nét thắt nhỏ.",
           "rows": [["rep","l"],["rep","b"],["pair","bà bế em bé"],["pair","bé lên lớp một"]]
         },
@@ -215,7 +215,7 @@ SCRIPTS.th = {
           "id": "th-c10",
           "t": "Nhóm nét khuyết: h, k",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Viết nét khuyết trên tới đường chân, rê ngược lên trên nét cũ rồi mới rẽ viết tiếp: h móc hai đầu, k thắt giữa.",
           "rows": [["rep","h"],["rep","k"],["pair","bé học bài"],["pair","nhà bé có khế"],["pair","hoa đào nở đẹp"]]
         },
@@ -223,7 +223,7 @@ SCRIPTS.th = {
           "id": "th-c11",
           "t": "Nhóm nét khuyết: y, g",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Nét khuyết dưới kéo xuống 3 ô li dưới đường chân rồi vòng lên, giao nhau đúng đường chân.",
           "rows": [["rep","y"],["rep","g"],["pair","cây cao bóng mát"],["pair","gà mẹ gọi gà con"]]
         },
@@ -231,7 +231,7 @@ SCRIPTS.th = {
           "id": "th-c12",
           "t": "Nhóm nét thắt: v, r, s",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Chữ v cao 2 ô li; chữ r, s cao 2 ô li rưỡi (nhô hơn đường kẻ 3 nửa ô li). Vòng thắt nhỏ, gọn.",
           "rows": [["rep","v"],["rep","r"],["rep","s"],["pair","vườn rau xanh mát"],["pair","sóc con trèo cây"]]
         },
@@ -239,6 +239,7 @@ SCRIPTS.th = {
           "id": "th-c13",
           "t": "Ôn bảng chữ thường và dấu thanh hiếm",
           "z": "thuong",
+          "nd": 2,
           "note": "Ôn trọn 29 chữ thường và rèn đặt gọn các dấu chồng khó (ẵ, ẩ, ẫ, ỡ, ợ, ử, ỳ, ỷ, ỹ). Xong hết 29 chữ rồi, giỏi quá nha!",
           "rows": [["pair","bãi biển kỳ nghỉ hè"],["pair","bé viết kỹ và cẩn thận"],["pair","chị kiên nhẫn đỡ bà đi chợ"],["pair","kỷ niệm sẵn sàng ở cửa sổ"]]
         }
@@ -251,7 +252,7 @@ SCRIPTS.th = {
           "id": "th-g1",
           "t": "Nối chữ liền mạch",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Từ điểm dừng chữ trước đưa viết liền qua chữ sau, không nhấc viết. Giữa hai tiếng chừa rộng bằng một chữ o.",
           "rows": [["pair","mẹ bế em bé"],["pair","búp bê mền êm"],["pair","tết đến bên thềm"]]
         },
@@ -259,7 +260,7 @@ SCRIPTS.th = {
           "id": "th-g2",
           "t": "Nối với chữ có nét cong và bỏ dấu thanh",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Gặp o, a, d, q thì lia viết qua phải rồi vòng nét cong chạm nhẹ chữ trước. Tiếng hòa, khỏe, thủy bỏ dấu ở chữ đầu của vần.",
           "rows": [["pair","ca hát bó hoa"],["pair","đỏ cam cỏ non"],["pair","hòa khỏe thủy quý"]]
         },
@@ -267,7 +268,7 @@ SCRIPTS.th = {
           "id": "th-g3",
           "t": "Chữ ghép: ch, gh, gi, kh, ng, ngh, nh, ph, qu, th, tr",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Giữ hai, ba chữ trong phụ âm ghép sát gọn như một khối, đúng độ cao từng chữ (h, k, g 5 ô li; p, q 4 ô li; t 3 ô li).",
           "rows": [["pair","cha mẹ nhà mới ghế gỗ"],["pair","thỏ trắng phở gà khế chín"],["pair","giỏ quà củ nghệ ngủ ngon"]]
         },
@@ -275,6 +276,7 @@ SCRIPTS.th = {
           "id": "th-g4",
           "t": "Nhóm vần có âm cuối i, y, o, u",
           "z": "thuong",
+          "nd": 2,
           "note": "Nhóm vần ai, ay, ao, âu, eo, êu, iu, ưu, ưi, ôi, ơi, ui kết thúc bằng nét cong hoặc nét móc mềm.",
           "rows": [["pair","ngôi sao trái đào cái kéo"],["pair","con sếu nhỏ xíu chú cừu"],["pair","gửi thư bơi lội bầu trời"],["pair","bãi cát túi vải ngày hội"]]
         },
@@ -282,6 +284,7 @@ SCRIPTS.th = {
           "id": "th-g5",
           "t": "Nhóm vần có âm cuối n, m",
           "z": "thuong",
+          "nd": 2,
           "note": "Âm cuối n, m kết thúc bằng nét móc hai đầu. Giữ các chân nét đứng đều trên đường chân.",
           "rows": [["pair","bàn học mầm non nấm rơm"],["pair","đêm rằm mềm ấm con tôm"],["pair","trái nhãn xóm nhỏ bún riêu"],["pair","đèn pin chim sâu cơn mưa"]]
         },
@@ -289,6 +292,7 @@ SCRIPTS.th = {
           "id": "th-g6",
           "t": "Nhóm vần có âm cuối t, p",
           "z": "thuong",
+          "nd": 2,
           "note": "Chú ý độ cao ở cuối tiếng: t cao 3 ô li (lên đường kẻ 4), p cao 4 ô li (kéo xuống dưới đường chân 2 ô li).",
           "rows": [["pair","hạt lúa mật ong vịt con"],["pair","bánh tét đôi dép xôi nếp"],["pair","lớp học trái ớt bắt nhịp"],["pair","chóp núi hộp sữa mứt gừng"],["pair","búp sen sút bóng xe đạp"]]
         },
@@ -296,6 +300,7 @@ SCRIPTS.th = {
           "id": "th-g7",
           "t": "Nhóm vần có âm cuối c, ch, ng, nh",
           "z": "thuong",
+          "nd": 2,
           "note": "Gặp c, g cuối tiếng thì lia nhẹ rồi vòng nét cong. Kéo khuyết trên h, khuyết dưới g đủ 5 ô li.",
           "rows": [["pair","bác sĩ mắc áo bậc thang"],["pair","con ốc cục gôm mực tím"],["pair","kẻng trống con ếch lịch tết"],["pair","vầng trăng dòng kênh bình minh"],["pair","cành chanh bông súng rừng xanh"]]
         },
@@ -303,6 +308,7 @@ SCRIPTS.th = {
           "id": "th-g8",
           "t": "Nhóm vần có nguyên âm đôi",
           "z": "thuong",
+          "nd": 2,
           "note": "Vần iê, yê, uô, ươ có âm cuối thì đặt dấu thanh trên chữ thứ hai (tiệc, điểm, tiếng, chuối, bướm, trượt).",
           "rows": [["pair","mía ngọt bữa tiệc điểm mười"],["pair","tiếng chim tấm thiệp yêu quý"],["pair","trái chuối con chuột cuốc đất"],["pair","cánh buồm chú bướm trái mướp"],["pair","cầu trượt hươu sao vườn ươm"]]
         },
@@ -310,6 +316,7 @@ SCRIPTS.th = {
           "id": "th-g9",
           "t": "Nhóm vần có âm đệm o, u",
           "z": "thuong",
+          "nd": 2,
           "note": "Vần oa, oe, uy có âm cuối thì dấu thanh đặt trên chữ đứng sau (khoác, xoài, khoảng, hoạt, tuyết, thuyền).",
           "rows": [["pair","áo khoác trái xoài bé ngoan"],["pair","khoảng sân hoạt bát xoay vòng"],["pair","hoa huệ mùa xuân xuất phát"],["pair","đêm khuya bóng tuyết thuyền buồm"]]
         }
@@ -322,7 +329,7 @@ SCRIPTS.th = {
           "id": "th-v1",
           "t": "Từ hai tiếng",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Sau mỗi tiếng chừa một khoảng trống rộng bằng một chữ o. Viết xong từng tiếng mới đặt dấu.",
           "rows": [["pair","ông bà ba mẹ"],["pair","cặp sách đèn bàn"],["pair","hoa hồng con mèo"]]
         },
@@ -330,7 +337,7 @@ SCRIPTS.th = {
           "id": "th-v2",
           "t": "Cụm từ ba tiếng",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Viết đều tay từ đầu tới cuối dòng, giữ tất cả các chữ đứng thẳng hàng trên đường chân.",
           "rows": [["pair","bé đi học"],["pair","mẹ nấu cơm"],["pair","bà kể chuyện"]]
         },
@@ -338,6 +345,7 @@ SCRIPTS.th = {
           "id": "th-v3",
           "t": "Cụm từ về gia đình và trường lớp",
           "z": "thuong",
+          "nd": 2,
           "note": "Cụm từ dài 5 tới 6 tiếng: giữ nhịp tay chậm rãi, xong mỗi tiếng nhấc viết kiểm tra dấu rồi mới viết tiếp.",
           "rows": [["pair","xếp sách vở ngay ngắn"],["pair","tập viết chữ thật đẹp"],["pair","quây quần bên mâm cơm"],["pair","giúp mẹ tưới hoa trong vườn"]]
         },
@@ -345,6 +353,7 @@ SCRIPTS.th = {
           "id": "th-v4",
           "t": "Cụm từ về thiên nhiên và bốn mùa",
           "z": "thuong",
+          "nd": 2,
           "note": "Ôn nối chữ và nhiều vần khó (ươm, ươi, ôi, anh, ông) trong các cụm từ giàu hình ảnh.",
           "rows": [["pair","nắng sớm trên cánh đồng lúa"],["pair","đàn bướm bay quanh khóm hoa"],["pair","cơn mưa rào mùa hạ mát rượi"],["pair","gió thu thổi nhẹ qua hàng tre"]]
         }
@@ -373,7 +382,7 @@ SCRIPTS.th = {
           "id": "th-nh3",
           "t": "Cỡ Nhỏ: tập chép từ ngữ",
           "z": "nho",
-          "nd": 2,
+          "nd": 3,
           "note": "Giữ chữ thẳng hàng, khoảng cách giữa hai tiếng bằng một chữ o cỡ Nhỏ. Viết cỡ Nhỏ giỏi lắm rồi đó nha!",
           "rows": [["pair","con rùa quyển vở"],["pair","cây viết cái bàn"],["pair","đi học mỗi ngày"]]
         },
@@ -381,6 +390,7 @@ SCRIPTS.th = {
           "id": "th-nh4",
           "t": "Cỡ Nhỏ: cụm từ dài, chữ số và dấu phẩy",
           "z": "nho",
+          "nd": 2,
           "note": "Chữ số cao 2 ô li đứng cùng chữ thường 1 ô li. Dấu phẩy đặt sát chân chữ trước, nhỏ gọn.",
           "rows": [["pair","7 ngày trong một tuần"],["pair","12 tháng trong một năm"],["pair","4 mùa xuân, hạ, thu, đông"],["pair","10 ngón tay sạch sẽ"]]
         }
@@ -401,7 +411,7 @@ SCRIPTS.th = {
           "id": "th-h1",
           "t": "Chữ hoa: A, Ă, Â",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Chữ A cao 5 ô li: viết nét móc ngược lên đường kẻ 6, đổi chiều kéo xuống rồi lượn ngang đường kẻ 3. Xong mới thêm dấu Ă, Â.",
           "rows": [["rep","A"],["rep","Ă"],["rep","Â"],["pair","An Anh Ăn Ân"],["pair","Ăn quả nhớ kẻ trồng cây."]]
         },
@@ -409,7 +419,7 @@ SCRIPTS.th = {
           "id": "th-h2",
           "t": "Chữ hoa: B, C",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Chữ B gồm 2 nét, có vòng xoắn nhỏ giữa thân (bụng dưới lớn hơn bụng trên). Chữ C viết liền 1 nét, vòng xoắn lớn trên đầu.",
           "rows": [["rep","B"],["rep","C"],["pair","Bình An Ba Bể Cúc"],["pair","Có công mài sắt, có ngày nên kim."]]
         },
@@ -417,7 +427,7 @@ SCRIPTS.th = {
           "id": "th-h3",
           "t": "Chữ hoa: D, Đ",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Chữ D viết liền 1 nét, có vòng xoắn nhỏ ngay trên đường chân. Chữ Đ thêm nét ngang ngắn trên đường kẻ 3.",
           "rows": [["rep","D"],["rep","Đ"],["pair","Duy Dũng Côn Đảo"],["pair","Đi một ngày đàng, học một sàng khôn."]]
         },
@@ -425,7 +435,7 @@ SCRIPTS.th = {
           "id": "th-h4",
           "t": "Chữ hoa: E, Ê",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Chữ E viết liền 1 nét với vòng xoắn lớn trên đầu và vòng xoắn nhỏ giữa thân. Chữ Ê thêm dấu mũ canh giữa.",
           "rows": [["rep","E"],["rep","Ê"],["pair","Em bé Ê Đê"],["pair","Em chăm chỉ tập viết mỗi ngày."]]
         },
@@ -433,7 +443,7 @@ SCRIPTS.th = {
           "id": "th-h5",
           "t": "Chữ hoa: G, H",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Chữ G cao 8 ô li (kéo khuyết dưới xuống 3 ô li dưới đường chân). Chữ H cao 5 ô li, nhớ nét sổ ngắn cắt giữa hai vòng khuyết.",
           "rows": [["rep","G"],["rep","H"],["pair","Hà Giang Hội An"],["pair","Gần mực thì đen, gần đèn thì rạng."]]
         },
@@ -441,7 +451,7 @@ SCRIPTS.th = {
           "id": "th-h6",
           "t": "Chữ hoa: I, K, L",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Chữ I và K dùng chung hai nét đầu. Chữ L viết liền 1 nét, có vòng xoắn trên đầu và vòng xoắn nhỏ trên đường chân.",
           "rows": [["rep","I"],["rep","K"],["rep","L"],["pair","Ích Kiên Giang Đà Lạt"],["pair","Lá lành đùm lá rách."]]
         },
@@ -449,7 +459,7 @@ SCRIPTS.th = {
           "id": "th-h7",
           "t": "Chữ hoa: M, N",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Chữ M và N cùng đặt viết ở đường kẻ 2, viết liền tay qua các điểm đổi chiều trên đường kẻ 6 và đường chân.",
           "rows": [["rep","M"],["rep","N"],["pair","Mai Nam Nghệ An"],["pair","Một cây làm chẳng nên non."]]
         },
@@ -457,7 +467,7 @@ SCRIPTS.th = {
           "id": "th-h8",
           "t": "Chữ hoa: O, Ô, Ơ",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Ba chữ chung nét cong kín cao 5 ô li, dáng bầu dục đứng, cuối nét lượn sâu vào trong bụng chữ tới đường kẻ 4.",
           "rows": [["rep","O"],["rep","Ô"],["rep","Ơ"],["pair","Oanh Ông Ơn"],["pair","Ở hiền gặp lành."]]
         },
@@ -465,7 +475,7 @@ SCRIPTS.th = {
           "id": "th-h9",
           "t": "Chữ hoa: P, Q, R",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Chữ P và R chung nét móc ngược trái và nét cong trên. Chữ Q là chữ O thêm nét lượn ngang mềm ở chân chữ.",
           "rows": [["rep","P"],["rep","Q"],["rep","R"],["pair","Phú Quý Rạch Giá"],["pair","Quê em có dòng sông xanh mát."]]
         },
@@ -473,7 +483,7 @@ SCRIPTS.th = {
           "id": "th-h10",
           "t": "Chữ hoa: S, T",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Chữ S và T đều viết liền 1 nét, cao 5 ô li, có vòng xoắn trên đầu và phần cuối uốn vào trong dừng ở đường kẻ 2.",
           "rows": [["rep","S"],["rep","T"],["pair","Sa Pa Tây Ninh"],["pair","Thương người như thể thương thân."]]
         },
@@ -481,7 +491,7 @@ SCRIPTS.th = {
           "id": "th-h11",
           "t": "Chữ hoa: U, Ư",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Đặt ở đường kẻ 5 viết nét móc hai đầu, rồi rê viết thẳng lên đường kẻ 6 mới kéo xuống. Chữ Ư thêm dấu râu từ trên xuống.",
           "rows": [["rep","U"],["rep","Ư"],["pair","Uyên Ứng Hòa"],["pair","Uống nước nhớ nguồn."]]
         },
@@ -489,7 +499,7 @@ SCRIPTS.th = {
           "id": "th-h12",
           "t": "Chữ hoa: V, X, Y",
           "z": "thuong",
-          "nd": 2,
+          "nd": 3,
           "note": "Chữ V, X cao 5 ô li; chữ Y cao 8 ô li (kéo khuyết dưới xuống 3 ô li dưới đường chân). Sắp xong hết bảng chữ hoa rồi đó nha!",
           "rows": [["rep","V"],["rep","X"],["rep","Y"],["pair","Vân Xuân Yên Bái"],["pair","Xuân về, trăm hoa đua nở."]]
         }
@@ -502,7 +512,7 @@ SCRIPTS.th = {
           "id": "th-hnh1",
           "t": "Cỡ Nhỏ: Chữ hoa A tới H và tục ngữ",
           "z": "nho",
-          "nd": 2,
+          "nd": 3,
           "note": "Chữ hoa cỡ Nhỏ cao 2 ô li rưỡi (chữ G cao 4 ô li). Thân chữ thường đứng sau cao 1 ô li, viết chậm và đều tay.",
           "rows": [["pair","A Ă Â B C D Đ E Ê G H"],["pair","Bầu ơi thương lấy bí cùng."],["pair","Học ăn, học nói, học gói, học mở."]]
         },
@@ -510,7 +520,7 @@ SCRIPTS.th = {
           "id": "th-hnh2",
           "t": "Cỡ Nhỏ: Chữ hoa I tới R và tục ngữ",
           "z": "nho",
-          "nd": 2,
+          "nd": 3,
           "note": "Giữ 11 chữ hoa I tới R cao đều 2 ô li rưỡi, thẳng hàng trên đường chân. Xong cả tiếng mới đặt dấu.",
           "rows": [["pair","I K L M N O Ô Ơ P Q R"],["pair","Kiến tha lâu cũng đầy tổ."],["pair","Nước chảy đá mòn."]]
         },
@@ -518,7 +528,7 @@ SCRIPTS.th = {
           "id": "th-hnh3",
           "t": "Cỡ Nhỏ: Chữ hoa S tới Y và câu ứng dụng",
           "z": "nho",
-          "nd": 2,
+          "nd": 3,
           "note": "Chữ Y cao 4 ô li (kéo khuyết dưới 1 ô li rưỡi). Chú ý dấu chấm than (!) ở cuối câu cảm. Viết đều nét giỏi lắm nha!",
           "rows": [["pair","S T U Ư V X Y"],["pair","Tiên học lễ, hậu học văn."],["pair","Vườn nhà bà có nhiều hoa thơm, trái ngọt."],["pair","Suỵt, em bé đang ngủ!"]]
         },
@@ -526,6 +536,7 @@ SCRIPTS.th = {
           "id": "th-hnh4",
           "t": "Cỡ Nhỏ: Ca dao về công ơn cha mẹ",
           "z": "nho",
+          "nd": 2,
           "note": "Chép trọn bốn câu thơ lục bát (6 chữ rồi 8 chữ). Nhớ viết hoa đầu mỗi dòng thơ và tên núi Thái Sơn.",
           "rows": [["pair","Công cha như núi Thái Sơn,"],["pair","Nghĩa mẹ như nước trong nguồn chảy ra."],["pair","Một lòng thờ mẹ kính cha,"],["pair","Cho tròn chữ hiếu mới là đạo con."]]
         },
@@ -533,6 +544,7 @@ SCRIPTS.th = {
           "id": "th-hnh5",
           "t": "Cỡ Nhỏ: Đồng dao vui và dấu chấm hỏi",
           "z": "nho",
+          "nd": 2,
           "note": "Bài đồng dao vui về chú mèo và chú chuột. Chú ý uốn gọn dấu chấm hỏi (?) sát sau chữ cuối câu hỏi.",
           "rows": [["pair","Con mèo mà trèo cây cau,"],["pair","Hỏi thăm chú chuột đi đâu vắng nhà?"],["pair","Chú chuột đi chợ đường xa,"],["pair","Mua mắm mua muối giỗ cha chú mèo."]]
         },
@@ -540,6 +552,7 @@ SCRIPTS.th = {
           "id": "th-hnh6",
           "t": "Cỡ Nhỏ: Viết câu có đủ dấu câu",
           "z": "nho",
+          "nd": 2,
           "note": "Luyện tổng hợp dấu hai chấm (:), dấu phẩy (,), dấu chấm hỏi (?), dấu chấm than (!) và dấu chấm (.). Hoàn thành cả giáo trình rồi đó nha!",
           "rows": [["pair","Mẹ hỏi: Hôm nay con học chữ gì?"],["pair","Bé đáp: Con học viết thơ lục bát!"],["pair","Chữ viết rõ ràng, sạch sẽ."]]
         }

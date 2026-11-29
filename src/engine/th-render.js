@@ -12,9 +12,8 @@ const TH_LA = () => SCRIPT === "th";
 const laPhongTH = fam => (fam || SC.font) === "TH";
 
 const TH_KHOANG_CHU = 0.2;   // khoảng giữa hai chữ khi có chữ chưa có hình xen giữa (đơn vị chữ)
-/* Khoảng hở khi lia viết, đo giữa mép mực hai chữ (đơn vị chữ, 1 ô li cỡ Thường = 0,5): hai nét cong gặp nhau (oa, oc, oo) hở 0,25;
-   còn lại (no, on, ac, ba…) hở 0,33, theo khoảng cách con chữ trong tài liệu dạy tập viết */
-const TH_LIA_CONG = 0.25, TH_LIA = 0.33;
+/* Khoảng hở khi lia viết, đo giữa mép mực hai chữ (đơn vị chữ, 1 ô li cỡ Thường = 0,5): hai chữ đứng sát nhau như viết liền tay */
+const TH_LIA_CONG = 0.16, TH_LIA = 0.16;
 const TH_NET_CONG = ["congkin", "conghophai", "conghotrai"];
 const TH_KHOANG_TIENG = 0.8; // khoảng giữa hai tiếng: rộng bằng một chữ o
 const TH_DY_NANG = -0.5;   // dời ô dấu nặng xuống nửa đơn vị: chấm nằm khoảng 0,25 dưới đường chân
@@ -69,24 +68,42 @@ function baoThieuTH(ch) {
   }
 }
 /* ================== NỐI CHỮ TRONG MỘT TIẾNG ==================
-   Dựa vào điểm dừng viết của chữ trước và điểm đặt viết của chữ sau:
-   - Nối liền: chữ trước dừng ở bên phải, khoảng giữa thân chữ (sau nét móc ngược, nét thắt…), chữ sau bắt đầu ở bên trái
-     (nét hất, nét móc xuôi, nét khuyết trên, chữ e, r, s…). Chữ sau được đặt sát lại; nếu hai điểm không trùng thì vẽ
-     một nét nối cong mềm, tiếp tuyến với cuối nét trước và đầu nét sau.
-   - Lia viết (hở nhẹ): chữ trước dừng trong lòng chữ hay dưới đường chân (o, ô, ơ, s, q…), hoặc chữ sau bắt đầu ở bên
-     phải (nét cong kín như o, a, d, g, q; chữ c), hoặc có chữ số. Hai chữ cách nhau TH_KHOANG_CHU.
-   Quy tắc đối chiếu với tài liệu dạy tập viết: phiếu nghiên cứu G-11 (ngoài repo). */
+   Nét nối là đuôi chữ trước kéo dài, vươn một cung thẳng tới chữ sau, không phải một đường vẽ chen vào giữa:
+   - Nối liền: chữ trước kết thúc bằng nét móc, nét thắt (b, v), nét khuyết dưới (g, y) hay nét cong hở (c, e, ê, x); chữ sau
+     mở đầu bằng nét hất, nét khuyết trên, nét móc xuôi hoặc là e, ê. Bỏ đoạn hất cuối của chữ trước và đoạn đưa viết vào
+     của chữ sau, thay cả hai bằng một cung duy nhất, tiếp tuyến ở hai đầu và không đổi chiều cong.
+   - Lia viết: sau o, ô, ơ, s, q, trước nét cong (a, c, d, g, o, q), với chữ số và phần lớn chữ hoa. Không có nét nối, hai chữ đặt sát nhau.
+   Quy tắc và cách dựng: phiếu nghiên cứu G-44 (ngoài repo). */
 const TH_NOI_SAT = 0.02;     // hai điểm gần hơn mức này thì coi như liền, không vẽ nét nối
-const TH_NOI_KHOANG = 0.14;  // khoảng ngang tối thiểu cho nét nối khi hai điểm chênh nhau
+const TH_LIA_CAO = 0.1;     // lia sau b, v: nét thắt ở trên đã vươn sẵn sang phải
+const TH_LIA_HOA = 0.2;     // lia sau chữ hoa, đo trong dải thân chữ thường
 const thSo = ch => /^[0-9]$/.test(ch);
+const thGoc = ch => ch.normalize("NFD").replace(/[\u0300\u0301\u0303\u0309\u0323]/g, "").normalize("NFC");
+/* Nhóm nối của chữ trước và chữ sau; không thuộc nhóm nào thì lia viết */
+function thNhomTruoc(g) {
+  return /^[aăâdđhiklmnprtuưKMRUƯLX]$/.test(g) ? "moc" : /^[bvw]$/.test(g) ? "that" : /^[gyjGY]$/.test(g) ? "khuyet" : /^[ceêx]$/.test(g) ? "cong" : "";
+}
+function thNhomSau(g) {
+  return /^[iturpyưjw]$/.test(g) ? "hat" : /^[hklbf]$/.test(g) ? "khuyet" : /^[nmv]$/.test(g) ? "moc" : /^[eê]$/.test(g) ? "e" : "";
+}
+/* Khoảng ngang và độ dốc khi tới nơi (cot góc) của cung nối; "" là lia viết. Điểm tính: đầu nét của chữ sau sau khi cắt */
+const TH_NOI = {
+  moc:    { hat: [0.42, 0.287], khuyet: [0.5, 0.304], moc: [0.26, 0.25], e: [0.49, 1.152] },
+  that:   { hat: [0.5, 0.9], e: [0.9, 0] },
+  khuyet: { hat: [0.3, 0.34], khuyet: [0.28, 0.304], moc: [0.12, 0.25], e: [0.24, 0] },
+  cong:   { hat: [0.28, 0.3], khuyet: [0.42, 0.304], moc: [0.155, 0.25], e: [0.49, 1.152] }
+};
 function thDonVi(v) { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; }
 /* Điểm đặt viết, điểm dừng viết và hướng nét tại hai điểm đó (bỏ qua dấu phụ, dấu thanh) */
 const _thDC = new Map();
+/* Các nét của thân chữ: bỏ dấu phụ, dấu thanh và nét gạch ngang viết sau cùng (t, đ) */
+function thThan(h) {
+  const ns = h.nets.filter(n => !n.dau), c = ns[ns.length - 1];
+  return ns.length > 1 && c.loai === "ngang" && !c.lien ? ns.slice(0, -1) : ns;
+}
 function thDauCuoi(h) {
   if (_thDC.has(h)) return _thDC.get(h);
-  /* Bỏ dấu phụ, dấu thanh và nét gạch ngang viết sau cùng (t, đ): điểm dừng viết của thân chữ ở cuối nét móc */
-  let ns = h.nets.filter(n => !n.dau);
-  if (ns.length > 1 && ns[ns.length - 1].loai === "ngang" && !ns[ns.length - 1].lien) ns = ns.slice(0, -1);
+  const ns = thThan(h);
   const d0 = ns[0].d, dn = ns[ns.length - 1].d;
   const dat = [d0[0][1], d0[0][2]], g1 = d0[1];
   const tiep = g1 ? [g1[1], g1[2]] : [dat[0] + 1, dat[1]];
@@ -100,69 +117,32 @@ function thDauCuoi(h) {
 }
 /* Hai chữ có nối liền được không */
 function thNoiDuoc(a, b) {
-  if (thSo(a.ch) || thSo(b.ch)) return false;
-  const A = thDauCuoi(a.h), B = thDauCuoi(b.h);
-  const aRaPhai = A.dung[0] >= a.h.rong - 0.2 && A.dung[1] > 0.1 && A.dung[1] < 1.05;   // chữ trước dừng ở bên phải, quanh thân chữ (e, c, x dừng thấp vẫn nối được)
-  const bVaoTrai = B.dat[0] <= 0.2 && B.dat[1] > 0.2 && B.dat[1] < 1.05;                // chữ sau bắt đầu ở bên trái, quanh thân chữ
-  return aRaPhai && bVaoTrai;
+  const t = TH_NOI[thNhomTruoc(thGoc(a.ch))];
+  return !!(t && t[thNhomSau(thGoc(b.ch))]);
 }
-/* Bản chữ bỏ nét hất mở đầu (dùng sau b, v dừng cao gần đường kẻ 3): nét kế tiếp thành nét đầu */
-const _thBoHat = new Map();
-function thBoHat(h) {
-  if (_thBoHat.has(h)) return _thBoHat.get(h);
-  let kq = h;
-  if (h.nets.length > 1 && h.nets[0].loai === "hat" && h.nets[1].lien) kq = { rong: h.rong, nets: [{ ...h.nets[1], lien: false }].concat(h.nets.slice(2)) };
-  _thBoHat.set(h, kq);
-  return kq;
-}
-/* Nối mượt: cắt bỏ đoạn đầu (dài khoảng `dai`) của nét mở đầu chữ sau; nét nối sẽ thay đoạn này, nên chỗ nối liền một mạch.
-   Đoạn đầu là phần đưa viết vào chữ: nét hất (i, u, t, r…), đoạn đưa lên trước vòng khuyết (b, h, k, l), đầu nét móc xuôi (m, n, v). */
-const TH_CAT_DAU = { hat: 0.18, khuyettren: 0.3, mocxuoi: 0.2, mochaidau: 0.2 };
+/* Chia đoạn cong đầu của một đường tại t, giữ phần sau (de Casteljau) */
 const thLerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-const _thCat = new Map();
-function thCatDau(h) {
-  if (_thCat.has(h)) return _thCat.get(h);
-  let kq = h;
-  const n0 = h.nets[0], d = n0.d, g = d[1], dai = TH_CAT_DAU[n0.loai] ?? 0.1;
-  if (g && (g[0] === "C" || g[0] === "L")) {
-    const P0 = [d[0][1], d[0][2]], P = g[0] === "C" ? [P0, [g[1], g[2]], [g[3], g[4]], [g[5], g[6]]] : null;
-    const P3 = g[0] === "C" ? P[3] : [g[1], g[2]];
-    const diem = u => P ? thLerp(thLerp(thLerp(P[0], P[1], u), thLerp(P[1], P[2], u), u), thLerp(thLerp(P[1], P[2], u), thLerp(P[2], P[3], u), u), u) : thLerp(P0, P3, u);
-    let acc = 0, truoc = P0, u0 = null;
-    for (let i = 1; i <= 60; i++) { const u = i / 60, q = diem(u); acc += Math.hypot(q[0] - truoc[0], q[1] - truoc[1]); truoc = q; if (acc >= dai) { u0 = u; break; } }
-    if (u0 && u0 < 0.85) {
-      let dau;
-      if (P) {   /* chia đường cong bậc ba tại u0 (de Casteljau), lấy nửa sau */
-        const p12 = thLerp(P[1], P[2], u0), p23 = thLerp(P[2], P[3], u0), p123 = thLerp(p12, p23, u0), q = diem(u0);
-        dau = [["M", q[0], q[1]], ["C", p123[0], p123[1], p23[0], p23[1], P3[0], P3[1]]];
-      } else { const q = diem(u0); dau = [["M", q[0], q[1]], ["L", P3[0], P3[1]]]; }
-      kq = { rong: h.rong, nets: [{ ...n0, d: dau.concat(d.slice(2)) }].concat(h.nets.slice(1)) };
-    }
-  }
-  _thCat.set(h, kq);
-  return kq;
+function thBoDoanDau(d, t) {
+  const g = d[1], A = [d[0][1], d[0][2]], B = [g[1], g[2]], C = [g[3], g[4]], D = [g[5], g[6]];
+  const bc = thLerp(B, C, t), cd = thLerp(C, D, t), ab = thLerp(A, B, t), bcd = thLerp(bc, cd, t), q = thLerp(thLerp(ab, bc, t), bcd, t);
+  return [["M", ...q], ["C", ...bcd, ...cd, ...D], ...d.slice(2)];
 }
-/* Nối mượt, phía chữ trước: cắt đoạn hất cuối của nét kết thúc (móc ngược hất thẳng lên nửa thân chữ) để nét nối
-   bắt đầu từ đáy móc, vươn chéo một đường sang chữ sau như viết tay. Chữ dừng cao (b, v) và nét cong (c, e, x) giữ nguyên. */
-const TH_CAT_CUOI = { mocnguoc: 0.26, mochaidau: 0.26, khuyetduoi: 0.16 };
+/* Chữ sau, đã bỏ đoạn đưa viết vào: nét hất, đoạn lên của nét khuyết trên, đoạn đầu chữ e. `cao`: chữ trước đưa tới từ trên cao (b, v, y) */
+const _thCat = new Map();
+function thCatDau(h, nhom, cao) {
+  const k = nhom + (cao ? 1 : 0); let m = _thCat.get(h); if (!m) _thCat.set(h, m = {});
+  if (m[k]) return m[k];
+  const [n0, ...con] = h.nets; let nets = h.nets;
+  if (nhom === "hat" && con[0] && con[0].lien) nets = [{ ...con[0], lien: false }, ...con.slice(1)];
+  else if (nhom === "khuyet") nets = [{ ...n0, d: thBoDoanDau(n0.d, 0.23) }, ...con];
+  else if (nhom === "e") nets = [{ ...n0, d: cao ? [["M", n0.d[1][5], n0.d[1][6]], ...n0.d.slice(2)] : thBoDoanDau(n0.d, 0.2) }, ...con];
+  return m[k] = nets === h.nets ? h : { ...h, nets };
+}
+/* Chữ trước, đã bỏ đoạn cong cuối (đoạn hất của nét móc, đuôi nét thắt) */
 const _thCatC = new Map();
 function thCatCuoi(h) {
   if (_thCatC.has(h)) return _thCatC.get(h);
-  let kq = h;
-  let ns = h.nets.filter(n => !n.dau);
-  if (ns.length > 1 && ns[ns.length - 1].loai === "ngang" && !ns[ns.length - 1].lien) ns = ns.slice(0, -1);
-  const net = ns[ns.length - 1], dai = TH_CAT_CUOI[net.loai] || 0, d = net.d, g = d[d.length - 1], gt = d[d.length - 2];
-  if (dai && g[0] === "C" && gt) {
-    const P = [[gt[gt.length - 2], gt[gt.length - 1]], [g[1], g[2]], [g[3], g[4]], [g[5], g[6]]];
-    const diem = u => thLerp(thLerp(thLerp(P[0], P[1], u), thLerp(P[1], P[2], u), u), thLerp(thLerp(P[1], P[2], u), thLerp(P[2], P[3], u), u), u);
-    let acc = 0, sau = P[3], u0 = null;
-    for (let i = 59; i >= 0; i--) { const u = i / 60, q = diem(u); acc += Math.hypot(q[0] - sau[0], q[1] - sau[1]); sau = q; if (acc >= dai) { u0 = u; break; } }
-    if (u0 && u0 > 0.15) {   /* chia tại u0, giữ nửa đầu */
-      const p01 = thLerp(P[0], P[1], u0), p12 = thLerp(P[1], P[2], u0), p012 = thLerp(p01, p12, u0), q = diem(u0);
-      const moi = { ...net, d: d.slice(0, -1).concat([["C", p01[0], p01[1], p012[0], p012[1], q[0], q[1]]]) };
-      kq = { rong: h.rong, nets: h.nets.map(n => n === net ? moi : n) };
-    }
-  }
+  const ns = thThan(h), net = ns[ns.length - 1], kq = net.d.length > 2 ? { ...h, nets: h.nets.map(n => n === net ? { ...n, d: n.d.slice(0, -1) } : n) } : h;
   _thCatC.set(h, kq);
   return kq;
 }
@@ -182,6 +162,50 @@ function thMepMuc(h) {
   _thMep.set(h, kq);
   return kq;
 }
+/* Điểm mực của cả chữ (gồm dấu): dùng khi lia sau chữ hoa, vì chữ hoa có nét vươn cao hay râu che chữ sau */
+const _thDiem = new Map();
+function thDiemMuc(h) {
+  if (!_thDiem.has(h)) _thDiem.set(h, h.nets.flatMap(n => samplePath(n.d)));
+  return _thDiem.get(h);
+}
+/* Vị trí chữ thường sau chữ hoa: thân chữ thường cách thân chữ hoa TH_LIA_HOA, mọi chỗ ngang nhau cách ít nhất 0,22 */
+function thSauHoa(a, b) {
+  const A = thDiemMuc(a), B = thDiemMuc(b); let m = -1e9;
+  for (const p of A) if (p[1] >= -0.1 && p[1] <= 1.15) m = Math.max(m, p[0] + TH_LIA_HOA - thMepMuc(b).trai);
+  for (const p of A) for (const q of B) if (Math.abs(p[1] - q[1]) < 0.15) m = Math.max(m, p[0] + 0.22 - q[0]);
+  return m;
+}
+/* Đặt chữ sau `c` vào cạnh chữ trước và trả về cung nối */
+function thNoi(truoc, c) {
+  const gA = thGoc(truoc.ch), gB = thGoc(c.ch), nA = thNhomTruoc(gA), nB = thNhomSau(gB), cu = thDauCuoi(truoc.h).dung;
+  let [dx, cot] = TH_NOI[nA][nB];
+  c.h = thCatDau(c.h, nB, nA === "that" || nA === "khuyet");
+  if (nA === "moc" || nA === "that" || (nA === "cong" && nB === "e")) truoc.h = thCatCuoi(truoc.h);
+  const A = thDauCuoi(truoc.h), B = thDauCuoi(c.h);
+  if (nA === "moc" && /\p{Lu}/u.test(gA)) dx += Math.max(0, cu[0] - A.dung[0] - 0.12);   // chữ hoa có đuôi móc dài hơn chữ thường
+  if (gB === "r" && nA === "moc") dx += 0.04;
+  if (gA === "c" && nB === "hat") dx = 0.42;
+  const P = [truoc.x + A.dung[0], A.dung[1]], X = [P[0] + dx, B.dat[1]];
+  c.x = X[0] - B.dat[0];
+  let P1, P2; const [ux, uy] = A.huongDung;
+  if (nA === "that") {   /* cung võng: xuống rồi lên */
+    if (nB === "e") { P1 = [P[0] + 0.25, P[1] - 0.33]; P2 = [X[0], 0.34]; }
+    else { P1 = [P[0] + 0.12, P[1] - 0.16]; P2 = [X[0] - 0.16, X[1] - 0.18]; }
+  } else {   /* giao điểm hai tiếp tuyến cho một cung không đổi chiều cong */
+    const t = ((X[0] - P[0]) - (X[1] - P[1]) * cot) / (ux - uy * cot), q = [P[0] + ux * t, P[1] + uy * t];
+    P1 = thLerp(P, q, 0.65); P2 = thLerp(X, q, 0.65);
+  }
+  return { d: [["M", ...P], ["C", ...P1, ...P2, ...X]] };
+}
+/* Đặt chữ sau khi lia viết: đo khoảng hở giữa mép mực hai chữ */
+function thLia(truoc, c) {
+  if (thSo(truoc.ch) && thSo(c.ch)) return truoc.x + thMepMuc(truoc.h).phai + (thMepMuc(truoc.h).congCuoi && thMepMuc(c.h).congDau ? 0.25 : 0.33) - thMepMuc(c.h).trai;   // chữ số đứng rời nhau
+  const g = thGoc(truoc.ch), A = thMepMuc(truoc.h), B = thMepMuc(c.h);
+  if (/\p{Lu}/u.test(g)) return truoc.x + thSauHoa(truoc.h, c.h);
+  /* Râu chữ ơ, ư vươn ra ngoài thân, hai đuôi chữ x mở ra hai phía: chừa thêm */
+  const ho = thNhomTruoc(g) === "that" ? TH_LIA_CAO : (A.congCuoi && B.congDau ? TH_LIA_CONG : TH_LIA) + ({ "ơ": 0.16, "ư": 0.08, x: 0.06 }[g] || 0);
+  return truoc.x + A.phai + ho - B.trai;
+}
 function danChuoiTH(s) {
   const o = [], noi = []; let x = 0, truoc = null;
   for (const ch of String(s ?? "").normalize("NFC")) {
@@ -192,27 +216,8 @@ function danChuoiTH(s) {
     if (!h) { baoThieuTH(ch); if (truoc) x += TH_KHOANG_CHU; truoc = null; continue; }
     const c = { ch, x, h };
     if (truoc) {
-      if (thNoiDuoc(truoc, c)) {
-        /* Chữ trước dừng cao (b, v) mà chữ sau mở đầu bằng nét hất (i, u, t…): bỏ nét hất, nối thẳng vào đỉnh nét kế tiếp */
-        if (thDauCuoi(truoc.h).dung[1] > 0.75 && h.nets[0].loai === "hat") c.h = thBoHat(h);
-        else c.h = thCatDau(h);
-        if (thDauCuoi(truoc.h).dung[1] <= 0.75) truoc.h = thCatCuoi(truoc.h);
-        const A = thDauCuoi(truoc.h), B = thDauCuoi(c.h);
-        const pA = [truoc.x + A.dung[0], A.dung[1]], dy = B.dat[1] - A.dung[1];
-        /* Khoảng ngang của nét nối: đủ để nét đi tới thoai thoải; nối xuống (b, v sang e, ê) rộng hơn */
-        const khoang = Math.max(TH_NOI_KHOANG, Math.abs(dy) * (dy < 0 ? 0.7 : 0.6));
-        c.x = pA[0] + khoang - B.dat[0];
-        const pB = [c.x + B.dat[0], B.dat[1]], dai = Math.hypot(pB[0] - pA[0], pB[1] - pA[1]);
-        if (dai > TH_NOI_SAT) {
-          /* Nét nối: đường cong bậc ba, tiếp tuyến trùng hướng cuối nét trước và hướng đầu nét sau (không gãy góc).
-             Tay đòn giới hạn theo khoảng ngang để nét nối luôn đi tới, không gập ngược */
-          const k = Math.min(0.32, dai * 0.45, khoang / (Math.max(A.huongDung[0], 0) + Math.max(B.huongDat[0], 0) + 1e-6));
-          noi.push({ d: [["M", pA[0], pA[1]], ["C", pA[0] + A.huongDung[0] * k, pA[1] + A.huongDung[1] * k, pB[0] - B.huongDat[0] * k, pB[1] - B.huongDat[1] * k, pB[0], pB[1]]] });
-        }
-      } else {
-        const A = thMepMuc(truoc.h), B = thMepMuc(c.h);
-        c.x = truoc.x + A.phai + (A.congCuoi && B.congDau ? TH_LIA_CONG : TH_LIA) - B.trai;
-      }
+      if (thNoiDuoc(truoc, c)) noi.push(thNoi(truoc, c));
+      else c.x = thLia(truoc, c);
     }
     o.push(c); x = c.x + c.h.rong; truoc = c;
   }
