@@ -38,7 +38,7 @@ function renderFullExport(){
   return c;
 }
 async function journalSnap(snap){
-  if(!strokes.length)return;if(!idb)await openIDB();if(!idb)return;
+  if(!strokes.length)return;if(!idb)await openIDB();if(!idb||exporting)return;
   const li=snap?snap.li:cur.li,pg=snap?snap.page:cur.page,md=snap?snap.mode:cur.mode,k=snap?snap.k:key();
   if(li!==cur.li||pg!==cur.page||md!==cur.mode)return;
   const l=LESSONS[li],w=360,h=Math.max(120,Math.round(H/Math.max(1,W)*w)),c=document.createElement("canvas");c.width=w;c.height=h;
@@ -48,10 +48,13 @@ async function journalSnap(snap){
   try{idb.transaction("j","readwrite").objectStore("j").put(rec,`${rec.d}|${SCRIPT}|${k}`)}catch(e){}
 }
 async function openJournal(){
+  const luot=++luotBang;
   if(!idb)await openIDB();const box=document.getElementById("genBox");
+  if(luot!==luotBang)return;
   if(!idb){box.innerHTML=`${dauBang("Nhật ký luyện chữ")}<p>Trình duyệt này không cho lưu nhật ký.</p><button class="btn" data-action="dongBang">Đóng</button>`;openSheet("gen");return}
   const all=[];await new Promise(res=>{const r=idb.transaction("j").objectStore("j").openCursor();
     r.onsuccess=()=>{const c=r.result;if(c){all.push(c.value);c.continue()}else res()};r.onerror=res});
+  if(luot!==luotBang)return;
   const days=[...new Set(all.filter(laBanGhiNhatKy).map(r=>r.d))].sort().reverse();
   let h=`${dauBang("Nhật ký luyện chữ")}<div class="prog">Mỗi ngày tập tự lưu thành một trang. Trang cũ không bị ghi đè — xem lại để thấy mình tiến bộ.</div>`;
   if(!days.length)h+=`<p>Chưa có trang nào. Cứ viết vài nét là nhật ký tự lưu.</p>`;
@@ -70,7 +73,8 @@ function paperDue(){const l0=store.get("paperLast",null),last=laNgay(l0)?l0:null
 async function papers(){if(!idb)await openIDB();if(!idb)return[];const all=[];
   await new Promise(res=>{const r=idb.transaction("j").objectStore("j").openCursor();r.onsuccess=()=>{const c=r.result;if(c){if(c.value&&c.value.m==="paper"&&c.value.s===SCRIPT&&laBanGhiNhatKy(c.value))all.push(c.value);c.continue()}else res()};r.onerror=res});
   return all.sort((a,b)=>a.d<b.d?1:-1)}
-async function openPaper(){const box=document.getElementById("genBox"),list=await papers(),l0=store.get("paperLast",null),last=laNgay(l0)?l0:null;
+async function openPaper(){const luot=++luotBang,box=document.getElementById("genBox"),list=await papers(),l0=store.get("paperLast",null),last=laNgay(l0)?l0:null;
+  if(luot!==luotBang)return;
   let h=`${dauBang("Kiểm tra trên giấy")}<div class="prog">Cứ 2 tuần một lần, bạn viết câu dưới đây <b>bằng viết thật lên giấy</b> theo kiểu chữ ${SC.name.toLowerCase()}, rồi chụp hình lưu lại.</div>
   <div class="goal">${PAPER_TXT}</div>
   <div class="prog">${last?`Lần gần nhất: ${last.split("-").reverse().join("/")}`:"Chưa có lần kiểm tra nào."}${paperDue()?` · <span class="due">đã tới hạn</span>`:""}</div>
@@ -79,14 +83,14 @@ async function openPaper(){const box=document.getElementById("genBox"),list=awai
   h+=`</div><button class="btn ghost" data-action="dongBang">Đóng</button>`;box.innerHTML=h;openSheet("gen")}
 /* Hành động chụp hình trang giấy kiểm tra */
 HANH_DONG.chupHinhGiay=()=>document.getElementById("paperFile").click();
-function savePaper(inp){const f=inp.files[0];inp.value="";if(!f)return;const img=new Image(),u=URL.createObjectURL(f);
+function savePaper(inp){const luot=luotBang,f=inp.files[0];inp.value="";if(!f)return;const img=new Image(),u=URL.createObjectURL(f);
   img.onload=async()=>{const w=Math.min(1100,img.width),h=Math.round(img.height*w/img.width),c=document.createElement("canvas");c.width=w;c.height=h;
     c.getContext("2d").drawImage(img,0,0,w,h);URL.revokeObjectURL(u);if(!idb)await openIDB();
     if(!idb){toast("Trình duyệt này không cho lưu hình");return}
     const rec={d:today(),t:`Kiểm tra trên giấy · ${SC.name}`,p:0,m:"paper",s:SCRIPT,img:c.toDataURL("image/jpeg",.72)};
     try{const tx=idb.transaction("j","readwrite");tx.objectStore("j").put(rec,`${rec.d}|paper|${SCRIPT}`);
       await new Promise((res,rej)=>{tx.oncomplete=res;tx.onerror=tx.onabort=()=>rej(tx.error)});
-      store.set("paperLast",today());toast("Đã lưu hình kiểm tra");openPaper()}
+      store.set("paperLast",today());toast("Đã lưu hình kiểm tra");if(luot===luotBang)openPaper()}
     catch(e){toast("Không lưu được hình — bộ nhớ trình duyệt có thể đã đầy")}};
   img.onerror=()=>{URL.revokeObjectURL(u);toast("Không đọc được hình")};img.src=u}
 

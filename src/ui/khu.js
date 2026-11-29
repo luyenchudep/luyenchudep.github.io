@@ -122,6 +122,7 @@ for (const id of ["ink", "zboxCv"]) { const c = document.getElementById(id); if 
 
 /* Toàn trang viết: ẩn thanh đầu, thanh bên, bảng Xem; công cụ thành thanh nổi; nút Thoát ở góc */
 HANH_DONG.tapTrung = () => {
+  luotBang++;
   document.body.classList.toggle("tapTrung");
   const vao = document.body.classList.contains("tapTrung");
   if (vao) moNganXem(false);
