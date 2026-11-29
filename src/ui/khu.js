@@ -1,7 +1,7 @@
 /* ================== KHUNG 4 KHU (bản 0.14) ==================
    Thanh điều hướng 4 khu: Luyện viết, Giáo trình, Tập viết PDF, Hồ sơ.
    - Máy tính bảng, máy tính: thanh dọc bên trái (tay trái: bên phải), ẩn hiện bằng nút ☰; app nhớ trạng thái.
-   - Điện thoại dọc: thanh 4 nút dưới cùng.
+   - Điện thoại (dọc hoặc xoay ngang): ẩn khi đang luyện viết để dành chỗ, mở bằng nút ☰; hiện sẵn khi đang ở ba khu kia.
    Bộ xử lý nút chung: phần tử có data-action="tên" gọi HANH_DONG[tên](phần tử, sự kiện). Giao diện mới dùng cách này
    thay cho thuộc tính onclick trong chuỗi HTML (dễ bảo trì, và để bật được chính sách bảo mật nội dung CSP).
    Các sự kiện khác cũng theo cách đó, mỗi loại một thuộc tính:
@@ -63,7 +63,7 @@ HANH_DONG.pdfBai = el => {
   closeSheets(); openPdfModal(); datTrang("gen"); datKhu("pdf");
 };
 HANH_DONG.moKhu = el => {
-  const k = el.dataset.khu;
+  const k = el.dataset.khu; dongThanh();
   if (typeof pdfBusyFlag !== "undefined" && pdfBusyFlag) { toast("Đang tạo PDF, chờ xong rồi chuyển khu"); return; }
   if (k === "luyen") { closeSheets(); datKhu("luyen"); return; }
   if (k === "giaotrinh") { closeSheets(); openMenu(); datTrang("menu"); datKhu("giaotrinh"); return; }
@@ -71,23 +71,31 @@ HANH_DONG.moKhu = el => {
   if (k === "hoso") { closeSheets(); openMenu(); setMenuTab("cai"); datTrang("menu"); datKhu("hoso"); }
 };
 
-/* Ẩn hiện thanh bên (máy tính bảng, máy tính); điện thoại luôn hiện thanh dưới */
+/* Nút ☰ trên thanh đầu: điện thoại mở hoặc đóng thanh 4 khu; máy tính bảng, máy tính hiện lại thanh bên đang ẩn */
+function dongThanh() { document.body.classList.remove("moNav"); }
+HANH_DONG.moThanh = () => { if (document.body.classList.contains("gon")) document.body.classList.toggle("moNav"); else HANH_DONG.hienThanhKhu(); };
+document.addEventListener("pointerdown", e => { if (document.body.classList.contains("moNav") && e.target.closest && !e.target.closest("#navKhu,#bMenu")) dongThanh(); }, true);
+
+/* Ẩn hiện thanh bên (máy tính bảng, máy tính) */
 function apThanhKhu() { document.body.classList.toggle("navAn", !!GS.get("navAn", false)); datCongCu(); setTimeout(resize, 30); }
 
 /* Công cụ viết (Trước, Viết, Gôm, Hoàn tác, Sau):
-   - điện thoại dọc: hàng dưới trang như cũ;
+   - điện thoại dọc: hàng dưới trang;
+   - điện thoại xoay ngang: cột bên trái cạnh trang (tay trái: bên phải);
    - máy tính bảng, máy tính: nằm trong thanh bên, dưới 4 khu (một thanh dọc thay vì hai);
-   - thanh bên ẩn hoặc Toàn trang viết: thanh nhỏ nổi ở cạnh dưới trang. */
-const DT_DOC = matchMedia("(max-width:700px) and (orientation:portrait)");
+   - thanh bên ẩn, hoặc Toàn trang viết khi máy cầm dọc: thanh nhỏ nổi ở cạnh dưới trang; Toàn trang viết khi máy xoay ngang: cột bên, cho thêm dòng viết. */
+const DT_DOC = matchMedia("(max-width:600px) and (orientation:portrait)"), NGANG_THAP = matchMedia("(orientation:landscape) and (max-height:520px)"), MAY_NGANG = matchMedia("(orientation:landscape)");
 function datCongCu() {
   const f = document.querySelector("footer"); if (!f) return;
   const b = document.body, noi = b.classList.contains("navAn") || b.classList.contains("tapTrung");
-  const dich = DT_DOC.matches ? document.getElementById("app") : noi ? b : document.getElementById("navKhu");
+  const thap = NGANG_THAP.matches, ben = thap || (b.classList.contains("tapTrung") && MAY_NGANG.matches), dich = DT_DOC.matches ? document.getElementById("app") : noi || thap ? b : document.getElementById("navKhu");
   if (f.parentElement !== dich) dich.appendChild(f);
   b.classList.toggle("congCuRail", dich.id === "navKhu");
-  b.classList.toggle("congCuNoi", dich === b);
+  b.classList.toggle("congCuNoi", dich === b && !ben);
+  b.classList.toggle("congCuBen", dich === b && ben);
+  b.classList.toggle("gon", DT_DOC.matches || thap); dongThanh();
 }
-DT_DOC.addEventListener("change", () => { datCongCu(); setTimeout(resize, 30); });
+for (const mq of [DT_DOC, NGANG_THAP, MAY_NGANG]) mq.addEventListener("change", () => { datCongCu(); setTimeout(resize, 30); });
 
 /* Ngăn kéo Xem (màn rộng): nổi đè lên trang viết, không làm hẹp trang; tự đóng khi đặt viết xuống trang; ghim được */
 const laManRong = () => document.body.classList.contains("split");
@@ -110,7 +118,7 @@ function apGhimXem() {
   const b = document.getElementById("bGhimXem"); if (b) { b.classList.toggle("on", !!S.xemGhim); b.setAttribute("aria-pressed", S.xemGhim ? "true" : "false"); }
   setTimeout(resize, 30);
 }
-for (const id of ["ink", "zboxCv"]) { const c = document.getElementById(id); if (c) c.addEventListener("pointerdown", () => { if (!S.xemGhim && document.body.classList.contains("xemMo")) moNganXem(false); }, true); }
+for (const id of ["ink", "zboxCv"]) { const c = document.getElementById(id); if (c) c.addEventListener("pointerdown", () => { if (document.getElementById("note").classList.contains("open")) HANH_DONG.moGhiChu(); if (!S.xemGhim && document.body.classList.contains("xemMo")) moNganXem(false); }, true); }
 
 /* Toàn trang viết: ẩn thanh đầu, thanh bên, bảng Xem; công cụ thành thanh nổi; nút Thoát ở góc */
 HANH_DONG.tapTrung = () => {
@@ -142,8 +150,6 @@ let dangMoBang = false;
 /* Vẽ lại nội dung khu (đổi lựa chọn trong Tập viết PDF, Giáo trình, Hồ sơ) thì giữ dạng trang */
 { const veCu = openPdfModal; openPdfModal = function (...a) { const kq = veCu.apply(this, a); if (khuDang === "pdf") datTrang("gen"); return kq; }; }
 { const veCu = openMenu; openMenu = function (...a) { const kq = veCu.apply(this, a); if (khuDang === "giaotrinh" || khuDang === "hoso") datTrang("menu"); return kq; }; }
-/* Nút ☰ trên thanh đầu mở khu Giáo trình */
-{ const b = document.getElementById("bMenu"); if (b) { b.removeAttribute("onclick"); b.dataset.action = "moKhu"; b.dataset.khu = "giaotrinh"; } }
 
 /* Nút Trở về của Android: đóng lớp đang mở trên cùng; không có lớp nào thì rời app như thường.
    Chỉ thêm một mục vào lịch sử, thêm ngay sau thao tác chạm vì trình duyệt bỏ qua mục không do người dùng tạo ra.
@@ -153,6 +159,7 @@ function lopTren() {
   const b = document.body;
   if (document.getElementById("popLayer").classList.contains("open")) return "pop";
   if (document.querySelector(".sheet.open")) return "bang";
+  if (b.classList.contains("moNav")) return "thanh";
   if (b.classList.contains("xemMo") && !S.xemGhim) return "xem";
   if (zbox.on) return "hopViet";
   if (b.classList.contains("tapTrung")) return "tapTrung";
@@ -167,6 +174,7 @@ window.addEventListener("popstate", () => {
   const l = lopTren();
   if (!l) { window.history.back(); return; }
   if (l === "pop") closePop();
+  else if (l === "thanh") dongThanh();
   else if (l === "bang") closeSheets();
   else if (l === "xem") moNganXem(false);
   else if (l === "hopViet") toggleZBox();

@@ -9,8 +9,8 @@ function show(giuCho){   /* giuCho: chỉ dàn lại trang, ở yên dòng đang
   const special=cur.li>=NREAL;
   document.getElementById("ttext").textContent=special?l.t:`Bài ${cur.li+1} · ${l.t}`;
   const nt=document.getElementById("note");document.getElementById("noteTxt").textContent=l.note||"";
-  if(nt.dataset.l!==l.id){nt.dataset.l=l.id;nt.classList.remove("open")}
-  nt.style.display=l.note?"":"none";
+  if(nt.dataset.l!==l.id){nt.dataset.l=l.id;nt.classList.remove("open");document.getElementById("bGhiChu").classList.remove("on")}
+  nt.style.display=l.note?"":"none";document.getElementById("bGhiChu").style.display=l.note?"":"none";
   document.getElementById("pageinfo").textContent=`trang ${cur.page+1}/${pages.length}`;
   const d=document.getElementById("done");d.classList.toggle("on",done.has(l.id));d.querySelector(".dl").textContent="Đã tập";
   d.style.display=special?"none":"";

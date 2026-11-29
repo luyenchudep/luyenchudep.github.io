@@ -79,6 +79,12 @@ function groupsFor(r,m,avail,mode){
     if(one)for(const w of WORDS[r[1]]||[])G.push([{k:"rep",s:w,model:1,lv:1,tag:"trong từ"},{k:"blank"}]);return G}
   const g=[];for(const ln of wrap(r[1],avail,m.fs,m.fam))g.push({k:"model",s:ln,ngat:ln},{k:"trace",s:ln,ngat:ln},{k:"trace",s:ln,lv:2,ngat:ln});g.push({k:"blank",ngat:""});G.push(g);return G
 }
+/* Lề trên và lề dưới của trang viết. Lề trên chỉ chừa chỗ khi góc trên có nút (So sánh ở chế độ Chép, thanh viết yêu thích);
+   lề dưới chừa chỗ cho thanh công cụ nổi nếu thanh đang nằm đè trên trang. */
+function leTrang(Hh,mode){
+  const thap=Hh<420,coNut=mode==="nho"||S.favBar,noi=document.body.classList.contains("congCuNoi")&&!zbox.on;
+  return [coNut?(thap?50:56):(thap?10:16),noi?76:thap?6:10];
+}
 /* Phân trang thuần: không đổi biến toàn cục. Mỗi dòng nội dung có mã rid cố định (dòng gốc.nhóm.dòng),
    nên nét viết được neo theo dòng chứ không theo số trang — đổi cỡ, bật hộp phóng to hay chế độ tập trung không làm "mất" nét. */
 function computePages(l,mode,scale,Hh,ppOverride,v3){
@@ -86,7 +92,7 @@ function computePages(l,mode,scale,Hh,ppOverride,v3){
   let padL,padR,padT,padB,unit,safeSide;
   let up=Math.max(l.up||F.asc+.25,F.asc+.05);const dn=Math.max(l.dn||F.desc+.1,F.desc+.03);
   if(v3){safeSide=14;padL=14+(l.f?0:m.xh*.35);padR=10;padT=8;padB=4;unit=(up+dn)*m.fs+m.xh*(SCRIPT!=="td"?.6:.35)}
-  else{safeSide=W<520?24:18;padL=safeSide+(l.f?0:m.xh*.35);padR=safeSide;padT=Hh<420?50:56;padB=Hh<420?8:20;unit=(up+dn)*m.fs+m.xh*(SCRIPT!=="td"?.68:.44)}
+  else{safeSide=W<520?24:18;padL=safeSide+(l.f?0:m.xh*.35);padR=safeSide;[padT,padB]=leTrang(Hh,mode);unit=(up+dn)*m.fs+m.xh*(SCRIPT!=="td"?.68:.44)}
   if(SCRIPT==="th"){const bd=thBuocDong(m.co,m.hoa);unit=bd.unit*m.fs;up=bd.up}   /* Tiểu học: các dòng 4 ô li nối liền nhau */
   const perPage=ppOverride||Math.max(1,Math.floor((Hh-padT-padB)/unit));
   const avail=Math.max(80,W-padL-padR-6);
@@ -100,6 +106,8 @@ function computePages(l,mode,scale,Hh,ppOverride,v3){
   const pgs=[];let pg=[];
   for(const g of groups){
     if(g.length>perPage){if(pg.length){pgs.push(pg);pg=[]}for(let i=0;i<g.length;i+=perPage)pgs.push(g.slice(i,i+perPage));continue}
+    /* Còn dư đúng một dòng: nhóm 2 dòng đều có chữ thì tách qua hai trang, không bỏ trống dòng cuối */
+    if(perPage>=3&&pg.length===perPage-1&&g.length===2&&g.every(r=>r.k!=="blank"&&r.k!=="nblank")){pg.push(g[0]);pgs.push(pg);pg=[g[1]];continue}
     if(pg.length+g.length>perPage&&pg.length){pgs.push(pg);pg=[]}
     pg.push(...g);
   }
