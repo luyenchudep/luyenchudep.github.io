@@ -3,7 +3,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zDMGn9WufH0u2p65UbpKnV9/hiLItyIj95dEfVt68wg='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; manifest-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YMEUgB0eKrVeNcTQOPLMSf05daEsFx2kp9221QrW1xY='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; manifest-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -327,7 +327,7 @@ footer{
   header{padding:4px 10px}
   #topbar{min-height:40px}
   .ibtn{height:38px;min-width:38px;font-size:15px}
-  #part,#note{display:none!important}
+  #part{display:none!important}
   #subbar{margin-top:4px}
   #modes button{min-height:34px;padding:4px;font-size:13.5px}
   #done,#theme{min-height:38px;height:38px;font-size:13.5px}
@@ -499,7 +499,8 @@ header{padding:6px 10px 6px}
 #tbox{order:2;flex:1 1 0;cursor:pointer;min-height:44px}
 #bZBox{order:4}#bAa{order:5}
 #modesRow{order:6;flex:1 1 100%;display:flex;align-items:center;gap:6px}
-@media (min-width:700px){#modesRow{order:3;flex:0 1 430px}}
+@media (min-width:640px){#modesRow{order:3;flex:0 0 326px}#modesRow .dl{display:none}}
+@media (min-width:900px){#modesRow{flex:0 1 480px}#modesRow .dl{display:inline}}
 .ibtn{border:0;background:transparent;color:var(--ink);border-radius:12px;min-width:44px;width:44px;height:44px;padding:0}
 .ibtn:active,.ibtn:hover{background:var(--soft)}
 .ibtn.on{background:var(--accent);color:var(--accent-ink);border-color:transparent}
@@ -622,7 +623,6 @@ details.grp .btn{background:var(--paper)}
   #modes{padding:1px}
   #done{min-height:44px;height:44px;min-width:44px;padding:0 10px}
   #done .dl{display:none}
-  #note{display:none!important}
   #stageTop{top:4px}
   footer{padding:3px 10px;padding-bottom:max(3px,env(safe-area-inset-bottom))}
   /* thanh công cụ thành cột dọc bên trái (tay trái: bên phải) để vùng viết cao hơn */
@@ -696,20 +696,20 @@ body.lefthand #navKhu .khuAn .i{transform:scaleX(-1)}
 #navMo .i{width:18px;height:18px}
 body.lefthand #navMo{left:auto;right:0;border-left:1.5px solid var(--line);border-right:0;border-radius:12px 0 0 12px}
 body.navAn #navKhu{display:none}
-body.navAn #navMo{display:block}
+body.navAn.coTrang #navMo{display:block}   /* trang của khu che thanh đầu nên cần nút này; ở trang viết dùng nút ☰ */
 /* Bảng mở ra không chui dưới thanh bên */
 body:not(.navAn):not(.tapTrung) .sheet{left:76px}
 body.lefthand:not(.navAn):not(.tapTrung) .sheet{left:0;right:76px}
 /* Điện thoại dọc: thanh 4 khu dưới cùng, luôn hiện */
-@media (max-width:700px) and (orientation:portrait){
+@media (max-width:600px) and (orientation:portrait){
   body{flex-direction:column}
   body.lefthand{flex-direction:column}
   #app{height:auto;flex:1 1 auto;min-height:0}
   #navKhu{order:2;flex:0 0 auto;flex-direction:row;gap:2px;padding:4px 6px;padding-bottom:max(4px,env(safe-area-inset-bottom));border-right:0;border-left:0;border-top:1.5px solid var(--line)}
   #navKhu .khu{flex:1 1 0;min-height:50px}
   #navKhu .khuAn,#navMo{display:none!important}
-  body.navAn #navKhu{display:flex}
-  .sheet,body:not(.navAn):not(.tapTrung) .sheet,body.lefthand:not(.navAn):not(.tapTrung) .sheet{left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom))}   /* bảng mở ra nằm trên thanh 4 khu, không bị che */
+  .sheet,body:not(.navAn):not(.tapTrung) .sheet,body.lefthand:not(.navAn):not(.tapTrung) .sheet{left:0;right:0}
+  .sheet.trang{bottom:calc(62px + env(safe-area-inset-bottom))}   /* trang của ba khu nằm trên thanh 4 khu, không bị che */
 }
 
 /* ================== KHÔNG GIAN VIẾT (bản 0.14) ================== */
@@ -745,9 +745,9 @@ body.congCuNoi footer{position:fixed;left:50%;bottom:max(10px,env(safe-area-inse
 body.congCuNoi footer .tb{min-width:58px;min-height:52px}
 body.eink.congCuNoi footer{box-shadow:none;border:2px solid #000}
 /* Toàn trang viết */
-#thoatTT{display:none;position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:57;align-items:center;gap:6px;
-  min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
-body.tapTrung #thoatTT{display:inline-flex}
+#thoatTT{display:none}
+body.tapTrung #thoatTT{display:flex}
+body.tapTrung #app>footer{grid-template-columns:repeat(6,1fr)}
 body.tapTrung header,body.tapTrung #navKhu,body.tapTrung #navMo,body.tapTrung #sidePane{display:none!important}
 #sideTabs[hidden]{display:none}
 
@@ -785,41 +785,75 @@ body.eink #pdfXemCv{box-shadow:none;border:1px solid #000}
 /* ================== SỬA SAU KHI SOÁT (bản 0.14) ================== */
 /* Đang mở bảng: thanh công cụ nổi và nút Thoát không đè lên bảng; đang mở khu dạng trang: ẩn công cụ viết trong thanh bên
    (bấm Trước, Sau, Hoàn tác lúc này sẽ đổi trang viết đang bị che bên dưới) */
-body.coBang.congCuNoi footer,body.coBang #thoatTT{display:none!important}
+body.coBang.congCuNoi footer{display:none!important}
 body.coBang:not(.coTrang) #navMo{display:none}
 body.coTrang.congCuRail #navKhu footer{display:none}
-@media (min-width:701px){
+@media (min-width:601px){
   body.navAn .sheet.trang .box{padding-left:max(38px,calc((100% - 980px)/2));padding-right:max(38px,calc((100% - 980px)/2))}   /* chừa chỗ nút mở thanh bên */
 }
 /* Hộp viết phóng to đang mở: thanh công cụ nổi dời lên trên hộp, không che chỗ viết */
 body.congCuNoi:has(#zboxWrap.on) footer{bottom:calc(clamp(175px,42dvh,310px) + 12px)}
-/* Toàn trang viết: nút Thoát không đè lên các nút góc trên của trang; tay trái thì nút Thoát qua góc trái */
-body.tapTrung #stageTop{padding-right:104px}
-body.lefthand #thoatTT{right:auto;left:max(8px,env(safe-area-inset-left))}
-body.tapTrung.lefthand #stageTop{padding-right:0;padding-left:104px}
-/* Màn thấp (điện thoại xoay ngang): 4 khu và 5 công cụ viết vừa một cột */
-@media (orientation:landscape) and (max-height:520px){
-  #navKhu{gap:1px;padding-top:4px;padding-bottom:4px}
-  body.congCuRail #navKhu .khu,body.congCuRail #navKhu footer .tb{min-height:34px;padding:1px}
-  body.congCuRail #navKhu footer{gap:1px;padding-top:4px}
-  body.congCuRail #navKhu .khuAn{height:26px}
-}
 /* Thanh công cụ nổi trên màn hẹp: ô đo điểm nằm trên thanh */
 @media (max-width:900px){ body.congCuNoi #meas{bottom:76px} }
 /* Điện thoại dọc hẹp: tên khu giữ một dòng */
-@media (max-width:380px) and (orientation:portrait){ #navKhu .khu{font-size:10.5px;white-space:nowrap} }
+@media (max-width:380px) and (orientation:portrait){ #navKhu .khu{font-size:10.5px;white-space:nowrap} #modesRow .dl{display:none} }
 /* Máy đọc sách: khu đang chọn đảo màu cho dễ thấy */
 body.eink #navKhu .khu.on{background:#000;color:#fff}
+
+/* ================== ĐIỆN THOẠI: DÀNH CHỖ CHO TRANG VIẾT (bản 0.15) ================== */
+/* Nút ☰ chỉ hiện khi thanh 4 khu đang ẩn */
+body:not(.gon):not(.navAn) #bMenu{display:none}
+/* Ghi chú của bài: nút (i) trên hàng chế độ, mở ra thì nổi đè lên trang */
+header{position:relative}
+#bGhiChu{flex:0 0 auto;color:var(--accent)}
+#bGhiChu.on{color:var(--accent-ink)}
+#note{display:none}
+#note.open{display:flex;position:absolute;left:10px;right:10px;top:100%;z-index:30;margin:6px 0 0;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:0 6px 18px rgba(0,0,0,.16)}
+body.tapTrung #note{display:none!important}
+/* Nút Làm lại chỉ còn biểu tượng để ít che dòng đầu */
+#redoBtn{width:44px;padding:0;justify-content:center}
+#redoBtn span{display:none}
+/* Thanh 4 khu trên điện thoại: nổi, ẩn khi đang luyện viết */
+body.gon #navKhu{display:none;position:fixed;z-index:58}
+body.gon.coTrang #navKhu,body.gon.moNav #navKhu{display:flex}
+body.gon #navKhu .khuAn{display:none}
+@media (max-width:600px) and (orientation:portrait){
+  body.gon #navKhu{left:0;right:0;bottom:0}
+  body.gon.moNav #navKhu{box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+}
+/* Điện thoại xoay ngang: 5 công cụ viết thành cột bên, có tên; thanh 4 khu thành cột nổi đè lên cột này */
+body.congCuBen #app{display:flex!important;flex-direction:column}
+body.congCuBen header,body.congCuBen #workspace{grid-column:auto;grid-row:auto}
+body.congCuBen footer{flex:0 0 auto;width:calc(64px + env(safe-area-inset-left));height:100dvh;order:-1;display:flex;flex-direction:column;gap:2px;margin:0;
+  padding:4px 4px max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));border:0;border-right:1.5px solid var(--line);background:var(--paper);z-index:10}
+body.congCuBen footer{justify-content:center}
+body.congCuBen footer .tb{flex:1 1 0;max-height:76px;min-height:0;flex-direction:column;gap:1px;padding:0;border-radius:12px}
+body.congCuBen footer .tb i{font-size:11.5px}
+body.congCuBen footer .tb b{height:24px}
+body.lefthand.congCuBen footer{width:calc(64px + env(safe-area-inset-right));padding-left:4px;padding-right:max(4px,env(safe-area-inset-right));border-right:0;border-left:1.5px solid var(--line)}
+@media (orientation:landscape) and (max-height:520px){
+  .ibtn{height:44px;min-width:44px}
+  body.gon #navKhu{left:0;top:0;bottom:0;width:76px;padding:4px 6px;gap:4px}
+  body.gon.lefthand #navKhu{left:auto;right:0}
+  body.gon #navKhu .khu{flex:1 1 0;min-height:0}
+  body.gon.moNav #navKhu{box-shadow:6px 0 20px rgba(0,0,0,.18)}
+  .sheet,body:not(.navAn):not(.tapTrung) .sheet,body.lefthand:not(.navAn):not(.tapTrung) .sheet{left:0;right:0}
+  body .sheet.trang,body:not(.navAn):not(.tapTrung) .sheet.trang{left:76px;right:0}
+  body.lefthand .sheet.trang,body.lefthand:not(.navAn):not(.tapTrung) .sheet.trang{left:0;right:76px}
+  .sheet .box{max-height:96dvh}
+}
+body.eink.gon #navKhu{box-shadow:none;border:2px solid #000}
+/* Màn vừa (Z Fold mở ra): hàng chế độ gọn lại để còn chỗ cho tên bài */
+@media (min-width:640px) and (max-width:719px){#modesRow{flex-basis:290px}#modes button .n{display:none}}
 </style>
 </head>
 <body>
 <nav id="navKhu" aria-label="Các khu của ứng dụng"></nav>
 <button type="button" id="navMo" data-action="hienThanhKhu" aria-label="Hiện thanh điều hướng"></button>
-<button type="button" id="thoatTT" data-action="tapTrung" aria-label="Thoát Toàn trang viết"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Thoát</span></button>
 <div id="app">
   <header>
     <div id="topbar">
-      <button class="ibtn" id="bMenu" data-action="moMenu" aria-label="Danh mục bài và cài đặt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <button class="ibtn" id="bMenu" data-action="moThanh" aria-label="Mở thanh 4 khu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
       <button id="tbox" data-action="moXem" aria-label="Xem bài học">
         <div id="tline"><span id="ttext"></span></div>
         <div id="part"><span id="partTxt"></span><span id="pageinfo"></span></div>
@@ -831,6 +865,7 @@ body.eink #navKhu .khu.on{background:#000;color:#fff}
           <button id="mNho" data-action="cheDo" data-chedo="nho"><span class="n">3</span>Chép</button>
         </div>
         <button id="done" data-action="daTap" aria-label="Đánh dấu đã tập"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.8 2.8L16.2 9.8"/></svg><span class="dl">Đã tập</span></button>
+        <button class="ibtn" id="bGhiChu" data-action="moGhiChu" aria-label="Ghi chú của bài"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.8v.1"/></svg></button>
       </div>
       <button class="ibtn" id="bTapTrung" data-action="tapTrung" aria-label="Toàn trang viết: ẩn hết, chỉ còn trang viết"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button class="ibtn" id="bZBox" data-action="hopViet" aria-label="Hộp viết phóng to tự trượt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20 20M10.5 8v5M8 10.5h5"/></svg></button>
@@ -868,7 +903,7 @@ body.eink #navKhu .khu.on{background:#000;color:#fff}
               <button data-action="buocPhong" data-d="0.35" aria-label="Phóng to trang giấy">+</button>
             </div>
           </div>
-          <button id="redoBtn" data-action="lamLai" aria-label="Làm lại nét vừa hoàn tác"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>Làm lại</button>
+          <button id="redoBtn" data-action="lamLai" aria-label="Làm lại nét vừa hoàn tác" title="Làm lại"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span>Làm lại</span></button>
           <div id="grade">
             <button class="ok" data-action="chamBai" data-dat="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Đạt</button>
             <button class="no" data-action="chamBai" data-dat="0">Luyện thêm</button>
@@ -898,6 +933,7 @@ body.eink #navKhu .khu.on{background:#000;color:#fff}
     <button class="tb" id="bEraser" data-action="moGom"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20h12M4.6 14.6l8.8-8.8a2 2 0 0 1 2.8 0l3 3a2 2 0 0 1 0 2.8L12 18.8a2 2 0 0 1-1.4.6H8.4a2 2 0 0 1-1.4-.6l-2.4-2.4a2 2 0 0 1 0-2.8zM9 10.2l5.8 5.8"/></svg></b><i>Gôm</i></button>
     <button class="tb" id="bUndo" data-action="hoanTac"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></b><i>Hoàn tác</i></button>
     <button class="tb" id="bNext" data-action="chuyenTrang" data-huong="1"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></b><i>Sau</i></button>
+    <button class="tb" id="thoatTT" data-action="tapTrung" aria-label="Thoát Toàn trang viết"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></b><i>Thoát</i></button>
   </footer>
 </div>
 
@@ -7370,6 +7406,12 @@ function groupsFor(r,m,avail,mode){
     if(one)for(const w of WORDS[r[1]]||[])G.push([{k:"rep",s:w,model:1,lv:1,tag:"trong từ"},{k:"blank"}]);return G}
   const g=[];for(const ln of wrap(r[1],avail,m.fs,m.fam))g.push({k:"model",s:ln,ngat:ln},{k:"trace",s:ln,ngat:ln},{k:"trace",s:ln,lv:2,ngat:ln});g.push({k:"blank",ngat:""});G.push(g);return G
 }
+/* Lề trên và lề dưới của trang viết. Lề trên chỉ chừa chỗ khi góc trên có nút (So sánh ở chế độ Chép, thanh viết yêu thích);
+   lề dưới chừa chỗ cho thanh công cụ nổi nếu thanh đang nằm đè trên trang. */
+function leTrang(Hh,mode){
+  const thap=Hh<420,coNut=mode==="nho"||S.favBar,noi=document.body.classList.contains("congCuNoi")&&!zbox.on;
+  return [coNut?(thap?50:56):(thap?10:16),noi?76:thap?6:10];
+}
 /* Phân trang thuần: không đổi biến toàn cục. Mỗi dòng nội dung có mã rid cố định (dòng gốc.nhóm.dòng),
    nên nét viết được neo theo dòng chứ không theo số trang — đổi cỡ, bật hộp phóng to hay chế độ tập trung không làm "mất" nét. */
 function computePages(l,mode,scale,Hh,ppOverride,v3){
@@ -7377,7 +7419,7 @@ function computePages(l,mode,scale,Hh,ppOverride,v3){
   let padL,padR,padT,padB,unit,safeSide;
   let up=Math.max(l.up||F.asc+.25,F.asc+.05);const dn=Math.max(l.dn||F.desc+.1,F.desc+.03);
   if(v3){safeSide=14;padL=14+(l.f?0:m.xh*.35);padR=10;padT=8;padB=4;unit=(up+dn)*m.fs+m.xh*(SCRIPT!=="td"?.6:.35)}
-  else{safeSide=W<520?24:18;padL=safeSide+(l.f?0:m.xh*.35);padR=safeSide;padT=Hh<420?50:56;padB=Hh<420?8:20;unit=(up+dn)*m.fs+m.xh*(SCRIPT!=="td"?.68:.44)}
+  else{safeSide=W<520?24:18;padL=safeSide+(l.f?0:m.xh*.35);padR=safeSide;[padT,padB]=leTrang(Hh,mode);unit=(up+dn)*m.fs+m.xh*(SCRIPT!=="td"?.68:.44)}
   if(SCRIPT==="th"){const bd=thBuocDong(m.co,m.hoa);unit=bd.unit*m.fs;up=bd.up}   /* Tiểu học: các dòng 4 ô li nối liền nhau */
   const perPage=ppOverride||Math.max(1,Math.floor((Hh-padT-padB)/unit));
   const avail=Math.max(80,W-padL-padR-6);
@@ -7391,6 +7433,8 @@ function computePages(l,mode,scale,Hh,ppOverride,v3){
   const pgs=[];let pg=[];
   for(const g of groups){
     if(g.length>perPage){if(pg.length){pgs.push(pg);pg=[]}for(let i=0;i<g.length;i+=perPage)pgs.push(g.slice(i,i+perPage));continue}
+    /* Còn dư đúng một dòng: nhóm 2 dòng đều có chữ thì tách qua hai trang, không bỏ trống dòng cuối */
+    if(perPage>=3&&pg.length===perPage-1&&g.length===2&&g.every(r=>r.k!=="blank"&&r.k!=="nblank")){pg.push(g[0]);pgs.push(pg);pg=[g[1]];continue}
     if(pg.length+g.length>perPage&&pg.length){pgs.push(pg);pg=[]}
     pg.push(...g);
   }
@@ -8936,7 +8980,7 @@ zboxCv.addEventListener("pointerup",endZBoxStroke);zboxCv.addEventListener("poin
 
 /* ================== TABLET SPLIT-VIEW (GALAXY TAB / Z FOLD / PC) ================== */
 let sideTab="xem";
-function isTablet(){return window.innerWidth>=860}
+function isTablet(){return window.innerWidth>=860&&window.innerHeight>=540}   /* điện thoại xoay ngang đủ rộng nhưng quá thấp: dùng bảng Xem của điện thoại */
 function toggleSplit(){
   S.split=!S.split;saveS();applySplit();setTimeout(resize,80);
 }
@@ -8967,10 +9011,10 @@ function renderSidePane(){
   const animList=l.f==="AL"?[]:animableItems(items);
   let h=`<h3 style="font-size:18px;margin-bottom:6px">${cur.li>=NREAL?l.t:"Bài "+(cur.li+1)+" · "+l.t}</h3>`;
   if(st)h+=`<div class="goal" style="font-size:14.5px">${st[0]}</div>`;
+  if(animList.length)h+=`<div class="sideAct"><button class="btn primary" data-action="moTheHocNet" data-chedo="watch">${ic("play")}Xem viết chậm</button><button class="btn ghost" data-action="moTheHocNet" data-chedo="quiz">${ic("pen")}Tự tô nét</button></div>`;
   if(items.length&&l.f!=="AL")h+=`<h4 style="margin-top:10px">Thứ tự nét</h4>${LEGEND}<canvas id="sideCardCv"></canvas>`;
   if(st&&st[1].length)h+=`<h4>Cách viết</h4><ul>${st[1].map(t=>`<li style="font-size:14.5px">${t}</li>`).join("")}</ul>`;
   if(st&&st[2].length)h+=`<h4>Lỗi hay gặp</h4><ul>${st[2].map(t=>`<li style="font-size:14.5px">${t}</li>`).join("")}</ul>`;
-  if(animList.length)h+=`<div class="sideAct"><button class="btn primary" data-action="moTheHocNet" data-chedo="watch">${ic("play")}Xem viết chậm</button><button class="btn ghost" data-action="moTheHocNet" data-chedo="quiz">${ic("pen")}Tự tô nét</button></div>`;
   box.innerHTML=h;
   const cv=document.getElementById("sideCardCv");if(cv)drawCard(cv,items,l.f);
 }
@@ -9104,8 +9148,8 @@ function show(giuCho){   /* giuCho: chỉ dàn lại trang, ở yên dòng đang
   const special=cur.li>=NREAL;
   document.getElementById("ttext").textContent=special?l.t:`Bài ${cur.li+1} · ${l.t}`;
   const nt=document.getElementById("note");document.getElementById("noteTxt").textContent=l.note||"";
-  if(nt.dataset.l!==l.id){nt.dataset.l=l.id;nt.classList.remove("open")}
-  nt.style.display=l.note?"":"none";
+  if(nt.dataset.l!==l.id){nt.dataset.l=l.id;nt.classList.remove("open");document.getElementById("bGhiChu").classList.remove("on")}
+  nt.style.display=l.note?"":"none";document.getElementById("bGhiChu").style.display=l.note?"":"none";
   document.getElementById("pageinfo").textContent=`trang ${cur.page+1}/${pages.length}`;
   const d=document.getElementById("done");d.classList.toggle("on",done.has(l.id));d.querySelector(".dl").textContent="Đã tập";
   d.style.display=special?"none":"";
@@ -11718,12 +11762,11 @@ HANH_DONG.dongBangNen = (el, e) => { if (e.target === el) closeSheets(); };
 HANH_DONG.dongPopNen = (el, e) => { if (e.target === el) closePop(); };
 
 /* Thanh đầu, ghi chú và buổi tập */
-HANH_DONG.moMenu = () => openMenu();
 HANH_DONG.cheDo = el => setMode(el.dataset.chedo);
 HANH_DONG.daTap = () => toggleDone();
 HANH_DONG.hopViet = () => toggleZBox();
 HANH_DONG.moAa = () => openAa();
-HANH_DONG.moGhiChu = el => { el.classList.toggle("open"); setTimeout(resize, 30); };
+HANH_DONG.moGhiChu = () => { const n = document.getElementById("note"), mo = n.classList.toggle("open"); document.getElementById("bGhiChu").classList.toggle("on", mo); };   /* ghi chú nổi đè lên trang, không làm trang thấp lại */
 HANH_DONG.buoiTiep = () => sessNext();
 HANH_DONG.buoiKet = () => sessEnd();
 
@@ -11755,7 +11798,7 @@ HANH_DONG.khoiPhucSaoLuu = el => restoreBackup(el);
 /* ================== KHUNG 4 KHU (bản 0.14) ==================
    Thanh điều hướng 4 khu: Luyện viết, Giáo trình, Tập viết PDF, Hồ sơ.
    - Máy tính bảng, máy tính: thanh dọc bên trái (tay trái: bên phải), ẩn hiện bằng nút ☰; app nhớ trạng thái.
-   - Điện thoại dọc: thanh 4 nút dưới cùng.
+   - Điện thoại (dọc hoặc xoay ngang): ẩn khi đang luyện viết để dành chỗ, mở bằng nút ☰; hiện sẵn khi đang ở ba khu kia.
    Bộ xử lý nút chung: phần tử có data-action="tên" gọi HANH_DONG[tên](phần tử, sự kiện). Giao diện mới dùng cách này
    thay cho thuộc tính onclick trong chuỗi HTML (dễ bảo trì, và để bật được chính sách bảo mật nội dung CSP).
    Các sự kiện khác cũng theo cách đó, mỗi loại một thuộc tính:
@@ -11817,7 +11860,7 @@ HANH_DONG.pdfBai = el => {
   closeSheets(); openPdfModal(); datTrang("gen"); datKhu("pdf");
 };
 HANH_DONG.moKhu = el => {
-  const k = el.dataset.khu;
+  const k = el.dataset.khu; dongThanh();
   if (typeof pdfBusyFlag !== "undefined" && pdfBusyFlag) { toast("Đang tạo PDF, chờ xong rồi chuyển khu"); return; }
   if (k === "luyen") { closeSheets(); datKhu("luyen"); return; }
   if (k === "giaotrinh") { closeSheets(); openMenu(); datTrang("menu"); datKhu("giaotrinh"); return; }
@@ -11825,23 +11868,31 @@ HANH_DONG.moKhu = el => {
   if (k === "hoso") { closeSheets(); openMenu(); setMenuTab("cai"); datTrang("menu"); datKhu("hoso"); }
 };
 
-/* Ẩn hiện thanh bên (máy tính bảng, máy tính); điện thoại luôn hiện thanh dưới */
+/* Nút ☰ trên thanh đầu: điện thoại mở hoặc đóng thanh 4 khu; máy tính bảng, máy tính hiện lại thanh bên đang ẩn */
+function dongThanh() { document.body.classList.remove("moNav"); }
+HANH_DONG.moThanh = () => { if (document.body.classList.contains("gon")) document.body.classList.toggle("moNav"); else HANH_DONG.hienThanhKhu(); };
+document.addEventListener("pointerdown", e => { if (document.body.classList.contains("moNav") && e.target.closest && !e.target.closest("#navKhu,#bMenu")) dongThanh(); }, true);
+
+/* Ẩn hiện thanh bên (máy tính bảng, máy tính) */
 function apThanhKhu() { document.body.classList.toggle("navAn", !!GS.get("navAn", false)); datCongCu(); setTimeout(resize, 30); }
 
 /* Công cụ viết (Trước, Viết, Gôm, Hoàn tác, Sau):
-   - điện thoại dọc: hàng dưới trang như cũ;
+   - điện thoại dọc: hàng dưới trang;
+   - điện thoại xoay ngang: cột bên trái cạnh trang (tay trái: bên phải);
    - máy tính bảng, máy tính: nằm trong thanh bên, dưới 4 khu (một thanh dọc thay vì hai);
-   - thanh bên ẩn hoặc Toàn trang viết: thanh nhỏ nổi ở cạnh dưới trang. */
-const DT_DOC = matchMedia("(max-width:700px) and (orientation:portrait)");
+   - thanh bên ẩn, hoặc Toàn trang viết khi máy cầm dọc: thanh nhỏ nổi ở cạnh dưới trang; Toàn trang viết khi máy xoay ngang: cột bên, cho thêm dòng viết. */
+const DT_DOC = matchMedia("(max-width:600px) and (orientation:portrait)"), NGANG_THAP = matchMedia("(orientation:landscape) and (max-height:520px)"), MAY_NGANG = matchMedia("(orientation:landscape)");
 function datCongCu() {
   const f = document.querySelector("footer"); if (!f) return;
   const b = document.body, noi = b.classList.contains("navAn") || b.classList.contains("tapTrung");
-  const dich = DT_DOC.matches ? document.getElementById("app") : noi ? b : document.getElementById("navKhu");
+  const thap = NGANG_THAP.matches, ben = thap || (b.classList.contains("tapTrung") && MAY_NGANG.matches), dich = DT_DOC.matches ? document.getElementById("app") : noi || thap ? b : document.getElementById("navKhu");
   if (f.parentElement !== dich) dich.appendChild(f);
   b.classList.toggle("congCuRail", dich.id === "navKhu");
-  b.classList.toggle("congCuNoi", dich === b);
+  b.classList.toggle("congCuNoi", dich === b && !ben);
+  b.classList.toggle("congCuBen", dich === b && ben);
+  b.classList.toggle("gon", DT_DOC.matches || thap); dongThanh();
 }
-DT_DOC.addEventListener("change", () => { datCongCu(); setTimeout(resize, 30); });
+for (const mq of [DT_DOC, NGANG_THAP, MAY_NGANG]) mq.addEventListener("change", () => { datCongCu(); setTimeout(resize, 30); });
 
 /* Ngăn kéo Xem (màn rộng): nổi đè lên trang viết, không làm hẹp trang; tự đóng khi đặt viết xuống trang; ghim được */
 const laManRong = () => document.body.classList.contains("split");
@@ -11864,7 +11915,7 @@ function apGhimXem() {
   const b = document.getElementById("bGhimXem"); if (b) { b.classList.toggle("on", !!S.xemGhim); b.setAttribute("aria-pressed", S.xemGhim ? "true" : "false"); }
   setTimeout(resize, 30);
 }
-for (const id of ["ink", "zboxCv"]) { const c = document.getElementById(id); if (c) c.addEventListener("pointerdown", () => { if (!S.xemGhim && document.body.classList.contains("xemMo")) moNganXem(false); }, true); }
+for (const id of ["ink", "zboxCv"]) { const c = document.getElementById(id); if (c) c.addEventListener("pointerdown", () => { if (document.getElementById("note").classList.contains("open")) HANH_DONG.moGhiChu(); if (!S.xemGhim && document.body.classList.contains("xemMo")) moNganXem(false); }, true); }
 
 /* Toàn trang viết: ẩn thanh đầu, thanh bên, bảng Xem; công cụ thành thanh nổi; nút Thoát ở góc */
 HANH_DONG.tapTrung = () => {
@@ -11896,8 +11947,6 @@ let dangMoBang = false;
 /* Vẽ lại nội dung khu (đổi lựa chọn trong Tập viết PDF, Giáo trình, Hồ sơ) thì giữ dạng trang */
 { const veCu = openPdfModal; openPdfModal = function (...a) { const kq = veCu.apply(this, a); if (khuDang === "pdf") datTrang("gen"); return kq; }; }
 { const veCu = openMenu; openMenu = function (...a) { const kq = veCu.apply(this, a); if (khuDang === "giaotrinh" || khuDang === "hoso") datTrang("menu"); return kq; }; }
-/* Nút ☰ trên thanh đầu mở khu Giáo trình */
-{ const b = document.getElementById("bMenu"); if (b) { b.removeAttribute("onclick"); b.dataset.action = "moKhu"; b.dataset.khu = "giaotrinh"; } }
 
 /* Nút Trở về của Android: đóng lớp đang mở trên cùng; không có lớp nào thì rời app như thường.
    Chỉ thêm một mục vào lịch sử, thêm ngay sau thao tác chạm vì trình duyệt bỏ qua mục không do người dùng tạo ra.
@@ -11907,6 +11956,7 @@ function lopTren() {
   const b = document.body;
   if (document.getElementById("popLayer").classList.contains("open")) return "pop";
   if (document.querySelector(".sheet.open")) return "bang";
+  if (b.classList.contains("moNav")) return "thanh";
   if (b.classList.contains("xemMo") && !S.xemGhim) return "xem";
   if (zbox.on) return "hopViet";
   if (b.classList.contains("tapTrung")) return "tapTrung";
@@ -11921,6 +11971,7 @@ window.addEventListener("popstate", () => {
   const l = lopTren();
   if (!l) { window.history.back(); return; }
   if (l === "pop") closePop();
+  else if (l === "thanh") dongThanh();
   else if (l === "bang") closeSheets();
   else if (l === "xem") moNganXem(false);
   else if (l === "hopViet") toggleZBox();

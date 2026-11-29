@@ -8,12 +8,11 @@ HANH_DONG.dongBangNen = (el, e) => { if (e.target === el) closeSheets(); };
 HANH_DONG.dongPopNen = (el, e) => { if (e.target === el) closePop(); };
 
 /* Thanh đầu, ghi chú và buổi tập */
-HANH_DONG.moMenu = () => openMenu();
 HANH_DONG.cheDo = el => setMode(el.dataset.chedo);
 HANH_DONG.daTap = () => toggleDone();
 HANH_DONG.hopViet = () => toggleZBox();
 HANH_DONG.moAa = () => openAa();
-HANH_DONG.moGhiChu = el => { el.classList.toggle("open"); setTimeout(resize, 30); };
+HANH_DONG.moGhiChu = () => { const n = document.getElementById("note"), mo = n.classList.toggle("open"); document.getElementById("bGhiChu").classList.toggle("on", mo); };   /* ghi chú nổi đè lên trang, không làm trang thấp lại */
 HANH_DONG.buoiTiep = () => sessNext();
 HANH_DONG.buoiKet = () => sessEnd();
 
