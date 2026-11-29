@@ -54,7 +54,7 @@ function buildReview(force=false){
     /* Chưa học chữ nào: ôn các nét của bài đã tập, hoặc của bài đầu tiên */
     if(!more.length&&!arr.length){const that=LESSONS.slice(0,NREAL),da=that.filter(l=>done.has(l.id)&&itemsOf(l).length);more=(da.length?da.flatMap(itemsOf):itemsOf(that.find(l=>itemsOf(l).length)||{})).filter((x,i,a)=>a.indexOf(x)===i)}
     const rnd=seeded(today());more.sort(()=>rnd()-.5);arr=arr.concat(more.slice(0,8-arr.length))}
-  const interleave=SCRIPT==="td"?[["pair","a d g q  a d g q"],["pair","n m u v  l b h k"]]:SCRIPT==="th"?[["pair","o a d q g"],["pair","i t u n m p"]]:[["pair","o c e a d q g p b"],["pair","i l t f j  n m u v"]];
+  const interleave=SCRIPT==="td"?[["pair","a d g q  a d g q"],["pair","n m u v  l b h k"]]:VE_NET?[["pair","o a d q g"],["pair","i t u n m p"]]:[["pair","o c e a d q g p b"],["pair","i l t f j  n m u v"]];
   const bangChu=VE_NET?[["pair","a ă â b c d đ e ê g h i k l m"],["pair","n o ô ơ p q r s t u ư v x y"]]:[["pair","abcdefghijklm"],["pair","nopqrstuvwxyz"]];
   /* Dòng xen kẽ và bảng chữ cái chỉ gồm chữ đã học */
   const hoc=new Set();for(const l of LESSONS.slice(0,NREAL))if(done.has(l.id)&&!l.f)for(const r of l.rows||[])if(r[0]==="rep"&&[...r[1]].length===1)hoc.add(r[1]);

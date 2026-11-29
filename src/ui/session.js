@@ -72,7 +72,7 @@ function laBanGhiNhatKy(r){return r&&typeof r==="object"&&laNgay(r.d)&&laHinhNhu
 
 /* ================== KIỂM TRA TRÊN GIẤY (mỗi 2 tuần) ================== */
 /* Câu kiểm tra hợp với từng kiểu chữ; bé chưa học chữ hoa thì dùng câu chỉ có chữ thường */
-function cauKiemTra(){return SCRIPT==="td"?"Trăm năm trong cõi người ta, chữ tài chữ mệnh khéo là ghét nhau.":SCRIPT==="qs"?"Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.":done.has("th-h12")?"Có công mài sắt, có ngày nên kim.":"mẹ nấu cơm, bà kể chuyện, bé đi học"}
+function cauKiemTra(){return SC.cauKiemTra?SC.cauKiemTra:SCRIPT==="td"?"Trăm năm trong cõi người ta, chữ tài chữ mệnh khéo là ghét nhau.":SCRIPT==="qs"?"Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.":done.has("th-h12")?"Có công mài sắt, có ngày nên kim.":"mẹ nấu cơm, bà kể chuyện, bé đi học"}
 function paperDue(){const l0=store.get("paperLast",null),last=laNgay(l0)?l0:null;if(!last)return SCRIPT==="th"?done.has("th-c13"):done.size>=10;return(new Date(today())-new Date(last))/864e5>=14}
 async function papers(){if(!idb)await openIDB();if(!idb)return[];const all=[];
   await new Promise(res=>{const r=idb.transaction("j").objectStore("j").openCursor();r.onsuccess=()=>{const c=r.result;if(c){if(c.value&&c.value.m==="paper"&&c.value.s===SCRIPT&&laBanGhiNhatKy(c.value))all.push(c.value);c.continue()}else res()};r.onerror=res});
@@ -113,10 +113,10 @@ async function backup(){
   const blob=new Blob([JSON.stringify({app:"tap-viet",v:4,date:today(),data:o,idb:{j:jData,ink:inkData}})],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`tap-viet-saoluu-${today()}.json`;a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast("Đã sao lưu trọn bộ (bài viết, nhật ký và hình chụp giấy)")}
-/* Bảo mật: file sao lưu có thể bị sửa hoặc là file giả. Chỉ nhận khóa của app (td1:, qs1:, th1:), giá trị là chuỗi,
+/* Bảo mật: file sao lưu có thể bị sửa hoặc là file giả. Chỉ nhận khóa của app (td1:, qs1:, th1:, vd1:; ~ và @ có trong khóa nét dự phòng), giá trị là chuỗi,
    bản ghi nhật ký đúng dạng; kiểm hết rồi mới ghi; giới hạn dung lượng để không treo máy. */
 const SAO_LUU_TOI_DA=80*1024*1024;
-const laKhoaApp=k=>typeof k==="string"&&k.length<=160&&/^(td|qs|th)1:[A-Za-z0-9_:.|-]+$/.test(k);
+const laKhoaApp=k=>typeof k==="string"&&k.length<=160&&/^(td|qs|th|vd)1:[A-Za-z0-9_:.|~@-]+$/.test(k);
 const laKhoaIdb=k=>typeof k==="string"&&k.length<=200&&!/^(__proto__|constructor|prototype)$/.test(k);
 function kiemSaoLuu(j){
   if(!j||typeof j!=="object"||Array.isArray(j)||(j.app!=="tap-viet"&&j.app!=="tap-viet-thanh-dam"))throw 0;

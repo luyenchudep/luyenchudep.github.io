@@ -70,6 +70,7 @@ async function apDungCfgTuLink() {
   let cfg;
   try { cfg = await giaiMaCfg(m[1]); }
   catch (e) { boLink(); toast(e.message); return; }
+  if (cfg.script === "vd" && !VD_THU) { boLink(); toast("Bản này chưa có kiểu chữ trong đường link"); return; }
   if (cfg.script && cfg.script !== SCRIPT) {
     /* Link hỏng thì báo lỗi và giữ nguyên kiểu chữ đang dùng: kiểm hết các mục trước khi đổi kiểu và tải lại trang */
     if (KIEU_CHU.includes(cfg.script)) try { kiemBaiTrongLink(chuanHoaPdfCfg(Object.assign({}, cfg, { script: SCRIPT })), cfg.script); }
@@ -77,6 +78,13 @@ async function apDungCfgTuLink() {
     /* Không lưu được (trình duyệt chặn bộ nhớ) thì không tải lại, tránh vòng tải lại mãi */
     if (KIEU_CHU.includes(cfg.script)) { if (GS.set("script", cfg.script)) { location.reload(); return; } boLink(); toast("Trình duyệt không cho lưu nên chưa đổi được kiểu chữ từ đường link"); return; }
     boLink(); toast("Bản này chưa có kiểu chữ trong đường link"); return;
+  }
+  /* Link dùng độ nghiêng khác: kiểm hết các mục rồi mới đổi và tải lại, giữ link */
+  if (cfg.script === SCRIPT && SC.GOC && SC.GOC.includes(cfg.goc) && cfg.goc !== GOC_CHU) {
+    try { kiemBaiTrongLink(chuanHoaPdfCfg(Object.assign({}, cfg, { goc: GOC_CHU })), SCRIPT); }
+    catch (e) { boLink(); toast("Không mở được cấu hình: " + e.message); return; }
+    if (GS.set("vdGoc", cfg.goc)) { location.reload(); return; }
+    boLink(); toast("Trình duyệt không cho lưu nên chưa đổi được độ nghiêng từ đường link"); return;
   }
   boLink();
   let c;

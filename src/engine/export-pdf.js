@@ -14,7 +14,7 @@ const TU_GO_TOI_DA = 2000;   // số ký tự tối đa của nội dung tự g�
 const PDF_CFG_MAC_DINH = { v: 1, scope: "bai", lessons: [], mode: "to", grid: "french", arrows: true, preset: "boox7", barSide: "left", mau: "tudong", dam: "vua", bia: false, ten: "", mauChu: false };
 
 /* Kiểm và điền giá trị mặc định. Sai thì báo lỗi bằng lời dễ hiểu. */
-const PDF_CFG_KHOA = ["v", "script", "scope", "lessons", "mode", "grid", "arrows", "preset", "barSide", "wMm", "hMm", "text", "trang", "buoc", "soTrang", "dauTrang", "a5x2", "mau", "dam", "bia", "ten", "mauChu"];
+const PDF_CFG_KHOA = ["v", "script", "scope", "lessons", "mode", "grid", "arrows", "preset", "barSide", "wMm", "hMm", "text", "trang", "buoc", "soTrang", "dauTrang", "a5x2", "mau", "dam", "bia", "ten", "mauChu", "goc"];
 /* Trang ghi chép (bản 0.15): kiểu trang, khoảng cách (mm) cho phép và mặc định */
 const KIEU_GHI_CHEP = { dong: { ten: "Kẻ dòng", min: 5, max: 15, md: 7 }, cham: { ten: "Kẻ chấm", min: 3, max: 10, md: 5 }, cornell: { ten: "Cornell", min: 5, max: 15, md: 7 }, oly4: { ten: "4 ô li trống", min: 2, max: 2, md: 2 } };
 const GHI_CHEP_TOI_DA = 100;   // số trang ghi chép tối đa một file
@@ -62,6 +62,7 @@ function chuanHoaPdfCfg(cfg) {
   if (!["tudong", "mau", "den"].includes(c.mau)) throw new Error(`Lựa chọn màu không hợp lệ: "${String(c.mau).slice(0, 20)}"`);
   if (!["nhat", "vua", "dam"].includes(c.dam)) throw new Error(`Độ đậm chữ tô không hợp lệ: "${String(c.dam).slice(0, 20)}"`);
   if (SCRIPTS[c.script] && SCRIPTS[c.script].CHU) c.grid = "oly4";   // Tiểu học luôn dùng lưới 4 ô li
+  if (SCRIPTS[c.script] && SCRIPTS[c.script].GOC) { if (c.goc == null) c.goc = GOC_CHU; if (c.goc !== GOC_CHU) throw new Error("Cấu hình dùng độ nghiêng khác độ nghiêng đang chọn"); } else delete c.goc;
   return c;
 }
 
@@ -234,7 +235,7 @@ async function exportPdfMot(cfg, tuyChon = {}) {
         /* Vẽ dòng kẻ + chữ mẫu / tô / dấu chấm */
         const rows = job.pages[pi], padT = kt.padT, gx0 = padL, gx1 = W - padR;
         /* Vẽ hết lưới trước rồi mới vẽ chữ: lưới dòng dưới không đè lên đuôi chữ, mũi tên dòng trên. Các trang cùng cỡ dòng dùng chung một nền */
-        veNenChung(ctx, `luoi|${unit}|${up}|${m.xh}|${m.asc}|${m.desc}|${m.co}|${m.hoa}|${rows.length}`, cx => rows.forEach((row, ri) => guides(cx, padT + ri * unit + up * m.fs, m, gx0, gx1, { dau: ri === 0, cuoi: ri === rows.length - 1 })));
+        veNenChung(ctx, `luoi|${unit}|${up}|${m.xh}|${m.asc}|${m.desc}|${m.co}|${m.hoa}|${m.tan}|${rows.length}`, cx => rows.forEach((row, ri) => guides(cx, padT + ri * unit + up * m.fs, m, gx0, gx1, { dau: ri === 0, cuoi: ri === rows.length - 1 })));
         rows.forEach((row, ri) => drawRow(ctx, row, padT + ri * unit + up * m.fs, m, job.lesson.id === "review" ? "nho" : c.mode));
         if (job.lesson.cornell) { /* khung 3 ô: câu hỏi | ghi chép, tóm tắt ở dưới */
           const xL = gx0 + (gx1 - gx0) * .28, yT = padT - .5 * mmPx, yS = padT + Math.floor(rows.length * .72) * unit, yB = padT + rows.length * unit;

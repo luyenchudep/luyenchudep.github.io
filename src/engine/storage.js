@@ -16,7 +16,7 @@ const INK_META=[
   ["br","Nâu mực"],["or","Cam đất"],["y","Vàng chanh"],["pk","Hồng"]
 ];
 const WIDTH_PRESETS=[0.8,1.2,1.8,2.4,3.2,4.5,6.5,10];
-const DEFAULT_FAVS=SCRIPT==="td"?[
+const DEFAULT_FAVS=CO_DAM?[
   {name:"Lá tre",penType:"fountain",color:"nb",width:2.6,contrast:"nib",pressure:true,nibAngle:38},
   {name:"Mực tím",penType:"fountain",color:"p",width:2.4,contrast:"med",pressure:true,nibAngle:38},
   {name:"Ngòi vát",penType:"callig",color:"br",width:4.2,contrast:"med",pressure:true,nibAngle:38},
