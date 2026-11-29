@@ -227,7 +227,7 @@ async function assembleVectorPdf(doc,pages,ptW,ptH,W,H,title,a5x2,danhDau){
 function pdfCfgTuManHinh(){
   const l=LESSONS[cur.li];
   const scope={cur:"bai",pick:"bai",part:"phan",all:"tatca",weak:"luyenthem",free:"tudo",type:"tugo",note:"ghichep",test:"kiemtra"}[pdfOpt.scope];
-  const c={v:1,script:SCRIPT,scope,lessons:pdfOpt.scope==="pick"?pdfOpt.lessons.slice():[l.id],mode:pdfOpt.mode,grid:pdfOpt.grid||S.gridStyle||"french",arrows:pdfOpt.arrows,preset:pdfOpt.preset,barSide:pdfOpt.barSide};
+  const c={v:1,script:SCRIPT,scope,lessons:pdfOpt.scope==="pick"?pdfOpt.lessons.slice():[l.id],mode:pdfOpt.mode,grid:pdfOpt.grid||S.gridStyle||"french",arrows:pdfOpt.arrows,preset:pdfOpt.preset,barSide:pdfOpt.barSide,mau:pdfOpt.mau,dam:pdfOpt.dam};
   if(pdfOpt.preset==="tunhap"){c.wMm=pdfOpt.wMm;c.hMm=pdfOpt.hMm}
   if(pdfOpt.scope==="type")c.text=pdfOpt.text;
   if(pdfOpt.scope==="note"||pdfOpt.scope==="test"){c.lessons=[];delete c.mode;delete c.arrows}

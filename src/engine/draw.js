@@ -22,7 +22,7 @@ function guides(ctx,b,m,x0,x1,vien){
     ctx.lineWidth=1;ctx.strokeStyle=T.slant;ctx.setLineDash([]);
     const step=Math.max(32,m.xh*1.7);
     ctx.beginPath();
-    for(let x=gx0+(layout?layout.padL-gx0:14);x+m.asc*m.tan<gx1;x+=step){ctx.moveTo(x-m.desc*m.tan,b+m.desc);ctx.lineTo(x+m.asc*m.tan,b-m.asc)}
+    for(let x=gx0+(layout?layout.padL-gx0:14);x+m.asc*m.tan<gx1;x+=step){if(exporting&&x-m.desc*m.tan<gx0)continue;ctx.moveTo(x-m.desc*m.tan,b+m.desc);ctx.lineTo(x+m.asc*m.tan,b-m.asc)}
     ctx.stroke();
   }
   ctx.strokeStyle=T.asc;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(gx0,b-m.asc);ctx.lineTo(gx1,b-m.asc);ctx.stroke();
