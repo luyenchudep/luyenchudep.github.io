@@ -1,4 +1,4 @@
-# Kiến trúc và kế hoạch phát triển ứng dụng Tập viết S Pen
+# Kiến trúc và kế hoạch phát triển ứng dụng Tập viết chữ đẹp
 
 Bản tài liệu 1.2 · Cập nhật …/…/2026 · Áp dụng cho mã nguồn từ bản 0.18.0
 
@@ -25,7 +25,7 @@ Tài liệu này mô tả ứng dụng được tổ chức thế nào, dữ li�
 
 | Nhu cầu | Cách đáp ứng |
 |---|---|
-| Luyện viết trực tiếp bằng bút cảm ứng | Màn hình tập viết (S Pen, bút của máy tính bảng) |
+| Luyện viết trực tiếp bằng viết cảm ứng | Màn hình tập viết (S Pen, viết cảm ứng khác, ngón tay) |
 | Luyện viết trên máy đọc sách và máy tính bảng | Vở PDF đúng khổ màn hình (reMarkable, Boox, Kindle Scribe, iPad, Samsung Notes) |
 | Luyện viết trên giấy | Vở PDF khổ A4, A5, in được bằng máy in đen trắng |
 | Ghi chép hằng ngày | Trang ghi chép: dòng kẻ, kẻ chấm, kiểu Cornell |
@@ -62,7 +62,7 @@ Nguyên tắc nền: **một bộ máy vẽ, nhiều đầu ra.** Màn hình và
 | Tùy chọn xuất vở | `pdfOpt` | Đã có, nhưng chưa lưu được vào đường link |
 | Bài tự do | bài `free`, nội dung `custom` | Đã có ở mức cơ bản |
 | Hàm xuất vở | `exportPdf(cfg)` (từ bản 0.11; trước đó là `generateWorkbookPdf()`) | Nhận một gói `cfg`, không đọc bài đang mở hay giao diện. Bên trong vẫn tạm đổi vài biến chung của bộ vẽ rồi khôi phục (xem mục 5.3) |
-| Bút viết chậm | `revealGlyphLayer`, `revealOwnerMap` | Viết lại ở bản 0.10.2: tô theo vùng, luôn đủ 100% chữ |
+| Xem viết chậm | `revealGlyphLayer`, `revealOwnerMap` | Viết lại ở bản 0.10.2: tô theo vùng, luôn đủ 100% chữ |
 
 ## 4. Kiến trúc bốn lớp
 
@@ -74,7 +74,7 @@ LỚP 3 – BỘ VẼ (cùng một cách vẽ trên canvas)
   Vẽ lên màn hình        │        Ghi lại thành PDF vectơ
         │                   │
 LỚP 2 – BỘ MÁY DÀN TRANG
-  exportPdf(cfg) → dòng kẻ, chữ mẫu, chữ mờ, chấm đặt bút, mũi tên, số trang
+  exportPdf(cfg) → dòng kẻ, chữ mẫu, chữ mờ, chấm đặt viết, mũi tên, số trang
         │
 LỚP 1 – DỮ LIỆU
   SCRIPTS (giáo trình, nét chữ, sổ tay) │ FONTS, PDFF │ PRESETS (mm) │ cfg (cấu hình vở)
@@ -114,7 +114,7 @@ SCRIPTS[kiểu] = {
   name, font, XH: {L, M, S},        // chiều cao thân chữ theo 3 cỡ
   COURSE: [ { part, lessons: [ { id, t, z, note, rows, up, dn } ] } ],
   STROKES,  // hình các nét cơ bản
-  DUCTUS,   // đường đi của nét từng chữ, dùng cho bút viết chậm và mũi tên
+  DUCTUS,   // đường đi của nét từng chữ, dùng cho Xem viết chậm và mũi tên
   SOTAY,    // sổ tay từng bài: [ý chính, [cách làm], [lỗi hay gặp]]
   NHAPMON,  // phần lý thuyết nhập môn
   WORDS     // từ ví dụ cho từng chữ cái
@@ -388,6 +388,7 @@ Người dùng vẫn nhận **một tệp HTML** như hiện nay.
 | | Bài ôn lọc theo chữ đã học và theo giáo trình (`mucTap` trong `engine/layout.js`), câu và thơ tự chấm được, buổi tập và kiểm tra trên giấy theo từng kiểu chữ | Người mới không gặp chữ chưa học |
 | **0.18** *(đã xong)* | Dọn mã theo tính chất (`VE_NET`, `CO_DAM`, `GOC_CHU`); ra mắt kiểu chữ thứ tư **Chữ Việt thanh đậm** (`data/scripts-vd.js`, `engine/vd-render.js`, 29 bài trong 7 phần, hai độ nghiêng 15° và 0°, khóa nét `~g0`); đổi tên hiển thị Thanh đậm thành **Thanh đậm kiểu Pháp** | Đủ 4 kiểu chữ (177 bài), xuất PDF vectơ thanh đậm, nét viết hai độ nghiêng tách riêng |
 | | Phát hành đủ 10 file font miễn phí (SIL OFL 1.1): **Sao Mai Tập Viết** và **Lan Giao** (Regular, Italic, Bold, Nét đứt Regular và Italic) | Cài và gom đúng họ trong Word, LibreOffice, Canva; đủ bảng chữ tiếng Việt và ghép dấu tổ hợp |
+| | Đổi tên hiển thị của ứng dụng thành **Tập viết chữ đẹp** (ứng dụng dùng được với mọi viết cảm ứng và ngón tay, không chỉ S Pen) | Tiêu đề tài liệu, thẻ chia sẻ và tên cài lên màn hình chính thống nhất là **Tập viết chữ đẹp** |
 | **0.19** | Nạp font của người dùng (.ttf, .otf) | Font đủ dấu xuất tập viết PDF đúng; font thiếu dấu được báo |
 | | Thử nghiệm trên máy thật (điện thoại, máy đọc sách, máy tính bảng) và in giấy thật đo thước 50 mm | Đạt danh sách kiểm tra ở mục 10 trên máy thật và giấy in |
 | **1.0** | GitHub tự tạo bộ vở làm sẵn, trang cuối có link và mã QR | Releases có đủ tệp, đúng tên |
@@ -399,7 +400,7 @@ Người dùng vẫn nhận **một tệp HTML** như hiện nay.
 2. **Chữ tiếng Việt:** có dấu đầy đủ; dùng từ thuần Việt, dễ hiểu; dấu thanh kiểu cũ (hòa, khỏe, thủy); viết tắt chuẩn.
 3. **Số phiên bản** ghi ở `APP_VER`, `VERSION`, `README.md`, `CHANGELOG.md` và Releases; các chỗ này phải khớp nhau.
 4. **Mỗi bản phát hành** đều ghi vào `CHANGELOG.md` bằng lời dễ hiểu với người dùng, không dùng thuật ngữ lập trình.
-5. **Trước khi phát hành**, chạy lại các kiểm tra tự động: bút viết chậm tô đủ chữ, xuất vở PDF, mở ứng dụng không phát sinh lỗi.
+5. **Trước khi phát hành**, chạy lại các kiểm tra tự động: Xem viết chậm tô đủ chữ, xuất vở PDF, mở ứng dụng không phát sinh lỗi.
 
 ## 10. Danh sách kiểm tra chất lượng vở PDF
 
