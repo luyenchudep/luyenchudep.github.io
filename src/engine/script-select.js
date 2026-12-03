@@ -13,7 +13,7 @@ const SCRIPT=(v=>KIEU_CHU.includes(v)&&(v!=="vd"||VD_THU)?v:"td")(GS.get("script
 const VE_NET=!!SC.CHU,CO_DAM=!!SC.dam;
 /* Độ nghiêng của kiểu chữ cho chọn (SC.GOC); đổi thì tải lại trang để mọi hình và số đo tính lại */
 const GOC_CHU=(g=>SC.GOC?SC.GOC.includes(g)?g:SC.GOC[0]:null)(GS.get("vdGoc",15));
-function datGocChu(g){if(!SC.GOC||!SC.GOC.includes(g)||g===GOC_CHU)return;GS.set("vdGoc",g);location.reload()}
+function datGocChu(g){if(!SC.GOC||!SC.GOC.includes(g)||g===GOC_CHU)return;if(typeof flushSave==="function")flushSave();if(!GS.set("vdGoc",g)){toast("Trình duyệt không cho lưu nên chưa đổi được độ nghiêng");return}location.reload()}
 /* [mã, tên trên nút, mô tả hiện khi đưa chuột vào nút và dưới nút khi đang chọn] */
 const DS_KIEU_CHU=[["td","Thanh đậm"],["qs","Nét đều 10°"],["th","Sao Mai","Sao Mai Tập Viết · chữ tiểu học theo mẫu của Bộ Giáo dục"]].concat(VD_THU?[["vd","Việt thanh đậm","Chữ Việt thanh đậm · bản thử"]]:[]);
 const COURSE=SCRIPT==="th"&&!TH_DU_BAI?SC.COURSE.map(p=>({...p,lessons:p.lessons.filter(l=>!/^th-(g|v|nh)\d/.test(l.id))})).filter(p=>p.lessons.length):SC.COURSE,STROKES=SC.STROKES,DUCTUS=SC.DUCTUS,SOTAY=SC.SOTAY,NHAPMON=SC.NHAPMON,WORDS=SC.WORDS;

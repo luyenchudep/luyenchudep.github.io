@@ -34,7 +34,7 @@ function drawQuizFrame(nowTs){
   const xh=Math.min(animState.big?170:130,(Hc-topBar-18)/spanY,(Wc-padX*2)/spanX);
   const fs=xh/F.x,tan=Math.tan(F.slant*Math.PI/180);
   const b=topBar+((Hc-topBar-12)-(B.maxY-B.minY)*xh)/2+B.maxY*xh;
-  const m={xh,fs,asc:fs*F.asc,desc:fs*F.desc,tan,co:thCoBaiDangMo()};
+  const m={xh,fs,asc:fs*F.asc,desc:fs*F.desc,tan,co:thCoBaiDangMo(),hoa:/\p{Lu}/u.test(animState.ch||"")};
   const ch=animState.ch,xC=Wc/2-((B.minX+B.maxX)/2)*xh;
   const Tp=p=>[xC+p[0]*xh,b-p[1]*xh];
   quiz.geom={x0:xC,b,xh,Wc,Hc};

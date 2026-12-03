@@ -109,7 +109,7 @@ function tagText(ctx,s,b,m){
 const coNhanTH=m=>Math.max(13,Math.min(22,Math.round(m.xh*.42)));
 function chuaNhan(ctx,row,m){if(!exporting||!VE_NET||!row.tag)return 0;ctx.font=`600 ${coNhanTH(m)}px 'QS',sans-serif`;return ctx.measureText(row.tag).width+m.xh*.3}
 function repCopies(ctx,row,b,m,fn){
-  const w=mw(row.s,m.fs,m.fam),stp=w+repGap(m.fs),lim=W-layout.padR-chuaNhan(ctx,row,m)-(VE_NET?m.asc*m.tan*.6:0);let n=0;
+  const w=mw(row.s,m.fs,m.fam),stp=w+repGap(m.fs),lim=W-layout.padR-chuaNhan(ctx,row,m)-(VE_NET?m.xh*2.4*m.tan:0);let n=0;
   const toiDa=VE_NET&&[...row.s].length===1&&/\p{Lu}/u.test(row.s)?4:Infinity;   /* Sao Mai: dòng một chữ hoa chỉ 4 chữ, viết kỹ cho đỡ mỏi tay */
   for(let x=layout.padL;(x+w<=lim||n<1)&&n<toiDa;x+=stp,n++)fn(x,n)
 }

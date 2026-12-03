@@ -898,22 +898,27 @@ function botDiem(p, e) {
 }
 const SAI_SO = 0.0025, nho = new Map(), NHO_TOI_DA = 600;
 /* Đường viền của cả chuỗi ("~mã" là nét cơ bản), gồm các vòng kín cùng chiều nên tô chung một lượt (nét mờ không bị đậm chỗ giao) */
-function vien(s) {
-  if (nho.has(s)) return nho.get(s);
+function vien(s, laNet) {
+  const k = (laNet ? "\u0001" : "") + s;
+  if (nho.has(k)) return nho.get(k);
   const ra = [], t = thTan();
-  if (s[0] === "~") { const d = duongNetCoBanTH(s.slice(1)); if (d) vongCuaNet({ segs: d.map(cmd => ({ cmd, isNoi: false, isDau: !!SC.STROKES[s.slice(1)].dau, loai: SC.STROKES[s.slice(1)].dau ? s.slice(1) : "", goc: "", netIdx: -1, origLen: thDoDai(d), sOffset: 0, netKey: 1 })) }, ra); }
+  if (laNet) { const d = duongNetCoBanTH(s); if (d) vongCuaNet({ segs: d.map(cmd => ({ cmd, isNoi: false, isDau: !!SC.STROKES[s].dau, loai: SC.STROKES[s].dau ? s : "", goc: "", netIdx: -1, origLen: thDoDai(d), sOffset: 0, netKey: 1 })) }, ra); }
   else for (const c of gopNetChuoi(danChuoiTH(s))) vongCuaNet(c, ra);
   const kq = ra.map(r => botDiem(r, SAI_SO).map(([x, y]) => [x + y * t, y]));
   if (nho.size >= NHO_TOI_DA) nho.delete(nho.keys().next().value);
-  nho.set(s, kq);
+  nho.set(k, kq);
   return kq;
 }
-function to(ctx, s, x, b, xh, mau) {
+function to(ctx, s, x, b, xh, mau, laNet) {
   ctx.save(); ctx.setLineDash([]); ctx.fillStyle = mau; ctx.beginPath();
-  for (const r of vien(s)) { r.forEach(([u, v], i) => i ? ctx.lineTo(x + u * xh, b - v * xh) : ctx.moveTo(x + u * xh, b - v * xh)); ctx.closePath(); }
+  for (const r of vien(s, laNet)) { r.forEach(([u, v], i) => i ? ctx.lineTo(x + u * xh, b - v * xh) : ctx.moveTo(x + u * xh, b - v * xh)); ctx.closePath(); }
   ctx.fill("nonzero"); ctx.restore();
 }
 /* Khung mực ngang [trái, phải] của chuỗi, đơn vị chữ */
-function khung(s) { let a = 1e9, b = -1e9; for (const r of vien(s)) for (const [u] of r) { if (u < a) a = u; if (u > b) b = u; } return b > a ? [a, b] : [0, 0]; }
+function khung(s) {
+  let a = 1e9, b = -1e9; for (const r of vien(s)) for (const [u] of r) { if (u < a) a = u; if (u > b) b = u; }
+  for (const c of danChuoiTH(s).chu) if (c.dauCau) { const x = c.x + dauCauLech(c, s); a = Math.min(a, x); b = Math.max(b, x + TH_RONG_DAU_CAU); }   /* dấu câu vẽ bằng phông giao diện */
+  return b > a ? [a, b] : [0, 0];
+}
 return { vien, to, khung };
 })();

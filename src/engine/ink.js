@@ -7,8 +7,8 @@ function inkOrient(){return (window.innerWidth||W)>(window.innerHeight||H)?"L":"
 function strHash(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)}
 function key(){const l=LESSONS[cur.li];let id=l.id;
   if(l.nd)id+="~"+l.nd;   /* nội dung bài đã đổi (nd): nét viết trên nội dung cũ nằm ở khóa cũ, được cất lại chứ không xóa */
-  if(SC.GOC&&GOC_CHU!==SC.GOC[0])id+="~g"+GOC_CHU;   /* mỗi độ nghiêng giữ nét viết riêng */
   if(id==="review")id+="@"+today();else if(id==="luyen")id+="@"+strHash((frozenLuyen||[]).join("|"));else if(id==="free")id+="@"+strHash(store.get("custom",""));
+  if(SC.GOC&&GOC_CHU!==SC.GOC[0])id+="~g"+GOC_CHU;   /* mỗi độ nghiêng giữ nét viết riêng */
   return `ink6:${id}:${cur.mode}`}
 function idbPutInk(k,v){
   if(idb&&idb.objectStoreNames.contains("ink")){

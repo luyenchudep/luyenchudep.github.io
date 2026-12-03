@@ -62,7 +62,8 @@ function chuanHoaPdfCfg(cfg) {
   if (!["tudong", "mau", "den"].includes(c.mau)) throw new Error(`Lựa chọn màu không hợp lệ: "${String(c.mau).slice(0, 20)}"`);
   if (!["nhat", "vua", "dam"].includes(c.dam)) throw new Error(`Độ đậm chữ tô không hợp lệ: "${String(c.dam).slice(0, 20)}"`);
   if (SCRIPTS[c.script] && SCRIPTS[c.script].CHU) c.grid = "oly4";   // Tiểu học luôn dùng lưới 4 ô li
-  if (SCRIPTS[c.script] && SCRIPTS[c.script].GOC) { if (c.goc == null) c.goc = GOC_CHU; if (c.goc !== GOC_CHU) throw new Error("Cấu hình dùng độ nghiêng khác độ nghiêng đang chọn"); } else delete c.goc;
+  const gocs = SCRIPTS[c.script] && SCRIPTS[c.script].GOC;
+  if (gocs) { if (c.goc == null) c.goc = GOC_CHU; if (!gocs.includes(c.goc)) throw new Error(`Độ nghiêng không hợp lệ: "${String(c.goc).slice(0, 20)}"`); if (c.goc !== GOC_CHU) throw new Error("Cấu hình dùng độ nghiêng khác độ nghiêng đang chọn"); } else delete c.goc;
   return c;
 }
 
@@ -176,6 +177,7 @@ async function exportPdfMot(cfg, tuyChon = {}) {
     const xemGon = !!tuyChon.xemTruoc && targetLessons.length > 1;
     for (const l of (xemGon ? targetLessons.slice(0, 1) : targetLessons)) {
       /* Tiểu học: thân chữ tính theo mm thật (1 ô li = 2 mm), các dòng 4 ô li nối liền nhau */
+      const dongBai = lessonRows(l);   // dựng dòng trước khi đo cỡ (bài có chữ hoa)
       const m = VE_NET ? sizeForTHPdf(l, pr.pxW / pr.wMm) : sizeFor(l), F = m.F;
       let up = Math.max(l.up || F.asc + .25, F.asc + .05), dn = Math.max(l.dn || F.desc + .1, F.desc + .03);
       let unit = (up + dn) * m.fs + m.xh * (SCRIPT !== "td" ? .72 : .48);
@@ -189,7 +191,7 @@ async function exportPdfMot(cfg, tuyChon = {}) {
       const rLayout = { m, padL: padL + kt.vien, padR: padR + kt.vien, padT, unit, perPage: ppSau, up, safeSide: Math.min(padL, padR) };
       layout = rLayout;
       const lMode = l.id === "review" ? "nho" : c.mode;
-      const groups = []; for (const r of lessonRows(l)) groups.push(...groupsFor(r, m, avail, lMode));
+      const groups = []; for (const r of dongBai) groups.push(...groupsFor(r, m, avail, lMode));
       if (l.id === "review") groups.forEach(g => g.forEach(row => { if (row.k === "hint") row.hide = 1 }));
       const lPages = chiaTrangPdf(groups, i => i ? ppSau : ppDau);
       lessonJobs.push({ lesson: l, goiY, layout: rLayout, pages: lPages });

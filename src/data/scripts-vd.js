@@ -49,27 +49,6 @@ SCRIPTS.vd.NET_RIENG = {
     "y": { daunang: [-0.06, 0] }
   }
 };
-/* ================== BẢNG CHỈNH NÉT RIÊNG CHO KIỂU THANH ĐẬM (KHÔNG SỬA CHU / STROKES) ================== */
-const NET_RIENG = {
-  /* Dấu sắc, huyền ngắn lại còn khoảng 0,30 đơn vị (bản gốc 0,405) */
-  dau: {
-    dausac: [["M", 0.33, 0.35], ["L", 0.17, 0.10]],
-    dauhuyen: [["M", 0.17, 0.35], ["L", 0.33, 0.10]]
-  },
-  /* Chữ có hai dấu chồng: kéo dấu thanh sát mũ / trăng hơn một chút, vẫn giữ khoảng hở rõ */
-  dyChong: {
-    mu: { macDinh: -0.07, daunga: -0.10 },
-    trang: { macDinh: -0.09, daunga: -0.12 }
-  },
-  /* Dời nét mảnh của chữ x qua trái 0,04 để hai lưng tựa mép vào nhau */
-  doiNet: {
-    "x": { 0: [-0.04, 0] }
-  },
-  /* Dời dấu nặng của ỵ qua trái 0,06 cho khỏi sát khuyết dưới */
-  doiDau: {
-    "y": { daunang: [-0.06, 0] }
-  }
-};
 
 /* ================== BẢNG CHỈNH BỀ RỘNG RIÊNG CHO KIỂU CHỮ VIỆT THANH ĐẬM ==================
    Khóa: ký tự gốc trong CHU -> chỉ số nét (0, 1, 2...) trong CHU[ch].cach[0].net.

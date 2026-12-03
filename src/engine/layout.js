@@ -102,6 +102,7 @@ function leTrang(Hh,mode){
 /* Phân trang thuần: không đổi biến toàn cục. Mỗi dòng nội dung có mã rid cố định (dòng gốc.nhóm.dòng),
    nên nét viết được neo theo dòng chứ không theo số trang — đổi cỡ, bật hộp phóng to hay chế độ tập trung không làm "mất" nét. */
 function computePages(l,mode,scale,Hh,ppOverride,v3){
+  const dongBai=lessonRows(l);   /* dựng dòng trước: Bài ôn, Luyện thêm có chữ hoa thì dòng Sao Mai cao hơn */
   const so=S.scale;S.scale=scale;const m=sizeFor(l);S.scale=so;const F=m.F;
   let padL,padR,padT,padB,unit,safeSide;
   let up=Math.max(l.up||F.asc+.25,F.asc+.05);const dn=Math.max(l.dn||F.desc+.1,F.desc+.03);
@@ -113,7 +114,7 @@ function computePages(l,mode,scale,Hh,ppOverride,v3){
   const lay={m,padL,padR,padT,unit,perPage,up,safeSide};
   const groups=[];
   const hideM=l.id==="review";
-  lessonRows(l).forEach((r,i)=>groupsFor(r,m,avail,mode).forEach((g,j)=>{g.forEach((row,k)=>{row.rid=i+"."+j+"."+k;
+  dongBai.forEach((r,i)=>groupsFor(r,m,avail,mode).forEach((g,j)=>{g.forEach((row,k)=>{row.rid=i+"."+j+"."+k;
     /* Dòng xuống hàng theo bề ngang: mã dòng gồm cả chữ trên dòng, để xoay máy thì nét không nằm nhầm dưới dòng chữ khác */
     if(row.ngat!=null){row.rid0=row.rid;row.rid=row.ngat===""?i+"."+j+".cuoi":row.rid+"~"+strHash(row.ngat)}
     if(hideM&&row.k==="hint")row.hide=1});groups.push(g)}));

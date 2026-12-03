@@ -820,13 +820,14 @@ body.eink.gon #navKhu{box-shadow:none;border:2px solid #000}
 .mHead h3{margin-right:auto;min-width:0}
 .toiBai{margin:0 0 10px;padding:10px 14px;min-height:46px;font-size:15px;color:var(--accent)}
 .saveFavBar button{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-@media (max-width:520px){
+@media (max-width:720px){
   .mHead{flex-wrap:wrap}
   .mHead h3{order:1;flex:1 1 auto}
   .mHead .ibtn{order:2}
-  .mHead .seg{order:3;flex:1 1 100%}
+  .mHead .seg{order:3;flex:1 1 100%;flex-wrap:wrap;flex-shrink:1;max-width:100%}
   .mHead .seg button{flex:1 1 auto}
 }
+#sidePane .seg{flex-wrap:wrap;flex-shrink:1;max-width:100%}
 @media (max-width:480px){
   .saveFavBar button[data-action="ngoiLaTre"]{flex:1 1 100%;margin-left:0!important}
 }
