@@ -70,7 +70,6 @@ async function apDungCfgTuLink() {
   let cfg;
   try { cfg = await giaiMaCfg(m[1]); }
   catch (e) { boLink(); toast(e.message); return; }
-  if (cfg.script === "vd" && !VD_THU) { boLink(); toast("Bản này chưa có kiểu chữ trong đường link"); return; }
   if (cfg.script && cfg.script !== SCRIPT) {
     /* Link hỏng thì báo lỗi và giữ nguyên kiểu chữ đang dùng: kiểm hết các mục trước khi đổi kiểu và tải lại trang */
     const gDich = KIEU_CHU.includes(cfg.script) && SCRIPTS[cfg.script].GOC;

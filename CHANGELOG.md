@@ -1,5 +1,49 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.18.0 (04/12/2026): Chữ Việt thanh đậm, đổi tên Thanh đậm kiểu Pháp, mở rộng bộ font Sao Mai Tập Viết và thêm font Lan Giao
+
+Bản này ra mắt kiểu chữ thứ tư là **Chữ Việt thanh đậm** với giáo trình 29 bài theo mẫu chữ tiểu học có nét lên mảnh, xuống đậm, hỗ trợ cả chữ nghiêng 15° lẫn chữ đứng 0°, đưa tổng số bài trong ứng dụng lên **177 bài**. Kiểu chữ "Thanh đậm" trước đây đổi tên hiển thị thành **Thanh đậm kiểu Pháp** cho dễ phân biệt. Kèm theo là hai bộ font miễn phí **Sao Mai Tập Viết** và **Lan Giao** với đủ 10 file (Regular, Italic, Bold và Nét đứt), cùng một số sửa lỗi hiển thị và sao lưu.
+
+### Chữ Việt thanh đậm
+
+- **Kiểu chữ thứ tư nay hiện sẵn cho mọi người** trong danh sách chọn kiểu chữ (nút chọn ghi **Việt thanh đậm**). Cả ứng dụng hiện có **4 kiểu chữ, 177 bài**: Thanh đậm kiểu Pháp 47 bài, Nét đều 40 bài, Sao Mai Tập Viết 61 bài và Chữ Việt thanh đậm 29 bài.
+- **Nét thanh đậm theo mẫu chữ tiểu học:** dùng dáng chữ viết trong trường tiểu học kết hợp nhịp nét lên mảnh, kéo xuống đậm; dòng Tô là chữ thanh đậm nhạt màu để tô theo. Chữ vẽ dạng vectơ nên phóng to trên màn hình hay xuất tập viết PDF đều sắc nét.
+- **Hai độ nghiêng 15° (mặc định) và 0° (chữ đứng):** đổi được trong phần Cài đặt. Khi chọn chữ nghiêng 15°, lưới 4 ô li tự kẻ đường xiên nối thẳng qua các dòng. Nét viết của chữ nghiêng 15° và chữ đứng 0° được lưu riêng, không chồng lên nhau; đường link cấu hình tập viết PDF mang theo độ nghiêng đang chọn.
+- **Giáo trình 29 bài, chia 7 phần:**
+  - Nét cơ bản thanh đậm (3 bài).
+  - Chữ thường cỡ Thường theo nhóm nét (6 bài).
+  - Cỡ Nhỏ, nối chữ và dấu thanh (5 bài).
+  - Chữ số và dấu câu (2 bài).
+  - Chữ hoa chuẩn thanh đậm (7 bài).
+  - Trình bày tựa bài, đoạn văn và bài thơ (4 bài).
+  - Bài tổng hợp kèm bảng tự chấm 10 điểm (1 bài) và Viết tự do.
+- **Nội dung tập và Nhập môn:** từ và dòng tập chỉ dùng chữ đã học, phủ đủ các vần thường gặp và chữ có dấu; bài chép dùng ca dao, tục ngữ, đồng dao cùng các đoạn trích của Nguyễn Khuyến, Tản Đà, Thạch Lam (có ghi nguồn trong ghi chú bài). Nhập môn gồm 5 thẻ (có thêm hướng dẫn chuyển kỹ năng viết lên bảng phấn); mỗi bài đều có ghi chú và Sổ tay riêng. Chữ hoa kiểu 2 và chữ hoa sáng tạo sẽ bổ sung ở bản sau.
+- **Đổi tên hiển thị:** kiểu "Thanh đậm" đổi tên thành **Thanh đậm kiểu Pháp** để phân biệt rõ với **Chữ Việt thanh đậm**.
+
+### Font
+
+- Phát hành kèm **hai bộ font miễn phí** theo giấy phép mở **SIL Open Font License 1.1** (tổng cộng 10 file `.ttf`) trong thư mục `font/` và mục **Releases**, dùng để soạn phiếu tập viết, giáo án trong Word, LibreOffice, PowerPoint, Canva:
+  - **Sao Mai Tập Viết** (nét đều): mở rộng lên 5 file gồm **Regular**, **Italic** (nghiêng 15°), **Bold**, cùng bộ **Nét đứt** để tô gồm **Regular** và **Italic**.
+  - **Lan Giao** *(mới)* (thanh đậm): 5 file tương ứng gồm **Regular**, **Italic** (nghiêng 15°), **Bold**, cùng bộ **Nét đứt** để tô gồm **Regular** và **Italic** (mỗi đoạn nét đứt vẫn giữ nhịp thanh đậm).
+- **Nhóm đủ kiểu chữ trong từng họ:** trong Word hay các phần mềm soạn thảo, bấm thẳng nút **B**, **I** là đổi sang bản đậm hay nghiêng thật mà không bị phần mềm kéo méo chữ; bộ Nét đứt cũng có đủ bản đứng và bản nghiêng.
+- **Việt hóa đầy đủ và hướng dẫn mới:** đủ 29 chữ thường, 29 chữ hoa, 10 chữ số, nguyên âm có dấu thanh, `f, j, w, z`, dấu câu và ký hiệu thường dùng; hỗ trợ cả Unicode dựng sẵn lẫn Unicode tổ hợp. Hiện tại cả hai bộ font là **chữ rời** (chưa tự nối nét trong tiếng). Trang gõ thử (`font/mau.html`) và hướng dẫn cài đặt (`font/README.md`) được cập nhật cho đủ 10 file.
+
+### Sửa lỗi
+
+- **Khôi phục file sao lưu:** sửa lỗi một số bản ghi nét viết lưu ở bộ nhớ dự phòng của trình duyệt bị bỏ sót khi khôi phục.
+- **Bài ôn và Luyện thêm có chữ hoa (Sao Mai Tập Viết và Chữ Việt thanh đậm):** dòng tập luôn giữ đúng chiều cao 12 ô li ngay khi mở lại trang và khi xuất tập viết PDF.
+- **Xem viết chậm, Tự tô từng nét và sơ đồ thứ tự nét (Sao Mai Tập Viết và Chữ Việt thanh đậm):** khung lưới chừa đủ chỗ cho chữ hoa có dấu; sơ đồ thứ tự nét cỡ Nhỏ không còn bị cắt lưới.
+- **Tự gõ và đường link cấu hình:** nội dung tự gõ bắt đầu bằng dấu `~` nay vẽ đúng ký tự thay vì hiểu nhầm là nét cơ bản; đường link cấu hình có độ nghiêng không hợp lệ được báo lỗi mà không đổi nhầm kiểu chữ đang dùng; đường link của Thanh đậm kiểu Pháp không còn bị chặn khi đang mở kiểu chữ mới.
+- **Bố cục nút chọn kiểu chữ:** bốn nút kiểu chữ trên màn hình cỡ trung (521 tới 720 px) không còn đẩy mất nút đóng.
+- **Trang bìa, mẫu chữ và chấm dáng chữ nghiêng:** khung trang bìa canh đúng cả chữ nghiêng và dấu câu; dấu mở ngoặc không dính sát chữ sau; chấm dáng chữ nghiêng tách đúng từng chữ cái; chữ nghiêng cuối dòng chừa đủ chỗ không chạm mép.
+
+### Lưu ý khi lên bản này
+
+- **Nét viết cũ được giữ nguyên hoàn toàn:** bản này không đổi nội dung bài nào của ba kiểu chữ cũ, nên nét viết, dấu "Đã tập" và hình trong Nhật ký đều giữ nguyên.
+- **Đổi tên Thanh đậm:** kiểu "Thanh đậm" nay hiển thị là **Thanh đậm kiểu Pháp**; bài đang học, tiến độ và đường link cấu hình cũ vẫn dùng bình thường.
+- **Chưa thử trên máy thật và chưa in thử phần mới:** kiểu Chữ Việt thanh đậm cùng các file font mới hiện mới kiểm tự động và xem hình trên trình duyệt, chưa thử trên máy thật và chưa in thử trên giấy. Nét mảnh ở cỡ Nhỏ của Chữ Việt thanh đậm có thể hơi mờ trên màn hình máy đọc sách trắng đen và sẽ được cân chỉnh thêm sau khi thử máy thật.
+- **Độ nghiêng khi xuất PDF:** tập viết PDF của Chữ Việt thanh đậm hiện lấy theo độ nghiêng đang chọn trong Cài đặt.
+
 ## Bản 0.17.1 (29/11/2026): cách nối chữ mới cho Sao Mai Tập Viết
 
 Bản này chỉnh lại cách nối chữ và khoảng lia viết cho kiểu **Sao Mai Tập Viết** để nét nối mượt và gọn hơn; hình từng chữ và khoảng cách chữ số giữ nguyên.
