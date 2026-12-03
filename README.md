@@ -1,8 +1,8 @@
-# ✍️ Tập viết S Pen
+# ✍️ Tập viết chữ đẹp
 
 Luyện chữ đẹp tiếng Việt với bốn kiểu chữ: Thanh đậm kiểu Pháp, Nét đều, Sao Mai Tập Viết (chữ tiểu học) và Chữ Việt thanh đậm, ngay trên điện thoại hay máy tính bảng.
 
-Bạn viết bằng S Pen hoặc viết cảm ứng lên màn hình. Ứng dụng chỉ cho bạn từng nét: đặt viết ở đâu, kéo theo hướng nào, nét nào viết trước, nét nào viết sau. Muốn tập trên giấy thì in tập viết ra khổ A4, A5, hoặc chép vào máy reMarkable, Samsung Notes.
+Bạn viết bằng S Pen, viết cảm ứng khác hay ngón tay lên màn hình. Ứng dụng chỉ cho bạn từng nét: đặt viết ở đâu, kéo theo hướng nào, nét nào viết trước, nét nào viết sau. Muốn tập trên giấy thì in tập viết ra khổ A4, A5, hoặc chép vào máy reMarkable, Samsung Notes.
 
 Ứng dụng miễn phí, không quảng cáo, không cần tạo tài khoản. Toàn bộ chỉ gói trong một file HTML, không có mạng vẫn mở được, và không gửi bất cứ thứ gì của bạn ra ngoài.
 

@@ -24,7 +24,7 @@ function meo(s){if(document.querySelector(".sheet.open")){setTimeout(()=>meo(s),
     if(od||oc)setTimeout(()=>toast("Đã nhận tiến độ và bài tự do từ bản 3"),1200)}catch(e){}store.set("importedV3",true)}
   /* Đăng ký PWA Manifest động để cài lên màn hình chính Samsung Phone / Galaxy Tab */
   try{
-    const mf={name:"Tập viết S Pen",short_name:"Tập viết",display:"standalone",background_color:"#F7F2E7",theme_color:"#F7F2E7"};
+    const mf={name:"Tập viết chữ đẹp",short_name:"Tập viết",display:"standalone",background_color:"#F7F2E7",theme_color:"#F7F2E7"};
     const lk=document.createElement("link");lk.rel="manifest";lk.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(mf));
     document.head.appendChild(lk);
   }catch(_){}
