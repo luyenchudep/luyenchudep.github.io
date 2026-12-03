@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mẫu font Sao Mai Tập Viết — Nét liền và Nét đứt</title>
+<title>Mẫu font Tập Viết — Sao Mai &amp; Lan Giao</title>
 <style>
+  /* Họ Sao Mai Tập Viết (nét đều: Regular, Italic, Bold) */
   @font-face {
     font-family: 'Sao Mai Tap Viet';
     src: url('SaoMaiTapViet-Regular.ttf') format('truetype');
@@ -13,10 +14,72 @@
     font-display: swap;
   }
   @font-face {
+    font-family: 'Sao Mai Tap Viet';
+    src: url('SaoMaiTapViet-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sao Mai Tap Viet';
+    src: url('SaoMaiTapViet-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* Họ Sao Mai Tập Viết Nét Đứt (để tô: Regular, Italic) */
+  @font-face {
     font-family: 'Sao Mai Tap Viet Net Dut';
     src: url('SaoMaiTapVietNetDut-Regular.ttf') format('truetype');
     font-weight: 400;
     font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sao Mai Tap Viet Net Dut';
+    src: url('SaoMaiTapVietNetDut-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  /* Họ Lan Giao (thanh đậm: Regular, Italic, Bold) */
+  @font-face {
+    font-family: 'Lan Giao';
+    src: url('LanGiao-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lan Giao';
+    src: url('LanGiao-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lan Giao';
+    src: url('LanGiao-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* Họ Lan Giao Nét Đứt (thanh đậm nét đứt để tô: Regular, Italic) */
+  @font-face {
+    font-family: 'Lan Giao Net Dut';
+    src: url('LanGiaoNetDut-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lan Giao Net Dut';
+    src: url('LanGiaoNetDut-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
     font-display: swap;
   }
 
@@ -63,7 +126,7 @@
   }
 
   .wrap {
-    max-width: 1040px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: 20px 16px 48px;
   }
@@ -123,26 +186,33 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 20px;
+    gap: 10px 18px;
     box-shadow: 0 4px 14px rgba(31, 27, 22, 0.08);
   }
 
   .ctrl-group {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
   }
 
+  .ctrl-sep {
+    width: 100%;
+    height: 1px;
+    background: var(--line);
+    margin: 2px 0;
+  }
+
   .ctrl-label {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 700;
     color: var(--muted);
     white-space: nowrap;
   }
 
   input[type="range"] {
-    width: 170px;
+    width: 165px;
     accent-color: var(--accent);
     cursor: pointer;
   }
@@ -150,7 +220,7 @@
   .size-val {
     min-width: 56px;
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: var(--accent);
     background: var(--hl);
     padding: 3px 9px;
@@ -169,19 +239,23 @@
     background: var(--paper);
     color: var(--ink);
     border-radius: 10px;
-    padding: 6px 12px;
-    font-size: 0.88rem;
+    padding: 5px 11px;
+    font-size: 0.86rem;
     font-weight: 600;
     font-family: inherit;
     cursor: pointer;
   }
-  .btn:hover {
+  .btn:hover:not(:disabled) {
     background: var(--soft);
   }
   .btn.on {
     background: var(--accent);
     color: var(--accent-ink);
     border-color: var(--accent);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
 
   .card {
@@ -211,9 +285,37 @@
     color: var(--muted);
   }
 
+  .active-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--hl);
+    border-radius: 8px;
+    padding: 2px 9px;
+  }
+
+  .family-block {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+  }
+  .family-block:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .family-title {
+    margin: 0 0 10px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
   .try-input {
     width: 100%;
-    min-height: 76px;
+    min-height: 78px;
     padding: 10px 14px;
     margin-bottom: 14px;
     border: 1.5px solid var(--line);
@@ -234,7 +336,7 @@
   .variant {
     margin-top: 12px;
   }
-  .variant:first-of-type {
+  .variant:first-child {
     margin-top: 0;
   }
 
@@ -252,13 +354,14 @@
 
   .oli-box {
     position: relative;
-    padding: 0 16px;
+    padding: 0 20px;
     border: 1.5px solid var(--line);
     border-radius: 0 12px 12px 12px;
     background-color: #FFFDF8;
     font-size: var(--sz);
     line-height: calc(var(--oli) * var(--line-oli));
     letter-spacing: 0.01em;
+    font-synthesis: none;
     overflow-wrap: break-word;
     white-space: pre-wrap;
     background-image:
@@ -274,22 +377,47 @@
     background-position:
       0 calc(var(--base-y) - 0.8px),
       0 var(--base-y),
-      16px 0,
-      16px 0;
+      20px 0,
+      20px 0;
   }
 
   body.no-grid .oli-box {
     background-image: none;
   }
 
-  .font-lien {
+  .font-sm {
     font-family: 'Sao Mai Tap Viet', sans-serif;
     color: var(--ink);
   }
 
-  .font-dut {
+  .font-sm-dut {
     font-family: 'Sao Mai Tap Viet Net Dut', sans-serif;
     color: var(--dut-ink);
+  }
+
+  .font-lg {
+    font-family: 'Lan Giao', sans-serif;
+    color: var(--ink);
+  }
+
+  .font-lg-dut {
+    font-family: 'Lan Giao Net Dut', sans-serif;
+    color: var(--dut-ink);
+  }
+
+  .sty-reg {
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .sty-ita {
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .sty-bld {
+    font-weight: 700;
+    font-style: normal;
   }
 
   .measure-box {
@@ -337,15 +465,15 @@
       padding: 14px 12px 16px;
     }
     .oli-box {
-      padding: 0 10px;
+      padding: 0 12px;
       background-position:
         0 calc(var(--base-y) - 0.8px),
         0 var(--base-y),
-        10px 0,
-        10px 0;
+        12px 0,
+        12px 0;
     }
     input[type="range"] {
-      width: 135px;
+      width: 130px;
     }
   }
 </style>
@@ -353,15 +481,15 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <h1>Mẫu font Sao Mai Tập Viết</h1>
-    <p>Font chữ tiểu học tiếng Việt theo Quyết định 31/2002/QĐ-BGD&amp;ĐT, gồm hai bản: <strong>Sao Mai Tap Viet</strong> (nét liền) và <strong>Sao Mai Tap Viet Net Dut</strong> (nét đứt để tô).</p>
+    <h1>Mẫu font Tập Viết — Sao Mai &amp; Lan Giao</h1>
+    <p>Gồm hai họ font chữ viết tiểu học tiếng Việt theo Quyết định 31/2002/QĐ-BGD&amp;ĐT — <strong>Sao Mai Tap Viet</strong> (nét đều) và <strong>Lan Giao</strong> (thanh đậm), mỗi họ đủ ba kiểu <strong>Regular</strong> (đứng), <strong>Italic</strong> (nghiêng 15° qua phải), <strong>Bold</strong> (đậm), kèm hai họ nét đứt để tô <strong>Sao Mai Tap Viet Net Dut</strong> và <strong>Lan Giao Net Dut</strong> (đủ <strong>Regular</strong> và <strong>Italic</strong> — tổng cộng 10 file).</p>
     <div class="hero-links">
       <a href="README.md">Hướng dẫn cài đặt &amp; soạn phiếu</a>
       <a href="OFL.txt">Giấy phép SIL OFL 1.1</a>
-      <a href="https://luyenchudep.github.io/" target="_blank" rel="noopener">Mở ứng dụng Tập viết (chữ nối, xem viết chậm, tập viết PDF)</a>
+      <a href="https://luyenchudep.github.io/" target="_blank" rel="noopener">Mở ứng dụng Tập viết (chữ nối, Xem viết chậm, tập viết PDF)</a>
     </div>
     <div id="fontWarn" class="font-warn" role="alert">
-      Chưa nạp được file font. Hãy đặt trang này trong cùng thư mục với hai file <code>SaoMaiTapViet-Regular.ttf</code> và <code>SaoMaiTapVietNetDut-Regular.ttf</code>.
+      Chưa nạp được đủ 10 file font. Hãy đặt trang này trong cùng thư mục <code>font/</code> với các file <code>SaoMaiTapViet-Regular.ttf</code>, <code>SaoMaiTapViet-Italic.ttf</code>, <code>SaoMaiTapViet-Bold.ttf</code>, <code>SaoMaiTapVietNetDut-Regular.ttf</code>, <code>SaoMaiTapVietNetDut-Italic.ttf</code>, <code>LanGiao-Regular.ttf</code>, <code>LanGiao-Italic.ttf</code>, <code>LanGiao-Bold.ttf</code>, <code>LanGiaoNetDut-Regular.ttf</code> và <code>LanGiaoNetDut-Italic.ttf</code>.
     </div>
   </header>
 
@@ -380,151 +508,229 @@
       <span class="ctrl-label">Lưới 4 ô li:</span>
       <button type="button" id="gridBtn" class="btn on" aria-pressed="true">Bật</button>
     </div>
+
+    <div class="ctrl-sep" aria-hidden="true"></div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">Bảng ký tự bên dưới — Họ font:</span>
+      <div class="btn-row">
+        <button type="button" class="btn on" data-fam="sm">Sao Mai (nét đều)</button>
+        <button type="button" class="btn" data-fam="sm-dut">Sao Mai nét đứt</button>
+        <button type="button" class="btn" data-fam="lg">Lan Giao (thanh đậm)</button>
+        <button type="button" class="btn" data-fam="lg-dut">Lan Giao nét đứt</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Kiểu:</span>
+      <div class="btn-row">
+        <button type="button" class="btn on" data-sty="reg">Regular</button>
+        <button type="button" class="btn" data-sty="ita">Italic</button>
+        <button type="button" class="btn" data-sty="bld">Bold</button>
+      </div>
+    </div>
   </div>
 
-  <!-- 1. Ô gõ thử chữ -->
+  <!-- 1. Ô gõ thử chữ dùng chung cho cả 10 kiểu font -->
   <section class="card">
     <div class="card-head">
       <h2>Gõ thử chữ</h2>
-      <span class="card-note">Gõ nội dung bất kỳ vào ô bên dưới để xem ngay cả bản nét liền và nét đứt</span>
+      <span class="card-note">Gõ một lần để đối chiếu ngay cả 10 file font (2 họ × 3 kiểu nét liền + 2 họ × 2 kiểu nét đứt, tắt giả lập nghiêng/đậm của trình duyệt)</span>
     </div>
     <textarea id="tryInput" class="try-input" aria-label="Ô gõ thử chữ">Bé tập viết chữ đẹp.
-Có công mài sắt, có ngày nên kim.</textarea>
+Hòa bình, khỏe mạnh, thủy chung — kỷ niệm ngày khai trường!</textarea>
 
-    <div class="variant">
-      <span class="variant-tag">Nét liền — Sao Mai Tap Viet</span>
-      <div id="tryLien" class="oli-box font-lien"></div>
+    <div class="family-block">
+      <p class="family-title">Họ Sao Mai Tap Viet (nét đều) &amp; Sao Mai Tap Viet Net Dut (nét đứt để tô)</p>
+      <div class="variant">
+        <span class="variant-tag">Sao Mai Tap Viet — Regular (đứng, nét 0,11)</span>
+        <div class="oli-box font-sm sty-reg try-out"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Sao Mai Tap Viet — Italic (nghiêng 15° qua phải, nét 0,11)</span>
+        <div class="oli-box font-sm sty-ita try-out"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Sao Mai Tap Viet — Bold (đứng, đậm, nét 0,16)</span>
+        <div class="oli-box font-sm sty-bld try-out"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Sao Mai Tap Viet Net Dut — Regular (nét đứt để tô, đứng)</span>
+        <div class="oli-box font-sm-dut sty-reg try-out"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Sao Mai Tap Viet Net Dut — Italic (nét đứt để tô, nghiêng 15° qua phải)</span>
+        <div class="oli-box font-sm-dut sty-ita try-out"></div>
+      </div>
     </div>
-    <div class="variant">
-      <span class="variant-tag">Nét đứt để tô — Sao Mai Tap Viet Net Dut</span>
-      <div id="tryDut" class="oli-box font-dut"></div>
+
+    <div class="family-block">
+      <p class="family-title">Họ Lan Giao (thanh đậm) &amp; Lan Giao Net Dut (nét đứt thanh đậm để tô)</p>
+      <div class="variant">
+        <span class="variant-tag">Lan Giao — Regular (đứng, thanh đậm chuẩn)</span>
+        <div class="oli-box font-lg sty-reg try-out"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Lan Giao — Italic (nghiêng 15° qua phải, thanh đậm chuẩn)</span>
+        <div class="oli-box font-lg sty-ita try-out"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Lan Giao — Bold (đứng, đậm: W_MAX 0,21 / W_MIN 0,05)</span>
+        <div class="oli-box font-lg sty-bld try-out"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Lan Giao Net Dut — Regular (nét đứt thanh đậm để tô, đứng)</span>
+        <div class="oli-box font-lg-dut sty-reg try-out"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Lan Giao Net Dut — Italic (nét đứt thanh đậm để tô, nghiêng 15° qua phải)</span>
+        <div class="oli-box font-lg-dut sty-ita try-out"></div>
+      </div>
     </div>
   </section>
 
-  <!-- 2. Bảng chữ cái thường -->
+  <!-- 2. Các dòng mẫu tiếng Việt đủ dấu trên đủ 10 kiểu font -->
   <section class="card">
     <div class="card-head">
-      <h2>Bảng chữ cái thường (29 chữ)</h2>
-      <span class="card-note">Thân chữ cao 2 ô li; b, h, k, l cao 5 ô li; g, y xuống 3 ô li dưới đường chân</span>
+      <h2>Các dòng mẫu tiếng Việt đủ dấu</h2>
+      <span class="card-note">Đủ 5 dấu thanh, chữ hoa hai tầng dấu, chấm chữ i, dấu nặng, chữ số và dấu câu trên cả 10 kiểu font</span>
     </div>
-    <div class="variant">
-      <span class="variant-tag">Nét liền</span>
-      <div class="oli-box font-lien">a ă â b c d đ e ê g h i k l m n o ô ơ p q r s t u ư v x y</div>
+
+    <div class="family-block">
+      <p class="family-title">Họ Sao Mai Tap Viet (nét đều) &amp; Sao Mai Tap Viet Net Dut (nét đứt để tô)</p>
+      <div class="variant">
+        <span class="variant-tag">Sao Mai Tap Viet — Regular</span>
+        <div class="oli-box font-sm sty-reg sample-lines"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Sao Mai Tap Viet — Italic</span>
+        <div class="oli-box font-sm sty-ita sample-lines"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Sao Mai Tap Viet — Bold</span>
+        <div class="oli-box font-sm sty-bld sample-lines"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Sao Mai Tap Viet Net Dut — Regular</span>
+        <div class="oli-box font-sm-dut sty-reg sample-lines"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Sao Mai Tap Viet Net Dut — Italic</span>
+        <div class="oli-box font-sm-dut sty-ita sample-lines"></div>
+      </div>
     </div>
-    <div class="variant">
-      <span class="variant-tag">Nét đứt để tô</span>
-      <div class="oli-box font-dut">a ă â b c d đ e ê g h i k l m n o ô ơ p q r s t u ư v x y</div>
+
+    <div class="family-block">
+      <p class="family-title">Họ Lan Giao (thanh đậm) &amp; Lan Giao Net Dut (nét đứt thanh đậm để tô)</p>
+      <div class="variant">
+        <span class="variant-tag">Lan Giao — Regular</span>
+        <div class="oli-box font-lg sty-reg sample-lines"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Lan Giao — Italic</span>
+        <div class="oli-box font-lg sty-ita sample-lines"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Lan Giao — Bold</span>
+        <div class="oli-box font-lg sty-bld sample-lines"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Lan Giao Net Dut — Regular</span>
+        <div class="oli-box font-lg-dut sty-reg sample-lines"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-tag">Lan Giao Net Dut — Italic</span>
+        <div class="oli-box font-lg-dut sty-ita sample-lines"></div>
+      </div>
     </div>
   </section>
 
-  <!-- 3. Bảng chữ cái hoa -->
+  <!-- 3. Kiểm tra Unicode tổ hợp (NFD — bảng GSUB ccmp) -->
   <section class="card">
     <div class="card-head">
-      <h2>Bảng chữ cái hoa (29 chữ)</h2>
-      <span class="card-note">Chữ hoa cao 5 ô li (2,5 lần thân chữ thường)</span>
+      <h2>Kiểm tra ghép dấu tổ hợp (NFC so với NFD)</h2>
+      <span class="card-note">Hai dòng dưới phải giống hệt nhau nếu bảng <code>ccmp</code> hoạt động đúng (kể cả chữ có dấu nặng và mũ/trăng)</span>
     </div>
     <div class="variant">
-      <span class="variant-tag">Nét liền</span>
-      <div class="oli-box font-lien">A Ă Â B C D Đ E Ê G H I K L M N O Ô Ơ P Q R S T U Ư V X Y</div>
+      <span class="variant-tag">Sao Mai Tap Viet — <span class="sty-label">Regular</span></span>
+      <div id="nfdSm" class="oli-box font-sm sty-reg nfd-box"></div>
     </div>
     <div class="variant">
-      <span class="variant-tag">Nét đứt để tô</span>
-      <div class="oli-box font-dut">A Ă Â B C D Đ E Ê G H I K L M N O Ô Ơ P Q R S T U Ư V X Y</div>
+      <span class="variant-tag">Sao Mai Tap Viet Net Dut — <span class="sty-dut-label">Regular</span></span>
+      <div id="nfdSmDut" class="oli-box font-sm-dut sty-reg nfd-box"></div>
+    </div>
+    <div class="variant">
+      <span class="variant-tag">Lan Giao (thanh đậm) — <span class="sty-label">Regular</span></span>
+      <div id="nfdLg" class="oli-box font-lg sty-reg nfd-box"></div>
+    </div>
+    <div class="variant">
+      <span class="variant-tag">Lan Giao Net Dut — <span class="sty-dut-label">Regular</span></span>
+      <div id="nfdLgDut" class="oli-box font-lg-dut sty-reg nfd-box"></div>
     </div>
   </section>
 
-  <!-- 4. Chữ số -->
+  <!-- 4. Bảng chữ cái thường -->
   <section class="card">
     <div class="card-head">
-      <h2>Chữ số (0 tới 9)</h2>
-      <span class="card-note">10 chữ số theo mẫu chữ tiểu học</span>
+      <h2>Bảng chữ cái thường (29 chữ + f, j, w, z)</h2>
+      <span class="active-badge ref-badge">Sao Mai Tap Viet — Regular</span>
     </div>
-    <div class="variant">
-      <span class="variant-tag">Nét liền</span>
-      <div class="oli-box font-lien">0 1 2 3 4 5 6 7 8 9</div>
-    </div>
-    <div class="variant">
-      <span class="variant-tag">Nét đứt để tô</span>
-      <div class="oli-box font-dut">0 1 2 3 4 5 6 7 8 9</div>
-    </div>
+    <div class="oli-box font-sm sty-reg ref-box">a ă â b c d đ e ê g h i k l m n o ô ơ p q r s t u ư v x y
+f j w z</div>
   </section>
 
-  <!-- 5. Tất cả nguyên âm có dấu thanh (thường) -->
+  <!-- 5. Bảng chữ cái hoa -->
   <section class="card">
     <div class="card-head">
-      <h2>Nguyên âm thường có dấu thanh</h2>
-      <span class="card-note">Đủ 12 nhóm nguyên âm thường với 5 dấu thanh (huyền, sắc, hỏi, ngã, nặng)</span>
+      <h2>Bảng chữ cái hoa (29 chữ + F, J, W, Z)</h2>
+      <span class="active-badge ref-badge">Sao Mai Tap Viet — Regular</span>
     </div>
-    <div class="variant">
-      <span class="variant-tag">Nét liền</span>
-      <div class="oli-box font-lien">a à á ả ã ạ   ă ằ ắ ẳ ẵ ặ   â ầ ấ ẩ ẫ ậ
+    <div class="oli-box font-sm sty-reg ref-box">A Ă Â B C D Đ E Ê G H I K L M N O Ô Ơ P Q R S T U Ư V X Y
+F J W Z</div>
+  </section>
+
+  <!-- 6. Chữ số và dấu câu, ký hiệu -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Chữ số (0 tới 9) và dấu câu, ký hiệu</h2>
+      <span class="active-badge ref-badge">Sao Mai Tap Viet — Regular</span>
+    </div>
+    <div class="oli-box font-sm sty-reg ref-box">0 1 2 3 4 5 6 7 8 9
+. , ; : ! ? - – — ( ) [ ] " ' “ ” ‘ ’ … / \
+&amp; @ # % + = * &lt; &gt; _ ~ ^ | $</div>
+  </section>
+
+  <!-- 7. Nguyên âm thường có dấu thanh -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Nguyên âm thường có đủ 5 dấu thanh</h2>
+      <span class="active-badge ref-badge">Sao Mai Tap Viet — Regular</span>
+    </div>
+    <div class="oli-box font-sm sty-reg ref-box">a à á ả ã ạ   ă ằ ắ ẳ ẵ ặ   â ầ ấ ẩ ẫ ậ
 e è é ẻ ẽ ẹ   ê ề ế ể ễ ệ   i ì í ỉ ĩ ị
 o ò ó ỏ õ ọ   ô ồ ố ổ ỗ ộ   ơ ờ ớ ở ỡ ợ
 u ù ú ủ ũ ụ   ư ừ ứ ử ữ ự   y ỳ ý ỷ ỹ ỵ</div>
-    </div>
-    <div class="variant">
-      <span class="variant-tag">Nét đứt để tô</span>
-      <div class="oli-box font-dut">a à á ả ã ạ   ă ằ ắ ẳ ẵ ặ   â ầ ấ ẩ ẫ ậ
-e è é ẻ ẽ ẹ   ê ề ế ể ễ ệ   i ì í ỉ ĩ ị
-o ò ó ỏ õ ọ   ô ồ ố ổ ỗ ộ   ơ ờ ớ ở ỡ ợ
-u ù ú ủ ũ ụ   ư ừ ứ ử ữ ự   y ỳ ý ỷ ỹ ỵ</div>
-    </div>
   </section>
 
-  <!-- 6. Tất cả nguyên âm có dấu thanh (hoa) -->
+  <!-- 8. Nguyên âm hoa có dấu thanh -->
   <section class="card">
     <div class="card-head">
-      <h2>Nguyên âm hoa có dấu thanh</h2>
-      <span class="card-note">Đủ 12 nhóm nguyên âm hoa với 5 dấu thanh</span>
+      <h2>Nguyên âm hoa có đủ 5 dấu thanh</h2>
+      <span class="active-badge ref-badge">Sao Mai Tap Viet — Regular</span>
     </div>
-    <div class="variant">
-      <span class="variant-tag">Nét liền</span>
-      <div class="oli-box font-lien">A À Á Ả Ã Ạ   Ă Ằ Ắ Ẳ Ẵ Ặ   Â Ầ Ấ Ẩ Ẫ Ậ
+    <div class="oli-box font-sm sty-reg ref-box">A À Á Ả Ã Ạ   Ă Ằ Ắ Ẳ Ẵ Ặ   Â Ầ Ấ Ẩ Ẫ Ậ
 E È É Ẻ Ẽ Ẹ   Ê Ề Ế Ể Ễ Ệ   I Ì Í Ỉ Ĩ Ị
 O Ò Ó Ỏ Õ Ọ   Ô Ồ Ố Ổ Ỗ Ộ   Ơ Ờ Ớ Ở Ỡ Ợ
 U Ù Ú Ủ Ũ Ụ   Ư Ừ Ứ Ử Ữ Ự   Y Ỳ Ý Ỷ Ỹ Ỵ</div>
-    </div>
-    <div class="variant">
-      <span class="variant-tag">Nét đứt để tô</span>
-      <div class="oli-box font-dut">A À Á Ả Ã Ạ   Ă Ằ Ắ Ẳ Ẵ Ặ   Â Ầ Ấ Ẩ Ẫ Ậ
-E È É Ẻ Ẽ Ẹ   Ê Ề Ế Ể Ễ Ệ   I Ì Í Ỉ Ĩ Ị
-O Ò Ó Ỏ Õ Ọ   Ô Ồ Ố Ổ Ỗ Ộ   Ơ Ờ Ớ Ở Ỡ Ợ
-U Ù Ú Ủ Ũ Ụ   Ư Ừ Ứ Ử Ữ Ự   Y Ỳ Ý Ỷ Ỹ Ỵ</div>
-    </div>
-  </section>
-
-  <!-- 7. Câu mẫu -->
-  <section class="card">
-    <div class="card-head">
-      <h2>Câu mẫu</h2>
-      <span class="card-note">Dấu câu (phẩy, chấm) dùng font dự phòng của máy</span>
-    </div>
-    <div class="variant">
-      <span class="variant-tag">Nét liền</span>
-      <div class="oli-box font-lien">Có công mài sắt, có ngày nên kim.
-Học ăn, học nói, học gói, học mở.
-Bé tập viết chữ đẹp.
-Uống nước nhớ nguồn.
-Hòa bình, khỏe mạnh, chăm ngoan.</div>
-    </div>
-    <div class="variant">
-      <span class="variant-tag">Nét đứt để tô</span>
-      <div class="oli-box font-dut">Có công mài sắt, có ngày nên kim.
-Học ăn, học nói, học gói, học mở.
-Bé tập viết chữ đẹp.
-Uống nước nhớ nguồn.
-Hòa bình, khỏe mạnh, chăm ngoan.</div>
-    </div>
   </section>
 
   <footer class="foot">
-    <p><strong>Lưu ý:</strong> Font hiện dùng dạng chữ rời (chưa tự nối nét trong tiếng), đã có đủ chữ tiếng Việt, f, j, w, z và dấu câu thường dùng; ký tự của ngôn ngữ khác thì trình duyệt hoặc phần mềm soạn thảo sẽ tự mượn font dự phòng.</p>
+    <p><strong>Lưu ý:</strong> Cả hai họ <strong>Sao Mai Tap Viet</strong> và <strong>Lan Giao</strong> (kèm hai họ nét đứt để tô) ở bản này đều dùng dạng chữ rời (chưa tự nối nét trong tiếng; phần nối chữ để bản sau), đã có đủ chữ tiếng Việt, <code>f j w z</code>, chữ số và 36 dấu câu, ký hiệu thường dùng; ký tự của ngôn ngữ khác sẽ dùng font dự phòng của máy.</p>
     <p>Phát hành miễn phí theo giấy phép <a href="OFL.txt">SIL Open Font License 1.1</a>. Muốn có thêm chữ nối, Xem viết chậm, Tự tô từng nét và Tạo tập viết PDF đúng 1 ô li = 2 mm, mời mở <a href="https://luyenchudep.github.io/" target="_blank" rel="noopener">luyenchudep.github.io</a>.</p>
   </footer>
 </div>
 
 <!-- Hộp ẩn dùng đo đúng vị trí đường chân chữ để đường kẻ đậm của lưới 4 ô li luôn khớp -->
-<div id="measureBox" class="measure-box font-lien" aria-hidden="true">o<span id="measureProbe" class="measure-probe"></span></div>
+<div id="measureBox" class="measure-box font-sm sty-reg" aria-hidden="true">o<span id="measureProbe" class="measure-probe"></span></div>
 
 <script>
 (function () {
@@ -533,17 +739,111 @@ Hòa bình, khỏe mạnh, chăm ngoan.</div>
   var sizeVal = document.getElementById('sizeVal');
   var gridBtn = document.getElementById('gridBtn');
   var tryInput = document.getElementById('tryInput');
-  var tryLien = document.getElementById('tryLien');
-  var tryDut = document.getElementById('tryDut');
+  var tryOuts = document.querySelectorAll('.try-out');
+  var sampleBoxes = document.querySelectorAll('.sample-lines');
+  var refBoxes = document.querySelectorAll('.ref-box');
+  var refBadges = document.querySelectorAll('.ref-badge');
+  var nfdSm = document.getElementById('nfdSm');
+  var nfdSmDut = document.getElementById('nfdSmDut');
+  var nfdLg = document.getElementById('nfdLg');
+  var nfdLgDut = document.getElementById('nfdLgDut');
+  var styLabels = document.querySelectorAll('.sty-label');
+  var styDutLabels = document.querySelectorAll('.sty-dut-label');
   var measureBox = document.getElementById('measureBox');
   var measureProbe = document.getElementById('measureProbe');
   var fontWarn = document.getElementById('fontWarn');
   var presetBtns = document.querySelectorAll('[data-size]');
+  var famBtns = document.querySelectorAll('[data-fam]');
+  var styBtns = document.querySelectorAll('[data-sty]');
+
+  var MAU_TIENG_VIET = [
+    'Có công mài sắt, có ngày nên kim.',
+    'Học ăn, học nói, học gói, học mở.',
+    'Uống nước nhớ nguồn.',
+    'Hòa bình, khỏe mạnh, thủy chung, chăm ngoan.',
+    'Kỳ nghỉ hè, kỷ niệm tuổi thơ, kỹ năng hợp lý.',
+    'Ẩm ướt, Ểnh ương, Ổn định, Ăn ở, Ý chí, Ưu tú.',
+    'Chữ số và dấu câu: 0 1 2 3 4 5 6 7 8 9 — (2026) "Đẹp quá!"'
+  ].join('\n');
+
+  var MAU_NFD_GOC = 'ậ ặ ệ ộ ợ ự ắ ề ổ ỡ ử — Ậ Ặ Ệ Ộ Ợ Ự — Hòa, khỏe, thủy, kỷ niệm, hợp lý.';
+
+  var TEN_HO = {
+    sm: 'Sao Mai Tap Viet',
+    'sm-dut': 'Sao Mai Tap Viet Net Dut',
+    lg: 'Lan Giao',
+    'lg-dut': 'Lan Giao Net Dut'
+  };
+  var TEN_KIEU = {
+    reg: 'Regular',
+    ita: 'Italic',
+    bld: 'Bold'
+  };
+  var LA_NET_DUT = {
+    'sm-dut': true,
+    'lg-dut': true
+  };
+  var HO_KIEM = {
+    'Sao Mai Tap Viet': true,
+    'Sao Mai Tap Viet Net Dut': true,
+    'Lan Giao': true,
+    'Lan Giao Net Dut': true
+  };
+
+  var curFam = 'sm';
+  var curSty = 'reg';
+
+  for (var s = 0; s < sampleBoxes.length; s++) {
+    sampleBoxes[s].textContent = MAU_TIENG_VIET;
+  }
+
+  var nfdText = 'NFC: ' + MAU_NFD_GOC.normalize('NFC') + '\nNFD: ' + MAU_NFD_GOC.normalize('NFD');
+  if (nfdSm) nfdSm.textContent = nfdText;
+  if (nfdSmDut) nfdSmDut.textContent = nfdText;
+  if (nfdLg) nfdLg.textContent = nfdText;
+  if (nfdLgDut) nfdLgDut.textContent = nfdText;
 
   function syncTryText() {
     var val = tryInput.value || ' ';
-    tryLien.textContent = val;
-    tryDut.textContent = val;
+    for (var i = 0; i < tryOuts.length; i++) {
+      tryOuts[i].textContent = val;
+    }
+  }
+
+  function applyRefFace() {
+    var isDut = !!LA_NET_DUT[curFam];
+    if (isDut && curSty === 'bld') {
+      curSty = 'reg';
+    }
+    for (var i = 0; i < famBtns.length; i++) {
+      famBtns[i].classList.toggle('on', famBtns[i].getAttribute('data-fam') === curFam);
+    }
+    for (var j = 0; j < styBtns.length; j++) {
+      var st = styBtns[j].getAttribute('data-sty');
+      styBtns[j].disabled = (isDut && st === 'bld');
+      styBtns[j].classList.toggle('on', st === curSty);
+    }
+    var famCls = 'font-' + curFam;
+    var styCls = 'sty-' + curSty;
+    var dutSty = curSty === 'ita' ? 'ita' : 'reg';
+    var dutStyCls = 'sty-' + dutSty;
+    for (var k = 0; k < refBoxes.length; k++) {
+      refBoxes[k].className = 'oli-box ' + famCls + ' ' + styCls + ' ref-box';
+    }
+    var label = TEN_HO[curFam] + ' — ' + TEN_KIEU[curSty];
+    for (var m = 0; m < refBadges.length; m++) {
+      refBadges[m].textContent = label;
+    }
+    if (nfdSm) nfdSm.className = 'oli-box font-sm ' + styCls + ' nfd-box';
+    if (nfdSmDut) nfdSmDut.className = 'oli-box font-sm-dut ' + dutStyCls + ' nfd-box';
+    if (nfdLg) nfdLg.className = 'oli-box font-lg ' + styCls + ' nfd-box';
+    if (nfdLgDut) nfdLgDut.className = 'oli-box font-lg-dut ' + dutStyCls + ' nfd-box';
+    for (var n = 0; n < styLabels.length; n++) {
+      styLabels[n].textContent = TEN_KIEU[curSty];
+    }
+    for (var p = 0; p < styDutLabels.length; p++) {
+      styDutLabels[p].textContent = TEN_KIEU[dutSty];
+    }
   }
 
   function syncBaseline() {
@@ -576,6 +876,21 @@ Hòa bình, khỏe mạnh, chăm ngoan.</div>
     });
   }
 
+  for (var f = 0; f < famBtns.length; f++) {
+    famBtns[f].addEventListener('click', function () {
+      curFam = this.getAttribute('data-fam');
+      applyRefFace();
+    });
+  }
+
+  for (var t = 0; t < styBtns.length; t++) {
+    styBtns[t].addEventListener('click', function () {
+      if (this.disabled) return;
+      curSty = this.getAttribute('data-sty');
+      applyRefFace();
+    });
+  }
+
   gridBtn.addEventListener('click', function () {
     var off = document.body.classList.toggle('no-grid');
     gridBtn.textContent = off ? 'Tắt' : 'Bật';
@@ -586,18 +901,21 @@ Hòa bình, khỏe mạnh, chăm ngoan.</div>
   tryInput.addEventListener('input', syncTryText);
 
   syncTryText();
+  applyRefFace();
   setSize(72);
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {
       syncBaseline();
-      var hasError = false;
-      document.fonts.forEach(function (f) {
-        if (f.family.indexOf('Sao Mai') !== -1 && f.status === 'error') {
-          hasError = true;
+      var loi = [];
+      document.fonts.forEach(function (face) {
+        var fam = face.family.replace(/^['"]|['"]$/g, '');
+        if (HO_KIEM[fam] && face.status === 'error') {
+          loi.push(fam + ' (' + face.weight + ' ' + face.style + ')');
         }
       });
-      if (hasError) {
+      if (loi.length) {
+        fontWarn.innerHTML = 'Chưa nạp được ' + loi.length + ' kiểu font: <strong>' + loi.join(', ') + '</strong>. Hãy đặt trang này trong cùng thư mục <code>font/</code> với đủ 10 file <code>.ttf</code>.';
         fontWarn.classList.add('show');
       }
     });

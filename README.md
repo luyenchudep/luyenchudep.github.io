@@ -1,6 +1,6 @@
 # ✍️ Tập viết S Pen
 
-Luyện chữ đẹp tiếng Việt, kiểu thanh đậm, kiểu nét đều và kiểu Sao Mai Tập Viết (chữ tiểu học), ngay trên điện thoại hay máy tính bảng.
+Luyện chữ đẹp tiếng Việt với bốn kiểu chữ: Thanh đậm kiểu Pháp, Nét đều, Sao Mai Tập Viết (chữ tiểu học) và Chữ Việt thanh đậm, ngay trên điện thoại hay máy tính bảng.
 
 Bạn viết bằng S Pen hoặc viết cảm ứng lên màn hình. Ứng dụng chỉ cho bạn từng nét: đặt viết ở đâu, kéo theo hướng nào, nét nào viết trước, nét nào viết sau. Muốn tập trên giấy thì in tập viết ra khổ A4, A5, hoặc chép vào máy reMarkable, Samsung Notes.
 
@@ -24,21 +24,22 @@ Nên mở bằng Chrome hoặc Samsung Internet, rồi chọn **Thêm vào màn 
 </p>
 <p align="center"><sub>Tô · Chép · Xem viết chậm · Tự tô từng nét</sub></p>
 
-> **Bản 0.17.1, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới kiểm trên trình duyệt giả lập, chưa thử trên máy thật và chưa in thử trên giấy. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
+> **Bản 0.18.0, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới kiểm trên trình duyệt giả lập, chưa thử trên máy thật và chưa in thử trên giấy. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
 
 ---
 
 ## Ứng dụng có gì
 
-### Ba bộ bài tập, tổng cộng 148 bài
+### Bốn bộ bài tập, tổng cộng 177 bài
 
-- **Chữ thanh đậm**, nghiêng 28 độ: 47 bài, chia làm 10 phần, có nét khuyết trên đầy đủ cho *l, h, k, b, f*. Bắt đầu từ các nét cơ bản, rồi tới chữ thường, chữ có dấu (kể cả những chữ mang hai dấu chồng lên nhau như ẫ, Ở, Ữ), cách nối chữ và chữ hoa. Tiếp đó là từ theo chủ đề, câu, số và dấu câu, chép Truyện Kiều, và cuối cùng là viết nhanh, ghi chép trên trang chia ba ô.
+- **Thanh đậm kiểu Pháp**, nghiêng 28 độ: 47 bài, chia làm 10 phần, có nét khuyết trên đầy đủ cho *l, h, k, b, f*. Bắt đầu từ các nét cơ bản, rồi tới chữ thường, chữ có dấu (kể cả những chữ mang hai dấu chồng lên nhau như ẫ, Ở, Ữ), cách nối chữ và chữ hoa. Tiếp đó là từ theo chủ đề, câu, số và dấu câu, chép Truyện Kiều, và cuối cùng là viết nhanh, ghi chép trên trang chia ba ô.
 - **Chữ nét đều**, nghiêng 10 độ: 40 bài, chia làm 10 phần. Gồm chữ thường và chữ hoa theo nhóm nét, dấu tiếng Việt, chữ số, tục ngữ, ca dao, ghi chép hằng ngày (ký hiệu, dàn ý, lịch tuần, biên bản, thư ngắn) và chép thơ.
 - **Sao Mai Tập Viết** (chữ tiểu học), chữ đứng nét đều: 61 bài, chia làm 11 phần, theo mẫu chữ viết dạy ở trường tiểu học (29 chữ thường, 29 chữ hoa, 10 chữ số và dấu thanh). Dùng lưới 4 ô li với cỡ Thường (2 ô li) và cỡ Nhỏ (1 ô li), dòng tô nét đứt, nối chữ mượt trong tiếng, và tập viết PDF in đúng 1 ô li = 2 mm.
+- **Chữ Việt thanh đậm**, nghiêng 15 độ (đổi được sang chữ đứng 0 độ): 29 bài, chia làm 7 phần, dựa trên mẫu chữ viết tiểu học kết hợp nét lên mảnh, xuống đậm trên lưới 4 ô li (cỡ Thường và cỡ Nhỏ). Gồm nét cơ bản thanh đậm, chữ thường theo nhóm nét, nối chữ, chữ số và dấu câu, chữ hoa chuẩn, trình bày tựa bài, đoạn văn và bài thơ, cùng bài tổng hợp tự chấm 10 điểm và hướng dẫn chuyển kỹ năng lên bảng phấn.
 
-Cả ba kiểu chữ đều có hướng dẫn thứ tự nét và lưu tiến độ riêng (riêng Thanh đậm và Nét đều gồm 404 chữ và nét).
+Cả bốn kiểu chữ đều có hướng dẫn thứ tự nét và lưu tiến độ riêng (riêng Thanh đậm kiểu Pháp và Nét đều gồm 404 chữ và nét).
 
-Từ và dòng tập trong các bài đều có nghĩa và chỉ dùng những chữ đã học trước đó; cả ba bộ phủ đủ các vần tiếng Việt thường gặp.
+Từ và dòng tập trong các bài đều có nghĩa và chỉ dùng những chữ đã học trước đó; cả bốn bộ phủ đủ các vần tiếng Việt thường gặp.
 
 ### Tập từ dễ đến khó
 
@@ -59,7 +60,7 @@ Mỗi bài đi qua bốn bước: **Xem**, **Tô**, **Chép** và **Bài ôn**. 
 - Có 12 màu mực, muốn thì tự pha thêm. Lưu được 4 cây viết hay dùng, nhấn giữ nút Viết để đổi cho nhanh. Nét được làm mượt khi tay hơi run.
 - Bật **Chỉ nhận S Pen** thì tựa cả bàn tay lên màn hình cũng không vẽ bậy. Nút trên thân S Pen đặt được làm gôm, hoàn tác hoặc đổi viết.
 - **Gôm** hỗ trợ 3 kiểu xóa: **Xóa từng đoạn**, **Xóa cả nét** và **Khoanh vùng** (vẽ vòng quanh chỗ cần xóa); có tùy chọn **Gôm xong tự quay về viết** và **Xóa cả trang**, dùng được cả trong hộp viết phóng to.
-- **Hộp viết phóng to:** viết chữ lớn ở nửa dưới màn hình cho dễ, tự canh mức phóng để chữ hoa và đuôi chữ luôn nằm trọn trong khung ở cả ba kiểu chữ (xoay ngang thì hàng nút dời qua bên cho khung viết cao hơn). Viết tới mép thì hộp tự dịch qua phải, và chờ đủ lâu để bạn quay lại bỏ dấu.
+- **Hộp viết phóng to:** viết chữ lớn ở nửa dưới màn hình cho dễ, tự canh mức phóng để chữ hoa và đuôi chữ luôn nằm trọn trong khung ở cả bốn kiểu chữ (xoay ngang thì hàng nút dời qua bên cho khung viết cao hơn). Viết tới mép thì hộp tự dịch qua phải, và chờ đủ lâu để bạn quay lại bỏ dấu.
 - Giao diện chia 4 khu (**Luyện viết**, **Giáo trình**, **Tập viết PDF**, **Hồ sơ**): trên máy tính bảng và máy tính là thanh bên ẩn hiện được; trên điện thoại, thanh 4 khu ẩn khi đang luyện viết để chừa thêm chỗ và mở bằng nút **☰** (hiện sẵn ở ba khu kia), còn khi xoay ngang 5 công cụ viết chuyển thành cột bên. Ghi chú của bài mở gọn qua nút **(i)** nổi trên trang.
 - Chế độ **Toàn trang viết** ẩn thanh đầu, thanh bên và bảng Xem (trên máy cảm ứng ẩn luôn thanh địa chỉ và thanh hệ thống), nút **Thoát** nằm ngay trong thanh công cụ và xoay ngang tự đổi sang cột bên. Bảng **Xem** dạng ngăn kéo tự đóng khi đặt viết, ghim được cạnh trang; hỗ trợ chế độ tay trái và nút **Trở về** trên Android.
 - Xoay máy hay gập mở máy vẫn giữ nguyên nét viết và đứng đúng dòng đang tập.
@@ -78,12 +79,17 @@ Mỗi bài đi qua bốn bước: **Xem**, **Tô**, **Chép** và **Bài ôn**. 
 
 ---
 
-## Font Sao Mai Tập Viết
+## Bộ font Sao Mai Tập Viết và Lan Giao
 
-Đi kèm ứng dụng là bộ **font Sao Mai Tập Viết** miễn phí (giấy phép SIL Open Font License 1.1) gồm hai bản **nét liền** (`SaoMaiTapViet-Regular.ttf`) và **nét đứt để tô** (`SaoMaiTapVietNetDut-Regular.ttf`). Phụ huynh và giáo viên có thể cài lên máy để tự soạn bài tập, giáo án trong Microsoft Word, LibreOffice, PowerPoint hay Canva — Việt hóa đầy đủ (29 chữ thường, 29 chữ hoa, 10 chữ số, nguyên âm có dấu thanh, `f, j, w, z` và dấu câu thường dùng; chữ rời, chưa tự nối trong tiếng).
+Đi kèm ứng dụng là **hai bộ font miễn phí** theo giấy phép **SIL Open Font License 1.1** (tổng cộng 10 file `.ttf`), dùng để tự soạn phiếu tập viết, giáo án trong Microsoft Word, LibreOffice, PowerPoint hay Canva:
+
+- **Sao Mai Tập Viết** (chữ nét đều): **Regular**, **Italic** (nghiêng 15°), **Bold**, cùng bộ **Nét đứt** để tô gồm **Regular** và **Italic**.
+- **Lan Giao** (chữ thanh đậm): **Regular**, **Italic** (nghiêng 15°), **Bold**, cùng bộ **Nét đứt** để tô gồm **Regular** và **Italic**.
+
+Cả hai bộ đều Việt hóa đầy đủ (29 chữ thường, 29 chữ hoa, 10 chữ số, nguyên âm có dấu thanh, `f, j, w, z`, dấu câu và ký hiệu thường dùng; hỗ trợ Unicode dựng sẵn lẫn Unicode tổ hợp; chữ rời, chưa tự nối trong tiếng).
 
 - Tải file font ở mục [Releases](https://github.com/luyenchudep/luyenchudep.github.io/releases) hoặc trong thư mục [`font/`](font/).
-- Xem hướng dẫn cài đặt, cỡ chữ chuẩn 2 mm trong Word (`35,4 pt` cỡ Thường, `17,7 pt` cỡ Nhỏ) và trang gõ thử tại [`font/README.md`](font/README.md).
+- Xem hướng dẫn cài đặt, cách dùng nút đậm/nghiêng trong Word, cỡ chữ chuẩn 2 mm (`35,4 pt` cỡ Thường, `17,7 pt` cỡ Nhỏ) và trang gõ thử tại [`font/README.md`](font/README.md).
 
 ---
 
@@ -125,7 +131,7 @@ Lệnh `node tools/build.js --check` cho biết `index.html` có đúng là bả
 
 - **Mã nguồn** theo giấy phép MIT: bạn được tự do dùng, chia sẻ và sửa. Xem file [`LICENSE`](LICENSE).
 - **Phông chữ:** ứng dụng nhúng ba phông chữ mở, cùng theo giấy phép SIL Open Font License 1.1:
-  - Pinyon Script cho chữ thanh đậm (đã vẽ thêm khuyết trên cho *l, h, k*).
+  - Pinyon Script cho chữ Thanh đậm kiểu Pháp (đã vẽ thêm khuyết trên cho *l, h, k*).
   - Allura cho chữ viết nhanh.
   - Quicksand cho chữ nét đều và giao diện. Vì đã được cắt bớt nên phông này phải đổi tên thành TV Sans, theo đúng quy định của giấy phép.
 

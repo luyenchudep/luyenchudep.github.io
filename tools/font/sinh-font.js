@@ -1,15 +1,24 @@
 /*
-  Sinh font Sao Mai Tập Viết từ dữ liệu đường tâm nét của kiểu chữ tiểu học (src/data/scripts-th.js).
+  Sinh bộ font Sao Mai Tập Viết từ dữ liệu đường tâm nét của kiểu chữ tiểu học (src/data/scripts-th.js).
 
   Cách chạy (từ thư mục gốc của repo):
     npm install --prefix tools/font
     node tools/font/sinh-font.js
 
-  Kết quả: font/SaoMaiTapViet-Regular.ttf (nét liền) và font/SaoMaiTapVietNetDut-Regular.ttf (nét đứt để tô).
-  Mỗi nét đường tâm được làm dày thành đường viền bo tròn hai đầu và chỗ gấp (thư viện Clipper), rồi gộp mọi nét của một chữ
-  thành các đường viền không chồng nhau, để chữ hiện đều ở mọi cỡ, trên mọi máy.
+  Kết quả (ghi vào thư mục font/):
+    - SaoMaiTapViet-Regular.ttf       (nét liền, đứng, dày 0,11)
+    - SaoMaiTapViet-Italic.ttf        (nét liền, nghiêng 15 độ qua phải, dày 0,11)
+    - SaoMaiTapViet-Bold.ttf          (nét liền, đứng, đậm, dày 0,16)
+    - SaoMaiTapVietNetDut-Regular.ttf (nét đứt để tô, đứng)
+    - SaoMaiTapVietNetDut-Italic.ttf  (nét đứt để tô, nghiêng 15 độ qua phải)
+
+  Mỗi nét đường tâm (sau khi nghiêng 15 độ ở các bản Italic, trước khi cắt nét đứt và làm dày)
+  được làm dày thành đường viền bo tròn hai đầu và chỗ gấp bằng thư viện Clipper,
+  rồi gộp mọi nét của một chữ thành các đường viền không chồng nhau.
   Chữ rời, chưa nối; dấu thanh ghép sẵn bằng chính hàm hinhChuTH của app.
 */
+'use strict';
+
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -20,7 +29,17 @@ const GOC = path.resolve(__dirname, '..', '..');
 const doc = f => fs.readFileSync(path.join(GOC, f), 'utf8').replace(/\r\n/g, '\n');
 
 /* ---------- Nạp dữ liệu và bộ ghép chữ của app ---------- */
-const ctx = vm.createContext({ SCRIPTS: {}, FONTS: {}, SCRIPT: 'th', DUCTUS: {}, SC: null, drawGuide() {}, themeName() {}, traceColor() {}, samplePath() { return []; } });
+const ctx = vm.createContext({
+  SCRIPTS: {},
+  FONTS: {},
+  SCRIPT: 'th',
+  DUCTUS: {},
+  SC: null,
+  drawGuide() {},
+  themeName() {},
+  traceColor() {},
+  samplePath() { return []; },
+});
 vm.runInContext(doc('src/data/scripts-th.js'), ctx);
 ctx.SC = ctx.SCRIPTS.th;
 vm.runInContext(doc('src/engine/th-render.js').replace(/^dungDuctusTH\(\);?$/m, ''), ctx);
@@ -30,9 +49,69 @@ const hinh = ch => ctx.hinhChuTH(ch);
 const EM = 1000, U = 320;                  // 1 đơn vị chữ (thân chữ thường) = 320 trên 1000
 const BEN = 0.14;                          // lề trái, phải mỗi chữ (đơn vị chữ)
 const PHIEN_BAN = '0.13';
+const DAY_LIEN = 0.11;                     // bề dày nét liền chuẩn (dùng cho Regular, Italic và nét chấm của bản nét đứt)
+const GOC_NGHIENG = 15;                    // góc nghiêng qua phải của bản Italic (độ)
+const CARET_RUN_15 = Math.round(EM * Math.tan(GOC_NGHIENG * Math.PI / 180)); // 268 trên 1000
+
 const KIEU = {
-  lien: { ten: 'Sao Mai Tap Viet', ps: 'SaoMaiTapViet', file: 'SaoMaiTapViet-Regular.ttf', day: 0.11 },
-  dut:  { ten: 'Sao Mai Tap Viet Net Dut', ps: 'SaoMaiTapVietNetDut', file: 'SaoMaiTapVietNetDut-Regular.ttf', day: 0.085, net: 0.17, ho: 0.11 },
+  regular: {
+    ten: 'Sao Mai Tap Viet',
+    style: 'Regular',
+    ps: 'SaoMaiTapViet-Regular',
+    file: 'SaoMaiTapViet-Regular.ttf',
+    day: DAY_LIEN,
+    nghieng: 0,
+    weightClass: 400,
+    italicAngle: 0,
+  },
+  italic: {
+    ten: 'Sao Mai Tap Viet',
+    style: 'Italic',
+    ps: 'SaoMaiTapViet-Italic',
+    file: 'SaoMaiTapViet-Italic.ttf',
+    day: DAY_LIEN,
+    nghieng: GOC_NGHIENG,
+    weightClass: 400,
+    italicAngle: -GOC_NGHIENG,
+    caretSlopeRise: EM,
+    caretSlopeRun: CARET_RUN_15,
+  },
+  bold: {
+    ten: 'Sao Mai Tap Viet',
+    style: 'Bold',
+    ps: 'SaoMaiTapViet-Bold',
+    file: 'SaoMaiTapViet-Bold.ttf',
+    day: 0.16,
+    nghieng: 0,
+    weightClass: 700,
+    italicAngle: 0,
+  },
+  dut: {
+    ten: 'Sao Mai Tap Viet Net Dut',
+    style: 'Regular',
+    ps: 'SaoMaiTapVietNetDut-Regular',
+    file: 'SaoMaiTapVietNetDut-Regular.ttf',
+    day: 0.085,
+    net: 0.17,
+    ho: 0.11,
+    nghieng: 0,
+    weightClass: 400,
+    italicAngle: 0,
+  },
+  dutItalic: {
+    ten: 'Sao Mai Tap Viet Net Dut',
+    style: 'Italic',
+    ps: 'SaoMaiTapVietNetDut-Italic',
+    file: 'SaoMaiTapVietNetDut-Italic.ttf',
+    day: 0.085,
+    net: 0.17,
+    ho: 0.11,
+    nghieng: GOC_NGHIENG,
+    weightClass: 400,
+    italicAngle: -GOC_NGHIENG,
+    caretSlopeRise: EM,
+    caretSlopeRun: CARET_RUN_15,
+  },
 };
 
 /* ---------- Làm phẳng đường tâm nét thành dãy điểm ---------- */
@@ -40,20 +119,27 @@ function lamPhang(d, buoc = 0.02) {
   const o = []; let p = null;
   for (const g of d) {
     if (g[0] === 'M') { p = [g[1], g[2]]; o.push(p); }
-    else if (g[0] === 'L') { const q = [g[1], g[2]], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / buoc)); for (let i = 1; i <= n; i++) o.push([p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n]); p = q; }
-    else {
+    else if (g[0] === 'L') {
+      const q = [g[1], g[2]], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / buoc));
+      for (let i = 1; i <= n; i++) o.push([p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n]);
+      p = q;
+    } else {
       const P = [p, [g[1], g[2]], [g[3], g[4]], [g[5], g[6]]];
       const dai = Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]) + Math.hypot(P[2][0] - P[1][0], P[2][1] - P[1][1]) + Math.hypot(P[3][0] - P[2][0], P[3][1] - P[2][1]);
       const n = Math.max(2, Math.ceil(dai / buoc));
-      for (let i = 1; i <= n; i++) { const t = i / n, s = 1 - t; o.push([s * s * s * P[0][0] + 3 * s * s * t * P[1][0] + 3 * s * t * t * P[2][0] + t * t * t * P[3][0], s * s * s * P[0][1] + 3 * s * s * t * P[1][1] + 3 * s * t * t * P[2][1] + t * t * t * P[3][1]]); }
+      for (let i = 1; i <= n; i++) {
+        const t = i / n, s = 1 - t;
+        o.push([
+          s * s * s * P[0][0] + 3 * s * s * t * P[1][0] + 3 * s * t * t * P[2][0] + t * t * t * P[3][0],
+          s * s * s * P[0][1] + 3 * s * s * t * P[1][1] + 3 * s * t * t * P[2][1] + t * t * t * P[3][1],
+        ]);
+      }
       p = P[3];
     }
   }
   /* bỏ điểm trùng */
   return o.filter((q, i) => i === 0 || Math.hypot(q[0] - o[i - 1][0], q[1] - o[i - 1][1]) > 1e-6);
 }
-
-
 
 /* Chia đoạn thành các nét đứt */
 function catNetDut(pts, net, ho) {
@@ -70,33 +156,46 @@ function catNetDut(pts, net, ho) {
 
 /* ---------- Dựng một chữ ---------- */
 const TL = 16;   // nhân tọa độ (đơn vị font) cho Clipper làm việc với số nguyên
+
 function dungChu(ch, kieu) {
   const h = hinh(ch); if (!h) return null;
-  return new opentype.Glyph({ name: 'u' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0'), unicode: ch.codePointAt(0), advanceWidth: Math.round((h.rong + 2 * BEN) * U), path: dungTuHinh(h, kieu) });
+  const p = dungTuHinh(h, kieu);
+  return new opentype.Glyph({
+    name: 'u' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0'),
+    unicode: ch.codePointAt(0),
+    advanceWidth: Math.round((h.rong + 2 * BEN) * U),
+    leftSideBearing: p.commands.length ? Math.round(p.getBoundingBox().x1) : 0,
+    path: p,
+  });
 }
+
 function dungTuHinh(h, kieu) {
-  const X = v => Math.round((v + BEN) * U * TL), Y = v => Math.round(v * U * TL);
-  const co = new ClipperLib.ClipperOffset(2, 0.25 * TL), sol = new ClipperLib.Paths();
-  const them = (pts, day) => {
+  const tan = kieu.nghieng ? Math.tan(kieu.nghieng * Math.PI / 180) : 0;
+  /* Nghiêng hình học x += y·tan(15°) trên đường tâm nét trước khi cắt nét đứt và làm dày
+     để độ dài đoạn đứt, khoảng hở và bề rộng nét đều giữ đúng trên hình đã nghiêng. */
+  const X = x => Math.round((x + BEN) * U * TL);
+  const Y = y => Math.round(y * U * TL);
+  const co = new ClipperLib.ClipperOffset(2, 0.25 * TL);
+  const them = pts => {
     const duong = pts.map(q => ({ X: X(q[0]), Y: Y(q[1]) }));
     co.AddPath(duong, ClipperLib.JoinType.jtRound, ClipperLib.EndType.etOpenRound);
-    return day;
   };
-  let banKinh = null;
-  /* Nét liền và nét chấm (ngắn) dùng bề dày bản liền; bản nét đứt cắt từng nét thành đoạn ngắn */
+  /* Nét liền dùng bề dày của kiểu hiện tại; bản nét đứt cắt nét dài thành đoạn ngắn, riêng nét chấm (ngắn) giữ bề dày bản liền */
   const ngan = pts => pts.length < 2 || (Math.hypot(pts[pts.length - 1][0] - pts[0][0], pts[pts.length - 1][1] - pts[0][1]) < 0.06 && pts.length < 8);
-  const nhom = { [kieu.day]: [], [KIEU.lien.day]: [] };
+  const nhom = { [kieu.day]: [], [DAY_LIEN]: [] };
   for (const n of h.nets) {
-    const pts = lamPhang(n.d);
-    if (kieu.net && !ngan(pts)) for (const d of catNetDut(pts, kieu.net, kieu.ho)) nhom[kieu.day].push(d);
-    else nhom[kieu.net ? KIEU.lien.day : kieu.day].push(pts);
+    const pts0 = lamPhang(n.d);
+    const pts = tan ? pts0.map(q => [q[0] + q[1] * tan, q[1]]) : pts0;
+    if (kieu.net && !ngan(pts0)) for (const d of catNetDut(pts, kieu.net, kieu.ho)) nhom[kieu.day].push(d);
+    else nhom[kieu.net ? DAY_LIEN : kieu.day].push(pts);
   }
   const ketQua = new ClipperLib.Paths(), c = new ClipperLib.Clipper();
   for (const [day, ds] of Object.entries(nhom)) {
     if (!ds.length) continue;
     co.Clear();
     for (const pts of ds) them(pts.length > 1 ? pts : [pts[0], [pts[0][0] + 1e-3, pts[0][1]]]);
-    const o = new ClipperLib.Paths(); co.Execute(o, (+day / 2) * U * TL);
+    const o = new ClipperLib.Paths();
+    co.Execute(o, (+day / 2) * U * TL);
     c.AddPaths(o, ClipperLib.PolyType.ptSubject, true);
   }
   c.Execute(ClipperLib.ClipType.ctUnion, ketQua, ClipperLib.PolyFillType.pftNonZero, ClipperLib.PolyFillType.pftNonZero);
@@ -110,6 +209,49 @@ function dungTuHinh(h, kieu) {
     p.close();
   }
   return p;
+}
+
+/* ---------- Sửa bảng hhea sau khi opentype.js xuất ArrayBuffer ---------- */
+function tinhChecksum(bytes, off, len) {
+  let sum = 0;
+  const soTu = Math.ceil(len / 4);
+  for (let i = 0; i < soTu; i++) {
+    const p = off + i * 4;
+    const b0 = p < off + len ? bytes[p] : 0;
+    const b1 = p + 1 < off + len ? bytes[p + 1] : 0;
+    const b2 = p + 2 < off + len ? bytes[p + 2] : 0;
+    const b3 = p + 3 < off + len ? bytes[p + 3] : 0;
+    const tu = ((b0 << 24) | (b1 << 16) | (b2 << 8) | b3) >>> 0;
+    sum = (sum + tu) >>> 0;
+  }
+  return sum;
+}
+
+/* opentype.js 2.0.0 luôn ghi cứng hhea.caretSlopeRise = 1 và caretSlopeRun = 0 (không đọc font.tables.hhea).
+   Với kiểu Italic, sửa trực tiếp 4 byte tại offset 18 và 20 trong bảng hhea rồi tính lại checksum hhea và head.checkSumAdjustment. */
+function suaBangHhea(arrayBuffer, caretSlopeRise, caretSlopeRun) {
+  const bytes = new Uint8Array(arrayBuffer);
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const numTables = dv.getUint16(4, false);
+  let hhea = null, head = null;
+  for (let i = 0; i < numTables; i++) {
+    const rec = 12 + i * 16;
+    const tag = String.fromCharCode(bytes[rec], bytes[rec + 1], bytes[rec + 2], bytes[rec + 3]);
+    const offset = dv.getUint32(rec + 8, false);
+    const length = dv.getUint32(rec + 12, false);
+    if (tag === 'hhea') hhea = { rec, offset, length };
+    else if (tag === 'head') head = { rec, offset, length };
+  }
+  if (!hhea || hhea.length < 36) throw new Error('Không tìm thấy bảng hhea hợp lệ để cập nhật caretSlope.');
+  if (!head || head.length < 54) throw new Error('Không tìm thấy bảng head hợp lệ để tính lại checkSumAdjustment.');
+  dv.setInt16(hhea.offset + 18, caretSlopeRise, false);
+  dv.setInt16(hhea.offset + 20, caretSlopeRun, false);
+  dv.setUint32(hhea.rec + 4, tinhChecksum(bytes, hhea.offset, hhea.length), false);
+  dv.setUint32(head.offset + 8, 0, false);
+  dv.setUint32(head.rec + 4, tinhChecksum(bytes, head.offset, head.length), false);
+  const tong = tinhChecksum(bytes, 0, bytes.length);
+  dv.setUint32(head.offset + 8, (0xB1B0AFBA - tong) >>> 0, false);
+  return arrayBuffer;
 }
 
 /* ---------- Bảng chữ ---------- */
@@ -129,45 +271,95 @@ function dungDauToHop(ma, kieu) {
   const tam = h.rong / 2;
   const tam2 = { rong: 0, nets: nets.map(n => ({ ...n, d: n.d.map(g => g.map((v, i) => i && i % 2 === 1 ? v - tam - BEN - 0.4 : v)) })) };
   const g = dungTuHinh(tam2, kieu);
-  return new opentype.Glyph({ name: 'uni' + ma.codePointAt(0).toString(16).toUpperCase().padStart(4, '0'), unicode: ma.codePointAt(0), advanceWidth: 0, path: g });
+  return new opentype.Glyph({
+    name: 'uni' + ma.codePointAt(0).toString(16).toUpperCase().padStart(4, '0'),
+    unicode: ma.codePointAt(0),
+    advanceWidth: 0,
+    leftSideBearing: g.commands.length ? Math.round(g.getBoundingBox().x1) : 0,
+    path: g,
+  });
 }
+
 function taoFont(kieu) {
   const glyphs = [
-    new opentype.Glyph({ name: '.notdef', unicode: 0, advanceWidth: Math.round(0.8 * U), path: new opentype.Path() }),
-    new opentype.Glyph({ name: 'space', unicode: 32, advanceWidth: Math.round(0.8 * U), path: new opentype.Path() }),
-    new opentype.Glyph({ name: 'uni00A0', unicode: 0xA0, advanceWidth: Math.round(0.8 * U), path: new opentype.Path() }),
+    new opentype.Glyph({ name: '.notdef', advanceWidth: Math.round(0.8 * U), leftSideBearing: 0, path: new opentype.Path() }),
+    new opentype.Glyph({ name: 'space', unicode: 32, advanceWidth: Math.round(0.8 * U), leftSideBearing: 0, path: new opentype.Path() }),
+    new opentype.Glyph({ name: 'uni00A0', unicode: 0xA0, advanceWidth: Math.round(0.8 * U), leftSideBearing: 0, path: new opentype.Path() }),
   ];
   const thieu = [];
   for (const ch of DS) { const g = dungChu(ch, kieu); if (g) glyphs.push(g); else thieu.push(ch); }
   for (const ma of Object.keys(DAU_TO_HOP)) { const g = dungDauToHop(ma, kieu); if (g) glyphs.push(g); }
+
+  /* opentype.js 2.0.0 tự tính từ weightClass và italicAngle:
+     - OS/2.usWeightClass (400 hoặc 700)
+     - OS/2.fsSelection (REGULAR = 0x40, ITALIC = 0x01, BOLD = 0x20)
+     - head.macStyle (0 cho Regular, bit 1 = 0x02 cho Italic, bit 0 = 0x01 cho Bold)
+     - post.italicAngle (Fixed 16.16 = italicAngle * 65536) */
   const font = new opentype.Font({
-    familyName: kieu.ten, styleName: 'Regular', unitsPerEm: EM,
-    ascender: Math.round(3.75 * U), descender: -Math.round(1.6 * U),
-    designer: 'The Sao Mai Tap Viet Project Authors', designerURL: 'https://luyenchudep.github.io',
-    manufacturer: 'The Sao Mai Tap Viet Project Authors', manufacturerURL: 'https://luyenchudep.github.io',
+    familyName: kieu.ten,
+    styleName: kieu.style,
+    fullName: `${kieu.ten} ${kieu.style}`,
+    postScriptName: kieu.ps,
+    unitsPerEm: EM,
+    ascender: Math.round(3.75 * U),
+    descender: -Math.round(1.6 * U),
+    weightClass: kieu.weightClass,
+    italicAngle: kieu.italicAngle,
+    designer: 'The Sao Mai Tap Viet Project Authors',
+    designerURL: 'https://luyenchudep.github.io',
+    manufacturer: 'The Sao Mai Tap Viet Project Authors',
+    manufacturerURL: 'https://luyenchudep.github.io',
     license: 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',
     licenseURL: 'https://openfontlicense.org',
-    version: PHIEN_BAN,
+    version: 'Version ' + PHIEN_BAN,
     description: 'Chữ viết tiểu học theo mẫu Quyết định 31/2002/QĐ-BGD&ĐT, dựng từ dữ liệu nét của ứng dụng Tập viết (luyenchudep.github.io).',
     copyright: 'Copyright 2026 The Sao Mai Tap Viet Project Authors (https://luyenchudep.github.io)',
     glyphs,
   });
-  font.names.windows = font.names.windows || {};
-  font.tables.os2 = Object.assign(font.tables.os2 || {}, { sxHeight: U, sCapHeight: Math.round(2.5 * U), ulCodePageRange1: (1 << 0) | (1 << 8), ulCodePageRange2: 0 });
-  /* Bảng ghép (ccmp): chữ + dấu tổ hợp → chữ dựng sẵn, để văn bản gõ kiểu tổ hợp vẫn hiện đúng */
+  font.tables.os2 = Object.assign(font.tables.os2 || {}, {
+    sxHeight: U,
+    sCapHeight: Math.round(2.5 * U),
+    ulCodePageRange1: (1 << 0) | (1 << 8),
+    ulCodePageRange2: 0,
+    usMaxContext: 3,
+  });
+
+  /* Bảng ghép (ccmp): chữ + dấu tổ hợp → chữ dựng sẵn.
+     Thêm cụm 3 ký tự trước cụm 2 ký tự (vì GSUB khớp luật đầu tiên gặp), gồm cả thứ tự NFD chuẩn Unicode (dấu nặng đứng trước mũ/trăng). */
   const so = ch => glyphs.findIndex(g => g.unicode === ch.codePointAt(0));
   let soGhep = 0;
-  const ghep = (thanhPhan, kq) => { const ds = thanhPhan.map(so), d = so(kq); if (ds.every(i => i > 0) && d > 0) { font.substitution.add('ccmp', { sub: ds, by: d }); soGhep++; } };
-  for (const [maMu, bang] of Object.entries(MU)) for (const [goc, co] of Object.entries(bang)) {
-    ghep([goc, maMu], co);
-    for (const dt of DAU) ghep([goc, maMu, dt], (co + dt).normalize('NFC'));
+  const ghep = (thanhPhan, kq) => {
+    const ds = thanhPhan.map(so), d = so(kq);
+    if (ds.every(i => i > 0) && d > 0) {
+      font.substitution.add('ccmp', { sub: ds, by: d });
+      soGhep++;
+    }
+  };
+  for (const [maMu, bang] of Object.entries(MU)) {
+    for (const [goc, co] of Object.entries(bang)) {
+      for (const dt of DAU) {
+        const kq = (co + dt).normalize('NFC');
+        ghep([goc, maMu, dt], kq);
+        ghep([goc, dt, maMu], kq);
+      }
+    }
   }
-  for (const v of NGUYEN_AM) for (const dt of DAU) ghep([v, dt], (v + dt).normalize('NFC'));
-  glyphs.soGhep = soGhep;
+  for (const [maMu, bang] of Object.entries(MU)) {
+    for (const [goc, co] of Object.entries(bang)) ghep([goc, maMu], co);
+  }
+  for (const v of NGUYEN_AM) {
+    for (const dt of DAU) ghep([v, dt], (v + dt).normalize('NFC'));
+  }
+
+  let ab = font.toArrayBuffer();
+  if (kieu.caretSlopeRise !== undefined && kieu.caretSlopeRun !== undefined) {
+    ab = suaBangHhea(ab, kieu.caretSlopeRise, kieu.caretSlopeRun);
+  }
+
   const ra = path.join(GOC, 'font', kieu.file);
   fs.mkdirSync(path.dirname(ra), { recursive: true });
-  fs.writeFileSync(ra, Buffer.from(font.toArrayBuffer()));
-  return { file: kieu.file, soChu: glyphs.length - 3, soGhep: glyphs.soGhep, thieu, kb: Math.round(fs.statSync(ra).size / 1024) };
+  fs.writeFileSync(ra, Buffer.from(ab));
+  return { file: kieu.file, soChu: glyphs.length - 3, soGhep, thieu, kb: Math.round(fs.statSync(ra).size / 1024) };
 }
 
 for (const k of Object.values(KIEU)) {

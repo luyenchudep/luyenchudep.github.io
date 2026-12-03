@@ -1,7 +1,7 @@
 /* Giáo trình Thanh đậm (td). Cấu trúc: docs/KIEN_TRUC.md mục 5.1. */
 const SCRIPTS = {};
 SCRIPTS.td = {
-  "name": "Thanh đậm",
+  "name": "Thanh đậm kiểu Pháp",
   "font": "PS",
   "dam": true,
   "XH": {"L":22,"M":16,"S":12},

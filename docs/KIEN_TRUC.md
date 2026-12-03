@@ -1,6 +1,6 @@
 # Kiến trúc và kế hoạch phát triển ứng dụng Tập viết S Pen
 
-Bản tài liệu 1.1 · Cập nhật 29/11/2026 · Áp dụng cho mã nguồn từ bản 0.17.0
+Bản tài liệu 1.2 · Cập nhật …/…/2026 · Áp dụng cho mã nguồn từ bản 0.18.0
 
 Tài liệu này mô tả ứng dụng được tổ chức thế nào, dữ liệu nằm ở đâu, và các bản sắp tới sẽ làm gì. Ai muốn góp ý hay góp mã thì đọc tài liệu này trước.
 
@@ -43,7 +43,7 @@ Nguyên tắc nền: **một bộ máy vẽ, nhiều đầu ra.** Màn hình và
 | Giữ bộ xuất PDF dạng vectơ đang có, nâng cấp chứ không viết lại |
 | Mã nguồn chia nhiều tệp cho dễ sửa, khi phát hành thì gộp lại thành một tệp HTML chạy được không cần mạng |
 | Cỡ chữ tính theo milimét thật trên mọi khổ. Ba nút cỡ L, M, S giữ lại để chọn nhanh, mỗi nút ứng với một cỡ tính bằng mm |
-| Mỗi kiểu chữ (thanh đậm, nét đều, tiểu học) có giáo trình riêng |
+| Mỗi kiểu chữ (Thanh đậm kiểu Pháp, Nét đều, Sao Mai Tập Viết, Chữ Việt thanh đậm) có giáo trình riêng |
 | Giáo trình tiểu học theo mẫu chữ viết trong trường tiểu học (Quyết định 31/2002/QĐ-BGD&ĐT), kiểu chữ đứng, nét đều. Chữ mẫu dựng từ đường tâm nét để tô được theo nét đứt |
 | Dấu thanh đặt theo kiểu cũ: hòa, khỏe, thủy. Dùng viết tắt chuẩn (VD, SL), không dùng kiểu nhắn tin (ko, đc, vs) |
 | Nét đi ngược lại trên nét cũ (như h, n, m: kéo sổ xuống rồi rê ngược lên uốn móc) được tính là nét riêng, có số riêng. Nét chỉ đổi hướng mà không đi lại trên nét cũ (như v) vẫn là một nét |
@@ -123,7 +123,7 @@ SCRIPTS[kiểu] = {
 
 Kiểu dòng trong `rows`: `stroke` (nét), `pair` (cặp chữ, câu), `rep` (lặp chữ), `blank` (dòng trống).
 
-Hiện có ba kiểu: `td` (Thanh đậm), `qs` (Nét đều) và `th` (Sao Mai Tập Viết, chữ tiểu học, từ bản 0.12; tên hiện trong app là "Sao Mai"; xem mục 5.1.1).
+Hiện có bốn kiểu: `td` (Thanh đậm kiểu Pháp), `qs` (Nét đều), `th` (Sao Mai Tập Viết, chữ tiểu học, từ bản 0.12; tên hiện trong app là "Sao Mai"; xem mục 5.1.1) và `vd` (Chữ Việt thanh đậm, từ bản 0.18; tên hiện trong app là "Việt thanh đậm"; xem mục 5.1.2).
 
 ### 5.1.1. Giáo trình tiểu học Sao Mai Tập Viết (`th`)
 
@@ -159,9 +159,18 @@ CHU[chữ] = {
 - **Bộ vẽ** (`src/engine/th-render.js`, từ bản 0.12): `SC.font` của kiểu `th` là phông giả `"TH"`. Khi gặp phông này, `text()`, `mw()`, `arrowsOnText()` và `drawBasic()` vẽ và đo chữ từ đường tâm nét thay vì phông: chữ mẫu nét liền, dòng Tô nét đứt; dấu thanh ghép lúc vẽ; nối chữ trong một tiếng (nối liền hoặc lia viết hở nhẹ tùy cặp chữ), hai tiếng cách 0,8 đơn vị (rộng bằng chữ o). `DUCTUS` dựng từ `CHU` lúc khởi động, gồm cả chữ có dấu thanh và các nét cơ bản (`~` + mã nét). Kiểu `th` luôn dùng lưới 4 ô li, cỡ Thường (2 ô li) và cỡ Nhỏ (1 ô li), in tập viết PDF đúng 1 ô li = 2 mm.
 - Trong `COURSE` của kiểu `th`, trường `z` là cỡ chữ: `"thuong"` hoặc `"nho"` (hai kiểu kia dùng `L`, `M`, `S`).
 
-Từ bản 0.12, dữ liệu dùng trong ứng dụng nằm ở `src/data/scripts-th.js` (`SCRIPTS.th`), gồm 32 bài trong 9 phần, hiện trực tiếp ở mục đổi kiểu chữ. Kiểu chữ đang dùng lưu ở khóa `td1:script` (`td`, `qs` hoặc `th`), bài và tiến độ của mỗi kiểu lưu theo tiền tố riêng (`td1:`, `qs1:`, `th1:`).
+Từ bản 0.12, dữ liệu dùng trong ứng dụng nằm ở `src/data/scripts-th.js` (`SCRIPTS.th`; từ bản 0.17 gồm 61 bài trong 11 phần), hiện trực tiếp ở mục đổi kiểu chữ. Kiểu chữ đang dùng lưu ở khóa `td1:script` (`td`, `qs`, `th` hoặc `vd`), bài và tiến độ của mỗi kiểu lưu theo tiền tố riêng (`td1:`, `qs1:`, `th1:`, `vd1:`).
 
 Mỗi nét trong `DUCTUS` có dạng `{ r: [đoạn 1, đoạn 2, …], s: phía đặt mũi tên, mark?: 1 nếu là dấu phụ }`. Mỗi đoạn là danh sách điểm `[x, y]`, tính theo chiều cao thân chữ (x sang phải, y lên trên, y = 0 là đường chân). Các đoạn trong cùng một nét được viết liền, không nhấc viết.
+
+### 5.1.2. Chữ Việt thanh đậm (`vd`) và phân loại theo tính chất (bản 0.18)
+
+- **Phân loại theo tính chất (`src/engine/script-select.js`):** mã vẽ, dàn trang và đo nét hỏi theo tính chất của kiểu chữ thay vì hỏi tên kiểu chữ:
+  - `VE_NET` (`!!SC.CHU`): kiểu chữ vẽ từ đường tâm nét trên lưới 4 ô li, không dùng phông (áp dụng cho cả `th` và `vd`).
+  - `CO_DAM` (`!!SC.dam`): kiểu chữ có nét thanh nét đậm (áp dụng cho `td` và `vd`).
+  - `GOC_CHU`: độ nghiêng hiện hành của kiểu chữ có nhiều độ nghiêng (`SC.GOC`, với `vd` là `[15, 0]`, mặc định `15` độ). Đổi độ nghiêng qua `datGocChu()` sẽ lưu nét viết hiện tại và tải lại trang để tính lại toàn bộ hình và số đo.
+- **Dữ liệu và bộ vẽ thanh đậm (`src/data/scripts-vd.js`, `src/engine/vd-render.js`):** `SCRIPTS.vd` kế thừa bảng đường tâm nét `SCRIPTS.th.CHU` với `font: "VD"`, `dam: true`, `GOC: [15, 0]`, gồm 29 bài trong 7 phần. Bộ vẽ `vd-render.js` lấy mẫu dày dọc đường tâm nét, tính bề rộng theo hướng kéo viết (nét kéo xuống đậm, nét đưa lên và ngang mảnh, kết hợp tinh chỉnh riêng từng chữ trong `SC.BE_RONG`), dựng thành đường viền kín rồi áp độ nghiêng `GOC_CHU`. Nhờ dựng từ đường viền kín, tập viết PDF xuất ra vẫn là nét vectơ; dòng Tô vẽ chữ thanh đậm nhạt màu.
+- **Khóa nét theo độ nghiêng (`~g0` trong `src/engine/ink.js`):** khi kiểu chữ có `SC.GOC` và độ nghiêng đang chọn khác mặc định (`GOC_CHU !== SC.GOC[0]`), mã bài trong khóa lưu nét `ink6:<bài>:<chế độ>` gắn thêm hậu tố `~g<GOC_CHU>` (như `~g0` khi chọn chữ đứng 0°). Nhờ vậy nét viết ở chữ nghiêng 15° và chữ đứng 0° luôn tách riêng, không đè lên nhau.
 
 ### 5.2. Khổ trang (thay `PDF_PRESETS` ở bản 0.11)
 
@@ -186,7 +195,7 @@ Các hãng máy đọc sách không công bố khổ trang mẫu, nên số đo 
 ```
 cfg = {
   v: 1,                          // phiên bản cấu trúc cfg
-  script: "td" | "qs" | "th",    // kiểu chữ
+  script: "td" | "qs" | "th" | "vd", // kiểu chữ
   font: "PS" | "AL" | "QS" | "PW" | "user:<tên>",
   scope: "bai" | "phan" | "tatca" | "luyenthem" | "tudo" | "tugo" | "ghichep" | "kiemtra",
   lessons: ["n1", "n2"],         // khi chọn bài hoặc phần
@@ -245,7 +254,7 @@ Chưa làm: `font`, `z`, `gray`. Trường `links` chưa đọc từ `cfg` mà t
 - Mở link: nếu kiểu chữ trong link khác kiểu đang mở thì đổi kiểu rồi tải lại trang (giữ link); sau đó mở đúng bài, mở màn Tạo tập viết PDF đã điền sẵn tùy chọn, rồi xóa phần `#cfg=` khỏi thanh địa chỉ. Link hỏng hoặc cấu hình sai thì báo bằng lời dễ hiểu, app vẫn mở bình thường.
 - Màn **Tạo tập viết PDF** (`openPdfModal` trong `src/engine/pdf-export.js`) chọn được: nội dung (Bài này, Chọn bài, Cả phần, Cả giáo trình, Luyện thêm, Bài tự do, Tự gõ, Trang ghi chép, Trang kiểm tra), danh sách khổ chia 5 nhóm (và Tự nhập theo mm), Tô hay Chép, kiểu dòng kẻ, trang bìa, tên người tập, mẫu chữ tra nhanh, màu, độ đậm chữ tô, lề thanh công cụ, mũi tên. Có khung xem trước trang đầu, nút tạo PDF và nút chép đường link.
 
-### 5.4. Phông chữ của người dùng (bản 0.18)
+### 5.4. Phông chữ của người dùng (dự kiến bản 0.19)
 
 | Mục | Cách làm |
 |---|---|
@@ -257,7 +266,7 @@ Chưa làm: `font`, `z`, `gray`. Trường `links` chưa đọc từ `cfg` mà t
 
 ### 5.5. Lưu nét viết và dòng đang tập (bản 0.15)
 
-- **Khóa lưu nét `ink6:<bài>:<chế độ>` (`src/engine/ink.js`):** mỗi bài × chế độ (`to` hoặc `nho`) lưu chung trong một bản ghi cho cả máy cầm dọc và xoay ngang (thay cho hai khóa riêng `ink5:…:P` và `ink5:…:L` ở bản 0.14 trở về trước). Các bài động gắn thêm định danh sau `@` (ngày cho `review`, mã băm nội dung cho `luyen` và `free`). Mỗi nét lưu mã dòng neo `a` và tọa độ theo đơn vị thân chữ (`xh`). Bài có số bản nội dung `nd` thì mã bài trong khóa thêm `~<nd>` (bản 0.17): mỗi lần đổi nội dung bài phải tăng `nd`, nét của nội dung cũ nằm yên ở khóa cũ.
+- **Khóa lưu nét `ink6:<bài>:<chế độ>` (`src/engine/ink.js`):** mỗi bài × chế độ (`to` hoặc `nho`) lưu chung trong một bản ghi cho cả máy cầm dọc và xoay ngang (thay cho hai khóa riêng `ink5:…:P` và `ink5:…:L` ở bản 0.14 trở về trước). Các bài động gắn thêm định danh sau `@` (ngày cho `review`, mã băm nội dung cho `luyen` và `free`). Mỗi nét lưu mã dòng neo `a` và tọa độ theo đơn vị thân chữ (`xh`). Bài có số bản nội dung `nd` thì mã bài trong khóa thêm `~<nd>` (bản 0.17): mỗi lần đổi nội dung bài phải tăng `nd`, nét của nội dung cũ nằm yên ở khóa cũ. Với kiểu chữ cho chọn độ nghiêng (`SC.GOC`, bản 0.18), độ nghiêng khác mặc định gắn thêm `~g<GOC_CHU>` (như `~g0` cho chữ đứng) để giữ nét riêng từng độ nghiêng.
 - **Gộp từ `ink5` (`gopNetHaiChieu` trong `src/engine/ink.js`):** khi mở bài lần đầu chưa có `ink6`, ứng dụng đọc hai khóa `ink5` cũ (chiều đang cầm và chiều kia), gắn chiều máy (`o`) vào từng nét, gộp lại vào `ink6` và giữ nguyên dữ liệu `ink5` cũ. Nếu một dòng từng có nét ở cả hai chiều thì lấy nét của chiều đang cầm cho khỏi chồng nét.
 - **Neo nét theo dòng và chữ trên dòng (`rid`, `rid0`):** mỗi dòng nội dung có mã `rid` cố định trong `computePages()`; với câu dài xuống hàng theo bề ngang, `rid` gắn thêm mã băm của chữ trên dòng (`~strHash`) nên khi xoay máy làm đổi chỗ xuống hàng, nét cũ tạm ẩn (giữ trong `inkOthers`) thay vì hiện nhầm dưới dòng chữ khác và sẽ hiện lại khi xoay về chiều cũ. Khi viết ở màn rộng rồi gập máy, `tinhMepNet()` đo `inkMaxX` để hiện vạch báo ở mép phải nếu còn nét nằm ngoài khung.
 - **Dòng đang tập (`neo` trong `src/engine/layout.js`):** biến `neo = { li, mode, rid }` nhớ dòng đang tập, cập nhật mỗi khi viết trong `saveInk()` (và lưu `cur.r` cho lần mở sau). Khi đổi cỡ trang (xoay máy, gập mở, bật hộp viết phóng to, vào Toàn trang viết, đổi cỡ dòng), `buildPages(true)` gọi `timTrangNeo()` tìm trang chứa đúng `rid` (hoặc cùng nhóm, cùng dòng gốc) để giữ đúng vị trí đang tập.
@@ -297,6 +306,7 @@ src/
   data/scripts-td.js       // giáo trình Thanh đậm
   data/scripts-qs.js       // giáo trình Nét đều
   data/scripts-th.js       // giáo trình Tiểu học (th)
+  data/scripts-vd.js       // giáo trình Chữ Việt thanh đậm (vd), dùng chung đường nét với th
   data/fonts.js            // số đo phông (FONTS)
   data/presets.js          // khổ trang theo mm (KHO_TRANG)
   data/pdff.js             // phông nhúng vào PDF (PDFF)
@@ -306,6 +316,7 @@ src/
   engine/layout.js         // hình học chữ, bài ôn, phân trang
   engine/draw.js           // vẽ nền, dòng kẻ, chữ mẫu
   engine/th-render.js      // bộ vẽ chữ mẫu, dấu thanh và nối chữ cho kiểu Tiểu học
+  engine/vd-render.js      // bộ vẽ nét thanh đậm từ đường tâm nét (độ đậm theo hướng kéo viết, độ nghiêng)
   engine/ink.js            // mực, lực nhấn S Pen, Gôm
   engine/audio.js          // âm thanh giấy
   engine/measure.js        // đo nét viết
@@ -332,7 +343,9 @@ font/                      // font Sao Mai Tập Viết (.ttf nét liền, nét 
 tools/build.js             // gộp src/ thành index.html (--check để kiểm)
 tools/kiem-hanh-dong.js    // kiểm tra sự kiện data-action / HANH_DONG và chặn on…= trong mã
 tools/kiem-tieuhoc.js      // kiểm dữ liệu, chữ hoa, bộ vẽ và độ mượt chỗ nối Sao Mai
-tools/font/sinh-font.js    // sinh hai file font Sao Mai Tập Viết từ dữ liệu nét trong src/data/scripts-th.js
+tools/font/sinh-font.js    // sinh font Sao Mai Tập Viết (Regular, Italic, Bold, Nét đứt) từ dữ liệu nét trong src/data/scripts-th.js
+tools/font/sinh-font-vd.js // sinh font Lan Giao (Regular, Italic, Bold, Nét đứt) bằng bộ vẽ thanh đậm
+tools/kiem-viet-thanh-dam.js // phép kiểm bộ vẽ Chữ Việt thanh đậm (chạy trong CI)
 tools/font/khuyet-pinyon.js // vẽ khuyết trên cho l, h, k từ phông Pinyon Script gốc (tools/font/goc/)
 index.html                 // file phát hành, chạy được không cần mạng; không sửa tay
 ```
@@ -373,7 +386,9 @@ Người dùng vẫn nhận **một tệp HTML** như hiện nay.
 | **0.17** *(đã xong)* | Nội dung sư phạm mới cho ba kiểu chữ (47 + 40 + 61 bài), trang bìa mới (`veTrangBia` trong `engine/pdf-trang.js`) | Từ và dòng tập chỉ dùng chữ đã học, phủ đủ 118 vần |
 | | Số bản nội dung `nd` của bài: khóa nét thành `ink6:<bài>~<nd>:<chế độ>` nên nét của nội dung cũ được cất lại; bài đang mở và buổi tập nhớ theo mã bài | Nét và tiến độ bản trước không mất |
 | | Bài ôn lọc theo chữ đã học và theo giáo trình (`mucTap` trong `engine/layout.js`), câu và thơ tự chấm được, buổi tập và kiểm tra trên giấy theo từng kiểu chữ | Người mới không gặp chữ chưa học |
-| **0.18** | Nạp font của người dùng (.ttf, .otf) | Font đủ dấu xuất tập viết PDF đúng; font thiếu dấu được báo |
+| **0.18** *(đã xong)* | Dọn mã theo tính chất (`VE_NET`, `CO_DAM`, `GOC_CHU`); ra mắt kiểu chữ thứ tư **Chữ Việt thanh đậm** (`data/scripts-vd.js`, `engine/vd-render.js`, 29 bài trong 7 phần, hai độ nghiêng 15° và 0°, khóa nét `~g0`); đổi tên hiển thị Thanh đậm thành **Thanh đậm kiểu Pháp** | Đủ 4 kiểu chữ (177 bài), xuất PDF vectơ thanh đậm, nét viết hai độ nghiêng tách riêng |
+| | Phát hành đủ 10 file font miễn phí (SIL OFL 1.1): **Sao Mai Tập Viết** và **Lan Giao** (Regular, Italic, Bold, Nét đứt Regular và Italic) | Cài và gom đúng họ trong Word, LibreOffice, Canva; đủ bảng chữ tiếng Việt và ghép dấu tổ hợp |
+| **0.19** | Nạp font của người dùng (.ttf, .otf) | Font đủ dấu xuất tập viết PDF đúng; font thiếu dấu được báo |
 | | Thử nghiệm trên máy thật (điện thoại, máy đọc sách, máy tính bảng) và in giấy thật đo thước 50 mm | Đạt danh sách kiểm tra ở mục 10 trên máy thật và giấy in |
 | **1.0** | GitHub tự tạo bộ vở làm sẵn, trang cuối có link và mã QR | Releases có đủ tệp, đúng tên |
 | | Hướng dẫn dùng cho từng loại máy | |
