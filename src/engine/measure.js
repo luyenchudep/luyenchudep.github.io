@@ -48,10 +48,11 @@ function scoreGeometry(){
     const refSet=shapeSet(DUCTUS[sym].flatMap(st=>st.r.map(r=>aCatmull(r,8))));
     if(!refSet)return;
     /* gom nét thành từng chữ theo vùng ngang (chỉ để tách chữ, không dùng thứ tự nét khi so) */
-    const sorted=rs.slice().sort((a,b)=>Math.min(...a.p.map(q=>q[0]))-Math.min(...b.p.map(q=>q[0])));
+    const ux=q=>q[0]-(b-q[1])*(m.tan||0);   /* chữ nghiêng: so vị trí ngang sau khi dựng thẳng lại */
+    const sorted=rs.slice().sort((a,c)=>Math.min(...a.p.map(ux))-Math.min(...c.p.map(ux)));
     const clusters=[];
     for(const s of sorted){
-      const xMin=Math.min(...s.p.map(q=>q[0])),xMax=Math.max(...s.p.map(q=>q[0]));
+      const xMin=Math.min(...s.p.map(ux)),xMax=Math.max(...s.p.map(ux));
       const last=clusters[clusters.length-1];
       if(last&&xMin<=last.xMax+m.xh*0.45){last.list.push(s.p);last.xMax=Math.max(last.xMax,xMax)}
       else clusters.push({list:[s.p],xMin,xMax});

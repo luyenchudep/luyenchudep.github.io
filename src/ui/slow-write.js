@@ -21,7 +21,7 @@ function drawCard(cv,items,fam){
   const hoa=th&&items.some(it=>it[0]!=="~"&&/\p{Lu}/u.test(it)),coTH=th?thCoBaiDangMo()||2:0;
   if(th){const r=Math.max(0,...items.filter(it=>it[0]!=="~").map(doRongTH));if(r)xh=Math.min(xh,(Wc-24)/(r+1.6))}
   const fs=xh/F.x,dTH=th?thDongOLi(coTH,hoa):null;
-  const up=(th?dTH.tren/coTH:2.3)*xh,dn=(th?(dTH.cao-dTH.tren)/coTH:1.3)*xh,pitch=up+dn+(th?12:10),ctx=cv.getContext("2d");
+  const them=th&&coTH===1&&!hoa?.5:0,up=(th?dTH.tren/coTH+them:2.3)*xh,dn=(th?(dTH.cao-dTH.tren)/coTH+them:1.3)*xh,pitch=up+dn+(th?12:10),ctx=cv.getContext("2d");
   ctx.font=fnt(fs,F.fam);
   const widths=items.map(it=>it[0]==="~"?(STROKES[it.slice(1)].w+1.3)*xh:mw(it,fs,F.fam)+xh*1.2);
   const rows=[];let row=[],x=0;
@@ -324,7 +324,7 @@ function drawAnimFrame(){
   const xh=Math.min(animState.big?62:44,(Hc-topBar-16)/spanY,(halfW-14)/spanX);
   const fs=xh/F.x,tan=Math.tan(F.slant*Math.PI/180);
   const b=topBar+((Hc-topBar-10)-(B.maxY-B.minY)*xh)/2+B.maxY*xh;
-  const m={xh,fs,asc:fs*F.asc,desc:fs*F.desc,tan,co:thCoBaiDangMo()};
+  const m={xh,fs,asc:fs*F.asc,desc:fs*F.desc,tan,co:thCoBaiDangMo(),hoa:/\p{Lu}/u.test(animState.ch||"")};
 
   if(animState.mem==="hide"){
     const saveT=T,saveL=layout;T=ct;

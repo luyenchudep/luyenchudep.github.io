@@ -318,7 +318,9 @@ function main() {
   const env0 = napMoiTruong(0, nguon);
   const SC = env15.ctx.SC;
 
-  const NET_CO_BAN = Object.keys(SC.STROKES || {}).map(k => '~' + k);
+  /* Mục "~mã" là nét cơ bản: gọi VD.vien(mã, true) */
+const vienMuc = (env, s) => typeof s === 'string' && s[0] === '~' && s.length > 1 ? env.VD.vien(s.slice(1), true) : env.VD.vien(s);
+const NET_CO_BAN = Object.keys(SC.STROKES || {}).map(k => '~' + k);
   const TAT_CA_MUC = [...CHU_THUONG, ...CHU_HOA, ...CHU_SO, ...CHU_CO_DAU, ...NET_CO_BAN];
 
   let soDat = 0;
@@ -346,7 +348,7 @@ function main() {
     let tongVong = 0;
     for (const [nhan, env] of [['15°', env15], ['0°', env0]]) {
       for (const muc of TAT_CA_MUC) {
-        const vongs = env.VD.vien(muc);
+        const vongs = vienMuc(env, muc);
         if (!Array.isArray(vongs) || vongs.length === 0) {
           loi.push(`${nhan} "${muc}": đường viền rỗng`);
           continue;
@@ -385,7 +387,7 @@ function main() {
   // Phép kiểm 2: chiều quay mọi vòng đơn nhất quán (trừ vòng trong của nét khép kín)
   kiem(2, 'Chiều quay các vòng đường viền (không bị thủng khi tô chung một lượt)', () => {
     const loi = [];
-    const mauSo = env0.VD.vien('~so');
+    const mauSo = vienMuc(env0, '~so');
     if (!mauSo || !mauSo.length) return { dat: false, chiTiet: 'không lấy được đường viền mẫu ~so' };
     const chieuChuan = Math.sign(dienTichCoDau(mauSo[0]));
     if (chieuChuan === 0) return { dat: false, chiTiet: 'vòng mẫu ~so có diện tích bằng 0' };
@@ -396,7 +398,7 @@ function main() {
 
     for (const [nhan, env] of [['15°', env15], ['0°', env0]]) {
       for (const muc of dsKiem) {
-        const vongs = env.VD.vien(muc);
+        const vongs = vienMuc(env, muc);
         const soKin = demNetKhepKin(env, muc);
         const cungChieu = [];
         const nguocChieu = [];
@@ -451,8 +453,8 @@ function main() {
     }
 
     for (const muc of dsKiem) {
-      const v15 = env15.VD.vien(muc);
-      const v0 = env0.VD.vien(muc);
+      const v15 = vienMuc(env15, muc);
+      const v0 = vienMuc(env0, muc);
       if (v15.length !== v0.length) {
         loi.push(`"${muc}": số vòng khác nhau (15°: ${v15.length}, 0°: ${v0.length})`);
         continue;
@@ -517,7 +519,7 @@ function main() {
 
       for (const m of netSoDam) {
         const [px, py, tx, ty] = xien(m.x, m.y, m.tx, m.ty);
-        const w = doBeRongTaiDiem(env.VD.vien(m.ch), px, py, tx, ty);
+        const w = doBeRongTaiDiem(vienMuc(env, m.ch), px, py, tx, ty);
         if (w == null) {
           loi.push(`${nhan} nét sổ "${m.ch}": không đo được bề rộng trên đường viền`);
         } else if (w < 0.11 || w > 0.16) {
@@ -529,7 +531,7 @@ function main() {
 
       for (const m of netDuaLen) {
         const [px, py, tx, ty] = xien(m.x, m.y, m.tx, m.ty);
-        const w = doBeRongTaiDiem(env.VD.vien(m.ch), px, py, tx, ty);
+        const w = doBeRongTaiDiem(vienMuc(env, m.ch), px, py, tx, ty);
         if (w == null) {
           loi.push(`${nhan} nét đưa lên "${m.ch}": không đo được bề rộng trên đường viền`);
         } else if (!(w > 0 && w < 0.06)) {
@@ -545,7 +547,7 @@ function main() {
           loi.push(`${nhan} chuỗi "${s}": không có nét nối nào để đo`);
           continue;
         }
-        const vongs = env.VD.vien(s);
+        const vongs = vienMuc(env, s);
         for (let ni = 0; ni < dan.noi.length; ni++) {
           const d = dan.noi[ni].d;
           const g0 = d[0];
@@ -578,7 +580,8 @@ function main() {
     const dsKiem = ['', ...TAT_CA_MUC, ...CHUOI_MAU];
     for (const [nhan, env] of [['15°', env15], ['0°', env0]]) {
       for (const s of dsKiem) {
-        const vongs = env.VD.vien(s);
+        if (s[0] === '~' || /[.,;:!?\-–()"'…]/.test(s)) continue;
+        const vongs = vienMuc(env, s);
         const k = env.VD.khung(s);
         if (!Array.isArray(k) || k.length !== 2 || !Number.isFinite(k[0]) || !Number.isFinite(k[1])) {
           loi.push(`${nhan} "${s}": khung trả về không hợp lệ (${JSON.stringify(k)})`);

@@ -220,7 +220,16 @@ function thLia(truoc, c) {
   const ho = thNhomTruoc(g) === "that" ? TH_LIA_CAO + (thNhomSau(thGoc(c.ch)) === "moc" ? 0.04 : 0) : (A.congCuoi && B.congDau ? TH_LIA_CONG : TH_LIA) + ({ "ơ": thGoc(c.ch) === "t" ? 0.16 : 0.12, "ư": 0.04, x: 0.03 }[g] || 0);
   return truoc.x + A.phai + ho - B.trai;
 }
+const _thDan = new Map();
 function danChuoiTH(s) {
+  s = String(s ?? "");
+  if (_thDan.has(s)) return _thDan.get(s);
+  const kq = danChuoiTH0(s);
+  if (_thDan.size > 300) _thDan.delete(_thDan.keys().next().value);
+  _thDan.set(s, kq);
+  return kq;
+}
+function danChuoiTH0(s) {
   const o = [], noi = []; let x = 0, truoc = null;
   for (const ch of String(s ?? "").normalize("NFC")) {
     if (ch === "\r") continue;
@@ -269,10 +278,16 @@ function datNetTH(ctx, xh, color, dut) {
   ctx.lineWidth = dut ? Math.max(1.6, xh * .07) : Math.max(2, xh * .085);
   ctx.setLineDash(dut ? [Math.max(3, xh * .16), Math.max(3, xh * .12)] : []);
 }
+/* Chữ Việt thanh đậm: dấu đóng (. , ; : ! ? ) " …) đứng ngay sau chữ thì nới khỏi đuôi chữ */
+function dauCauLech(c, s) {
+  if (!/[.,;:!?)"'…]/.test(c.ch)) return 0;
+  const ds = danChuoiTH(s).chu, i = ds.indexOf(c), tr = i > 0 ? ds[i - 1] : null;
+  return tr && tr.h && c.x - tr.x - tr.h.rong < .01 ? .12 : 0;
+}
 function veChuoiTH(ctx, s, x, b, xh, color, dut) {
   if (SC.dam) {   /* thanh đậm: tô đường viền; dòng Tô dùng cùng hình, chỉ nhạt màu */
     VD.to(ctx, s, x, b, xh, color); const t = thTan();
-    for (const [i, c, ds] of danChuoiTH(s).chu.map((c, i, ds) => [i, c, ds])) if (c.dauCau) { const tr = ds[i - 1], sat = tr && tr.h && c.x - tr.x - tr.h.rong < .01 ? .12 : 0;   /* dấu câu ngay sau chữ: nới khỏi đuôi chữ */
+    if (/[.,;:!?\-–()"'…]/.test(s)) for (const c of danChuoiTH(s).chu) if (c.dauCau) { const sat = dauCauLech(c, s);
       ctx.save(); ctx.setLineDash([]); ctx.fillStyle = color; ctx.font = `600 ${xh * .9}px 'QS',sans-serif`; ctx.textBaseline = "alphabetic"; if (t) ctx.transform(1, 0, -t, 1, t * b, 0); ctx.fillText(c.ch, x + (c.x + sat) * xh, b); ctx.restore(); }
     return;
   }
@@ -290,11 +305,12 @@ function veChuoiTH(ctx, s, x, b, xh, color, dut) {
 /* Nét cơ bản; riêng dấu thanh khi tập riêng thì đặt ở chỗ dấu nằm trên chữ (cao hơn thân chữ), dấu nặng dưới đường chân */
 function duongNetCoBanTH(kind) {
   const st = SC.STROKES[kind]; if (!st) return null;
-  return st.dau ? thDoi(st.d, 0, kind === "daunang" ? TH_DY_NANG : 1.1) : st.d;
+  const d = st.dau && SC.NET_RIENG && SC.NET_RIENG.dau[kind] || st.d;   // Chữ Việt thanh đậm: dấu sắc, huyền ngắn hơn
+  return st.dau ? thDoi(d, 0, kind === "daunang" ? TH_DY_NANG : 1.1) : d;
 }
 function veNetCoBanTH(ctx, kind, x, b, xh, color, dut) {
   const d = duongNetCoBanTH(kind); if (!d) return;
-  if (SC.dam) return VD.to(ctx, "~" + kind, x, b, xh, color);
+  if (SC.dam) return VD.to(ctx, kind, x, b, xh, color, true);
   ctx.save(); datNetTH(ctx, xh, color, dut); veDuongTH(ctx, d, x, b, xh); ctx.restore();
 }
 function muiTenChuoiTH(ctx, s, x, b, xh) {
