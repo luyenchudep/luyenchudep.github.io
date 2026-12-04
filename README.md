@@ -88,8 +88,8 @@ Mỗi bài đi qua bốn bước: **Xem**, **Tô**, **Chép** và **Bài ôn**. 
 
 Cả hai bộ đều Việt hóa đầy đủ (29 chữ thường, 29 chữ hoa, 10 chữ số, nguyên âm có dấu thanh, `f, j, w, z`, dấu câu và ký hiệu thường dùng; hỗ trợ Unicode dựng sẵn lẫn Unicode tổ hợp; chữ rời, chưa tự nối trong tiếng).
 
-- Tải file font ở mục [Releases](https://github.com/luyenchudep/luyenchudep.github.io/releases) hoặc trong thư mục [`font/`](font/).
-- Xem hướng dẫn cài đặt, cách dùng nút đậm/nghiêng trong Word, cỡ chữ chuẩn 2 mm (`35,4 pt` cỡ Thường, `17,7 pt` cỡ Nhỏ) và trang gõ thử tại [`font/README.md`](font/README.md).
+- Tải file font ở mục [Releases của repo font](https://github.com/luyenchudep/tap-viet-fonts/releases) (repo [`tap-viet-fonts`](https://github.com/luyenchudep/tap-viet-fonts)).
+- Xem [hướng dẫn cài đặt](https://github.com/luyenchudep/tap-viet-fonts/blob/main/README.vi.md) (cách dùng nút đậm/nghiêng trong Word, cỡ chữ chuẩn 2 mm: `35,4 pt` cỡ Thường, `17,7 pt` cỡ Nhỏ) và [trang gõ thử](https://luyenchudep.github.io/tap-viet-fonts/documentation/mau.html).
 
 ---
 
