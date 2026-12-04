@@ -1,5 +1,12 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.18.1 (05/12/2026): đổi tên font Lan Giao thành Xoan
+
+- **Tên họ font mới:** họ font thanh đậm nay mang tên **Xoan** (theo tên cây xoan), họ nét đứt đi kèm mang tên **Xoan Net Dut**.
+- **5 file font mới:** `Xoan-Regular.ttf`, `Xoan-Italic.ttf`, `Xoan-Bold.ttf`, `XoanNetDut-Regular.ttf` và `XoanNetDut-Italic.ttf` thay cho 5 file tên cũ.
+- **Hình chữ giữ nguyên:** dáng chữ, bảng ký tự và số đo không đổi, chỉ đổi tên họ và tên file.
+- **Trang gõ thử và hướng dẫn:** trang xem mẫu (`font/mau.html`) cùng hướng dẫn cài đặt (`font/README.md`) đã cập nhật theo tên mới.
+
 ## Bản 0.18.0 (04/12/2026): Chữ Việt thanh đậm, đổi tên Thanh đậm kiểu Pháp, mở rộng bộ font Sao Mai Tập Viết và thêm font Lan Giao
 
 Bản này ra mắt kiểu chữ thứ tư là **Chữ Việt thanh đậm** với giáo trình 29 bài theo mẫu chữ tiểu học có nét lên mảnh, xuống đậm, hỗ trợ cả chữ nghiêng 15° lẫn chữ đứng 0°, đưa tổng số bài trong ứng dụng lên **177 bài**. Kiểu chữ "Thanh đậm" trước đây đổi tên hiển thị thành **Thanh đậm kiểu Pháp** cho dễ phân biệt. Kèm theo là hai bộ font miễn phí **Sao Mai Tập Viết** và **Lan Giao** với đủ 10 file (Regular, Italic, Bold và Nét đứt), cùng một số sửa lỗi hiển thị và sao lưu.

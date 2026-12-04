@@ -344,7 +344,7 @@ tools/build.js             // gộp src/ thành index.html (--check để kiểm
 tools/kiem-hanh-dong.js    // kiểm tra sự kiện data-action / HANH_DONG và chặn on…= trong mã
 tools/kiem-tieuhoc.js      // kiểm dữ liệu, chữ hoa, bộ vẽ và độ mượt chỗ nối Sao Mai
 tools/font/sinh-font.js    // sinh font Sao Mai Tập Viết (Regular, Italic, Bold, Nét đứt) từ dữ liệu nét trong src/data/scripts-th.js
-tools/font/sinh-font-vd.js // sinh font Lan Giao (Regular, Italic, Bold, Nét đứt) bằng bộ vẽ thanh đậm
+tools/font/sinh-font-vd.js // sinh font Xoan (Regular, Italic, Bold, Nét đứt) bằng bộ vẽ thanh đậm
 tools/kiem-viet-thanh-dam.js // phép kiểm bộ vẽ Chữ Việt thanh đậm (chạy trong CI)
 tools/font/khuyet-pinyon.js // vẽ khuyết trên cho l, h, k từ phông Pinyon Script gốc (tools/font/goc/)
 index.html                 // file phát hành, chạy được không cần mạng; không sửa tay
@@ -387,7 +387,7 @@ Người dùng vẫn nhận **một tệp HTML** như hiện nay.
 | | Số bản nội dung `nd` của bài: khóa nét thành `ink6:<bài>~<nd>:<chế độ>` nên nét của nội dung cũ được cất lại; bài đang mở và buổi tập nhớ theo mã bài | Nét và tiến độ bản trước không mất |
 | | Bài ôn lọc theo chữ đã học và theo giáo trình (`mucTap` trong `engine/layout.js`), câu và thơ tự chấm được, buổi tập và kiểm tra trên giấy theo từng kiểu chữ | Người mới không gặp chữ chưa học |
 | **0.18** *(đã xong)* | Dọn mã theo tính chất (`VE_NET`, `CO_DAM`, `GOC_CHU`); ra mắt kiểu chữ thứ tư **Chữ Việt thanh đậm** (`data/scripts-vd.js`, `engine/vd-render.js`, 29 bài trong 7 phần, hai độ nghiêng 15° và 0°, khóa nét `~g0`); đổi tên hiển thị Thanh đậm thành **Thanh đậm kiểu Pháp** | Đủ 4 kiểu chữ (177 bài), xuất PDF vectơ thanh đậm, nét viết hai độ nghiêng tách riêng |
-| | Phát hành đủ 10 file font miễn phí (SIL OFL 1.1): **Sao Mai Tập Viết** và **Lan Giao** (Regular, Italic, Bold, Nét đứt Regular và Italic) | Cài và gom đúng họ trong Word, LibreOffice, Canva; đủ bảng chữ tiếng Việt và ghép dấu tổ hợp |
+| | Phát hành đủ 10 file font miễn phí (SIL OFL 1.1): **Sao Mai Tập Viết** và **Xoan** (Regular, Italic, Bold, Nét đứt Regular và Italic) | Cài và gom đúng họ trong Word, LibreOffice, Canva; đủ bảng chữ tiếng Việt và ghép dấu tổ hợp |
 | | Đổi tên hiển thị của ứng dụng thành **Tập viết chữ đẹp** (ứng dụng dùng được với mọi viết cảm ứng và ngón tay, không chỉ S Pen) | Tiêu đề tài liệu, thẻ chia sẻ và tên cài lên màn hình chính thống nhất là **Tập viết chữ đẹp** |
 | **0.19** | Nạp font của người dùng (.ttf, .otf) | Font đủ dấu xuất tập viết PDF đúng; font thiếu dấu được báo |
 | | Thử nghiệm trên máy thật (điện thoại, máy đọc sách, máy tính bảng) và in giấy thật đo thước 50 mm | Đạt danh sách kiểm tra ở mục 10 trên máy thật và giấy in |

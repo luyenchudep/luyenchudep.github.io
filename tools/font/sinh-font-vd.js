@@ -1,5 +1,5 @@
 /*
-  Sinh họ font thanh đậm Lan Giao (Regular, Italic, Bold) và họ nét đứt để tô Lan Giao Net Dut
+  Sinh họ font thanh đậm Xoan (Regular, Italic, Bold) và họ nét đứt để tô Xoan Net Dut
   (Regular, Italic) từ bộ vẽ thanh đậm của app (src/engine/vd-render.js).
 
   Cách chạy (từ thư mục gốc của repo):
@@ -7,11 +7,11 @@
     node tools/font/sinh-font-vd.js
 
   Kết quả (ghi vào thư mục font/):
-    - LanGiao-Regular.ttf        (đứng 0 độ, thanh đậm chuẩn)
-    - LanGiao-Italic.ttf         (nghiêng 15 độ qua phải, thanh đậm chuẩn)
-    - LanGiao-Bold.ttf           (đứng 0 độ, tăng bề dày W_MAX = 0,21 và W_MIN = 0,05 trong bộ nhớ khi nạp vd-render.js)
-    - LanGiaoNetDut-Regular.ttf  (nét đứt thanh đậm để tô, đứng 0 độ)
-    - LanGiaoNetDut-Italic.ttf   (nét đứt thanh đậm để tô, nghiêng 15 độ qua phải)
+    - Xoan-Regular.ttf        (đứng 0 độ, thanh đậm chuẩn)
+    - Xoan-Italic.ttf         (nghiêng 15 độ qua phải, thanh đậm chuẩn)
+    - Xoan-Bold.ttf           (đứng 0 độ, tăng bề dày W_MAX = 0,21 và W_MIN = 0,05 trong bộ nhớ khi nạp vd-render.js)
+    - XoanNetDut-Regular.ttf  (nét đứt thanh đậm để tô, đứng 0 độ)
+    - XoanNetDut-Italic.ttf   (nét đứt thanh đậm để tô, nghiêng 15 độ qua phải)
 
   Mỗi chữ nét liền lấy đường viền từ VD.vien(một chữ); mỗi chữ nét đứt trích điểm và bề rộng dọc đường tâm
   từ các hàm nội bộ của vd-render.js (mở thêm khi nạp trong bộ nhớ, không sửa file), nhân bề rộng với 0,75,
@@ -28,16 +28,16 @@ const opentype = require('opentype.js');
 const ClipperLib = require('clipper-lib');
 
 /* ---------- Tên họ font ---------- */
-const TEN_HO = 'Lan Giao';
-const PS_HO = 'LanGiao';
-const TEN_HO_DUT = 'Lan Giao Net Dut';
-const PS_HO_DUT = 'LanGiaoNetDut';
+const TEN_HO = 'Xoan';
+const PS_HO = 'Xoan';
+const TEN_HO_DUT = 'Xoan Net Dut';
+const PS_HO_DUT = 'XoanNetDut';
 
 /* ---------- Thông số chung (đồng nhất với font Sao Mai Tập Viết) ---------- */
 const EM = 1000, U = 320;                  // 1 đơn vị chữ (thân chữ thường) = 320 trên 1000
 const BEN = 0.14;                          // lề trái, phải mỗi chữ (đơn vị chữ)
 const TL = 16;                             // nhân tọa độ (đơn vị font) cho Clipper làm việc với số nguyên
-const PHIEN_BAN = '0.10';
+const PHIEN_BAN = '0.11';
 const GOC_NGHIENG = 15;                    // góc nghiêng qua phải của bản Italic (độ)
 const CARET_RUN_15 = Math.round(EM * Math.tan(GOC_NGHIENG * Math.PI / 180)); // 268 trên 1000
 const NET_DUT = 0.17;                      // chiều dài mỗi đoạn nét đứt (đơn vị chữ, như Sao Mai)

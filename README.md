@@ -79,12 +79,12 @@ Mỗi bài đi qua bốn bước: **Xem**, **Tô**, **Chép** và **Bài ôn**. 
 
 ---
 
-## Bộ font Sao Mai Tập Viết và Lan Giao
+## Bộ font Sao Mai Tập Viết và Xoan
 
 Đi kèm ứng dụng là **hai bộ font miễn phí** theo giấy phép **SIL Open Font License 1.1** (tổng cộng 10 file `.ttf`), dùng để tự soạn phiếu tập viết, giáo án trong Microsoft Word, LibreOffice, PowerPoint hay Canva:
 
 - **Sao Mai Tập Viết** (chữ nét đều): **Regular**, **Italic** (nghiêng 15°), **Bold**, cùng bộ **Nét đứt** để tô gồm **Regular** và **Italic**.
-- **Lan Giao** (chữ thanh đậm): **Regular**, **Italic** (nghiêng 15°), **Bold**, cùng bộ **Nét đứt** để tô gồm **Regular** và **Italic**.
+- **Xoan** (chữ thanh đậm): **Regular**, **Italic** (nghiêng 15°), **Bold**, cùng bộ **Nét đứt** để tô gồm **Regular** và **Italic**.
 
 Cả hai bộ đều Việt hóa đầy đủ (29 chữ thường, 29 chữ hoa, 10 chữ số, nguyên âm có dấu thanh, `f, j, w, z`, dấu câu và ký hiệu thường dùng; hỗ trợ Unicode dựng sẵn lẫn Unicode tổ hợp; chữ rời, chưa tự nối trong tiếng).
 

@@ -1,11 +1,11 @@
-# Bộ font Tập Viết — Sao Mai và Lan Giao
+# Bộ font Tập Viết — Sao Mai và Xoan
 
 Bộ font chữ tiểu học tiếng Việt miễn phí, dựng theo mẫu chữ viết trong trường tiểu học (Quyết định 31/2002/QĐ-BGD&ĐT). Phụ huynh và giáo viên có thể cài lên máy để soạn phiếu tập viết, thẻ chữ, giáo án hay bài tập trong Microsoft Word, LibreOffice, PowerPoint, Canva…
 
 Bộ font gồm **hai họ chữ** (mỗi họ có đủ **Regular**, **Italic** nghiêng 15°, **Bold** và một **họ nét đứt để tô** đi kèm gồm **Regular** và **Italic** — tổng cộng **10 file**):
 
 - **Sao Mai Tap Viet** (nét đều): phù hợp cho học sinh mới làm quen mặt chữ và tập viết cơ bản.
-- **Lan Giao** (thanh đậm): nét kéo xuống đậm, nét đưa lên và nét ngang mảnh — phù hợp cho luyện chữ đẹp, phiếu bài tập nâng cao và trình bày giáo án.
+- **Xoan** (thanh đậm): nét kéo xuống đậm, nét đưa lên và nét ngang mảnh — phù hợp cho luyện chữ đẹp, phiếu bài tập nâng cao và trình bày giáo án.
 
 > **Lưu ý về phiên bản hiện tại:** Cả hai họ font ở bản này đều là **chữ rời** (các chữ cái đứng cạnh nhau, chưa tự nối nét trong cùng một tiếng); **phần nối chữ tự động sẽ được bổ sung ở bản sau**.
 
@@ -21,15 +21,15 @@ Bộ font gồm **hai họ chữ** (mỗi họ có đủ **Regular**, **Italic**
 | `SaoMaiTapVietNetDut-Regular.ttf` | **Sao Mai Tap Viet Net Dut** | Regular (đứng) | Nét đứt đứng để bé tô theo |
 | `SaoMaiTapVietNetDut-Italic.ttf` | **Sao Mai Tap Viet Net Dut** | Italic (nghiêng 15°) | Nét đứt nghiêng 15° qua phải để bé tô chữ nghiêng |
 
-#### 2. Họ Lan Giao (thanh đậm — 5 file)
+#### 2. Họ Xoan (thanh đậm — 5 file)
 
 | File | Tên font trong ứng dụng | Kiểu | Công dụng |
 |---|---|---|---|
-| `LanGiao-Regular.ttf` | **Lan Giao** | Regular (đứng) | Nét thanh đậm đứng, dùng cho chữ mẫu, giáo án, phiếu tập viết |
-| `LanGiao-Italic.ttf` | **Lan Giao** | Italic (nghiêng 15°) | Nét thanh đậm nghiêng 15° qua phải |
-| `LanGiao-Bold.ttf` | **Lan Giao** | Bold (đậm) | Nét thanh đậm đứng tăng độ dày cho tiêu đề, nhấn mạnh |
-| `LanGiaoNetDut-Regular.ttf` | **Lan Giao Net Dut** | Regular (đứng) | Nét đứt thanh đậm đứng (nét xuống vẫn đậm hơn nét lên) để tô theo |
-| `LanGiaoNetDut-Italic.ttf` | **Lan Giao Net Dut** | Italic (nghiêng 15°) | Nét đứt thanh đậm nghiêng 15° qua phải để tô theo |
+| `Xoan-Regular.ttf` | **Xoan** | Regular (đứng) | Nét thanh đậm đứng, dùng cho chữ mẫu, giáo án, phiếu tập viết |
+| `Xoan-Italic.ttf` | **Xoan** | Italic (nghiêng 15°) | Nét thanh đậm nghiêng 15° qua phải |
+| `Xoan-Bold.ttf` | **Xoan** | Bold (đậm) | Nét thanh đậm đứng tăng độ dày cho tiêu đề, nhấn mạnh |
+| `XoanNetDut-Regular.ttf` | **Xoan Net Dut** | Regular (đứng) | Nét đứt thanh đậm đứng (nét xuống vẫn đậm hơn nét lên) để tô theo |
+| `XoanNetDut-Italic.ttf` | **Xoan Net Dut** | Italic (nghiêng 15°) | Nét đứt thanh đậm nghiêng 15° qua phải để tô theo |
 
 👉 Mở file [`mau.html`](mau.html) trong trình duyệt (đặt cùng thư mục với đủ 10 file `.ttf`) để xem trước tất cả kiểu chữ, bảng chữ cái, chữ số, nguyên âm có dấu thanh và gõ thử trên nền 4 ô li.
 
@@ -40,7 +40,7 @@ Bộ font gồm **hai họ chữ** (mỗi họ có đủ **Regular**, **Italic**
 Bạn có thể tải bộ 10 file font theo một trong hai cách:
 
 1. **Mục Releases (nên chọn cách này):** vào trang [Releases](https://github.com/luyenchudep/luyenchudep.github.io/releases) của dự án để tải gói font mới nhất rồi giải nén file `.zip` trước khi cài.
-2. **Thư mục `font/` của kho mã nguồn:** mở thư mục [`font/`](.), bấm vào từng file `.ttf` muốn dùng rồi bấm nút tải về (Download raw file). Nên tải đủ các file cùng một họ (VD cả 3 file `LanGiao-Regular.ttf`, `LanGiao-Italic.ttf`, `LanGiao-Bold.ttf`) để nút **B**, **I** hoạt động đúng.
+2. **Thư mục `font/` của kho mã nguồn:** mở thư mục [`font/`](.), bấm vào từng file `.ttf` muốn dùng rồi bấm nút tải về (Download raw file). Nên tải đủ các file cùng một họ (VD cả 3 file `Xoan-Regular.ttf`, `Xoan-Italic.ttf`, `Xoan-Bold.ttf`) để nút **B**, **I** hoạt động đúng.
 
 ---
 
@@ -103,11 +103,11 @@ Android không có mục cài font dùng chung cho mọi ứng dụng soạn th�
 1. **Chọn họ font:** khi cài đủ 10 file, danh sách font trong Word tự gộp gọn thành **4 tên họ** chứ không hiện rời rạc 10 tên:
    - **Sao Mai Tap Viet** (nét đều, nét liền)
    - **Sao Mai Tap Viet Net Dut** (nét đều, nét đứt để tô)
-   - **Lan Giao** (thanh đậm, nét liền)
-   - **Lan Giao Net Dut** (thanh đậm, nét đứt để tô)
+   - **Xoan** (thanh đậm, nét liền)
+   - **Xoan Net Dut** (thanh đậm, nét đứt để tô)
 2. **Gọi kiểu Bold và Italic bằng nút B, I:**
-   - Với **Sao Mai Tap Viet** và **Lan Giao**: bôi đen đoạn chữ rồi bấm nút **B** (`Ctrl+B` trên Windows / `Cmd+B` trên macOS) để chuyển sang bản đậm **Bold** thật, hoặc bấm nút **I** (`Ctrl+I` / `Cmd+I`) để chuyển sang bản nghiêng 15° **Italic** thật. *(Bộ font không có file riêng cho kiểu vừa đậm vừa nghiêng; nếu bấm cùng lúc cả **B** và **I**, Word sẽ tự kéo nghiêng bản Bold.)*
-   - Với **Sao Mai Tap Viet Net Dut** và **Lan Giao Net Dut**: có đủ bản đứng (**Regular**) và bản nghiêng 15° (**Italic**), nên bạn chỉ cần bấm nút **I** (`Ctrl+I` / `Cmd+I`) để chuyển sang dòng tô nghiêng 15°. Hai họ nét đứt không có bản Bold (tránh bấm nút **B** kẻo Word tự tô dày giả làm nhòe nét đứt).
+   - Với **Sao Mai Tap Viet** và **Xoan**: bôi đen đoạn chữ rồi bấm nút **B** (`Ctrl+B` trên Windows / `Cmd+B` trên macOS) để chuyển sang bản đậm **Bold** thật, hoặc bấm nút **I** (`Ctrl+I` / `Cmd+I`) để chuyển sang bản nghiêng 15° **Italic** thật. *(Bộ font không có file riêng cho kiểu vừa đậm vừa nghiêng; nếu bấm cùng lúc cả **B** và **I**, Word sẽ tự kéo nghiêng bản Bold.)*
+   - Với **Sao Mai Tap Viet Net Dut** và **Xoan Net Dut**: có đủ bản đứng (**Regular**) và bản nghiêng 15° (**Italic**), nên bạn chỉ cần bấm nút **I** (`Ctrl+I` / `Cmd+I`) để chuyển sang dòng tô nghiêng 15°. Hai họ nét đứt không có bản Bold (tránh bấm nút **B** kẻo Word tự tô dày giả làm nhòe nét đứt).
 3. **Chỉnh giãn dòng cho hợp chữ cao:** chữ tiểu học có nét khuyết trên, chữ hoa cao gấp 2,5 lần thân chữ thường, và dấu thanh đặt trên chữ hoa có dấu mũ (như Ầ, Ể, Ỗ) lên tới khoảng 3,6 lần thân chữ. Vì vậy khoảng cách dòng tự nhiên của font lớn hơn font văn bản thường.
    - Nên để giãn dòng ở **Single** (Đơn), **Multiple** (Nhiều) hoặc **At least** (Ít nhất) trong hộp thoại **Paragraph → Line spacing**.
    - **Không nên** đặt **Exactly** (Chính xác) với số pt quá nhỏ, vì Word sẽ cắt mất phần ngọn chữ hoa hoặc dấu thanh phía trên. Nếu cần khóa bước dòng bằng **Exactly** để khớp lưới 4 ô li in sẵn, hãy nhập số pt đủ lớn (xem phần Mẹo soạn phiếu bên dưới).
@@ -120,7 +120,7 @@ Tính năng tải font riêng áp dụng cho **Canva Pro**, **Canva cho Giáo d�
 2. Kéo tới mục phông chữ → bấm **Tải phông chữ lên (Upload a font)**.
 3. **Tải đủ các file `.ttf` của cùng một họ** và xác nhận bản quyền (font dùng giấy phép mở OFL 1.1 nên hoàn toàn hợp lệ):
    - Tải cả 3 file `SaoMaiTapViet-{Regular,Italic,Bold}.ttf` cho họ **Sao Mai Tap Viet**, và cả 2 file `SaoMaiTapVietNetDut-{Regular,Italic}.ttf` cho họ **Sao Mai Tap Viet Net Dut**.
-   - Tải cả 3 file `LanGiao-{Regular,Italic,Bold}.ttf` cho họ **Lan Giao**, và cả 2 file `LanGiaoNetDut-{Regular,Italic}.ttf` cho họ **Lan Giao Net Dut**.
+   - Tải cả 3 file `Xoan-{Regular,Italic,Bold}.ttf` cho họ **Xoan**, và cả 2 file `XoanNetDut-{Regular,Italic}.ttf` cho họ **Xoan Net Dut**.
    *(Tải đủ các file cùng họ giúp Canva gom chung một nhóm và nút **B**, **I** gọi đúng bản thiết kế thật thay vì tự giả lập.)*
 4. Khi soạn thiết kế, chọn tên họ tương ứng trong nhóm phông đã tải lên. Font sẽ tự đồng bộ sang ứng dụng Canva trên điện thoại và máy tính bảng.
 
@@ -143,7 +143,7 @@ Trong tập viết 4 ô li tiểu học, mỗi ô li vuông có cạnh chuẩn *
 - **Cỡ Thường (cỡ vừa, lớp 1):** thân chữ thường (`o, a, n…`) cao **2 ô li = 4 mm**.
 - **Cỡ Nhỏ (cuối lớp 1 trở lên):** thân chữ thường cao **1 ô li = 2 mm**.
 
-Cả 10 file font thuộc hai họ **Sao Mai** và **Lan Giao** đều được dựng đồng nhất với `unitsPerEm = 1000` và thân chữ thường cao `320` đơn vị (`0,32 em`). Vì `1 pt ≈ 0,3528 mm`, cỡ chữ cần đặt trong Word / LibreOffice là:
+Cả 10 file font thuộc hai họ **Sao Mai** và **Xoan** đều được dựng đồng nhất với `unitsPerEm = 1000` và thân chữ thường cao `320` đơn vị (`0,32 em`). Vì `1 pt ≈ 0,3528 mm`, cỡ chữ cần đặt trong Word / LibreOffice là:
 
 | Cỡ chữ tập viết | Chiều cao thân chữ | Công thức tính | Cỡ chữ đặt trong Word |
 |---|---|---|---|
@@ -163,8 +163,8 @@ Cả 10 file font thuộc hai họ **Sao Mai** và **Lan Giao** đều được 
 
 ### 3. Phối hợp bản nét liền và bản nét đứt
 
-- Dòng đầu tiên (hoặc chữ đầu dòng) dùng **Sao Mai Tap Viet** hoặc **Lan Giao** (nét liền), màu đen hoặc xanh mực đậm để bé quan sát rõ hình dáng chữ và độ thanh đậm.
-- Các dòng cho bé tô dùng **Sao Mai Tap Viet Net Dut** hoặc **Lan Giao Net Dut** (nét đứt), đổi màu chữ sang xám vừa (VD mã màu `#666666` hoặc `#808080`). Khi in trắng đen hay in màu, nét đứt vừa đủ rõ để bé nhìn theo mà nét viết chì hay viết máy bé tô đè lên vẫn nổi bật.
+- Dòng đầu tiên (hoặc chữ đầu dòng) dùng **Sao Mai Tap Viet** hoặc **Xoan** (nét liền), màu đen hoặc xanh mực đậm để bé quan sát rõ hình dáng chữ và độ thanh đậm.
+- Các dòng cho bé tô dùng **Sao Mai Tap Viet Net Dut** hoặc **Xoan Net Dut** (nét đứt), đổi màu chữ sang xám vừa (VD mã màu `#666666` hoặc `#808080`). Khi in trắng đen hay in màu, nét đứt vừa đủ rõ để bé nhìn theo mà nét viết chì hay viết máy bé tô đè lên vẫn nổi bật.
 - Khi soạn phiếu luyện **chữ nghiêng 15°**, bật nút **I** (`Italic`) cho cả dòng chữ mẫu nét liền lẫn dòng nét đứt để độ nghiêng trùng khớp nhau hoàn toàn.
 
 ---
