@@ -1,5 +1,12 @@
 # Những thay đổi qua từng bản
 
+## Chưa phát hành
+
+- **Tách bộ font sang repo riêng:** hai bộ font **Sao Mai Tap Viet** và **Xoan** nay chuyển sang phát hành tại repo [`tap-viet-fonts`](https://github.com/luyenchudep/tap-viet-fonts). Bạn có thể tải bản mới ở mục [Releases của repo font](https://github.com/luyenchudep/tap-viet-fonts/releases), xem [trang gõ thử](https://luyenchudep.github.io/tap-viet-fonts/documentation/mau.html) và đọc [hướng dẫn cài đặt](https://github.com/luyenchudep/tap-viet-fonts/blob/main/README.vi.md) tại đó. Thư mục `font/` trong ứng dụng nay chỉ còn trang chỉ đường; các bản phát hành (Release) mới của ứng dụng từ nay không còn đính kèm file font.
+- **Bộ font phiên bản 0.200:** cập nhật dòng bản quyền trỏ về repo font, đồng nhất số phiên bản giữa các file, chỉnh thông số chiều cao dòng để Word và các ứng dụng khác không cắt mất dấu chồng, đồng thời hiện khung báo cho ký tự lạ thay vì để trống.
+- **Chỉnh nét cho Sao Mai Tap Viet Net Dut:** nét đứt luôn kết thúc bằng một đoạn liền, và chân chữ số `4`, `7` nay chạm đúng đường kẻ.
+- **Bộ sinh font:** nhận tham số `--ra` để ghi file font thẳng vào thư mục của repo font.
+
 ## Bản 0.18.1 (05/12/2026): đổi tên font Lan Giao thành Xoan
 
 - **Tên họ font mới:** họ font thanh đậm nay mang tên **Xoan** (theo tên cây xoan), họ nét đứt đi kèm mang tên **Xoan Net Dut**.
