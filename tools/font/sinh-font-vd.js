@@ -5,11 +5,13 @@
   Cách chạy (từ thư mục gốc của repo):
     npm install --prefix tools/font
     node tools/font/sinh-font-vd.js --ra <thư mục>   (VD --ra ../tap-viet-fonts/fonts/ttf)
+    node tools/font/sinh-font-vd.js --ufo <thư mục>  (VD --ufo ../tap-viet-fonts/sources: nguồn UFO, đường cong gọn, cho gftools builder)
 
   Kết quả (ghi vào thư mục --ra; font phát hành ở repo https://github.com/luyenchudep/tap-viet-fonts):
     - Xoan-Regular.ttf        (đứng 0 độ, thanh đậm chuẩn)
     - Xoan-Italic.ttf         (nghiêng 15 độ qua phải, thanh đậm chuẩn)
     - Xoan-Bold.ttf           (đứng 0 độ, tăng bề dày W_MAX = 0,21 và W_MIN = 0,05 trong bộ nhớ khi nạp vd-render.js)
+    - Xoan-BoldItalic.ttf     (nghiêng 15 độ qua phải, đậm như Bold)
     - XoanNetDut-Regular.ttf  (nét đứt thanh đậm để tô, đứng 0 độ)
     - XoanNetDut-Italic.ttf   (nét đứt thanh đậm để tô, nghiêng 15 độ qua phải)
 
@@ -27,7 +29,9 @@ const vm = require('vm');
 const opentype = require('opentype.js');
 const ClipperLib = require('clipper-lib');
 const { PHIEN_BAN, thongTin, thuMucRa, hinhNotdef, winTheoHo, hauKy } = require('./chung');
-const RA = thuMucRa();
+const { thuMucUfo, xuatUfo, khungDoc } = require('./xuat-ufo');
+const UFO = thuMucUfo();                 // --ufo <thư mục>: ghi nguồn UFO cho repo font thay vì .ttf
+const RA = UFO ? null : thuMucRa();
 
 /* ---------- Tên họ font ---------- */
 const TEN_HO = 'Xoan';
@@ -375,6 +379,19 @@ const KIEU = [
     italicAngle: 0,
   },
   {
+    ten: TEN_HO,
+    style: 'Bold Italic',
+    ps: `${PS_HO}-BoldItalic`,
+    file: `${PS_HO}-BoldItalic.ttf`,
+    goc: GOC_NGHIENG,
+    bold: true,
+    netDut: false,
+    weightClass: 700,
+    italicAngle: -GOC_NGHIENG,
+    caretSlopeRise: EM,
+    caretSlopeRun: CARET_RUN_15,
+  },
+  {
     ten: TEN_HO_DUT,
     style: 'Regular',
     ps: `${PS_HO_DUT}-Regular`,
@@ -473,6 +490,7 @@ function taoFont(kieu, nguon) {
     if (g) glyphs.push(g);
   }
 
+  const moTa = 'Vietnamese primary school handwriting with thick downstrokes and thin upstrokes, following the school model of Decision 31/2002/QD-BGDDT. Built from the stroke renderer of the Tap viet chu dep app (https://luyenchudep.github.io).';
   /* opentype.js 2.0.0 tự tính từ weightClass và italicAngle:
      - OS/2.usWeightClass (400 hoặc 700)
      - OS/2.fsSelection (REGULAR = 0x40, ITALIC = 0x01, BOLD = 0x20)
@@ -488,7 +506,7 @@ function taoFont(kieu, nguon) {
     descender: -Math.round(1.6 * U),
     weightClass: kieu.weightClass,
     italicAngle: kieu.italicAngle,
-    ...thongTin('Vietnamese primary school handwriting with thick downstrokes and thin upstrokes, following the school model of Decision 31/2002/QD-BGDDT. Built from the stroke renderer of the Tap viet chu dep app (https://luyenchudep.github.io).'),
+    ...thongTin(moTa),
     glyphs,
   });
   font.tables.os2 = Object.assign(font.tables.os2 || {}, {
@@ -503,10 +521,12 @@ function taoFont(kieu, nguon) {
      Thêm cụm 3 ký tự trước cụm 2 ký tự (vì GSUB khớp luật đầu tiên gặp), gồm cả thứ tự NFD chuẩn Unicode (dấu nặng đứng trước mũ/trăng). */
   const so = ch => glyphs.findIndex(g => g.unicode === ch.codePointAt(0));
   let soGhep = 0;
+  const dsGhep = [];   // [[mã thành phần...], mã kết quả], cho features.fea của UFO
   const ghep = (thanhPhan, kq) => {
     const ds = thanhPhan.map(so), d = so(kq);
     if (ds.every(i => i > 0) && d > 0) {
       font.substitution.add('ccmp', { sub: ds, by: d });
+      dsGhep.push([thanhPhan.map(c => c.codePointAt(0)), kq.codePointAt(0)]);
       soGhep++;
     }
   };
@@ -526,17 +546,35 @@ function taoFont(kieu, nguon) {
     for (const dt of DAU) ghep([v, dt], (v + dt).normalize('NFC'));
   }
 
-  return { kieu, ten: kieu.ten, ab: font.toArrayBuffer(), soChu: glyphs.length - 3, soGhep, thieu };
+  return { kieu, ten: kieu.ten, font, dsGhep, moTa, ab: UFO ? null : font.toArrayBuffer(), soChu: glyphs.length - 3, soGhep, thieu };
 }
 
 /* Dựng hết các kiểu trước, rồi mới đặt usWinAscent/usWinDescent chung cho từng họ */
 const nguon = chuanBiNguon();
 const ds = KIEU.map(k => taoFont(k, nguon));
-const win = winTheoHo(ds);
-fs.mkdirSync(RA, { recursive: true });
-for (const kq of ds) {
-  const { kieu } = kq, w = win[kq.ten];
-  const b = hauKy(kq.ab, { winAscent: w.asc, winDescent: w.desc, caretSlopeRise: kieu.caretSlopeRise, caretSlopeRun: kieu.caretSlopeRun });
-  fs.writeFileSync(path.join(RA, kieu.file), b);
-  console.log(`Đã tạo ${kieu.file}: ${kq.soChu} ký tự, ${kq.soGhep} cụm ghép dấu, ${Math.round(b.length / 1024)} KB, win ${w.asc}/${w.desc}${kq.thieu.length ? ', thiếu: ' + kq.thieu.join(' ') : ''}`);
+if (UFO) ghiUfo(ds);
+else {
+  const win = winTheoHo(ds);
+  fs.mkdirSync(RA, { recursive: true });
+  for (const kq of ds) {
+    const { kieu } = kq, w = win[kq.ten];
+    const b = hauKy(kq.ab, { winAscent: w.asc, winDescent: w.desc, caretSlopeRise: kieu.caretSlopeRise, caretSlopeRun: kieu.caretSlopeRun });
+    fs.writeFileSync(path.join(RA, kieu.file), b);
+    console.log(`Đã tạo ${kieu.file}: ${kq.soChu} ký tự, ${kq.soGhep} cụm ghép dấu, ${Math.round(b.length / 1024)} KB, win ${w.asc}/${w.desc}${kq.thieu.length ? ', thiếu: ' + kq.thieu.join(' ') : ''}`);
+  }
+}
+
+/* --ufo: ghi nguồn UFO (đường cong gọn) cho repo font, usWinAscent/usWinDescent chung từng họ */
+function ghiUfo(ds) {
+  const win = {};
+  for (const kq of ds) {
+    const k = khungDoc(kq.font), w = win[kq.ten] || (win[kq.ten] = { asc: 0, desc: 0 });
+    w.asc = Math.max(w.asc, k.tren, kq.font.ascender);
+    w.desc = Math.max(w.desc, k.duoi, -kq.font.descender);
+  }
+  fs.mkdirSync(UFO, { recursive: true });
+  for (const kq of ds) {
+    const r = xuatUfo(UFO, kq.font, kq.kieu, kq.dsGhep, win[kq.ten], kq.moTa);
+    console.log(`Đã ghi ${path.relative(process.cwd(), r.duongDan)}: ${r.soGlyph} glyph, ${kq.soGhep} cụm ghép dấu, điểm viền ${r.soDiemTruoc} -> ${r.soDiemSau}, lệch lớn nhất ${r.lechLonNhat.toFixed(2)}${kq.thieu.length ? ', thiếu: ' + kq.thieu.join(' ') : ''}`);
+  }
 }
