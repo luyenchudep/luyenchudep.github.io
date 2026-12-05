@@ -11,7 +11,7 @@
 
 const path = require('path');
 
-const PHIEN_BAN = '0.200';                 // Version X.YYY, khớp head.fontRevision
+const PHIEN_BAN = '1.000';                 // Version X.YYY, khớp head.fontRevision
 const REPO = 'https://github.com/luyenchudep/tap-viet-fonts';
 const TAC_GIA = 'The Tap Viet Fonts Project Authors';
 const BAN_QUYEN = `Copyright 2026 ${TAC_GIA} (${REPO})`;

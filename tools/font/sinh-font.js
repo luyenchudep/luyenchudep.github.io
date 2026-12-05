@@ -28,6 +28,7 @@ const opentype = require('opentype.js');
 const ClipperLib = require('clipper-lib');
 const { PHIEN_BAN, thongTin, thuMucRa, hinhNotdef, winTheoHo, hauKy } = require('./chung');
 const { thuMucUfo, xuatUfo, khungDoc } = require('./xuat-ufo');
+const { kyTuThem, hinhMau, deuRongToan } = require('./them-ky-tu');
 const UFO = thuMucUfo();                 // --ufo <thư mục>: ghi nguồn UFO cho repo font thay vì .ttf
 const RA = UFO ? null : thuMucRa();
 
@@ -49,7 +50,9 @@ const ctx = vm.createContext({
 vm.runInContext(doc('src/data/scripts-th.js'), ctx);
 ctx.SC = ctx.SCRIPTS.th;
 vm.runInContext(doc('src/engine/th-render.js').replace(/^dungDuctusTH\(\);?$/m, ''), ctx);
-const hinh = ch => ctx.hinhChuTH(ch);
+/* Ký tự thêm (GF Latin Core): ghép sẵn đường tâm nét ở mức chữ, vẽ thẳng từ mẫu thay vì qua hinhChuTH */
+const THEM = kyTuThem(ctx.SC);
+const hinh = ch => (THEM.chu[ch] ? hinhMau(THEM.chu[ch]) : ctx.hinhChuTH(ch));
 
 /* ---------- Thông số ---------- */
 const EM = 1000, U = 320;                  // 1 đơn vị chữ (thân chữ thường) = 320 trên 1000
@@ -245,7 +248,7 @@ function dungTuHinh(h, kieu) {
 const THUONG = [...'aăâbcdđeêghiklmnoôơpqrstuưvxy'], HOA = [...'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY'], SO = [...'0123456789'];
 const DAU = ['́', '̀', '̉', '̃', '̣'];
 const NGUYEN_AM = [...'aăâeêioôơuưyAĂÂEÊIOÔƠUƯY'];
-const DS = [...new Set([...THUONG, ...HOA, ...SO, ...Object.keys(ctx.SC.CHU), ...NGUYEN_AM.flatMap(v => DAU.map(d => (v + d).normalize('NFC')))])];
+const DS = [...new Set([...THUONG, ...HOA, ...SO, ...Object.keys(ctx.SC.CHU), ...Object.keys(THEM.chu), ...NGUYEN_AM.flatMap(v => DAU.map(d => (v + d).normalize('NFC')))])];
 /* Dấu tổ hợp (gõ kiểu "Unicode tổ hợp": chữ và dấu là hai ký tự). Hình dấu dùng khi không ghép được; bình thường bảng ghép (ccmp) thay cả cụm bằng chữ dựng sẵn. */
 const DAU_TO_HOP = { '\u0300': 'dauhuyen', '\u0301': 'dausac', '\u0303': 'daunga', '\u0309': 'dauhoi', '\u0323': 'daunang', '\u0302': 'mu', '\u0306': 'trang', '\u031B': 'rau' };
 const MU = { '\u0302': { a: 'â', e: 'ê', o: 'ô', A: 'Â', E: 'Ê', O: 'Ô' }, '\u0306': { a: 'ă', A: 'Ă' }, '\u031B': { o: 'ơ', u: 'ư', O: 'Ơ', U: 'Ư' } };
@@ -267,6 +270,20 @@ function dungDauToHop(ma, kieu) {
   });
 }
 
+/* Glyph dấu tổ hợp thêm (độ rộng 0, tâm dấu dời về -0,4 như dungDauToHop) hoặc glyph không gắn mã */
+function dungThem(ten, unicode, m, kieu) {
+  const h = hinhMau(m), dau = m.toHop || m.rong === undefined;
+  const hinhDung = dau ? { rong: 0, nets: h.nets.map(n => ({ ...n, d: n.d.map(g => g.map((v, i) => (i && i % 2 === 1 ? v - BEN - 0.4 : v))) })) } : h;
+  const p = dungTuHinh(hinhDung, kieu);
+  return new opentype.Glyph({
+    name: ten,
+    unicode,
+    advanceWidth: dau ? 0 : Math.round((h.rong + 2 * BEN) * U),
+    leftSideBearing: p.commands.length ? Math.round(p.getBoundingBox().x1) : 0,
+    path: p,
+  });
+}
+
 function taoFont(kieu) {
   const glyphs = [
     hinhNotdef(opentype, U),
@@ -276,8 +293,11 @@ function taoFont(kieu) {
   const thieu = [];
   for (const ch of DS) { const g = dungChu(ch, kieu); if (g) glyphs.push(g); else thieu.push(ch); }
   for (const ma of Object.keys(DAU_TO_HOP)) { const g = dungDauToHop(ma, kieu); if (g) glyphs.push(g); }
+  for (const [ma, m] of Object.entries(THEM.toHop)) glyphs.push(dungThem('uni' + ma.codePointAt(0).toString(16).toUpperCase().padStart(4, '0'), ma.codePointAt(0), m, kieu));
+  for (const [ten, m] of Object.entries(THEM.khongMa)) glyphs.push(dungThem(ten, undefined, m, kieu));
+  deuRongToan(glyphs);
 
-  const moTa = 'Vietnamese primary school handwriting with monoline strokes, following the school model of Decision 31/2002/QD-BGDDT. Built from the stroke data of the Tap viet chu dep app (https://luyenchudep.github.io).';
+  const moTa = 'Monoline Vietnamese primary school handwriting after Decision 31/2002/QD-BGDDT, built from the stroke data of the Tap viet chu dep app.';
   /* opentype.js 2.0.0 tự tính từ weightClass và italicAngle:
      - OS/2.usWeightClass (400 hoặc 700)
      - OS/2.fsSelection (REGULAR = 0x40, ITALIC = 0x01, BOLD = 0x20)
@@ -332,6 +352,7 @@ function taoFont(kieu) {
   for (const v of NGUYEN_AM) {
     for (const dt of DAU) ghep([v, dt], (v + dt).normalize('NFC'));
   }
+  for (const [nfd, ch] of THEM.ghep) ghep([...nfd], ch);
 
   return { kieu, ten: kieu.ten, font, dsGhep, moTa, ab: UFO ? null : font.toArrayBuffer(), soChu: glyphs.length - 3, soGhep, thieu };
 }
