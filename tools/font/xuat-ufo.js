@@ -78,6 +78,9 @@ function vietFea(ghep, tenTheoMa, coTen) {
   const tren = DAU_TREN.filter(m => tenTheoMa.has(m)).map(t);
   const boCham = tren.length > 0 && tenTheoMa.has(0x131) && tenTheoMa.has(0x237);
   if (boCham) dong.push('', `@DAU_TREN = [${tren.join(' ')}];`);
+  /* į, ị có dấu trên: tách thành ı + dấu dưới để chấm biến mất (tiếng Litva) */
+  const tach = boCham ? [[0x12F, 0x328], [0x1ECB, 0x323]].filter(([c, d]) => tenTheoMa.has(c) && tenTheoMa.has(d)) : [];
+  if (tach.length) dong.push('', 'lookup tach_cham {', ...tach.map(([c, d]) => `    sub ${t(c)} by ${t(0x131)} ${t(d)};`), '} tach_cham;');
   dong.push('', 'feature ccmp {', '    # Chữ + dấu tổ hợp (Unicode dựng sau) thay bằng chữ dựng sẵn', '    lookup ghep_dau {');
   for (const [tp, kq] of ghep) dong.push(`        sub ${tp.map(t).join(' ')} by ${t(kq)};`);
   dong.push('    } ghep_dau;');
@@ -90,6 +93,7 @@ function vietFea(ghep, tenTheoMa, coTen) {
   }
   if (chong.length) dong.push('    # Dấu mũ, trăng chồng dấu thanh khi chữ gốc không có bản dựng sẵn', '    lookup dau_chong {', ...chong, '    } dau_chong;');
   if (boCham) dong.push('    # i, j có dấu trên thì bỏ chấm', '    lookup bo_cham {', `        sub [${t(0x69)} ${t(0x6A)}]' @DAU_TREN by [${t(0x131)} ${t(0x237)}];`, '    } bo_cham;');
+  if (tach.length) dong.push('    lookup bo_cham_dau_duoi {', `        sub [${tach.map(([c]) => t(c)).join(' ')}]' lookup tach_cham @DAU_TREN;`, '    } bo_cham_dau_duoi;');
   dong.push('} ccmp;');
   if (coCat) {
     dong.push('', 'feature locl {', '    script latn;', '    language CAT;', '    # Chấm giữa tiếng Catalan (l·l, L·L)');
