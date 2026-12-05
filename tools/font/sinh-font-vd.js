@@ -30,6 +30,8 @@ const opentype = require('opentype.js');
 const ClipperLib = require('clipper-lib');
 const { PHIEN_BAN, thongTin, thuMucRa, hinhNotdef, winTheoHo, hauKy } = require('./chung');
 const { thuMucUfo, xuatUfo, khungDoc } = require('./xuat-ufo');
+const { kyTuThem, netThemVd, deuRongToan } = require('./them-ky-tu');
+const NT_VD = netThemVd();               // bề rộng nét thanh đậm của ký tự thêm (net-them/vd.js)
 const UFO = thuMucUfo();                 // --ufo <thư mục>: ghi nguồn UFO cho repo font thay vì .ttf
 const RA = UFO ? null : thuMucRa();
 
@@ -465,6 +467,36 @@ function dungDauToHop(ma, chiSo, env, kieu) {
   });
 }
 
+/* Ký tự thêm (GF Latin Core): đưa mẫu vào SC.CHU dưới một mã tạm vùng Private Use Area (để hinhChuTH không tách dấu),
+   chép bảng bề rộng thanh đậm của chính ký tự (net-them/vd.js) hoặc của chữ gốc, dựng qua VD.vien hoặc vienNetDut rồi xóa mã tạm.
+   Dấu tổ hợp và dấu không gắn mã (toHop) có độ rộng 0, tâm dấu dời về -0,4 như dungDauToHop. */
+function dungThemVd(ten, unicode, m, chiSo, env, kieu, nen) {
+  const SC = env.ctx.SC, dau = m.toHop || m.rong === undefined;
+  const net = m.cach ? m.cach[0].net : m.net;
+  const dx = dau ? -BEN - 0.4 : 0;
+  const maTam = String.fromCharCode(0xE100 + chiSo);
+  SC.CHU[maTam] = {
+    rong: dau ? 0 : m.rong,
+    cach: [{ ten: 'them', net: net.map(n => ({ ...n, d: dx ? env.ctx.thDoi(n.d, dx, 0) : n.d })) }],
+  };
+  const beRong = (NT_VD.BE_RONG && NT_VD.BE_RONG[ten]) || (nen && SC.BE_RONG && SC.BE_RONG[nen]);
+  if (beRong) SC.BE_RONG[maTam] = beRong;
+  const R = SC.NET_RIENG, doi = nen && R && R.doiNet && R.doiNet[nen];
+  if (doi) R.doiNet[maTam] = doi;
+  const vongs = layVong(maTam, env, kieu);
+  delete SC.CHU[maTam];
+  if (beRong) delete SC.BE_RONG[maTam];
+  if (doi) delete R.doiNet[maTam];
+  const p = vongs && vongs.length ? vongSangPath(vongs) : new opentype.Path();
+  return new opentype.Glyph({
+    name: unicode !== undefined ? 'u' + unicode.toString(16).toUpperCase().padStart(4, '0') : ten,
+    unicode,
+    advanceWidth: dau ? 0 : Math.round((m.rong + 2 * BEN) * U),
+    leftSideBearing: p.commands.length ? Math.round(p.getBoundingBox().x1) : 0,
+    path: p,
+  });
+}
+
 function taoFont(kieu, nguon) {
   const env = napMoiTruong(kieu.goc, kieu.bold, kieu.netDut, nguon);
   const dsChu = [...new Set([
@@ -489,8 +521,18 @@ function taoFont(kieu, nguon) {
     const g = dungDauToHop(dsDauToHop[i], i, env, kieu);
     if (g) glyphs.push(g);
   }
+  const THEM = kyTuThem(env.ctx.SC);
+  let soTam = 0;
+  for (const [ch, m] of Object.entries(THEM.chu)) {
+    if (glyphs.some(g => g.unicode === ch.codePointAt(0))) continue;
+    const g = dungThemVd(ch, ch.codePointAt(0), m, soTam++, env, kieu, THEM.nen[ch]);
+    if (g.path.commands.length) glyphs.push(g); else thieu.push(ch);
+  }
+  for (const [ma, m] of Object.entries(THEM.toHop)) glyphs.push(dungThemVd(ma, ma.codePointAt(0), m, soTam++, env, kieu));
+  for (const [ten, m] of Object.entries(THEM.khongMa)) glyphs.push(dungThemVd(ten, undefined, m, soTam++, env, kieu, ten === 'idotaccent' ? 'i' : undefined));
+  deuRongToan(glyphs);
 
-  const moTa = 'Vietnamese primary school handwriting with thick downstrokes and thin upstrokes, following the school model of Decision 31/2002/QD-BGDDT. Built from the stroke renderer of the Tap viet chu dep app (https://luyenchudep.github.io).';
+  const moTa = 'Thick-and-thin Vietnamese primary school handwriting after Decision 31/2002/QD-BGDDT, built from the stroke data of the Tap viet chu dep app.';
   /* opentype.js 2.0.0 tự tính từ weightClass và italicAngle:
      - OS/2.usWeightClass (400 hoặc 700)
      - OS/2.fsSelection (REGULAR = 0x40, ITALIC = 0x01, BOLD = 0x20)
@@ -545,6 +587,7 @@ function taoFont(kieu, nguon) {
   for (const v of NGUYEN_AM) {
     for (const dt of DAU) ghep([v, dt], (v + dt).normalize('NFC'));
   }
+  for (const [nfd, ch] of THEM.ghep) ghep([...nfd], ch);
 
   return { kieu, ten: kieu.ten, font, dsGhep, moTa, ab: UFO ? null : font.toArrayBuffer(), soChu: glyphs.length - 3, soGhep, thieu };
 }
