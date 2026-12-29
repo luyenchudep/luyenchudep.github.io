@@ -132,11 +132,6 @@ function chiaTrangPdf(groups, moi) {
   if (pg.length || !ra.length) het();
   return ra;
 }
-/* Đặt cỡ chữ lớn nhất tới co mà chuỗi còn vừa bề rộng */
-function vuaRong(ctx, s, dam, co, rong) {
-  ctx.font = `${dam} ${co}px 'QS',sans-serif`; const w = ctx.measureText(s).width;
-  if (w > rong && rong > 0) ctx.font = `${dam} ${co * rong / w}px 'QS',sans-serif`;
-}
 /* Đổi một vùng trên trang (điểm ảnh, gốc trên trái) sang tọa độ PDF (pt, gốc dưới trái) */
 function vungPdf(pr, x1, y1, x2, y2) { const k = pr.ptW / pr.pxW, n = pr.ptH / pr.pxH; return [x1 * k, pr.ptH - y2 * n, x2 * k, pr.ptH - y1 * n]; }
 

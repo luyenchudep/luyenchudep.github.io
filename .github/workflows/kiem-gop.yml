@@ -26,3 +26,19 @@ jobs:
         run: node tools/kiem-viet-thanh-dam.js
       - name: Kiểm cách gắn sự kiện (CSP)
         run: node tools/kiem-hanh-dong.js
+
+  # Mở app trong Chrome ẩn: mất nét, dữ liệu hỏng, sao lưu, bài ôn, buổi tập, link chia sẻ
+  thu-trinh-duyet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        phep-thu: [thu-du-lieu.js net, thu-du-lieu.js khac, thu-chung.js td, thu-chung.js qs, thu-chung.js th, thu-link-va-bang.js]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Chạy phép thử
+        run: node tools/thu/${{ matrix.phep-thu }}

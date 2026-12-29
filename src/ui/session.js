@@ -6,11 +6,13 @@ if(sess&&(typeof sess!=="object"||!Number.isInteger(sess.i)||sess.i<0||sess.i>9|
 if(sess)for(const x of sess.steps){const i=x&&typeof x.id==="string"?LESSONS.findIndex(l=>l.id===x.id):-1;if(i<0){sess=null;break}x.li=i}
 function sessStart(){
   const real=LESSONS.slice(0,NREAL).filter(l=>l.id!=="free"&&l.rows&&l.rows.some(r=>r[0]!=="blank"));
-  const next=real.find(l=>!done.has(l.id))||real[0];
+  const rnd=seeded(today()+"s"),moi=real.find(l=>!done.has(l.id)),coChu=real.filter(l=>l.rows.some(r=>r[0]!=="stroke"&&r[0]!=="blank"));
+  /* Đã tập hết giáo trình: mỗi ngày tập lại một bài cũ có chữ */
+  const next=moi||coChu[Math.floor(rnd()*coChu.length)]||real[0];
   /* Khởi động bằng một bài nét đã tập; chưa tập bài nét nào thì vào thẳng bài mới. Chưa có gì để ôn thì bước cuối là chép bài mới. */
-  const rnd=seeded(today()+"s"),warm=real.filter(l=>done.has(l.id)&&l!==next&&l.rows.some(r=>r[0]==="stroke"));
+  const warm=real.filter(l=>done.has(l.id)&&l!==next&&l.rows.some(r=>r[0]==="stroke"));
   const coOn=real.some(l=>done.has(l.id))||dueItems().length;
-  const steps=[{li:LESSONS.indexOf(next),mode:"to",label:"Bài mới"},coOn?{li:REVIEW_I,mode:"nho",label:"Bài ôn"}:{li:LESSONS.indexOf(next),mode:"nho",label:"Chép lại bài mới"}];
+  const steps=[{li:LESSONS.indexOf(next),mode:"to",label:moi?"Bài mới":"Tập lại bài cũ"},coOn?{li:REVIEW_I,mode:"nho",label:"Bài ôn"}:{li:LESSONS.indexOf(next),mode:"nho",label:"Chép lại bài mới"}];
   if(warm.length)steps.unshift({li:LESSONS.indexOf(warm[Math.floor(rnd()*warm.length)]),mode:"to",label:"Khởi động 2 phút"});
   for(const x of steps)x.id=LESSONS[x.li].id;
   sess={steps,i:0,start:Date.now()};store.set("session",sess);closeSheets();
@@ -32,7 +34,9 @@ setInterval(sessUpdate,30000);
 let idb=null;
 function openIDB(){return new Promise(res=>{try{const r=indexedDB.open("tapviet-td",2);
   r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains("j"))db.createObjectStore("j");if(!db.objectStoreNames.contains("ink"))db.createObjectStore("ink")};
-  r.onsuccess=()=>{idb=r.result;res(idb)};r.onerror=()=>res(null)}catch(e){res(null)}})}
+  r.onsuccess=()=>{idb=r.result;const kho=idb;
+    /* Trình duyệt tự đóng kho, hoặc thẻ khác cần nâng cấp kho: bỏ kết nối cũ, lần dùng sau mở lại */
+    kho.onclose=()=>{if(idb===kho)idb=null};kho.onversionchange=()=>{kho.close();if(idb===kho)idb=null};res(idb)};r.onerror=()=>res(null)}catch(e){res(null)}})}
 function renderFullExport(){
   const c=document.createElement("canvas");c.width=W*DPR;c.height=H*DPR;
   const x=c.getContext("2d");x.drawImage(bg,0,0);x.setTransform(DPR,0,0,DPR,0,0);
@@ -110,9 +114,24 @@ async function backup(){
   flushSave();toast("Đang gom dữ liệu sao lưu đầy đủ…");
   const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(KIEU_CHU.some(s=>k.startsWith(s+"1:")))o[k]=localStorage.getItem(k)}
   const jData=await idbDumpStore("j"),inkData=await idbDumpStore("ink");
-  const blob=new Blob([JSON.stringify({app:"tap-viet",v:4,date:today(),data:o,idb:{j:jData,ink:inkData}})],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`tap-viet-saoluu-${today()}.json`;a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast("Đã sao lưu trọn bộ (bài viết, nhật ký và hình chụp giấy)")}
+  const phan=chiaSaoLuu(o,jData,inkData),n=phan.length;
+  for(let i=0;i<n;i++){
+    const a=document.createElement("a"),u=URL.createObjectURL(new Blob([phan[i]],{type:"application/json"}));
+    a.href=u;a.download=`tap-viet-saoluu-${today()}${n>1?`-phan${i+1}`:""}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);
+    if(i<n-1)await new Promise(r=>setTimeout(r,900));
+  }
+  toast(n>1?`Dữ liệu nhiều nên chia thành ${n} file. Khi khôi phục, bạn nạp lần lượt từng file.`:"Đã sao lưu trọn bộ (bài viết, nhật ký và hình chụp giấy)")}
+/* Chia dữ liệu sao lưu thành các file nằm trong mức app nạp lại được. File đầu có tiến độ và nét viết; Nhật ký dài thì qua các file sau. */
+const SAO_LUU_MOI_FILE=60*1024*1024,SO_MUC_MOI_FILE=4500;
+function chiaSaoLuu(data,j,ink,toiDa=SAO_LUU_MOI_FILE,soMuc=SO_MUC_MOI_FILE){
+  const doDai=(k,v)=>JSON.stringify(k).length+JSON.stringify(v).length+2,nhom=[];let ds={data:{},j:{},ink:{}},co=0,nj=0,ni=0;
+  const dong=()=>{nhom.push(ds);ds={data:{},j:{},ink:{}};co=nj=ni=0};
+  for(const[loai,o]of[["data",data],["ink",ink],["j",j]])for(const[k,v]of Object.entries(o)){
+    const d=doDai(k,v);if(co&&(co+d>toiDa||loai==="j"&&nj>=soMuc||loai==="ink"&&ni>=soMuc))dong();
+    ds[loai][k]=v;co+=d;if(loai==="j")nj++;if(loai==="ink")ni++}
+  if(co||!nhom.length)dong();
+  return nhom.map((p,i)=>JSON.stringify({app:"tap-viet",v:4,date:today(),phan:i+1,soPhan:nhom.length,data:p.data,idb:{j:p.j,ink:p.ink}}));
+}
 /* Bảo mật: file sao lưu có thể bị sửa hoặc là file giả. Chỉ nhận khóa của app (td1:, qs1:, th1:, vd1:; ~ và @ có trong khóa nét dự phòng), giá trị là chuỗi,
    bản ghi nhật ký đúng dạng; kiểm hết rồi mới ghi; giới hạn dung lượng để không treo máy. */
 const SAO_LUU_TOI_DA=80*1024*1024;
@@ -127,12 +146,25 @@ function kiemSaoLuu(j){
     if(j.idb.j&&typeof j.idb.j==="object")for(const[k,v]of Object.entries(j.idb.j).slice(0,5000)){if(laKhoaIdb(k)&&laBanGhiNhatKy(v))idbOk.j[k]=v}
     if(j.idb.ink&&typeof j.idb.ink==="object")for(const[k,v]of Object.entries(j.idb.ink).slice(0,5000)){if(laKhoaIdb(k)&&v&&typeof v==="object")idbOk.ink[k]=v}
   }
-  return {data,idb:idbOk};
+  return {data,idb:idbOk,date:laNgay(j.date)?j.date:"",phan:Number.isInteger(j.phan)?j.phan:1,soPhan:Number.isInteger(j.soPhan)?j.soPhan:1};
 }
+/* Khôi phục ghi đè dữ liệu cùng tên nên phải hỏi trước; bấm Hủy hay đóng bảng thì không đổi gì */
+let choKhoiPhuc=null;
+function hoiKhoiPhuc(j){
+  choKhoiPhuc=j;const ng=j.date?j.date.split("-").reverse().join("/"):"không rõ ngày",box=document.getElementById("genBox");
+  box.innerHTML=`${dauBang("Khôi phục từ file sao lưu")}
+  <div class="prog">File sao lưu ngày <b>${ng}</b>${j.soPhan>1?` (phần ${j.phan} trong ${j.soPhan} phần)`:""}, có ${Object.keys(j.idb.ink).length} trang nét viết và ${Object.keys(j.idb.j).length} trang nhật ký.</div>
+  <p>Bài viết, tiến độ học và cài đặt có trong file sẽ <b>thay phần đang có trên máy</b>. Nét viết sau ngày sao lưu ở các bài đó sẽ mất. Bài không có trong file thì giữ nguyên.</p>
+  <button class="btn primary" data-action="dongYKhoiPhuc">Khôi phục</button>
+  <button class="btn" data-action="saoLuuFile">Sao lưu bài đang có trước</button>
+  <button class="btn ghost" data-action="dongBang">Hủy</button>`;openSheet("gen")}
+HANH_DONG.dongYKhoiPhuc=()=>{const j=choKhoiPhuc;choKhoiPhuc=null;if(j)ghiKhoiPhuc(j)};
 function restoreBackup(inp){const f=inp.files[0];if(!f)return;
   if(f.size>SAO_LUU_TOI_DA){inp.value="";toast("File sao lưu lớn quá (trên 80 MB), không nạp");return}
   const r=new FileReader();
-  r.onload=async()=>{try{const j=kiemSaoLuu(JSON.parse(r.result,(k,v)=>k==="__proto__"||k==="constructor"||k==="prototype"?undefined:v));
+  r.onload=()=>{let j;try{j=kiemSaoLuu(JSON.parse(r.result,(k,v)=>k==="__proto__"||k==="constructor"||k==="prototype"?undefined:v))}catch(e){toast("File này không phải file sao lưu hợp lệ");return}
+    hoiKhoiPhuc(j)};r.onerror=()=>toast("Không đọc được file");r.readAsText(f);inp.value=""}
+async function ghiKhoiPhuc(j){try{
     restoring=true;clearTimeout(saveT);clearTimeout(jT);inkDirty=false;journalDirty=false;
     for(const[k,v]of Object.entries(j.data))localStorage.setItem(k,v);
     if(j.idb){
@@ -143,12 +175,14 @@ function restoreBackup(inp){const f=inp.files[0];if(!f)return;
             const tx=idb.transaction(sn,"readwrite"),st=tx.objectStore(sn);
             /* File sao lưu của bản 0.14 trở về trước: bỏ bản gộp hiện có của bài đó để lần mở bài tới gộp lại từ file */
             if(sn==="ink")for(const k of Object.keys(j.idb.ink)){const m=k.match(/^(.*)ink5(:.*):[PL]$/);if(m&&!j.idb.ink[m[1]+"ink6"+m[2]])st.delete(m[1]+"ink6"+m[2])}
-            for(const[k,v]of Object.entries(j.idb[sn]))st.put(v,k);
+            for(const[k,v]of Object.entries(j.idb[sn])){st.put(v,k);
+              /* Bài lấy từ file: bỏ bản tạm và bản dự phòng cũ trên máy để không trộn vào */
+              if(sn==="ink"){const m=k.match(/^((?:td|qs|th|vd)1:)(.+)$/);if(m)for(const x of [m[1]+"tam:"+m[2],k])if(!(x in j.data))localStorage.removeItem(x)}}
             await new Promise((res,rej)=>{tx.oncomplete=res;tx.onerror=tx.onabort=()=>rej(tx.error||new Error("IDB"))});
           }
         }
       }
     }
     toast("Đã khôi phục đầy đủ — đang tải lại");setTimeout(()=>location.reload(),700)}
-    catch(e){restoring=false;toast(e===0?"File này không phải file sao lưu hợp lệ":"Không khôi phục được — bộ nhớ trình duyệt có thể đã đầy")}};r.readAsText(f);inp.value=""}
+    catch(e){restoring=false;toast("Không khôi phục được — bộ nhớ trình duyệt có thể đã đầy")}}
 

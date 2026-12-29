@@ -33,8 +33,6 @@ function guides(ctx,b,m,x0,x1,vien){
 }
 function text(ctx,s,x,b,fs,color,fam){if(laPhongTH(fam))return veChuoiTH(ctx,s,x,b,fs,color,color===traceColor());const F=FONTS[fam||SC.font];ctx.font=fnt(fs,fam);ctx.fillStyle=color;ctx.textBaseline="alphabetic";
   if(F.skew){const tn=Math.tan(F.slant*Math.PI/180);ctx.save();ctx.transform(1,0,-tn,1,tn*b,0);ctx.fillText(s,x,b);ctx.restore()}else ctx.fillText(s,x,b)}
-function hint(ctx,s,x,b,m){const sz=Math.max(14,m.xh*.62);ctx.font=`600 ${sz}px 'QS',sans-serif`;ctx.fillStyle=T.hint;ctx.textBaseline="alphabetic";
-  const t=s.length>36?s.slice(0,35)+"…":s;ctx.fillText(t,x,b-m.asc*.98+sz)}
 /* mũi tên trên cả một chuỗi chữ: mỗi chữ đặt theo vị trí đo được */
 function arrowsOnText(ctx,s,x,b,fs,xh,fam){
   if(fam==="AL")return;if(laPhongTH(fam))return muiTenChuoiTH(ctx,s,x,b,xh);ctx.font=fnt(fs,fam);const chars=[...s];let pre="";

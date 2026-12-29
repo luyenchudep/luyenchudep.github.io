@@ -20,7 +20,7 @@ function applyNameLab(){
   if(old.trim()&&old!==txt&&old!==store.get("nameLabTxt","")&&!nameArm){
     nameArm=true;const bt=document.querySelector("#genBox .btn.primary");
     if(bt)bt.textContent="Bài tự do đang có nội dung của bạn — chạm lần nữa để thay (nội dung cũ vẫn được giữ lại)";
-    setTimeout(()=>{nameArm=false},5000);return}
+    setTimeout(()=>{nameArm=false;if(bt&&bt.isConnected)bt.textContent="Tạo bài luyện tên và tập ngay"},5000);return}
   nameArm=false;
   if(old.trim()&&old!==txt)store.set("customPrev",old);
   store.set("myName",nm);store.set("nameLabTxt",txt);
