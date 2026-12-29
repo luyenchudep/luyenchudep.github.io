@@ -1,5 +1,7 @@
 /* ================== LƯU TRỮ & CÀI ĐẶT 46+ ================== */
-const store={get(k,d){try{const v=localStorage.getItem(PFX+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+/* Dữ liệu trong máy có thể hỏng hoặc bị sửa: khác dạng với giá trị mặc định d (d khác null) thì dùng d, để app luôn mở được */
+const dangGt=v=>v===null?"null":Array.isArray(v)?"mang":typeof v;
+const store={get(k,d){try{const v=localStorage.getItem(PFX+k);if(v==null)return d;const g=JSON.parse(v);return d==null||dangGt(g)===dangGt(d)?g:d}catch(e){return d}},
  set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v));return true}catch(e){toast("Bộ nhớ trình duyệt đã đầy — bạn sao lưu rồi xóa bớt bài cũ");return false}}};
 const PEN_TYPES=[
   {id:"fountain",name:"Viết máy",sub:"Thanh đậm lực nhấn",ic:"fountain",defW:2.4,pr:true},

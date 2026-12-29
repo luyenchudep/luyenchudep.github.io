@@ -256,8 +256,7 @@ function bindQuizCanvas(){
   cv.onpointerup=endQuiz;cv.onpointercancel=endQuiz;
 }
 
-let animGlyph={},animLayerCv=null;
-function animLayer(w,h){if(!animLayerCv)animLayerCv=document.createElement("canvas");if(animLayerCv.width!==w||animLayerCv.height!==h){animLayerCv.width=w;animLayerCv.height=h}return animLayerCv}
+let animGlyph={};
 let lastAnimT=0;
 function animLoop(ts){
   if(!animState.playing||animState.mode!=="watch"||!document.getElementById("card").classList.contains("open")){animRAF=0;return}

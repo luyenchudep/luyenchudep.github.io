@@ -60,18 +60,6 @@ function openMenu(keepScroll=false){
     h+=`<button class="hero" data-action="batDauBuoi"><span class="hIc">${ic("play")}</span><span><b>${sess?"Bắt đầu lại buổi tập":"Buổi tập hôm nay"}</b><small>15 phút · khởi động, bài mới, bài ôn</small></span></button>`;
     if(cur.li<NREAL)h+=`<button type="button" class="btn ghost toiBai" data-action="toiBaiDangTap">Đang tập: Bài ${cur.li+1} · ${escHtml(LESSONS[cur.li].t)}</button>`;
     for(const p of COURSE)h+=partBlock(p,partOpen,"partOpen",false);
-  }else if(false){
-    const tile=(icon,title,sub,act,badge)=>`<button class="tile" data-action="${escHtml(act)}">${ic(icon)}<b>${title}</b><small>${sub}</small>${badge?`<span class="badge">${badge}</span>`:""}</button>`;
-    h+=`<div class="tiles">`+
-      tile("review","Bài ôn","viết theo trí nhớ","moBaiOn",due?due+" chữ":"")+
-      tile("target","Luyện thêm",WEAK.length?WEAK.length+" mục cần luyện":"chữ chấm chưa đạt","moLuyenThem","")+
-      tile("camera","Kiểm tra trên giấy","2 tuần một lần","moKiemTraGiay",paperDue()?"tới hạn":"")+
-      tile("book","Nhập môn","lý thuyết rèn chữ","moNhapMon","")+
-      tile("sign","Tên và chữ ký","luyện tên riêng","moTenRieng","")+
-      tile("edit","Bài tự do","tự soạn nội dung","moTuDo","")+
-      tile("journal","Nhật ký luyện chữ","mỗi ngày một trang","moNhatKy","")+
-      tile("download","Tạo tập viết PDF","A4, A5, máy đọc sách, tự gõ","moTaoPdf","")+
-    `</div>`;
   }else{
     const tile2=(icon,title,sub,act,badge)=>`<button class="tile" data-action="${escHtml(act)}">${ic(icon)}<b>${title}</b><small>${sub}</small>${badge?`<span class="badge">${badge}</span>`:""}</button>`;
     h+=`<div class="prog" style="margin-bottom:4px">${escHtml(SC.name)} · đã tập ${k}/${n} bài</div><div class="bar"><div style="width:${Math.round(k/n*100)}%"></div></div>`;

@@ -10,22 +10,71 @@ function key(){const l=LESSONS[cur.li];let id=l.id;
   if(id==="review")id+="@"+today();else if(id==="luyen")id+="@"+strHash((frozenLuyen||[]).join("|"));else if(id==="free")id+="@"+strHash(store.get("custom",""));
   if(SC.GOC&&GOC_CHU!==SC.GOC[0])id+="~g"+GOC_CHU;   /* mỗi độ nghiêng giữ nét viết riêng */
   return `ink6:${id}:${cur.mode}`}
-function idbPutInk(k,v){
-  if(idb&&idb.objectStoreNames.contains("ink")){
-    try{const tx=idb.transaction("ink","readwrite");tx.onerror=tx.onabort=()=>{if(!store.set(k,v))toast("Không lưu được nét viết — bạn sao lưu rồi xóa bớt bài cũ")};
-      tx.objectStore("ink").put(v,PFX+k);return}catch(_){}
-  }
-  store.set(k,v);
+/* ---- Không để mất nét (bản 0.18.2) ----
+   Mỗi nét có mã riêng (i). Khi lưu, app đọc lại bản ghi trong kho rồi mới ghi: nét có trong kho mà thẻ này chưa từng biết
+   (do thẻ khác viết) thì giữ lại, không đè mất. netDaBiet là mã các nét thẻ này đã nạp hoặc đã lưu.
+   Kho (IndexedDB) lỗi, hoặc trang sắp đóng, thì ghi thêm bản tạm tam:<khóa> vào localStorage: {b: mã đã biết, n: các nét}.
+   Bản tạm luôn mới hơn kho; ghi được vào kho rồi thì xóa. */
+let soMaNet=0;const DAU_MA_NET=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function maNet(){return DAU_MA_NET+(++soMaNet).toString(36)}
+/* Nét của bản trước chưa có mã: lấy mã từ chính nội dung nét nên thẻ nào tính cũng ra như nhau */
+function ganMaNet(ds){for(const s of ds)if(s&&typeof s==="object"&&typeof s.i!=="string"){const t=JSON.stringify([s.a,s.p]);s.i="c"+t.length.toString(36)+strHash(t)}return ds}
+function gopNet(minh,biet,kho){
+  if(!Array.isArray(kho)||!kho.length)return minh;
+  const co=new Set(biet);for(const s of minh)co.add(s.i);
+  const them=ganMaNet(kho.filter(s=>s&&typeof s==="object")).filter(s=>!co.has(s.i));
+  return them.length?minh.concat(them):minh;
 }
-function idbGetInk(k){
-  return new Promise(res=>{
-    if(!idb||!idb.objectStoreNames.contains("ink")){res(null);return}
-    try{
-      const r=idb.transaction("ink").objectStore("ink").get(PFX+k);
-      r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null);
-    }catch(_){res(null)}
+let netDaBiet=new Set();
+const KHOA_TAM="tam:";
+function ghiTam(k,v,biet){try{localStorage.setItem(PFX+KHOA_TAM+k,JSON.stringify({b:[...biet],n:v}));return true}catch(_){return false}}
+function docTam(k){const t=store.get(KHOA_TAM+k,null);return t&&Array.isArray(t.n)&&Array.isArray(t.b)?t:null}
+function xoaTam(k,luc){try{if(luc===undefined||localStorage.getItem(PFX+KHOA_TAM+k)===luc)localStorage.removeItem(PFX+KHOA_TAM+k)}catch(_){}}
+const khoNetMo=()=>!!(idb&&idb.objectStoreNames.contains("ink"));
+/* Ghi nét của bài k. biet: mã nét đã biết trước lần ghi này. Trả về Promise<true> khi đã nằm trong kho. */
+function idbPutInk(k,v,biet=new Set(),dangDong=false){
+  let tam=false;if(dangDong)tam=ghiTam(k,v,biet);
+  const hong=()=>{if(!tam&&!ghiTam(k,v,biet))toast("Không lưu được nét viết — bạn sao lưu rồi xóa bớt bài cũ");return false};
+  const ghi=()=>new Promise((res,rej)=>{
+    if(!khoNetMo())throw new Error("kho đóng");
+    const luc=localStorage.getItem(PFX+KHOA_TAM+k),tx=idb.transaction("ink","readwrite"),st=tx.objectStore("ink");
+    tx.oncomplete=()=>{xoaTam(k,luc);res(true)};tx.onerror=tx.onabort=()=>rej(tx.error);
+    if(dangDong&&!tam){st.put(v,PFX+k);return}   /* sắp đóng trang mà bộ nhớ tạm đã đầy: ghi thẳng, không kịp đọc lại */
+    const r=st.get(PFX+k);r.onsuccess=()=>st.put(gopNet(v,biet,r.result),PFX+k);
   });
+  return ghi().catch(()=>{hong();
+    /* Kho bị trình duyệt đóng giữa chừng: mở lại rồi ghi thêm một lần */
+    if(khoNetMo()){try{idb.transaction("ink");return false}catch(_){}}
+    idb=null;return openIDB().then(()=>ghi()).catch(()=>false)});
 }
+async function idbGetInk(k){
+  for(let lan=0;lan<2;lan++){
+    if(!khoNetMo()){idb=null;await openIDB()}
+    if(!khoNetMo())return null;
+    try{return await new Promise((res,rej)=>{const r=idb.transaction("ink").objectStore("ink").get(PFX+k);r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error)})}
+    catch(_){idb=null}
+  }
+  return null;
+}
+/* Đọc nét của bài: kho, cộng bản tạm (mới hơn), cộng bản dự phòng do bản 0.18.1 trở về trước để lại khi kho lỗi */
+async function docNet(k){
+  let ds=await idbGetInk(k),canGhi=false;ds=Array.isArray(ds)?ganMaNet(ds.filter(s=>s&&typeof s==="object")):null;
+  const cu=store.get(k,null);
+  if(Array.isArray(cu)&&cu.length){ds=gopNet(ds||[],[],cu);canGhi=true}
+  const t=docTam(k);
+  if(t){ds=gopNet(ganMaNet(t.n.filter(s=>s&&typeof s==="object")),t.b,ds);canGhi=true}
+  return {ds,canGhi,cu:Array.isArray(cu)};
+}
+/* Quay lại thẻ này: thẻ khác vừa viết thêm vào bài đang mở thì nạp lại để thấy đủ nét */
+async function xemNetTheKhac(){
+  const c=inkCtx;if(!c||live||inkDirty||inkLoading||exporting||restoring||(typeof zbox!=="undefined"&&zbox.live))return;
+  const ds=await idbGetInk(c.key);
+  if(c!==inkCtx||live||inkDirty||inkLoading||exporting||!Array.isArray(ds))return;
+  if(ganMaNet(ds.filter(s=>s&&typeof s==="object")).some(s=>!netDaBiet.has(s.i)))loadInk();
+}
+/* Xin trình duyệt giữ dữ liệu lâu dài, không tự dọn khi máy thiếu chỗ. Xin sau khi đã có nét đầu tiên, mỗi lần mở app một lần. */
+let daXinGiu=false;
+function xinGiuDuLieu(){if(daXinGiu)return;daXinGiu=true;try{const g=navigator.storage;if(g&&g.persist)g.persisted().then(co=>co||g.persist()).catch(()=>{})}catch(_){}}
 let inkCtx=null,inkOthers=[];
 function anchorsOf(lay,rows){const out=[];(rows||[]).forEach((r,i)=>{if(r.rid){const b=lay.padT+i*lay.unit+lay.up*lay.m.fs;out.push(VE_NET?{rid:r.rid,rid0:r.rid0,b,t:b-thTamDong(lay.up,lay.unit,lay.m.fs)}:{rid:r.rid,rid0:r.rid0,b})}});return out}
 function normStroke(s,c){
@@ -38,7 +87,8 @@ function normStroke(s,c){
   return o;
 }
 function makeInkCtx(){return {key:key(),padL:layout.padL,xh:layout.m.xh,anchors:anchorsOf(layout,pages[cur.page]),page:cur.page,li:cur.li,mode:cur.mode}}
-function serializeInk(c,strs,others){const out=others.slice();for(const s of strs){const n=normStroke(s,c);if(n)out.push(n)}return out}
+function serializeInk(c,strs,others){const out=others.slice(),da=new Set(out.map(s=>s.i));for(const s of strs){if(typeof s.i!=="string"||da.has(s.i))s.i=maNet();da.add(s.i)}
+  for(const s of strs){const n=normStroke(s,c);if(n)out.push(n)}return out}
 /* Nhận nét từ cách lưu cũ (bản 3.0 và 4.0: lưu theo số trang) — dữ liệu cũ vẫn giữ nguyên */
 async function migrateLegacy(c){
   try{
@@ -55,7 +105,7 @@ async function migrateLegacy(c){
       const cc={padL:L.lay.padL,xh:L.lay.m.xh,anchors:anchorsOf(L.lay,rows)};
       for(const s of data){const n=normStroke(s,cc);if(n)out.push(n)}
     }
-    if(out.length){idbPutInk(c.key,out);setTimeout(()=>toast("Đã chuyển nét viết từ bản cũ sang cách lưu mới"),700)}
+    if(out.length){idbPutInk(c.key,ganMaNet(out));setTimeout(()=>toast("Đã chuyển nét viết từ bản cũ sang cách lưu mới"),700)}
     return out;
   }catch(e){return []}
 }
@@ -76,15 +126,14 @@ async function loadInk(){
   const seq=++loadSeq,c=makeInkCtx();inkCtx=c;inkLoading=true;
   strokes=[];history=[];redoStack=[];inkOthers=[];inkDirty=false;renderInk();
   if(!idb)await openIDB();
-  let data=await idbGetInk(c.key);
-  if(!data)data=store.get(c.key,null);
-  let moiGop=false;
+  const doc=await docNet(c.key);let data=doc.ds,moiGop=false;
   if(!data){data=await gopNetHaiChieu(c);moiGop=!!data}
   if(!data)data=await migrateLegacy(c);
   if(seq!==loadSeq)return;
-  if(moiGop)idbPutInk(c.key,data);
+  data=ganMaNet((Array.isArray(data)?data:[]).filter(s=>s&&typeof s==="object"));netDaBiet=new Set(data.map(s=>s.i));
+  if(moiGop||doc.canGhi)idbPutInk(c.key,data,netDaBiet).then(ok=>{if(ok&&doc.cu)try{localStorage.removeItem(PFX+c.key)}catch(_){}});
   const byRid=new Map(c.anchors.map(a=>[a.rid,a.b])),cuRid=new Map(c.anchors.filter(a=>a.rid0).map(a=>[a.rid0,a.b])),o0=inkOrient(),mine=[],others=[];
-  for(const s of (Array.isArray(data)?data:[])){
+  for(const s of data){
     const b=s&&s.a!=null&&Array.isArray(s.p)?byRid.get(s.a)??(s.o===o0?cuRid.get(s.a):undefined):undefined;
     if(b!==undefined){const o=Object.assign({},s);delete o.a;delete o.o;
       o.p=s.p.map(q=>[c.padL+q[0]*c.xh,b+q[1]*c.xh,q[2],q[3]||0]);mine.push(o)}
@@ -96,20 +145,25 @@ async function loadInk(){
   if(inkMaxX>W+2&&!daBaoNetNgoai&&!zbox.on){daBaoNetNgoai=true;toast("Còn nét ở ngoài mép phải · kéo 2 ngón qua trái để xem")}
 }
 let saveT=0,jT=0;
+/* Ghi các nét đang có; nét vừa ghi thành nét đã biết */
+function luuNet(c,dangDong=false){
+  const v=serializeInk(c,strokes,inkOthers),biet=netDaBiet;netDaBiet=new Set(biet);for(const s of v)netDaBiet.add(s.i);
+  inkDirty=false;idbPutInk(c.key,v,biet,dangDong);
+}
 function saveInk(){
-  inkDirty=true;const c=inkCtx;tinhMepNet();
+  inkDirty=true;xinGiuDuLieu();const c=inkCtx;tinhMepNet();
   /* Nhớ dòng vừa viết: đổi cỡ trang thì ở lại dòng này */
   if(c&&neo&&neo.li===c.li&&neo.mode===c.mode&&strokes.length){const n=normStroke(strokes[strokes.length-1],c);if(n&&!n.a.startsWith("pad:")&&n.a!==neo.rid){neo.rid=n.a;store.set("last",Object.assign({},cur,{r:n.a,id:LESSONS[cur.li].id}))}}
   clearTimeout(saveT);
   journalDirty=true;
-  saveT=setTimeout(()=>{if(c!==inkCtx||!c||inkLoading)return;idbPutInk(c.key,serializeInk(c,strokes,inkOthers));inkDirty=false},220);
+  saveT=setTimeout(()=>{if(c!==inkCtx||!c||inkLoading)return;luuNet(c)},220);
   clearTimeout(jT);if(c){const snapCtx={k:c.key+":"+c.page,li:c.li,page:c.page,mode:c.mode};jT=setTimeout(()=>{journalDirty=false;journalSnap(snapCtx)},2200)}
   measure();
 }
-function flushSave(journal=true){
+function flushSave(journal=true,dangDong=false){
   clearTimeout(saveT);clearTimeout(jT);
   const c=inkCtx;if(!c||inkLoading||restoring)return;
-  if(inkDirty){idbPutInk(c.key,serializeInk(c,strokes,inkOthers));inkDirty=false}
+  if(inkDirty)luuNet(c,dangDong);
   /* Lỗi 2: chụp Nhật ký theo cờ riêng, không phụ thuộc việc đã lưu nét hay chưa */
   if(journal&&journalDirty&&strokes.length)journalSnap({k:c.key+":"+c.page,li:c.li,page:c.page,mode:c.mode});
   journalDirty=false;
@@ -318,8 +372,8 @@ function clearPage(){
 function confirmClearBtn(btn){
   if(!strokes.length){toast("Trang đang trống");return}
   if(!clearArm){
-    clearArm=true;btn.classList.add("arm");btn.textContent="Chạm lần nữa để xác nhận xóa trang";
-    setTimeout(()=>{clearArm=false;if(btn){btn.classList.remove("arm");btn.textContent="Xóa toàn bộ nét trên trang này"}},3500);
+    const chuCu=btn.textContent;clearArm=true;btn.classList.add("arm");btn.textContent="Chạm lần nữa để xác nhận xóa trang";
+    setTimeout(()=>{clearArm=false;if(btn){btn.classList.remove("arm");btn.textContent=chuCu}},3500);
     return;
   }
   clearArm=false;clearPage();
@@ -576,8 +630,8 @@ ink.addEventListener("pointerup",endStroke);ink.addEventListener("pointercancel"
 window.addEventListener("pointerup",e=>{if(e.pointerType==="touch"){touches.delete(e.pointerId);if(touches.size<2)pinch=null}});
 window.addEventListener("pointercancel",e=>{if(e.pointerType==="touch"){touches.delete(e.pointerId);if(touches.size<2)pinch=null}});
 window.addEventListener("blur",()=>{if(live)endStroke();if(zbox.live)endZBoxStroke();touches.clear();pinch=null;paperSoundStop()});
-window.addEventListener("pagehide",flushSave);
-document.addEventListener("visibilitychange",()=>{if(document.hidden)flushSave()});
+window.addEventListener("pagehide",()=>flushSave(true,true));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)flushSave(true,true);else xemNetTheKhac()});
 
 function segDist2(px,py,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy;let u=L2?((px-a[0])*dx+(py-a[1])*dy)/L2:0;u=Math.max(0,Math.min(1,u));
   const x=a[0]+dx*u-px,y=a[1]+dy*u-py;return x*x+y*y}
@@ -615,10 +669,10 @@ function xuLyGom(){
     /* Xóa từng đoạn: chèn thêm điểm dọc nét rồi cắt, nên tẩy được cả khúc giữa nét thẳng.
        Đầu gôm chỉ sượt mép (không điểm nào bị xóa) thì giữ nguyên nét gốc. */
     const pts=densify(s.p,Math.max(1,ds[0][2]*.35)),manh=[];let seg=[],cat=false;
-    for(const p of pts){if(gan(p)){cat=true;if(seg.length>1)manh.push(Object.assign({},s,{p:seg}));seg=[]}else seg.push(p)}
+    for(const p of pts){if(gan(p)){cat=true;if(seg.length>1)manh.push(Object.assign({},s,{p:seg,i:maNet()}));seg=[]}else seg.push(p)}
     if(!cat){next.push(s);continue}
     changed=true;
-    if(seg.length>1)manh.push(Object.assign({},s,{p:seg}));
+    if(seg.length>1)manh.push(Object.assign({},s,{p:seg,i:maNet()}));
     next.push(...manh);
   }
   if(changed){strokes=next;if(live)live.changed=true;if(typeof zbox!=="undefined"&&zbox.live)zbox.live.changed=true;renderInk()}

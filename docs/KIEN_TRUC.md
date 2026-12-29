@@ -1,6 +1,6 @@
 # Kiến trúc và kế hoạch phát triển ứng dụng Tập viết chữ đẹp
 
-Bản tài liệu 1.2 · Cập nhật …/…/2026 · Áp dụng cho mã nguồn từ bản 0.18.0
+Bản tài liệu 1.2 · Cập nhật …/…/2026 · Áp dụng cho mã nguồn từ bản 0.18.2
 
 Tài liệu này mô tả ứng dụng được tổ chức thế nào, dữ liệu nằm ở đâu, và các bản sắp tới sẽ làm gì. Ai muốn góp ý hay góp mã thì đọc tài liệu này trước.
 
@@ -271,6 +271,14 @@ Chưa làm: `font`, `z`, `gray`. Trường `links` chưa đọc từ `cfg` mà t
 - **Neo nét theo dòng và chữ trên dòng (`rid`, `rid0`):** mỗi dòng nội dung có mã `rid` cố định trong `computePages()`; với câu dài xuống hàng theo bề ngang, `rid` gắn thêm mã băm của chữ trên dòng (`~strHash`) nên khi xoay máy làm đổi chỗ xuống hàng, nét cũ tạm ẩn (giữ trong `inkOthers`) thay vì hiện nhầm dưới dòng chữ khác và sẽ hiện lại khi xoay về chiều cũ. Khi viết ở màn rộng rồi gập máy, `tinhMepNet()` đo `inkMaxX` để hiện vạch báo ở mép phải nếu còn nét nằm ngoài khung.
 - **Dòng đang tập (`neo` trong `src/engine/layout.js`):** biến `neo = { li, mode, rid }` nhớ dòng đang tập, cập nhật mỗi khi viết trong `saveInk()` (và lưu `cur.r` cho lần mở sau). Khi đổi cỡ trang (xoay máy, gập mở, bật hộp viết phóng to, vào Toàn trang viết, đổi cỡ dòng), `buildPages(true)` gọi `timTrangNeo()` tìm trang chứa đúng `rid` (hoặc cùng nhóm, cùng dòng gốc) để giữ đúng vị trí đang tập.
 
+### 5.6. Chống mất nét viết (bản 0.18.2)
+
+- **Mã nét `i`:** mỗi nét trong bản ghi `ink6` có mã riêng. Nét của bản trước chưa có mã thì `ganMaNet` lấy mã từ nội dung nét, nên thẻ nào tính cũng ra như nhau.
+- **Gộp trước khi ghi (`idbPutInk`, `gopNet`):** mỗi lần lưu, ứng dụng đọc lại bản ghi trong kho ngay trong cùng một lượt ghi. Nét có trong kho mà thẻ này chưa từng biết (`netDaBiet`) là của thẻ khác nên được giữ; nét đã biết mà không còn trên trang là nét người dùng đã xóa.
+- **Bản tạm `tam:<khóa nét>` trong localStorage:** ghi khi kho IndexedDB lỗi hoặc khi trang sắp đóng, dạng `{b: mã nét đã biết, n: các nét}`. Lần mở bài sau, `docNet` gộp bản tạm vào kho rồi xóa.
+- **Kho bị trình duyệt đóng giữa chừng:** `idbPutInk` và `idbGetInk` tự mở lại kho rồi thử thêm một lần.
+- **Sao lưu nhiều dữ liệu:** `chiaSaoLuu` chia thành nhiều file (`phan`, `soPhan`), mỗi file dưới mức ứng dụng nạp lại được.
+
 ## 6. Hai cách dùng: tải vở làm sẵn và tự tạo vở
 
 **Tải vở làm sẵn.** Bộ vở PDF đăng ở mục Releases, tên tệp theo mẫu `TapViet_<KieuChu>_<Kho>_v<phiên bản>.pdf`:
@@ -342,6 +350,7 @@ src/
 font/README.md             // chỉ đường tới repo font tap-viet-fonts (font, trang gõ thử, giấy phép đã chuyển sang đó)
 tools/build.js             // gộp src/ thành index.html (--check để kiểm)
 tools/kiem-hanh-dong.js    // kiểm tra sự kiện data-action / HANH_DONG và chặn on…= trong mã
+tools/thu/                 // phép thử mở ứng dụng trong Chrome ẩn: dữ liệu, phần chung, link và bảng (chạy trong CI, cần Node 22)
 tools/kiem-tieuhoc.js      // kiểm dữ liệu, chữ hoa, bộ vẽ và độ mượt chỗ nối Sao Mai
 tools/font/sinh-font.js    // sinh font Sao Mai Tập Viết (Regular, Italic, Bold, Nét đứt) từ src/data/scripts-th.js, ghi ra thư mục --ra (VD ../tap-viet-fonts/fonts/ttf)
 tools/font/sinh-font-vd.js // sinh font Xoan (Regular, Italic, Bold, Nét đứt) bằng bộ vẽ thanh đậm, ghi ra thư mục --ra (VD ../tap-viet-fonts/fonts/ttf)
@@ -398,6 +407,7 @@ Người dùng vẫn nhận **một tệp HTML** như hiện nay.
 | **0.18** *(đã xong)* | Dọn mã theo tính chất (`VE_NET`, `CO_DAM`, `GOC_CHU`); ra mắt kiểu chữ thứ tư **Chữ Việt thanh đậm** (`data/scripts-vd.js`, `engine/vd-render.js`, 29 bài trong 7 phần, hai độ nghiêng 15° và 0°, khóa nét `~g0`); đổi tên hiển thị Thanh đậm thành **Thanh đậm kiểu Pháp** | Đủ 4 kiểu chữ (177 bài), xuất PDF vectơ thanh đậm, nét viết hai độ nghiêng tách riêng |
 | | Phát hành đủ 10 file font miễn phí (SIL OFL 1.1): **Sao Mai Tập Viết** và **Xoan** (Regular, Italic, Bold, Nét đứt Regular và Italic); từ bản sau, font chuyển sang repo riêng tap-viet-fonts | Cài và gom đúng họ trong Word, LibreOffice, Canva; đủ bảng chữ tiếng Việt và ghép dấu tổ hợp |
 | | Đổi tên hiển thị của ứng dụng thành **Tập viết chữ đẹp** (ứng dụng dùng được với mọi viết cảm ứng và ngón tay, không chỉ S Pen) | Tiêu đề tài liệu, thẻ chia sẻ và tên cài lên màn hình chính thống nhất là **Tập viết chữ đẹp** |
+| **0.18.2** *(đã xong)* | Chống mất nét (mục 5.6), hỏi trước khi khôi phục, dàn nhanh đoạn văn dài, tạm ẩn điểm tổng, đưa phép thử trình duyệt vào CI | Kho đứt hoặc mở hai thẻ đều không mất nét; 4.000 ký tự dàn dưới 0,5 giây |
 | **0.19** | Nạp font của người dùng (.ttf, .otf) | Font đủ dấu xuất tập viết PDF đúng; font thiếu dấu được báo |
 | | Thử nghiệm trên máy thật (điện thoại, máy đọc sách, máy tính bảng) và in giấy thật đo thước 50 mm | Đạt danh sách kiểm tra ở mục 10 trên máy thật và giấy in |
 | **1.0** | GitHub tự tạo bộ vở làm sẵn, trang cuối có link và mã QR | Releases có đủ tệp, đúng tên |

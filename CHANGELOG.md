@@ -1,7 +1,18 @@
 # Những thay đổi qua từng bản
 
-## Chưa phát hành
+## Bản 0.18.2 (30/12/2026): giữ nét viết an toàn hơn
 
+- **Mở cùng một bài ở hai thẻ không còn mất nét:** nét viết ở cả hai thẻ đều được giữ. Quay lại thẻ cũ thì thấy luôn nét vừa viết ở thẻ kia.
+- **Trình duyệt ngắt kho lưu giữa chừng không còn mất nét:** ứng dụng tự mở lại kho và cất tạm nét viết ở chỗ khác cho tới khi lưu xong. Nét từng bị kẹt lại ở các bản trước sẽ hiện lại khi bạn mở bài đó.
+- **Giữ dữ liệu lâu hơn:** sau nét viết đầu tiên, ứng dụng xin trình duyệt đừng tự dọn dữ liệu khi máy thiếu chỗ. Bạn vẫn nên sao lưu đều.
+- **Dữ liệu trong máy bị hỏng:** ứng dụng vẫn mở được, phần hỏng trở về mặc định.
+- **Khôi phục có hỏi trước:** ứng dụng cho xem ngày sao lưu, số trang trong file rồi mới thay dữ liệu. Có thêm nút sao lưu bài đang có trước khi thay.
+- **Sao lưu khi có nhiều bài:** dữ liệu lớn được chia thành nhiều file để lúc cần luôn nạp lại được.
+- **Dán đoạn văn dài vào Bài tự do không còn đứng máy:** đoạn 4.000 ký tự ở kiểu Sao Mai trước đây mất khoảng 17 giây, nay chưa tới nửa giây trên máy tính.
+- **Tạm ẩn điểm tổng và điểm độ mượt:** cách tính hai điểm này chưa đúng, chữ viết khớp mẫu vẫn có thể bị điểm thấp. Phần phân tích còn độ nghiêng, độ khớp đường nét, chân chữ và lực nhấn; điểm sẽ trở lại khi có cách chấm mới.
+- **Nét thẳng được tính khi phân tích:** trước đây chữ có nhiều nét thẳng như l, i, n có thể bị bỏ sót.
+- **Buổi tập khi đã học hết giáo trình:** mỗi ngày gợi ý tập lại một bài cũ, thay vì gọi bài đầu tiên là bài mới.
+- **Sửa chữ trên màn hình:** lời nhắc kiểm tra trên giấy chỉ đúng chỗ (mục Hồ sơ); nút xóa trang và nút tạo bài luyện tên trở lại đúng chữ ban đầu khi bạn không bấm xác nhận.
 - **Tách bộ font sang repo riêng:** hai bộ font **Sao Mai Tap Viet** và **Xoan** nay chuyển sang phát hành tại repo [`tap-viet-fonts`](https://github.com/luyenchudep/tap-viet-fonts). Bạn có thể tải bản mới ở mục [Releases của repo font](https://github.com/luyenchudep/tap-viet-fonts/releases), xem [trang gõ thử](https://luyenchudep.github.io/tap-viet-fonts/documentation/mau.html) và đọc [hướng dẫn cài đặt](https://github.com/luyenchudep/tap-viet-fonts/blob/main/README.vi.md) tại đó. Thư mục `font/` trong ứng dụng nay chỉ còn trang chỉ đường; các bản phát hành (Release) mới của ứng dụng từ nay không còn đính kèm file font.
 - **Bộ font phiên bản 0.200:** cập nhật dòng bản quyền trỏ về repo font, đồng nhất số phiên bản giữa các file, chỉnh thông số chiều cao dòng để Word và các ứng dụng khác không cắt mất dấu chồng, đồng thời hiện khung báo cho ký tự lạ thay vì để trống.
 - **Chỉnh nét cho Sao Mai Tap Viet Net Dut:** nét đứt luôn kết thúc bằng một đoạn liền, và chân chữ số `4`, `7` nay chạm đúng đường kẻ.

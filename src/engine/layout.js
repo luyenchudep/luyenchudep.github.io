@@ -13,9 +13,10 @@ function fnt(fs,fam){const F=FONTS[fam||SC.font];return `${F.wt} ${fs}px '${F.fa
 function mw(t,fs,fam){if(laPhongTH(fam))return doRongTH(t)*fs;bctx.font=fnt(fs,fam);return bctx.measureText(t).width}
 
 function wrap(text,maxW,fs,fam){
-  if(mw(text,fs,fam)<=maxW)return [text];
+  const rong=mw(text,fs,fam);if(rong<=maxW)return [text];
   const words=text.split(" ");let best=null;
-  for(let k=1;k<words.length;k++){const a=words.slice(0,k).join(" "),b=words.slice(k).join(" ");
+  /* Dài hơn hẳn hai dòng thì không thể chia đôi: bỏ qua bước thử từng chỗ ngắt (đoạn dài sẽ làm app đứng) */
+  if(rong<=2*maxW+4*fs)for(let k=1;k<words.length;k++){const a=words.slice(0,k).join(" "),b=words.slice(k).join(" ");
     const m=Math.max(mw(a,fs,fam),mw(b,fs,fam));if(m<=maxW&&(!best||m<best.m))best={m,l:[a,b]}}
   if(best)return best.l;
   let lines=[],line="";

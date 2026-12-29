@@ -30,7 +30,7 @@ function scoreGeometry(){
   if(!layout||!pages[cur.page])return null;
   const {m,padT,unit,up,padL}=layout,rows=pages[cur.page];
   let matched=0,scoreSum=0,baseErrSum=0,baseCnt=0;
-  const validStrokes=strokes.filter(s=>strokeType(s)!=="marker"&&s.p.length>=3);
+  const validStrokes=strokes.filter(s=>strokeType(s)!=="marker"&&s.p.length>=2);
   if(!validStrokes.length)return null;
   rows.forEach((row,ri)=>{
     const b=padT+ri*unit+up*m.fs;
@@ -86,7 +86,7 @@ function measure(){
       const l1=Math.hypot(d1x,d1y),l2=Math.hypot(d2x,d2y);
       if(l1>0.8&&l2>0.8){const cos=Math.max(-1,Math.min(1,(d1x*d2x+d1y*d2y)/(l1*l2)));jerkSum+=(1-cos);jerkCnt++}
     }
-    const flush=()=>{if(run.length>2){const a=run[0],b=run[run.length-1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    const flush=()=>{if(run.length>1){const a=run[0],b=run[run.length-1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
       if(L>xh*.55&&b[1]>a[1]){const ang=Math.atan2(b[1]-a[1],a[0]-b[0])*180/Math.PI;if(ang>20&&ang<160)angles.push([ang,L])}}run=[]};
     for(let i=1;i<p.length;i++){const down=p[i][1]-p[i-1][1]>0.2;
       if(s.pr){const w=segW(s,(p[i][2]+p[i-1][2])/2,((p[i][3]||0)+(p[i-1][3]||0))/2);if(down){dW+=w;dN++}else if(p[i][1]-p[i-1][1]<-0.2){uW+=w;uN++}}
@@ -103,10 +103,11 @@ function measure(){
   const fluency=jerkCnt?Math.max(40,Math.min(100,Math.round(100-(jerkSum/jerkCnt)*180))):85;
   const geo=scoreGeometry();
   const slantScore=Math.max(20,Math.min(100,Math.round(100-Math.abs(diff)*3.2-sd*2.6)));
+  /* Điểm tổng và điểm độ mượt đang tạm ẩn (bản 0.18.2): nét trùng khít chữ mẫu vẫn bị trừ điểm. Sẽ hiện lại khi có cách chấm mới. */
   const totalScore=geo&&geo.shapeScore?Math.round(geo.shapeScore*0.45+slantScore*0.35+fluency*0.2):Math.round(slantScore*0.65+fluency*0.35);
   lastMetrics={ang,target:Math.round(target),diff,sd:Math.round(sd*10)/10,ratio,avgP,fluency,geo,slantScore,totalScore};
   const sdTxt=`±${lastMetrics.sd}°`;
-  el.innerHTML=`${ic("chart")}<b>${totalScore}đ</b> · Nghiêng ${ang}° (${sdTxt})${Math.abs(diff)<=5&&sd<=6?" ✓":diff>5?(laChuDung()?" · ngả trái":" · đứng"):diff<-5?(laChuDung()?" · ngả phải":" · ngả"):" · chưa đều"}`+(ratio&&CO_DAM?` · ${ratio.toFixed(1).replace(".",",")}×`:"");
+  el.innerHTML=`${ic("chart")}<b>Nghiêng ${ang}°</b> (${sdTxt})${Math.abs(diff)<=5&&sd<=6?" ✓":diff>5?(laChuDung()?" · ngả trái":" · đứng"):diff<-5?(laChuDung()?" · ngả phải":" · ngả"):" · chưa đều"}`+(ratio&&CO_DAM?` · ${ratio.toFixed(1).replace(".",",")}×`:"");
   el.classList.add("on");
 }
 function openScoreReport(){
@@ -117,15 +118,12 @@ function openScoreReport(){
   else if(Math.abs(m.diff)>5)tips.push(m.diff>0?`Độ nghiêng trung bình đang đứng hơn mẫu (${m.ang}° so với ${m.target}°) — thử xoay nhẹ máy qua trái.`:`Nét đang nghiêng nhiều hơn mẫu (${m.ang}° so với ${m.target}°).`);
   if(m.sd>6.5)tips.push(`Góc nghiêng các nét chênh nhau ±${m.sd}° (nên trong khoảng 5°): có nét đứng, có nét nghiêng. ${laChuDung()?"Bạn canh thân chữ theo các đường kẻ dọc.":"Bạn để mắt canh theo các đường xiên mờ."}`);
   if(m.avgP>1)tips.push(`Bạn đang nhấn mạnh hơn mức cần${CO_DAM?" để ra nét đậm":""} (${Math.round(m.avgP*100)}% mức vừa tay). Nhấn nhẹ lại cho đỡ mỏi tay và đỡ mòn ngòi viết.`);
-  if(m.fluency<72)tips.push(`Nét viết hơi khựng (${m.fluency}/100) — bạn đưa tay đều hơn thay vì “vẽ” chậm từng đoạn ngắn.`);
   if(m.geo&&m.geo.baseDrift!=null&&m.geo.baseDrift>18)tips.push(`Chân chữ lệch đường chân trung bình ${m.geo.baseDrift}% thân chữ — chú ý chạm đúng đường chân đậm.`);
   if(!tips.length)tips.push("Nhịp tay rất đều, góc nghiêng chuẩn và lực nhấn vừa tay. Cứ giữ nhịp này nha!");
   box.innerHTML=`${dauBang(ic("chart")+" Phân tích nét viết và dáng chữ")}
   <div class="scoreGrid">
-    <div class="scCard"><b>${m.totalScore}/100</b><span>Tổng điểm trang</span></div>
     <div class="scCard"><b>${m.ang}° <small style="font-size:14px">±${m.sd}°</small></b><span>Độ nghiêng (mẫu ${m.target}°)</span></div>
     <div class="scCard"><b>${m.geo&&m.geo.shapeScore?m.geo.shapeScore+"/100":"—"}</b><span>Khớp đường nét mẫu</span></div>
-    <div class="scCard"><b>${m.fluency}/100</b><span>Độ mượt nét viết</span></div>
   </div>
   <div class="kv">
     <b>Độ đều góc nghiêng</b>${m.sd<=5?"Rất đều ✓":m.sd<=8?"Khá đều":(laChuDung()?"Chưa đều (cần bám đường kẻ dọc)":"Chưa đều (cần bám đường xiên)")}<br>
