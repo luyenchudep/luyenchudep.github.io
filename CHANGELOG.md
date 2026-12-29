@@ -7,8 +7,9 @@
 - **Chỉnh nét cho Sao Mai Tap Viet Net Dut:** nét đứt luôn kết thúc bằng một đoạn liền, và chân chữ số `4`, `7` nay chạm đúng đường kẻ.
 - **Bộ sinh font:** nhận tham số `--ra` để ghi file font thẳng vào thư mục của repo font.
 
-## Bản 0.18.1 (05/12/2026): đổi tên font Lan Giao thành Xoan
+## Bản 0.18.1 (05/12/2026): đổi tên ứng dụng thành Tập viết chữ đẹp, đổi tên font Lan Giao thành Xoan
 
+- **Tên ứng dụng mới:** ứng dụng nay mang tên **Tập viết chữ đẹp**. Tên mới hiện khi chia sẻ đường link và khi thêm ứng dụng ra màn hình chính.
 - **Tên họ font mới:** họ font thanh đậm nay mang tên **Xoan** (theo tên cây xoan), họ nét đứt đi kèm mang tên **Xoan Net Dut**.
 - **5 file font mới:** `Xoan-Regular.ttf`, `Xoan-Italic.ttf`, `Xoan-Bold.ttf`, `XoanNetDut-Regular.ttf` và `XoanNetDut-Italic.ttf` thay cho 5 file tên cũ.
 - **Hình chữ giữ nguyên:** dáng chữ, bảng ký tự và số đo không đổi, chỉ đổi tên họ và tên file.
