@@ -4,12 +4,14 @@
 
   Cách chạy (từ thư mục gốc của repo):
     npm install --prefix tools/font
-    node tools/font/sinh-font-vd.js
+    node tools/font/sinh-font-vd.js --ra <thư mục>   (VD --ra ../tap-viet-fonts/fonts/ttf)
+    node tools/font/sinh-font-vd.js --ufo <thư mục>  (VD --ufo ../tap-viet-fonts/sources: nguồn UFO, đường cong gọn, cho gftools builder)
 
-  Kết quả (ghi vào thư mục font/):
+  Kết quả (ghi vào thư mục --ra; font phát hành ở repo https://github.com/luyenchudep/tap-viet-fonts):
     - Xoan-Regular.ttf        (đứng 0 độ, thanh đậm chuẩn)
     - Xoan-Italic.ttf         (nghiêng 15 độ qua phải, thanh đậm chuẩn)
     - Xoan-Bold.ttf           (đứng 0 độ, tăng bề dày W_MAX = 0,21 và W_MIN = 0,05 trong bộ nhớ khi nạp vd-render.js)
+    - Xoan-BoldItalic.ttf     (nghiêng 15 độ qua phải, đậm như Bold)
     - XoanNetDut-Regular.ttf  (nét đứt thanh đậm để tô, đứng 0 độ)
     - XoanNetDut-Italic.ttf   (nét đứt thanh đậm để tô, nghiêng 15 độ qua phải)
 
@@ -26,6 +28,12 @@ const path = require('path');
 const vm = require('vm');
 const opentype = require('opentype.js');
 const ClipperLib = require('clipper-lib');
+const { PHIEN_BAN, thongTin, thuMucRa, hinhNotdef, winTheoHo, hauKy } = require('./chung');
+const { thuMucUfo, xuatUfo, khungDoc } = require('./xuat-ufo');
+const { kyTuThem, netThemVd, deuRongToan } = require('./them-ky-tu');
+const NT_VD = netThemVd();               // bề rộng nét thanh đậm của ký tự thêm (net-them/vd.js)
+const UFO = thuMucUfo();                 // --ufo <thư mục>: ghi nguồn UFO cho repo font thay vì .ttf
+const RA = UFO ? null : thuMucRa();
 
 /* ---------- Tên họ font ---------- */
 const TEN_HO = 'Xoan';
@@ -37,7 +45,6 @@ const PS_HO_DUT = 'XoanNetDut';
 const EM = 1000, U = 320;                  // 1 đơn vị chữ (thân chữ thường) = 320 trên 1000
 const BEN = 0.14;                          // lề trái, phải mỗi chữ (đơn vị chữ)
 const TL = 16;                             // nhân tọa độ (đơn vị font) cho Clipper làm việc với số nguyên
-const PHIEN_BAN = '0.11';
 const GOC_NGHIENG = 15;                    // góc nghiêng qua phải của bản Italic (độ)
 const CARET_RUN_15 = Math.round(EM * Math.tan(GOC_NGHIENG * Math.PI / 180)); // 268 trên 1000
 const NET_DUT = 0.17;                      // chiều dài mỗi đoạn nét đứt (đơn vị chữ, như Sao Mai)
@@ -330,49 +337,6 @@ function vongSangPath(vongs) {
   return p;
 }
 
-/* ---------- Sửa bảng hhea sau khi opentype.js xuất ArrayBuffer ---------- */
-function tinhChecksum(bytes, off, len) {
-  let sum = 0;
-  const soTu = Math.ceil(len / 4);
-  for (let i = 0; i < soTu; i++) {
-    const p = off + i * 4;
-    const b0 = p < off + len ? bytes[p] : 0;
-    const b1 = p + 1 < off + len ? bytes[p + 1] : 0;
-    const b2 = p + 2 < off + len ? bytes[p + 2] : 0;
-    const b3 = p + 3 < off + len ? bytes[p + 3] : 0;
-    const tu = ((b0 << 24) | (b1 << 16) | (b2 << 8) | b3) >>> 0;
-    sum = (sum + tu) >>> 0;
-  }
-  return sum;
-}
-
-/* opentype.js 2.0.0 luôn ghi cứng hhea.caretSlopeRise = 1 và caretSlopeRun = 0 (không đọc font.tables.hhea).
-   Với kiểu Italic, sửa trực tiếp 4 byte tại offset 18 và 20 trong bảng hhea rồi tính lại checksum hhea và head.checkSumAdjustment. */
-function suaBangHhea(arrayBuffer, caretSlopeRise, caretSlopeRun) {
-  const bytes = new Uint8Array(arrayBuffer);
-  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const numTables = dv.getUint16(4, false);
-  let hhea = null, head = null;
-  for (let i = 0; i < numTables; i++) {
-    const rec = 12 + i * 16;
-    const tag = String.fromCharCode(bytes[rec], bytes[rec + 1], bytes[rec + 2], bytes[rec + 3]);
-    const offset = dv.getUint32(rec + 8, false);
-    const length = dv.getUint32(rec + 12, false);
-    if (tag === 'hhea') hhea = { rec, offset, length };
-    else if (tag === 'head') head = { rec, offset, length };
-  }
-  if (!hhea || hhea.length < 36) throw new Error('Không tìm thấy bảng hhea hợp lệ để cập nhật caretSlope.');
-  if (!head || head.length < 54) throw new Error('Không tìm thấy bảng head hợp lệ để tính lại checkSumAdjustment.');
-  dv.setInt16(hhea.offset + 18, caretSlopeRise, false);
-  dv.setInt16(hhea.offset + 20, caretSlopeRun, false);
-  dv.setUint32(hhea.rec + 4, tinhChecksum(bytes, hhea.offset, hhea.length), false);
-  dv.setUint32(head.offset + 8, 0, false);
-  dv.setUint32(head.rec + 4, tinhChecksum(bytes, head.offset, head.length), false);
-  const tong = tinhChecksum(bytes, 0, bytes.length);
-  dv.setUint32(head.offset + 8, (0xB1B0AFBA - tong) >>> 0, false);
-  return arrayBuffer;
-}
-
 /* ---------- Bảng chữ và dấu tổ hợp (cùng bộ ký tự với font Sao Mai Tập Viết) ---------- */
 const THUONG = [...'aăâbcdđeêghiklmnoôơpqrstuưvxy'], HOA = [...'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY'], SO = [...'0123456789'];
 const DAU = ['́', '̀', '̉', '̃', '̣'];
@@ -415,6 +379,19 @@ const KIEU = [
     netDut: false,
     weightClass: 700,
     italicAngle: 0,
+  },
+  {
+    ten: TEN_HO,
+    style: 'Bold Italic',
+    ps: `${PS_HO}-BoldItalic`,
+    file: `${PS_HO}-BoldItalic.ttf`,
+    goc: GOC_NGHIENG,
+    bold: true,
+    netDut: false,
+    weightClass: 700,
+    italicAngle: -GOC_NGHIENG,
+    caretSlopeRise: EM,
+    caretSlopeRun: CARET_RUN_15,
   },
   {
     ten: TEN_HO_DUT,
@@ -490,6 +467,36 @@ function dungDauToHop(ma, chiSo, env, kieu) {
   });
 }
 
+/* Ký tự thêm (GF Latin Core): đưa mẫu vào SC.CHU dưới một mã tạm vùng Private Use Area (để hinhChuTH không tách dấu),
+   chép bảng bề rộng thanh đậm của chính ký tự (net-them/vd.js) hoặc của chữ gốc, dựng qua VD.vien hoặc vienNetDut rồi xóa mã tạm.
+   Dấu tổ hợp và dấu không gắn mã (toHop) có độ rộng 0, tâm dấu dời về -0,4 như dungDauToHop. */
+function dungThemVd(ten, unicode, m, chiSo, env, kieu, nen) {
+  const SC = env.ctx.SC, dau = m.toHop || m.rong === undefined;
+  const net = m.cach ? m.cach[0].net : m.net;
+  const dx = dau ? -BEN - 0.4 : 0;
+  const maTam = String.fromCharCode(0xE100 + chiSo);
+  SC.CHU[maTam] = {
+    rong: dau ? 0 : m.rong,
+    cach: [{ ten: 'them', net: net.map(n => ({ ...n, d: dx ? env.ctx.thDoi(n.d, dx, 0) : n.d })) }],
+  };
+  const beRong = (NT_VD.BE_RONG && NT_VD.BE_RONG[ten]) || (nen && SC.BE_RONG && SC.BE_RONG[nen]);
+  if (beRong) SC.BE_RONG[maTam] = beRong;
+  const R = SC.NET_RIENG, doi = nen && R && R.doiNet && R.doiNet[nen];
+  if (doi) R.doiNet[maTam] = doi;
+  const vongs = layVong(maTam, env, kieu);
+  delete SC.CHU[maTam];
+  if (beRong) delete SC.BE_RONG[maTam];
+  if (doi) delete R.doiNet[maTam];
+  const p = vongs && vongs.length ? vongSangPath(vongs) : new opentype.Path();
+  return new opentype.Glyph({
+    name: unicode !== undefined ? 'u' + unicode.toString(16).toUpperCase().padStart(4, '0') : ten,
+    unicode,
+    advanceWidth: dau ? 0 : Math.round((m.rong + 2 * BEN) * U),
+    leftSideBearing: p.commands.length ? Math.round(p.getBoundingBox().x1) : 0,
+    path: p,
+  });
+}
+
 function taoFont(kieu, nguon) {
   const env = napMoiTruong(kieu.goc, kieu.bold, kieu.netDut, nguon);
   const dsChu = [...new Set([
@@ -499,7 +506,7 @@ function taoFont(kieu, nguon) {
   ])];
 
   const glyphs = [
-    new opentype.Glyph({ name: '.notdef', advanceWidth: Math.round(0.8 * U), leftSideBearing: 0, path: new opentype.Path() }),
+    hinhNotdef(opentype, U),
     new opentype.Glyph({ name: 'space', unicode: 32, advanceWidth: Math.round(0.8 * U), leftSideBearing: 0, path: new opentype.Path() }),
     new opentype.Glyph({ name: 'uni00A0', unicode: 0xA0, advanceWidth: Math.round(0.8 * U), leftSideBearing: 0, path: new opentype.Path() }),
   ];
@@ -514,7 +521,18 @@ function taoFont(kieu, nguon) {
     const g = dungDauToHop(dsDauToHop[i], i, env, kieu);
     if (g) glyphs.push(g);
   }
+  const THEM = kyTuThem(env.ctx.SC);
+  let soTam = 0;
+  for (const [ch, m] of Object.entries(THEM.chu)) {
+    if (glyphs.some(g => g.unicode === ch.codePointAt(0))) continue;
+    const g = dungThemVd(ch, ch.codePointAt(0), m, soTam++, env, kieu, THEM.nen[ch]);
+    if (g.path.commands.length) glyphs.push(g); else thieu.push(ch);
+  }
+  for (const [ma, m] of Object.entries(THEM.toHop)) glyphs.push(dungThemVd(ma, ma.codePointAt(0), m, soTam++, env, kieu));
+  for (const [ten, m] of Object.entries(THEM.khongMa)) glyphs.push(dungThemVd(ten, undefined, m, soTam++, env, kieu, ten === 'idotaccent' ? 'i' : undefined));
+  deuRongToan(glyphs);
 
+  const moTa = 'Thick-and-thin Vietnamese primary school handwriting after Decision 31/2002/QD-BGDDT, built from the stroke data of the Tap viet chu dep app.';
   /* opentype.js 2.0.0 tự tính từ weightClass và italicAngle:
      - OS/2.usWeightClass (400 hoặc 700)
      - OS/2.fsSelection (REGULAR = 0x40, ITALIC = 0x01, BOLD = 0x20)
@@ -530,15 +548,7 @@ function taoFont(kieu, nguon) {
     descender: -Math.round(1.6 * U),
     weightClass: kieu.weightClass,
     italicAngle: kieu.italicAngle,
-    designer: `The ${TEN_HO} Project Authors`,
-    designerURL: 'https://luyenchudep.github.io',
-    manufacturer: `The ${TEN_HO} Project Authors`,
-    manufacturerURL: 'https://luyenchudep.github.io',
-    license: 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',
-    licenseURL: 'https://openfontlicense.org',
-    version: 'Version ' + PHIEN_BAN,
-    description: 'Chữ viết thanh đậm theo mẫu chữ tiểu học (Quyết định 31/2002/QĐ-BGD&ĐT), dựng từ bộ vẽ thanh đậm của ứng dụng Tập viết (luyenchudep.github.io).',
-    copyright: `Copyright 2026 The ${TEN_HO} Project Authors (https://luyenchudep.github.io)`,
+    ...thongTin(moTa),
     glyphs,
   });
   font.tables.os2 = Object.assign(font.tables.os2 || {}, {
@@ -553,10 +563,12 @@ function taoFont(kieu, nguon) {
      Thêm cụm 3 ký tự trước cụm 2 ký tự (vì GSUB khớp luật đầu tiên gặp), gồm cả thứ tự NFD chuẩn Unicode (dấu nặng đứng trước mũ/trăng). */
   const so = ch => glyphs.findIndex(g => g.unicode === ch.codePointAt(0));
   let soGhep = 0;
+  const dsGhep = [];   // [[mã thành phần...], mã kết quả], cho features.fea của UFO
   const ghep = (thanhPhan, kq) => {
     const ds = thanhPhan.map(so), d = so(kq);
     if (ds.every(i => i > 0) && d > 0) {
       font.substitution.add('ccmp', { sub: ds, by: d });
+      dsGhep.push([thanhPhan.map(c => c.codePointAt(0)), kq.codePointAt(0)]);
       soGhep++;
     }
   };
@@ -575,20 +587,37 @@ function taoFont(kieu, nguon) {
   for (const v of NGUYEN_AM) {
     for (const dt of DAU) ghep([v, dt], (v + dt).normalize('NFC'));
   }
+  for (const [nfd, ch] of THEM.ghep) ghep([...nfd], ch);
 
-  let ab = font.toArrayBuffer();
-  if (kieu.caretSlopeRise !== undefined && kieu.caretSlopeRun !== undefined) {
-    ab = suaBangHhea(ab, kieu.caretSlopeRise, kieu.caretSlopeRun);
-  }
-
-  const ra = path.join(GOC, 'font', kieu.file);
-  fs.mkdirSync(path.dirname(ra), { recursive: true });
-  fs.writeFileSync(ra, Buffer.from(ab));
-  return { file: kieu.file, soChu: glyphs.length - 3, soGhep, thieu, kb: Math.round(fs.statSync(ra).size / 1024) };
+  return { kieu, ten: kieu.ten, font, dsGhep, moTa, ab: UFO ? null : font.toArrayBuffer(), soChu: glyphs.length - 3, soGhep, thieu };
 }
 
+/* Dựng hết các kiểu trước, rồi mới đặt usWinAscent/usWinDescent chung cho từng họ */
 const nguon = chuanBiNguon();
-for (const k of KIEU) {
-  const kq = taoFont(k, nguon);
-  console.log(`Đã tạo font/${kq.file}: ${kq.soChu} ký tự, ${kq.soGhep} cụm ghép dấu, ${kq.kb} KB${kq.thieu.length ? ', thiếu: ' + kq.thieu.join(' ') : ''}`);
+const ds = KIEU.map(k => taoFont(k, nguon));
+if (UFO) ghiUfo(ds);
+else {
+  const win = winTheoHo(ds);
+  fs.mkdirSync(RA, { recursive: true });
+  for (const kq of ds) {
+    const { kieu } = kq, w = win[kq.ten];
+    const b = hauKy(kq.ab, { winAscent: w.asc, winDescent: w.desc, caretSlopeRise: kieu.caretSlopeRise, caretSlopeRun: kieu.caretSlopeRun });
+    fs.writeFileSync(path.join(RA, kieu.file), b);
+    console.log(`Đã tạo ${kieu.file}: ${kq.soChu} ký tự, ${kq.soGhep} cụm ghép dấu, ${Math.round(b.length / 1024)} KB, win ${w.asc}/${w.desc}${kq.thieu.length ? ', thiếu: ' + kq.thieu.join(' ') : ''}`);
+  }
+}
+
+/* --ufo: ghi nguồn UFO (đường cong gọn) cho repo font, usWinAscent/usWinDescent chung từng họ */
+function ghiUfo(ds) {
+  const win = {};
+  for (const kq of ds) {
+    const k = khungDoc(kq.font), w = win[kq.ten] || (win[kq.ten] = { asc: 0, desc: 0 });
+    w.asc = Math.max(w.asc, k.tren, kq.font.ascender);
+    w.desc = Math.max(w.desc, k.duoi, -kq.font.descender);
+  }
+  fs.mkdirSync(UFO, { recursive: true });
+  for (const kq of ds) {
+    const r = xuatUfo(UFO, kq.font, kq.kieu, kq.dsGhep, win[kq.ten], kq.moTa);
+    console.log(`Đã ghi ${path.relative(process.cwd(), r.duongDan)}: ${r.soGlyph} glyph, ${kq.soGhep} cụm ghép dấu, điểm viền ${r.soDiemTruoc} -> ${r.soDiemSau}, lệch lớn nhất ${r.lechLonNhat.toFixed(2)}${kq.thieu.length ? ', thiếu: ' + kq.thieu.join(' ') : ''}`);
+  }
 }
