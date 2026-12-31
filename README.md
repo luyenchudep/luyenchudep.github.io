@@ -24,7 +24,7 @@ Nên mở bằng Chrome hoặc Samsung Internet, rồi chọn **Thêm vào màn 
 </p>
 <p align="center"><sub>Tô · Chép · Xem viết chậm · Tự tô từng nét</sub></p>
 
-> **Bản 0.18.2, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới kiểm trên trình duyệt giả lập, chưa thử trên máy thật và chưa in thử trên giấy. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
+> **Bản 0.19.0, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới kiểm trên trình duyệt giả lập, chưa thử trên máy thật và chưa in thử trên giấy. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
 
 ---
 
@@ -58,7 +58,7 @@ Mỗi bài đi qua bốn bước: **Xem**, **Tô**, **Chép** và **Bài ôn**. 
 - Có 6 loại viết: viết máy (nét lớn nhỏ theo lực tay, có sẵn ngòi lá tre), ngòi vát, viết gel, viết lông, viết chì và dạ quang.
 - Nhấn vừa tay là ra nét đậm, không phải đè mạnh làm mòn ngòi S Pen. Chọn được độ nhạy Nhẹ tay, Vừa hoặc Mạnh tay, hay bấm **Đo lực tay của tôi** để ứng dụng canh theo tay bạn.
 - Có 12 màu mực, muốn thì tự pha thêm. Lưu được 4 cây viết hay dùng, nhấn giữ nút Viết để đổi cho nhanh. Nét được làm mượt khi tay hơi run.
-- Bật **Chỉ nhận S Pen** thì tựa cả bàn tay lên màn hình cũng không vẽ bậy. Nút trên thân S Pen đặt được làm gôm, hoàn tác hoặc đổi viết.
+- Ứng dụng tự nhận ngón tay hay viết cảm ứng; bật **Chỉ nhận S Pen** thì tựa cả bàn tay lên màn hình cũng không vẽ bậy. Nút trên thân S Pen đặt được làm gôm, hoàn tác hoặc đổi viết.
 - **Gôm** hỗ trợ 3 kiểu xóa: **Xóa từng đoạn**, **Xóa cả nét** và **Khoanh vùng** (vẽ vòng quanh chỗ cần xóa); có tùy chọn **Gôm xong tự quay về viết** và **Xóa cả trang**, dùng được cả trong hộp viết phóng to.
 - **Hộp viết phóng to:** viết chữ lớn ở nửa dưới màn hình cho dễ, tự canh mức phóng để chữ hoa và đuôi chữ luôn nằm trọn trong khung ở cả bốn kiểu chữ (xoay ngang thì hàng nút dời qua bên cho khung viết cao hơn). Viết tới mép thì hộp tự dịch qua phải, và chờ đủ lâu để bạn quay lại bỏ dấu.
 - Giao diện chia 4 khu (**Luyện viết**, **Giáo trình**, **Tập viết PDF**, **Hồ sơ**): trên máy tính bảng và máy tính là thanh bên ẩn hiện được; trên điện thoại, thanh 4 khu ẩn khi đang luyện viết để chừa thêm chỗ và mở bằng nút **☰** (hiện sẵn ở ba khu kia), còn khi xoay ngang 5 công cụ viết chuyển thành cột bên. Ghi chú của bài mở gọn qua nút **(i)** nổi trên trang.
@@ -98,7 +98,7 @@ Cả hai bộ đều Việt hóa đầy đủ (29 chữ thường, 29 chữ hoa,
 | Máy | Dùng thế nào |
 |---|---|
 | Điện thoại, máy tính bảng Samsung Galaxy có S Pen (mở bằng Chrome hoặc Samsung Internet) | Máy chính, dùng được mọi tính năng. Có thể mở tập viết PDF bằng Samsung Notes để viết bằng S Pen |
-| Máy tính bảng Android khác, máy tính dùng chuột hoặc viết cảm ứng | Dùng được. Nếu viết không ra nét, bạn tắt **Chỉ nhận S Pen** |
+| Máy tính bảng Android khác, máy tính dùng chuột hoặc viết cảm ứng | Dùng được. Nếu viết không ra nét, bạn vào Hồ sơ, đổi **Chỉ nhận S Pen** qua Tự nhận hoặc Tắt |
 | Máy đọc sách Boox | Dùng được, nhưng nét hiện ra hơi chậm |
 | reMarkable (2, Paper Pro, Paper Pro Move), Kindle Scribe | Dùng tập viết PDF xuất từ ứng dụng |
 

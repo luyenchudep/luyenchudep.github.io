@@ -1,2 +1,2 @@
-const APP_VER="0.18.2";
-const VERSION="Phiên bản 0.18.2 · bản thử nghiệm công khai · 30/12/2026";
+const APP_VER="0.19.0";
+const VERSION="Phiên bản 0.19.0 · bản thử nghiệm công khai · 31/12/2026";

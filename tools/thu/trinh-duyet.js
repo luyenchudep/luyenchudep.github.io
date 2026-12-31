@@ -9,10 +9,15 @@ const ngu = ms => new Promise(r => setTimeout(r, ms));
 module.exports = async () => {
   const sv = http.createServer((q, s) => { const u = q.url.split('?')[0], f = u === '/trang.html' ? null : path.join(REPO, 'index.html'); s.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); s.end(f ? fs.readFileSync(f) : '<p>trang khác</p>'); }).listen(0, '127.0.0.1');
   await ngu(100); const goc = `http://127.0.0.1:${sv.address().port}`;
-  const hs = fs.mkdtempSync(path.join(os.tmpdir(), 'tap-viet-thu-'));
   const exe = TIM.find(f => f && fs.existsSync(f)); if (!exe) throw new Error('Không tìm thấy Chrome hay Edge; đặt biến TRINH_DUYET');
-  const edge = spawn(exe, ['--headless=new', ...(process.env.CI ? ['--no-sandbox'] : []), '--remote-debugging-port=0', '--user-data-dir=' + hs, '--no-first-run', '--disable-extensions', 'about:blank'], { stdio: 'ignore' });
-  let cong; for (let i = 0; i < 80 && !cong; i++) { await ngu(150); try { cong = fs.readFileSync(path.join(hs, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch (e) {} }
+  /* Máy của GitHub đôi khi mở Chrome rất chậm hoặc kẹt: chờ tới 30 giây, không được thì tắt đi mở lại, tối đa 3 lần */
+  let hs, edge, cong;
+  for (let lan = 0; lan < 3 && !cong; lan++) {
+    hs = fs.mkdtempSync(path.join(os.tmpdir(), 'tap-viet-thu-'));
+    edge = spawn(exe, ['--headless=new', ...(process.env.CI ? ['--no-sandbox'] : []), '--remote-debugging-port=0', '--user-data-dir=' + hs, '--no-first-run', '--disable-extensions', 'about:blank'], { stdio: 'ignore' });
+    for (let i = 0; i < 200 && !cong; i++) { await ngu(150); try { cong = fs.readFileSync(path.join(hs, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch (e) {} }
+    if (!cong) { edge.kill(); await ngu(500); }
+  }
   if (!cong) throw new Error('Trình duyệt không khởi động được');
   const ds = await (await fetch(`http://127.0.0.1:${cong}/json`)).json(), ws = new WebSocket(ds.find(x => x.type === 'page').webSocketDebuggerUrl);
   await new Promise(r => ws.onopen = r); let id = 0; const cho = new Map(), loi = [];
@@ -28,7 +33,7 @@ module.exports = async () => {
   M.bam = async sel => { const p = await M.js(`const e=document.querySelector(${JSON.stringify(sel)});if(!e)return null;{const q=e.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)e.scrollIntoView({block:"center"})}const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]`); if (!p) { loi.push('không có nút ' + sel); return; } await M.cham('touchStart', [p]); await M.cham('touchEnd', []); await ngu(450); };
   M.lui = async () => { const h = (await M.gui('Page.getNavigationHistory')).result; if (h.currentIndex > 0) await M.gui('Page.navigateToHistoryEntry', { entryId: h.entries[h.currentIndex - 1].id }); await ngu(700); return (await M.gui('Page.getNavigationHistory')).result.currentIndex; };
   M.dong = async () => { ws.close(); edge.kill(); sv.close(); await ngu(600); try { fs.rmSync(hs, { recursive: true, force: true, maxRetries: 3 }); } catch (e) {} };
-  M.donDep = async (u = '/index.html') => { await M.mo(u); await M.js(`localStorage.clear();await new Promise(r=>{const t=idb&&[...idb.objectStoreNames];if(!t||!t.length)return r();const x=idb.transaction(t,'readwrite');t.forEach(n=>x.objectStore(n).clear());x.oncomplete=r;x.onerror=r});inkDirty=false;strokes=[]`); await M.mo(u); await M.js(`store.set('seenGuide3',true);GS.set('v45Tip',true);GS.set('v42Init',true);closeSheets()`); await M.mo(u); };
+  M.donDep = async (u = '/index.html') => { await M.mo(u); await M.js(`localStorage.clear();await new Promise(r=>{const t=idb&&[...idb.objectStoreNames];if(!t||!t.length)return r();const x=idb.transaction(t,'readwrite');t.forEach(n=>x.objectStore(n).clear());x.oncomplete=r;x.onerror=r});inkDirty=false;strokes=[]`); await M.mo(u); await M.js(`store.set('seenGuide3',true);GS.set('v45Tip',true);GS.set('v42Init',true);GS.set('chao',true);S.penOnly=true;saveS();closeSheets()`); await M.mo(u); };
   await M.gui('Page.enable'); await M.gui('Runtime.enable'); await M.gui('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   return M;
 };

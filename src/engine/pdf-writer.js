@@ -297,6 +297,7 @@ function applyTheme(){
   if(tn==="light"||tn==="dark"||tn==="eink")document.body.classList.add(tn);
   document.body.classList.toggle("lefthand",!!S.leftHand);
   document.body.classList.toggle("accK",S.accent==="black"&&tn!=="eink");
+  document.body.classList.toggle("chuLon",S.coChu==="lon");document.body.classList.toggle("chuRatLon",S.coChu==="ratlon");
   updatePenBadge();
   const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content=T.paper;
 }

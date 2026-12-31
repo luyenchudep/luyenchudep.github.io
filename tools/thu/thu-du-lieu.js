@@ -81,9 +81,11 @@
   await M.mo(); const buoi = await js(`closeSheets();done=new Set(LESSONS.slice(0,NREAL).map(l=>l.id));sessStart();const r=sess.steps.map(x=>x.label);sessEnd();return r`);
   la('học hết: buổi tập ghi Tập lại bài cũ', buoi && buoi.includes('Tập lại bài cũ') && !buoi.includes('Bài mới'), buoi);
 
-  /* 11. Bảng phân tích không còn điểm tổng */
+  /* 11. Bảng phân tích có điểm trang và điểm độ mượt; trang chưa chấm được chữ nào thì không ghi điểm */
   const bang = await js(`lastMetrics={ang:75,target:75,diff:0,sd:2,ratio:2,avgP:.6,fluency:40,geo:{shapeScore:90},slantScore:90,totalScore:50};openScoreReport();return document.getElementById('genBox').textContent`);
-  la('ẩn điểm tổng và điểm độ mượt', bang && !/Tổng điểm|Độ mượt|khựng/.test(bang) && /Khớp đường nét mẫu/.test(bang), bang);
+  la('bảng phân tích: có điểm trang, điểm độ mượt, điểm khớp mẫu', bang && /50\/100Điểm trang này/.test(bang) && /40\/100Độ mượt/.test(bang) && /Khớp đường nét mẫu/.test(bang), bang);
+  const bangTu = await js(`lastMetrics={ang:75,target:75,diff:0,sd:2,ratio:2,avgP:.6,fluency:90,geo:{shapeScore:null,matchedCount:0,baseDrift:null},slantScore:90,totalScore:null};openScoreReport();return document.getElementById('genBox').textContent`);
+  la('trang chỉ có từ và câu: ghi rõ chưa tính điểm', bangTu && /—Điểm trang này/.test(bangTu) && /chưa tính điểm/.test(bangTu) && !/null|undefined|NaN/.test(bangTu), bangTu);
 
   }
   la('không lỗi JavaScript', !M.loi.length, M.loi.slice(0, 3)); console.log(dat + '/' + tong); await M.dong(); process.exit(dat === tong ? 0 : 1);

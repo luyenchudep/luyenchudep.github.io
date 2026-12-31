@@ -1,19 +1,19 @@
 
 :root{
   --ink:#1F1B16;--muted:#52473B;--line:#D4C8B4;--soft:#E9E0CE;--bg:#ECE5D5;--paper:#F7F2E7;
-  --accent:#184E9E;--accent-ink:#FFFFFF;--hl:#E2ECF9;--toast:#2B251F;--danger:#B81D18;--danger-bg:#FCEAE8;--ok:#157A3B;
+  --accent:#184E9E;--accent-ink:#FFFFFF;--hl:#E2ECF9;--toast:#2B251F;--danger:#B81D18;--danger-ink:#FFFFFF;--danger-bg:#FCEAE8;--ok:#157A3B;--ok-ink:#FFFFFF;
 }
 body.light{
   --ink:#161616;--muted:#4A4A4A;--line:#D4D4D4;--soft:#EBEBEB;--bg:#F0F0EE;--paper:#FFFFFF;
-  --accent:#1A56B0;--accent-ink:#FFFFFF;--hl:#E8F0FC;--toast:#222222;--danger:#C41E19;--danger-bg:#FDECEB;--ok:#157A3B;
+  --accent:#1A56B0;--accent-ink:#FFFFFF;--hl:#E8F0FC;--toast:#222222;--danger:#C41E19;--danger-ink:#FFFFFF;--danger-bg:#FDECEB;--ok:#157A3B;--ok-ink:#FFFFFF;
 }
 body.dark{
   --ink:#F0EDE6;--muted:#B5BAC2;--line:#353B45;--soft:#252A31;--bg:#111317;--paper:#1B1E23;
-  --accent:#82B4FF;--accent-ink:#0F1724;--hl:#233147;--toast:#333942;--danger:#FF7870;--danger-bg:#3B1E1D;--ok:#34C76A;
+  --accent:#82B4FF;--accent-ink:#0F1724;--hl:#233147;--toast:#333942;--danger:#FF7870;--danger-ink:#0F1724;--danger-bg:#3B1E1D;--ok:#34C76A;--ok-ink:#0F1724;
 }
 body.eink{
   --ink:#000000;--muted:#222222;--line:#000000;--soft:#F2F2F2;--bg:#FFFFFF;--paper:#FFFFFF;
-  --accent:#000000;--accent-ink:#FFFFFF;--hl:#E8E8E8;--toast:#000000;--danger:#000000;--danger-bg:#EDEDED;--ok:#000000;
+  --accent:#000000;--accent-ink:#FFFFFF;--hl:#E8E8E8;--toast:#000000;--danger:#000000;--danger-ink:#FFFFFF;--danger-bg:#EDEDED;--ok:#000000;--ok-ink:#FFFFFF;
 }
 body.eink *{box-shadow:none!important;transition:none!important}
 /* Left-handed mode: mirror floating stage controls & workspace split */
@@ -126,7 +126,7 @@ header{
   min-height:46px;padding:0 11px;font-size:14px;font-weight:600;
   color:var(--ink);white-space:nowrap;flex:0 0 auto;
 }
-#done.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+#done.on{background:var(--ok);color:var(--ok-ink);border-color:var(--ok)}
 #theme{min-width:46px;height:46px;font-size:19px}
 
 #note{
@@ -245,14 +245,14 @@ canvas{position:absolute;left:0;top:0;touch-action:none}
   background:var(--ink);color:var(--paper);box-shadow:0 3px 10px rgba(0,0,0,.22);
 }
 #cmp.on{display:inline-flex;align-items:center;gap:6px}
-#cmp.act{background:var(--danger);border-color:var(--danger);color:#fff}
+#cmp.act{background:var(--danger);border-color:var(--danger);color:var(--danger-ink)}
 #grade{display:none;gap:8px;pointer-events:auto}
 #grade.on{display:flex}
 #grade button{
   border:1.5px solid var(--line);border-radius:22px;min-height:46px;
   padding:8px 15px;font-size:15px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.18);
 }
-#grade .ok{background:var(--ok);border-color:var(--ok);color:#fff}
+#grade .ok{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
 #grade .no{background:var(--paper);color:var(--ink);border-color:var(--ink)}
 
 /* Thanh đo góc nghiêng góc dưới trái (không vướng tay phải) */
@@ -351,7 +351,7 @@ footer{
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
 .btn.ghost{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
 .btn.danger{background:var(--danger-bg);color:var(--danger);border:1.5px solid var(--danger)}
-.btn.danger.arm{background:var(--danger);color:#fff}
+.btn.danger.arm{background:var(--danger);color:var(--danger-ink)}
 
 textarea{
   width:100%;min-height:160px;font:inherit;font-size:17px;line-height:1.5;
@@ -480,7 +480,7 @@ header{padding:6px 10px 6px}
 #modes button.on{background:var(--accent);color:var(--accent-ink);box-shadow:none}
 .n{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;border:1.5px solid currentColor;font-size:11.5px;font-weight:700;line-height:1;flex:0 0 auto}
 #done{min-height:48px;height:48px;border:0;background:var(--soft);display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:12px}
-#done.on{background:var(--ok);color:#fff}
+#done.on{background:var(--ok);color:var(--ok-ink)}
 #subbar{margin-top:0}
 #note{display:flex;align-items:flex-start;gap:8px;margin-top:6px;padding:6px 10px;font-size:14px;cursor:pointer}
 #note .i{width:18px;height:18px;margin-top:1px;color:var(--accent)}
@@ -489,7 +489,7 @@ header{padding:6px 10px 6px}
 /* vùng viết */
 #redoBtn{border:0;background:var(--paper);gap:6px;min-height:44px}
 #cmp{border:0;background:var(--accent);color:var(--accent-ink);min-height:44px;gap:6px}
-#cmp.act{background:var(--danger);color:#fff}
+#cmp.act{background:var(--danger);color:var(--danger-ink)}
 #grade .no{border-color:var(--line)}
 #zboxBar button{min-height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
 #zboxBar .i{width:20px;height:20px}
@@ -534,7 +534,7 @@ header{padding:6px 10px 6px}
 .tile .i{width:24px;height:24px;color:var(--accent)}
 .tile b{font-size:14.5px;font-weight:700;line-height:1.25}
 .tile small{font-size:12px;color:var(--muted);line-height:1.25}
-.tile .badge{position:absolute;top:10px;right:10px;background:var(--danger);color:#fff;font-size:11.5px;font-weight:700;border-radius:10px;padding:1px 7px}
+.tile .badge{position:absolute;top:10px;right:10px;background:var(--danger);color:var(--danger-ink);font-size:11.5px;font-weight:700;border-radius:10px;padding:1px 7px}
 .li{gap:12px;border-bottom:0;border-radius:12px;padding:10px;min-height:50px;font-size:16px}
 .li .ck{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
 .li .ck .i{width:22px;height:22px}
@@ -621,7 +621,7 @@ details.part>summary::after{content:"";width:8px;height:8px;border-right:2px sol
 details.part[open]>summary::after{transform:rotate(-135deg)}
 details.part .pn{flex:1;font-size:15px;font-weight:700;color:var(--ink);line-height:1.3}
 details.part .pc{font-size:12.5px;font-weight:700;color:var(--muted);background:var(--paper);border-radius:10px;padding:2px 9px}
-details.part .pc.full{background:var(--ok);color:#fff}
+details.part .pc.full{background:var(--ok);color:var(--ok-ink)}
 details.part.cur .pn{color:var(--accent)}
 details.part[open]{padding:0 6px 6px}
 details.part[open]>summary{padding:0 8px}
@@ -865,3 +865,22 @@ input,textarea{-webkit-user-select:text;user-select:text}
 }
 /* Tay trái: thanh đầu đảo chiều, nút hay chạm nằm bên tay phải cầm máy */
 body.lefthand #topbar,body.lefthand #modesRow{flex-direction:row-reverse}
+
+/* ===== BÀN PHÍM, CỠ CHỮ GIAO DIỆN (bản 0.19) ===== */
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.seg :focus-visible,.popSeg :focus-visible,.animTabs :focus-visible,#modes :focus-visible{outline-offset:-3px}
+.anChu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.liMo{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0;min-height:44px}
+body.chuLon #menuBox>*,body.chuLon #eraserBox>*,body.chuLon #noteTxt,body.chuLon #sessTxt,body.chuLon .box .prog,body.chuLon .card p,body.chuLon .card li,body.chuLon .card .goal,body.chuLon .card h4,body.chuLon .kv,body.chuLon .sideAct .btn{zoom:1.15}
+body.chuRatLon #menuBox>*,body.chuRatLon #eraserBox>*,body.chuRatLon #noteTxt,body.chuRatLon #sessTxt,body.chuRatLon .box .prog,body.chuRatLon .card p,body.chuRatLon .card li,body.chuRatLon .card .goal,body.chuRatLon .card h4,body.chuRatLon .kv,body.chuRatLon .sideAct .btn{zoom:1.3}
+body.chuLon #menuBox .prog,body.chuLon #eraserBox .prog,body.chuRatLon #menuBox .prog,body.chuRatLon #eraserBox .prog{zoom:1}
+body.chuLon #menuBox>.prog,body.chuLon #eraserBox>.prog{zoom:1.15}
+body.chuRatLon #menuBox>.prog,body.chuRatLon #eraserBox>.prog{zoom:1.3}
+body.chuLon #toast{font-size:16px}
+body.chuRatLon #toast{font-size:18px}
+.box:focus{outline:none}
+/* Dòng bài học: nút mở bài chiếm hết chiều cao dòng, giữ đúng cỡ dòng như trước */
+.li{padding-top:0;padding-bottom:0}
+.liMo{min-height:50px}
+#sideBody details.part .li{padding-top:0;padding-bottom:0}
+#sideBody .liMo{min-height:44px}

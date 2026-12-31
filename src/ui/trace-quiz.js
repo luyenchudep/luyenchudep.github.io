@@ -194,8 +194,8 @@ function bindQuizCanvas(){
   cv.onpointerdown=e=>{
     if(animState.mode!=="quiz"||!quiz.geom||quiz.idx>=animState.strokes.length)return;
     if(quiz.live&&e.pointerId!==quiz.live.pid)return;
-    if(e.pointerType==="pen"&&!GS.get("penSeen",false))GS.set("penSeen",true);
-    const allow=e.pointerType==="pen"||e.pointerType==="mouse"||!S.penOnly||!GS.get("penSeen",false);
+    if(e.pointerType==="pen")gapViet();
+    const allow=e.pointerType==="pen"||e.pointerType==="mouse"||!chiNhanViet()||!GS.get("penSeen",false);
     if(!allow){if(e.pointerType==="touch"){quiz.msg="Dùng S Pen để tô · đang bật Chỉ nhận S Pen";quiz.msgKind="err";drawQuizFrame()}return}
     e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
     if(quiz.timer){clearTimeout(quiz.timer);quiz.timer=0}

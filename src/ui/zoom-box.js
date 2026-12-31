@@ -103,8 +103,9 @@ function zboxPos(e){
 function clearZBFx(){zbfCtx.setTransform(1,0,0,1,0,0);zbfCtx.clearRect(0,0,zboxFx.width,zboxFx.height)}
 zboxCv.addEventListener("pointerdown",e=>{
   if(exporting)return;
+  if(e.pointerType==="pen"){gapViet();if(zbox.live&&zbox.live.fromTouch&&!zbox.live.erase){redoStack=zbox.live.redo0||redoStack;zbox.live=null;paperSoundStop();if(history.length)strokes=history.pop();renderInk()}}
   if(zbox.live&&e.pointerId!==zbox.live.pid)return;
-  const isPen=e.pointerType==="pen"||e.pointerType==="mouse"||(!S.penOnly);
+  const isPen=e.pointerType==="pen"||e.pointerType==="mouse"||!chiNhanViet();
   if(!isPen)return;
   clearZBFx();clearTimeout(zbox.advTimer);
   e.preventDefault();try{zboxCv.setPointerCapture(e.pointerId)}catch(_){}
@@ -116,7 +117,7 @@ zboxCv.addEventListener("pointerdown",e=>{
   if(erase){zbox.live={erase:true,changed:false,pid:e.pointerId,redo0:redoStack.slice()};snapshot();eraseAt(zboxPos(e),zboxZoom());return}
   snapshot();
   const q=zboxPos(e);q[2]=Math.min(q[2],(S.pFull||.38)*.45);
-  zbox.live={tp:S.penType,c:S.color,w:S.width,pr:S.pressure,ct:S.contrast,na:S.nibAngle,tl:S.tiltOn,pf:S.pFull||.38,p:[q],pid:e.pointerId};
+  zbox.live={tp:S.penType,c:S.color,w:S.width,pr:S.pressure,ct:S.contrast,na:S.nibAngle,tl:S.tiltOn,pf:S.pFull||.38,p:[q],fromTouch:e.pointerType==="touch",pid:e.pointerId};
   const d=Math.min(devicePixelRatio||1,3),{sx,sy}=zboxViewRect();
   zbfCtx.setTransform(d*zboxZoom(),0,0,d*zboxZoom(),-sx*d*zboxZoom(),-sy*d*zboxZoom());
   drawStroke(zbfCtx,zbox.live,true);
@@ -150,7 +151,7 @@ function endZBoxStroke(e){
   if(e&&e.pointerId!=null&&e.pointerId!==zbox.live.pid)return;
   if(zbox.live.erase){if(zbox.live.vung){if(xoaTrongVong(zbox.live.vung))zbox.live.changed=true}else gomXong()}   /* xử lý hết điểm gôm còn chờ (hoặc vòng khoanh) trước khi kết thúc */
   clearZBFx();paperSoundStop();
-  const st=zbox.live;zbox.live=null;const redo0=st.redo0;delete st.pid;delete st.redo0;
+  const st=zbox.live;zbox.live=null;const redo0=st.redo0;delete st.pid;delete st.redo0;delete st.fromTouch;
   if(!st.erase){
     st.p=simplifyStroke(st.p,0.32);
     strokes.push(st);

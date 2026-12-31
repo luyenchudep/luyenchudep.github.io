@@ -54,6 +54,7 @@ function datTrang(id) { document.querySelectorAll(".sheet.trang").forEach(s => s
 function lopBang() {
   document.body.classList.toggle("coBang", !!document.querySelector(".sheet.open"));
   document.body.classList.toggle("coTrang", !!document.querySelector(".sheet.open.trang"));
+  dongBoBang();
 }
 /* Nút tải xuống trên từng bài trong Giáo trình: mở Tập viết PDF đúng bài đó, không đổi bài đang tập */
 HANH_DONG.pdfBai = el => {
@@ -179,16 +180,19 @@ for (const loai of ["click", "pointerup"]) document.addEventListener(loai, () =>
 window.addEventListener("popstate", () => {
   if (!coMucTroVe) return;
   coMucTroVe = false;
+  if (!lopTren()) { window.history.back(); return; }
+  dongLopTren();
+  themMucTroVe();
+});
+function dongLopTren() {
   const l = lopTren();
-  if (!l) { window.history.back(); return; }
   if (l === "pop") closePop();
   else if (l === "thanh") dongThanh();
   else if (l === "bang") closeSheets();
   else if (l === "xem") moNganXem(false);
   else if (l === "hopViet") toggleZBox();
-  else HANH_DONG.tapTrung();
-  themMucTroVe();
-});
+  else if (l === "tapTrung") HANH_DONG.tapTrung();
+}
 
 dungThanhKhu();
 apGhimXem();

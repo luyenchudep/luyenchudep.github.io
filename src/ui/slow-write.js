@@ -162,8 +162,8 @@ function bindMemCanvas(cv){
   cv.addEventListener("pointerdown",e=>{
     if(animState.mode!=="watch"||animState.mem!=="hide"||!animState.memGeom)return;
     if(animState.memLive&&e.pointerId!==animState.memLive.pid)return;
-    if(e.pointerType==="pen"&&!GS.get("penSeen",false))GS.set("penSeen",true);
-    const allow=e.pointerType==="pen"||e.pointerType==="mouse"||!S.penOnly||!GS.get("penSeen",false);
+    if(e.pointerType==="pen")gapViet();
+    const allow=e.pointerType==="pen"||e.pointerType==="mouse"||!chiNhanViet()||!GS.get("penSeen",false);
     if(!allow){if(e.pointerType==="touch")toast("Dùng S Pen để viết · đang bật Chỉ nhận S Pen");return}
     e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
     const q=ptOf(e);q[2]=Math.min(q[2],(S.pFull||.38)*.45);

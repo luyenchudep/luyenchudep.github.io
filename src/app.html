@@ -27,6 +27,7 @@
 <style>
 <!-- @include style/fonts.css -->
 <!-- @include style/app.css -->
+<!-- @include style/man-chao.css -->
 </style>
 </head>
 <body>
@@ -54,9 +55,9 @@
       <button class="ibtn" id="bAa" data-action="moAa" aria-label="Cỡ dòng, màu giấy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8.4 5h1.2L15 19M5.2 14.2h7.6"/><circle cx="18.4" cy="15.6" r="2.6"/><path d="M21 12.6V19"/></svg></button>
     </div>
     <div id="subbar">
-      <div id="note" data-action="moGhiChu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.8v.1"/></svg><span id="noteTxt"></span></div>
+      <div id="note" role="button" tabindex="0" aria-label="Đóng ghi chú của bài" data-action="moGhiChu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.8v.1"/></svg><span id="noteTxt"></span></div>
       <div id="session"><span id="sessTxt"></span><button data-action="buoiTiep">Tiếp ›</button><button class="x" data-action="buoiKet" aria-label="Kết thúc buổi tập">✕</button></div>
-      <div id="warn">Đang mở file trực tiếp nên trình duyệt không lưu được bài viết và tiến độ. Bạn mở bằng link luyenchudep.github.io để ứng dụng tự lưu.</div>
+      <div id="warn" role="alert">Đang mở file trực tiếp nên trình duyệt không lưu được bài viết và tiến độ. Bạn mở bằng link luyenchudep.github.io để ứng dụng tự lưu.</div>
     </div>
   </header>
 
@@ -75,7 +76,7 @@
     </aside>
     <div id="stage">
       <div id="canvasWrap">
-        <canvas id="bg"></canvas><canvas id="ink"></canvas><canvas id="fx"></canvas>
+        <canvas id="bg" aria-hidden="true"></canvas><canvas id="ink" role="img" aria-label="Trang viết"></canvas><canvas id="fx" aria-hidden="true"></canvas>
         <div id="stageTop">
           <div id="stageLeft">
             <div id="favDock"></div>
@@ -119,22 +120,22 @@
   </footer>
 </div>
 
-<div class="sheet" id="menu" data-action="dongBangNen"><div class="box" id="menuBox"></div></div>
-<div class="sheet" id="pen" data-action="dongBangNen"><div class="box" id="penBox"></div></div>
-<div class="sheet" id="eraserSheet" data-action="dongBangNen"><div class="box" id="eraserBox"></div></div>
-<div class="sheet" id="card" data-action="dongBangNen"><div class="box card" id="cardBox"></div></div>
-<div class="sheet" id="gen" data-action="dongBangNen"><div class="box card" id="genBox"></div></div>
-<div class="sheet" id="custom" data-action="dongBangNen"><div class="box">
+<div class="sheet" id="menu" role="dialog" aria-modal="true" aria-label="Giáo trình và Hồ sơ" data-action="dongBangNen"><div class="box" id="menuBox"></div></div>
+<div class="sheet" id="pen" role="dialog" aria-modal="true" aria-label="Chỉnh viết" data-action="dongBangNen"><div class="box" id="penBox"></div></div>
+<div class="sheet" id="eraserSheet" role="dialog" aria-modal="true" aria-label="Gôm" data-action="dongBangNen"><div class="box" id="eraserBox"></div></div>
+<div class="sheet" id="card" role="dialog" aria-modal="true" aria-label="Xem bài học" data-action="dongBangNen"><div class="box card" id="cardBox"></div></div>
+<div class="sheet" id="gen" role="dialog" aria-modal="true" aria-label="Bảng thông tin" data-action="dongBangNen"><div class="box card" id="genBox"></div></div>
+<div class="sheet" id="custom" role="dialog" aria-modal="true" aria-label="Bài tự do" data-action="dongBangNen"><div class="box">
   <h3>Bài tự do</h3>
   <div class="prog">Mỗi dòng bạn gõ vào sẽ thành một dòng chữ mẫu đen, hai dòng chữ mờ để tô và một dòng trống để tự viết.</div>
-  <textarea id="customText" placeholder="Dán đoạn văn, câu thơ, ghi chú… cần tập viết"></textarea>
+  <textarea id="customText" aria-label="Nội dung bài tự do" placeholder="Dán đoạn văn, câu thơ, ghi chú… cần tập viết"></textarea>
   <button class="btn ghost" id="customPrevBtn" style="display:none" data-action="layLaiTuDo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Lấy lại nội dung trước khi luyện tên</button>
   <button class="btn primary" data-action="luuTuDo">Lưu và tập</button>
   <button class="btn ghost" data-action="dongBang">Hủy</button>
 </div></div>
 <input type="file" id="paperFile" accept="image/*" capture="environment" style="display:none" data-doi="luuHinhGiay">
 <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" data-doi="khoiPhucSaoLuu">
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="popLayer" data-nhan="dongPopNen"><div id="popBox"></div></div>
 
 <script>
@@ -177,6 +178,8 @@
 <!-- @include ui/float-bar.js -->
 <!-- @include ui/nut-chung.js -->
 <!-- @include ui/khu.js -->
+<!-- @include ui/tro-nang.js -->
+<!-- @include ui/man-chao.js -->
 <!-- @include main.js -->
 </script>
 </body>
