@@ -1,0 +1,9 @@
+/* ================== THANH BÁO BẢN MỚI (bản 0.20) ================== */
+#banMoi{display:none;position:fixed;z-index:45;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+  width:max-content;max-width:calc(100vw - 20px);align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:16px;
+  background:var(--paper);color:var(--ink);border:1.5px solid var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.22);font-size:15px}
+#banMoi.on{display:flex}
+#banMoi span{font-weight:600}
+#banMoi button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;white-space:nowrap}
+#banMoi button.chinh{background:var(--accent);color:var(--accent-ink);font-weight:700}
+body.eink #banMoi{box-shadow:none;border:2px solid #000}

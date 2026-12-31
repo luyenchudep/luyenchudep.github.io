@@ -1,5 +1,12 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.20.0 (31/12/2026): cài được lên máy, chạy không cần mạng
+
+- **Chạy không cần mạng:** mở ứng dụng trên web một lần khi có mạng, từ lần sau tắt mạng vẫn mở, viết và lưu được.
+- **Cài lên máy như một ứng dụng:** có biểu tượng riêng (chữ a trên 4 ô li) và mở ra không còn thanh địa chỉ. Bạn vào Hồ sơ → Ứng dụng trên máy → **Cài lên máy**; trình duyệt không hiện hộp cài thì ứng dụng chỉ cách làm. Trên Android, bài đã viết trong cùng trình duyệt vẫn còn.
+- **Trên iPhone, iPad:** ứng dụng đã cài lưu bài riêng với Safari. Muốn đem bài qua, bạn sao lưu trong Safari rồi khôi phục trong ứng dụng đã cài.
+- **Báo khi có bản mới:** bản mới được tải sẵn rồi mới báo. Bấm **Cập nhật** thì ứng dụng lưu nét xong mới đổi bản; bấm **Để sau** thì viết tiếp, trang không tự tải lại. Trong Hồ sơ có thêm nút **Kiểm tra bản mới**.
+
 ## Bản 0.19.0 (31/12/2026): màn chào cho người mới, chấm điểm lại từ đầu
 
 - **Màn chào cho người mới:** lần đầu mở, ứng dụng hỏi bạn tập cho ai và viết bằng gì. Bé học tiểu học vào chữ Sao Mai trên 4 ô li; người lớn chọn Thanh đậm kiểu Pháp hoặc Nét đều. Chạm nhiều nhất 3 lần là viết được. Người đang dùng không gặp màn này.

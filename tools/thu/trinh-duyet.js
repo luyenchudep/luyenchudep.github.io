@@ -6,8 +6,9 @@ const REPO = path.join(__dirname, '../..');
 const TIM = [process.env.TRINH_DUYET, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
 const ngu = ms => new Promise(r => setTimeout(r, ms));
-module.exports = async () => {
-  const sv = http.createServer((q, s) => { const u = q.url.split('?')[0], f = u === '/trang.html' ? null : path.join(REPO, 'index.html'); s.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); s.end(f ? fs.readFileSync(f) : '<p>trang khác</p>'); }).listen(0, '127.0.0.1');
+/* phucVu(đường dẫn) → { kieu, noi, ma } hoặc null: phép thử tự trả lời thay cho máy chủ mặc định (mọi đường dẫn đều ra index.html) */
+module.exports = async ({ phucVu } = {}) => {
+  const sv = http.createServer((q, s) => { const u = q.url.split('?')[0], rieng = phucVu && phucVu(u); if (rieng) { s.writeHead(rieng.ma || 200, { 'content-type': rieng.kieu, 'cache-control': 'no-store' }); s.end(rieng.noi); return; } const f = u === '/trang.html' ? null : path.join(REPO, 'index.html'); s.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); s.end(f ? fs.readFileSync(f) : '<p>trang khác</p>'); }).listen(0, '127.0.0.1');
   await ngu(100); const goc = `http://127.0.0.1:${sv.address().port}`;
   const exe = TIM.find(f => f && fs.existsSync(f)); if (!exe) throw new Error('Không tìm thấy Chrome hay Edge; đặt biến TRINH_DUYET');
   /* Máy của GitHub đôi khi mở Chrome rất chậm hoặc kẹt: chờ tới 30 giây, không được thì tắt đi mở lại, tối đa 3 lần */
@@ -23,6 +24,9 @@ module.exports = async () => {
   await new Promise(r => ws.onopen = r); let id = 0; const cho = new Map(), loi = [];
   ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id) { const f = cho.get(d.id); cho.delete(d.id); f && f(d); } else if (d.method === 'Runtime.exceptionThrown') loi.push((d.params.exceptionDetails.exception || {}).description || d.params.exceptionDetails.text); else if (d.method === 'Page.javascriptDialogOpening') M.gui('Page.handleJavaScriptDialog', { accept: true }); };
   const M = { loi, goc, ngu };
+  const congSv = sv.address().port;
+  M.tatMang = () => new Promise(r => { sv.close(r); sv.closeAllConnections(); });
+  M.moMang = () => new Promise(r => sv.listen(congSv, '127.0.0.1', r));
   M.gui = (method, params = {}) => new Promise(r => { const i = ++id; cho.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
   M.js = async t => { const r = await M.gui('Runtime.evaluate', { expression: `(async()=>{${t}})()`, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) { loi.push('[js] ' + (r.result.exceptionDetails.exception || {}).description + ' <- ' + t.slice(0, 80)); return null; } return r.result.result.value; };
   M.kho = async (w, h, dpr = 2.625) => { await M.gui('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: dpr, mobile: true, screenWidth: w, screenHeight: h, screenOrientation: w > h ? { type: 'landscapePrimary', angle: 90 } : { type: 'portraitPrimary', angle: 0 } }); await ngu(900); };

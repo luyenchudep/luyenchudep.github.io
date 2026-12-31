@@ -4,13 +4,13 @@ Luyện chữ đẹp tiếng Việt với bốn kiểu chữ: Thanh đậm kiể
 
 Bạn viết bằng S Pen, viết cảm ứng khác hay ngón tay lên màn hình. Ứng dụng chỉ cho bạn từng nét: đặt viết ở đâu, kéo theo hướng nào, nét nào viết trước, nét nào viết sau. Muốn tập trên giấy thì in tập viết ra khổ A4, A5, hoặc chép vào máy reMarkable, Samsung Notes.
 
-Ứng dụng miễn phí, không quảng cáo, không cần tạo tài khoản. Toàn bộ chỉ gói trong một file HTML, tải file về máy thì không có mạng vẫn mở được, và không gửi bất cứ thứ gì của bạn ra ngoài.
+Ứng dụng miễn phí, không quảng cáo, không cần tạo tài khoản. Mở trên web một lần, từ lần sau không có mạng vẫn mở được; muốn giữ riêng thì tải về một file HTML duy nhất. Ứng dụng không gửi bất cứ thứ gì của bạn ra ngoài.
 
 👉 **[Mở ứng dụng để tập](https://luyenchudep.github.io/)**
 
 Địa chỉ cũ luyenchudep.github.io/tap-viet-spen vẫn tự chuyển sang địa chỉ mới, bài viết đã lưu trên máy không bị mất.
 
-Nên mở bằng Chrome hoặc Samsung Internet, rồi chọn **Thêm vào màn hình chính** để lần sau mở như một ứng dụng bình thường.
+Nên mở bằng Chrome hoặc Samsung Internet, rồi vào Hồ sơ → Ứng dụng trên máy → **Cài lên máy** để lần sau mở như một ứng dụng bình thường.
 
 <p align="center">
   <img src="anh/1-trang-to.png" width="260" alt="Trang tập đang ở bước Tô: dòng trên chữ rõ, dòng dưới chữ mờ dần">
@@ -24,7 +24,7 @@ Nên mở bằng Chrome hoặc Samsung Internet, rồi chọn **Thêm vào màn 
 </p>
 <p align="center"><sub>Tô · Chép · Xem viết chậm · Tự tô từng nét</sub></p>
 
-> **Bản 0.19.0, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới kiểm trên trình duyệt giả lập, chưa thử trên máy thật và chưa in thử trên giấy. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
+> **Bản 0.20.0, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới kiểm trên trình duyệt giả lập, chưa thử trên máy thật và chưa in thử trên giấy. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
 
 ---
 
@@ -106,7 +106,7 @@ Cả hai bộ đều Việt hóa đầy đủ (29 chữ thường, 29 chữ hoa,
 
 ## Bắt đầu
 
-1. **Mở trên web (nên chọn cách này):** vào [luyenchudep.github.io](https://luyenchudep.github.io/) trên điện thoại, máy tính bảng hay máy tính, rồi chọn **Thêm vào màn hình chính**.
+1. **Mở trên web (nên chọn cách này):** vào [luyenchudep.github.io](https://luyenchudep.github.io/) trên điện thoại, máy tính bảng hay máy tính, rồi vào Hồ sơ → Ứng dụng trên máy → **Cài lên máy**. Sau lần mở đầu tiên, không có mạng vẫn dùng được.
 2. **Mở file trên máy:** tải file `index.html` về rồi mở bằng trình duyệt. Có trình duyệt trên điện thoại không cho lưu bài khi mở file theo cách này, nên cách 1 chắc ăn hơn.
 
 ## Bài viết của bạn được lưu ở đâu

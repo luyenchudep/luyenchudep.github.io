@@ -144,11 +144,11 @@ async function loadInk(){
   if(early.length)saveInk();tinhMepNet();renderInk();measure();
   if(inkMaxX>W+2&&!daBaoNetNgoai&&!zbox.on){daBaoNetNgoai=true;toast("Còn nét ở ngoài mép phải · kéo 2 ngón qua trái để xem")}
 }
-let saveT=0,jT=0;
+let saveT=0,jT=0,dangGhiNet=Promise.resolve(true);   /* dangGhiNet: lần ghi nét gần nhất, để chờ trước khi đổi bản */
 /* Ghi các nét đang có; nét vừa ghi thành nét đã biết */
 function luuNet(c,dangDong=false){
   const v=serializeInk(c,strokes,inkOthers),biet=netDaBiet;netDaBiet=new Set(biet);for(const s of v)netDaBiet.add(s.i);
-  inkDirty=false;idbPutInk(c.key,v,biet,dangDong);
+  inkDirty=false;dangGhiNet=idbPutInk(c.key,v,biet,dangDong);
 }
 function saveInk(){
   inkDirty=true;xinGiuDuLieu();const c=inkCtx;tinhMepNet();
