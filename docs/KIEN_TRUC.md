@@ -1,6 +1,6 @@
 # Kiến trúc và kế hoạch phát triển ứng dụng Tập viết chữ đẹp
 
-Bản tài liệu 1.2 · Cập nhật …/…/2026 · Áp dụng cho mã nguồn từ bản 0.19.0
+Bản tài liệu 1.2 · Cập nhật …/…/2026 · Áp dụng cho mã nguồn từ bản 0.20.0
 
 Tài liệu này mô tả ứng dụng được tổ chức thế nào, dữ liệu nằm ở đâu, và các bản sắp tới sẽ làm gì. Ai muốn góp ý hay góp mã thì đọc tài liệu này trước.
 
@@ -286,6 +286,15 @@ Chưa làm: `font`, `z`, `gray`. Trường `links` chưa đọc từ `cfg` mà t
 - **Điểm trang** = hình chữ 60%, độ nghiêng 25%, độ mượt 15%. Trang không có dòng chữ đơn hay nét đơn thì không có điểm trang.
 - **Giới hạn:** các cặp vốn gần như trùng hình (I và l, c và nét cong hở phải, chữ hoa và chữ thường cùng dáng) không phân biệt được bằng hình.
 
+### 5.8. Cài lên máy và chạy không cần mạng (bản 0.20)
+
+- **File ở gốc repo:** `sw.js` (tự sinh, không sửa tay), `manifest.webmanifest`, `bieu-tuong/` (vẽ lại bằng `node tools/ve-bieu-tuong.js`). Đổi file nào trong số này hay đổi `src/` thì chạy lại `node tools/build.js`.
+- **Số bản của `sw.js`** là mã băm của trang và các file đi kèm, nên chỉ cần gộp lại là trình duyệt biết có bản mới. Khi cất, trang phải khớp mã băm; máy chủ còn trả trang cũ thì bỏ và thử lại sau.
+- **Chỉ giữ trang chính và các file đi kèm.** Địa chỉ khác cùng tên miền (như `/tap-viet-fonts/`) không đi qua `sw.js`.
+- **Đổi bản (`src/ui/cai-may.js`):** bản mới nằm chờ; bấm Cập nhật thì chờ `dangGhiNet` ghi xong, gửi `doiBan` cho bản chờ, rồi tải lại trang.
+- **Mở từ file tải về hay nằm trong trang khác** thì không đăng ký `sw.js`.
+- **Cần gỡ khẩn cấp:** thay `sw.js` bằng bản chỉ xóa các kho `tap-viet-…` rồi gọi `registration.unregister()`. Đừng xóa hẳn file `sw.js`: máy đã cất bản cũ sẽ ở mãi bản đó.
+
 ## 6. Hai cách dùng: tải vở làm sẵn và tự tạo vở
 
 **Tải vở làm sẵn.** Bộ vở PDF đăng ở mục Releases, tên tệp theo mẫu `TapViet_<KieuChu>_<Kho>_v<phiên bản>.pdf`:
@@ -318,6 +327,8 @@ src/
   style/fonts.css          // phông nhúng cho màn hình
   style/app.css            // giao diện
   style/man-chao.css       // màn chào người mới
+  style/cai-may.css        // thanh báo bản mới
+  sw.js                    // khuôn service worker, build.js điền số bản rồi ghi ra sw.js ở gốc repo
   data/icons.js            // biểu tượng
   data/scripts-td.js       // giáo trình Thanh đậm
   data/scripts-qs.js       // giáo trình Nét đều
@@ -356,11 +367,12 @@ src/
   ui/nut-chung.js          // hàm xử lý HANH_DONG cho các nút cố định trong app.html
   ui/khu.js                // khung 4 khu, gắn sự kiện data-action, datCongCu (congCuRail/Noi/Ben, gon), nút Trở về (popstate)
   ui/tro-nang.js           // bàn phím (Esc, Enter), tiêu điểm khi mở bảng, aria-pressed
+  ui/cai-may.js            // cài lên máy, đăng ký sw.js, báo và đổi bản mới
   ui/man-chao.js           // màn chào lần đầu: tập cho ai, kiểu chữ, viết bằng gì
 font/README.md             // chỉ đường tới repo font tap-viet-fonts (font, trang gõ thử, giấy phép đã chuyển sang đó)
 tools/build.js             // gộp src/ thành index.html (--check để kiểm)
 tools/kiem-hanh-dong.js    // kiểm tra sự kiện data-action / HANH_DONG và chặn on…= trong mã
-tools/thu/                 // phép thử mở ứng dụng trong Chrome ẩn: dữ liệu, phần chung, link và bảng, người mới, chấm điểm (chạy trong CI, cần Node 22)
+tools/thu/                 // phép thử mở ứng dụng trong Chrome ẩn: dữ liệu, phần chung, link và bảng, người mới, chấm điểm, cài lên máy (chạy trong CI, cần Node 22)
 tools/kiem-tieuhoc.js      // kiểm dữ liệu, chữ hoa, bộ vẽ và độ mượt chỗ nối Sao Mai
 tools/font/sinh-font.js    // sinh font Sao Mai Tập Viết (Regular, Italic, Bold, Nét đứt) từ src/data/scripts-th.js, ghi ra thư mục --ra (VD ../tap-viet-fonts/fonts/ttf)
 tools/font/sinh-font-vd.js // sinh font Xoan (Regular, Italic, Bold, Nét đứt) bằng bộ vẽ thanh đậm, ghi ra thư mục --ra (VD ../tap-viet-fonts/fonts/ttf)
@@ -419,7 +431,7 @@ Người dùng vẫn nhận **một tệp HTML** như hiện nay.
 | | Đổi tên hiển thị của ứng dụng thành **Tập viết chữ đẹp** (ứng dụng dùng được với mọi viết cảm ứng và ngón tay, không chỉ S Pen) | Tiêu đề tài liệu, thẻ chia sẻ và tên cài lên màn hình chính thống nhất là **Tập viết chữ đẹp** |
 | **0.18.2** *(đã xong)* | Chống mất nét (mục 5.6), hỏi trước khi khôi phục, dàn nhanh đoạn văn dài, tạm ẩn điểm tổng, đưa phép thử trình duyệt vào CI | Kho đứt hoặc mở hai thẻ đều không mất nét; 4.000 ký tự dàn dưới 0,5 giây |
 | **0.19** *(đã xong)* | Màn chào người mới, tự nhận ngón tay hay viết cảm ứng (`S.penOnly` = `"auto"`), chấm điểm mới (mục 5.7), màu giấy Tối, cỡ chữ giao diện, bàn phím, trình đọc màn hình | Mở lần đầu tới nét đầu tiên không quá 3 lần chạm; nét mẫu từ 95 điểm, viết sai chữ dưới 60 |
-| **0.20** | Cài được lên máy, chạy không cần mạng | Tắt mạng vẫn mở và lưu được |
+| **0.20** *(đã xong)* | Cài được lên máy, chạy không cần mạng, báo bản mới (mục 5.8) | Tắt mạng vẫn mở và lưu được; đổi bản không mất nét |
 | **0.21** | Tách lớp nền (lưu trữ, file, chia sẻ, toàn màn hình), dựng thử ứng dụng Android | Mọi phép thử cũ vẫn đạt; độ trễ nét không kém Chrome |
 | | Thử nghiệm trên máy thật (điện thoại, máy đọc sách, máy tính bảng) và in giấy thật đo thước 50 mm | Đạt danh sách kiểm tra ở mục 10 trên máy thật và giấy in |
 | **1.0** | GitHub tự tạo bộ vở làm sẵn, trang cuối có link và mã QR | Releases có đủ tệp, đúng tên |

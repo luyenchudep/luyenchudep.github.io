@@ -8,6 +8,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#F7F2E7">
+<!-- @bieu-tuong -->
+<link rel="apple-touch-icon" href="bieu-tuong/apple-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Tập viết chữ đẹp tiếng Việt bằng S Pen và viết cảm ứng</title>
 <meta name="description" content="Luyện viết chữ đẹp tiếng Việt miễn phí trên điện thoại, máy tính bảng: chữ thanh đậm, nét đều, có thứ tự nét, xuất tập viết PDF in A4, A5.">
 <meta name="application-name" content="Tập viết">
@@ -28,6 +31,7 @@
 <!-- @include style/fonts.css -->
 <!-- @include style/app.css -->
 <!-- @include style/man-chao.css -->
+<!-- @include style/cai-may.css -->
 </style>
 </head>
 <body>
@@ -135,6 +139,7 @@
 </div></div>
 <input type="file" id="paperFile" accept="image/*" capture="environment" style="display:none" data-doi="luuHinhGiay">
 <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" data-doi="khoiPhucSaoLuu">
+<div id="banMoi" role="status"><span>Có bản mới</span><button type="button" class="chinh" data-action="capNhatBan">Cập nhật</button><button type="button" data-action="deSauBanMoi">Để sau</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="popLayer" data-nhan="dongPopNen"><div id="popBox"></div></div>
 
@@ -180,6 +185,7 @@
 <!-- @include ui/khu.js -->
 <!-- @include ui/tro-nang.js -->
 <!-- @include ui/man-chao.js -->
+<!-- @include ui/cai-may.js -->
 <!-- @include main.js -->
 </script>
 </body>

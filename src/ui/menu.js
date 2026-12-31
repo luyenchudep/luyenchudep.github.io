@@ -97,6 +97,7 @@ function openMenu(keepScroll=false){
       `<button class="btn ghost" data-action="saoLuuFile">${ic("download")}Sao lưu bài viết ra file</button>
       <button class="btn ghost" data-action="chonFileKhoiPhuc">${ic("upload")}Khôi phục từ file sao lưu</button>
       ${window.self===window.top?`<button class="btn ghost" data-action="luuHinhPng">${ic("image")}Lưu trang này thành hình (PNG)</button>`:""}<div style="height:12px"></div>`);
+    if(CO_SW)h+=grp("may","download","Ứng dụng trên máy",phanCaiMay());
     h+=`<p class="ver" style="text-align:center;color:var(--muted);font-size:13px;margin:16px 0 4px">${VERSION}</p>`;
   }
   h+=`<button class="btn" data-action="dongBang">Về trang viết</button>`;

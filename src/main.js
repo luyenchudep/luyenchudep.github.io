@@ -22,12 +22,6 @@ function meo(s){if(document.querySelector(".sheet.open")){setTimeout(()=>meo(s),
     if(od&&!localStorage.getItem("qs1:done")){localStorage.setItem("qs1:done",od);done=new Set(JSON.parse(od))}
     if(oc&&!localStorage.getItem("qs1:custom"))localStorage.setItem("qs1:custom",oc);
     if(od||oc)setTimeout(()=>toast("Đã nhận tiến độ và bài tự do từ bản 3"),1200)}catch(e){}store.set("importedV3",true)}
-  /* Đăng ký PWA Manifest động để cài lên màn hình chính Samsung Phone / Galaxy Tab */
-  try{
-    const mf={name:"Tập viết chữ đẹp",short_name:"Tập viết",display:"standalone",background_color:"#F7F2E7",theme_color:"#F7F2E7"};
-    const lk=document.createElement("link");lk.rel="manifest";lk.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(mf));
-    document.head.appendChild(lk);
-  }catch(_){}
   if(!GS.get("v45Tip",false)){GS.set("v45Tip",true);setTimeout(()=>meo("Mẹo: mở ① Xem rồi chọn Tự tô từng nét để tập từng nét bằng S Pen"),3800)}
   if(!GS.get("v42Init",false)){S.favBar=false;saveS();GS.set("v42Init",true);setTimeout(()=>meo("Mẹo: nhấn giữ nút Viết để chọn nhanh viết yêu thích"),1800)}
   applyTheme();

@@ -3,11 +3,14 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YarUHkHduZ2za4nLOVQqK+rWDfeNZgqKnATy4A8tt3Y='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; manifest-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CedZkCg8PS74LZgvCXLmGUkZEkrHoJz3Pwp3lUuEXXY='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#F7F2E7">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTA0Ii8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxwYXRoIGZpbGw9IiNGN0YyRTciIGQ9Ik0wIDBINTEyVjUxMkgweiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE4NEU5RSIgc3Ryb2tlLXdpZHRoPSI1NCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjgyLjggMTI5LjZMMjY5LjQgMTE3LjBMMjY0LjkgMTEzLjBMMjYwLjMgMTA5LjFMMjU1LjYgMTA1LjdMMjUxLjEgMTAyLjlMMjQ2LjUgMTAwLjZMMjQxLjggOTguNEwyMzYuOCA5Ni41TDIzMS44IDk0LjhMMjI2LjcgOTMuNEwyMjEuNiA5Mi4zTDIxNi41IDkxLjVMMjExLjUgOTEuMEwyMDYuNSA5MC45TDIwMS40IDkxLjBMMTk2LjMgOTEuNUwxOTEuMSA5Mi4zTDE4Ni4xIDkzLjNMMTgxLjAgOTQuN0wxNzYuMSA5Ni4zTDE3MS4yIDk4LjNMMTY2LjQgMTAwLjVMMTYxLjYgMTAzLjJMMTU2LjkgMTA2LjJMMTUyLjIgMTA5LjRMMTQ3LjYgMTEyLjlMMTQzLjIgMTE2LjZMMTM4LjkgMTIwLjRMMTM0LjkgMTI0LjNMMTMxLjEgMTI4LjVMMTI3LjQgMTMyLjlMMTIzLjkgMTM3LjVMMTIwLjUgMTQyLjNMMTE3LjMgMTQ3LjJMMTE0LjMgMTUyLjJMMTA4LjggMTYxLjlMMTA2LjQgMTY2LjdMMTA0LjIgMTcxLjVMMTAyLjIgMTc2LjRMMTAwLjQgMTgxLjJMOTcuMSAxOTEuMEw5NC4zIDIwMC45TDkzLjEgMjA1LjlMOTEuMCAyMTYuMUw5MC4yIDIyMS4zTDg4LjkgMjMxLjdMODguMSAyNDIuMUw4Ny43IDI1Mi43TDg3LjggMjYzLjNMODguMyAyNzMuOUw4OS40IDI4NC40TDkwLjEgMjg5LjZMOTEuMCAyOTQuN0w5My4xIDMwNS4wTDk1LjYgMzE1LjJMOTguNiAzMjUuMEwxMDIuMCAzMzQuNEwxMDUuNyAzNDMuNUwxMDcuOCAzNDguMEwxMTAuMCAzNTIuNEwxMTIuNSAzNTYuOUwxMTUuMSAzNjEuM0wxMjEuMSAzNzAuM0wxMjQuMyAzNzQuOEwxMjcuOCAzNzkuM0wxMzEuNCAzODMuN0wxMzUuMiAzODcuOUwxMzkuMSAzOTEuOUwxNDMuMiAzOTUuNkwxNDcuNCAzOTkuMEwxNTIuMCA0MDIuNEwxNTYuNyA0MDUuNUwxNjEuNSA0MDguNUwxNjYuNSA0MTEuMkwxNzEuNSA0MTMuNkwxNzYuNSA0MTUuN0wxODEuNCA0MTcuNEwxODYuNCA0MTguN0wxOTEuNSA0MTkuOEwxOTYuNiA0MjAuNUwyMDEuNyA0MjAuOUwyMDYuOSA0MjEuMUwyMTIuMCA0MjAuOUwyMTcuMCA0MjAuNEwyMjIuMCA0MTkuN0wyMjcuMCA0MTguNkwyMzIuMCA0MTcuMUwyMzcuMSA0MTUuM0wyNDIuMCA0MTMuM0wyNDYuOSA0MTAuOUwyNTEuNyA0MDguNEwyNTYuMyA0MDUuN0wyNjAuNiA0MDIuOUwyNjQuOSAzOTkuOEwyNjguOSAzOTYuNUwyNzIuOSAzOTIuOUwyNzYuNyAzODkuMkwyODAuNCAzODUuM0wyODMuOSAzODEuM0wyOTAuMyAzNzMuMUwyOTMuMyAzNjkuMEwyOTYuMSAzNjQuOEwyOTguNyAzNjAuNEwzMDEuMiAzNTYuMEwzMDUuNyAzNDYuOUwzMDkuOCAzMzcuNUwzMTEuNyAzMzIuN0wzMTUuMiAzMjIuOUwzMTguMiAzMTIuOUwzMTkuNSAzMDcuOEwzMjEuNyAyOTcuNkwzMjIuNiAyOTIuNEwzMjQuMCAyODIuMEwzMjQuNSAyNzYuN0wzMjUuMSAyNjYuMkwzMjUuMyAyNTUuN0wzMjUuMiAyNTAuNEwzMjQuNyAyMzkuOEwzMjQuMyAyMzQuNUwzMjMuMSAyMjQuMUwzMjEuNCAyMTMuOEwzMTkuMiAyMDMuNkwzMTcuOSAxOTguNkwzMTUuMCAxODguOEwzMTMuNCAxODMuOUwzMDkuOCAxNzQuNUwzMDcuNyAxNjkuOEwzMDUuMyAxNjQuOUwzMDIuNyAxNjAuMUwyOTcuNCAxNTAuOEwyOTAuNyAxMzkuOEwyODcuNyAxMzUuM0wyODUuNSAxMzIuNkwyODIuOCAxMjkuNiIvPjxwYXRoIGQ9Ik0zMjUuMyA5MS4wTDMyNS4zIDI4MS4xTDMyNS4wIDMwNS4yTDMyNC45IDMxNy4xTDMyNS4wIDMyMi45TDMyNi4wIDMzOS43TDMyNi45IDM1MC41TDMyNy42IDM1NS43TDMyOC41IDM2MC45TDMyOS43IDM2NS45TDMzMS4zIDM3MC44TDMzMy4yIDM3NS43TDMzNS40IDM4MC42TDMzNy44IDM4NS41TDM0MC41IDM5MC4yTDM0My41IDM5NC43TDM0Ni42IDM5OC45TDM1MC4xIDQwMi44TDM1My43IDQwNi4xTDM1Ny44IDQwOS4zTDM2Mi40IDQxMi4zTDM2Ny40IDQxNS4xTDM3Mi41IDQxNy42TDM3Ny43IDQxOS41TDM4Mi43IDQyMC44TDM4Ny4zIDQyMS4yTDM5MS4zIDQyMC43TDM5NC45IDQxOS4wTDM5OC4zIDQxNi4yTDQwMS41IDQxMi42TDQwNC4zIDQwOC4zTDQwNy4wIDQwMy41TDQwOS40IDM5OC42TDQxMS41IDM5My43TDQxMy40IDM4OS4wTDQxNS4wIDM4NC40TDQxNi4yIDM3OS43TDQxNy4xIDM3NC44TDQxNy43IDM2OS44TDQxOS4yIDM1NC4xTDQyMC45IDMzNy42TDQyMi4zIDMyMC4xTDQyMy4wIDMwOC40TDQyMy42IDI5Ni40TDQyMy45IDI4My4xTDQyNC4zIDI1Ni4wIi8+PC9nPjwvZz48L3N2Zz4=">
+<link rel="apple-touch-icon" href="bieu-tuong/apple-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Tập viết chữ đẹp tiếng Việt bằng S Pen và viết cảm ứng</title>
 <meta name="description" content="Luyện viết chữ đẹp tiếng Việt miễn phí trên điện thoại, máy tính bảng: chữ thanh đậm, nét đều, có thứ tự nét, xuất tập viết PDF in A4, A5.">
 <meta name="application-name" content="Tập viết">
@@ -986,6 +989,15 @@ body.chuRatLon #toast{font-size:18px}
 body.eink .chaoNut {
   border: 2px solid #000;
 }
+/* ================== THANH BÁO BẢN MỚI (bản 0.20) ================== */
+#banMoi{display:none;position:fixed;z-index:45;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+  width:max-content;max-width:calc(100vw - 20px);align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:16px;
+  background:var(--paper);color:var(--ink);border:1.5px solid var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.22);font-size:15px}
+#banMoi.on{display:flex}
+#banMoi span{font-weight:600}
+#banMoi button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;white-space:nowrap}
+#banMoi button.chinh{background:var(--accent);color:var(--accent-ink);font-weight:700}
+body.eink #banMoi{box-shadow:none;border:2px solid #000}
 </style>
 </head>
 <body>
@@ -1093,6 +1105,7 @@ body.eink .chaoNut {
 </div></div>
 <input type="file" id="paperFile" accept="image/*" capture="environment" style="display:none" data-doi="luuHinhGiay">
 <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" data-doi="khoiPhucSaoLuu">
+<div id="banMoi" role="status"><span>Có bản mới</span><button type="button" class="chinh" data-action="capNhatBan">Cập nhật</button><button type="button" data-action="deSauBanMoi">Để sau</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="popLayer" data-nhan="dongPopNen"><div id="popBox"></div></div>
 
@@ -7601,8 +7614,8 @@ const KHO_TRANG = {
   b5:        { ten: "Giấy B5 (JIS)",                        ngan: "B5",           wMm: 182,   hMm: 257,   pxW: 1456, pxH: 2056, barPx: 72,  giay: true, mono: false, links: true,  moTa: "182×257 mm · khổ vở B5 phổ biến, in sắc nét" },
   letter:    { ten: "Giấy Letter (Mỹ)",                     ngan: "Letter",       wMm: 215.9, hMm: 279.4, pxW: 1727, pxH: 2235, barPx: 76,  giay: true, mono: false, links: true,  moTa: "215,9×279,4 mm · khổ giấy chuẩn Bắc Mỹ (8,5×11 in)" },
 };
-const APP_VER="0.19.0";
-const VERSION="Phiên bản 0.19.0 · bản thử nghiệm công khai · 31/12/2026";
+const APP_VER="0.20.0";
+const VERSION="Phiên bản 0.20.0 · bản thử nghiệm công khai · 31/12/2026";
 /* Mũi tên đỏ chỉ hướng viết — cùng thuật toán với vở PDF (arrows_pdf.py) */
 const ARROW={red:"#c91c17",redDark:"#ff7870",off:.27};
 function aCatmull(p,n=14){
@@ -9615,11 +9628,11 @@ async function loadInk(){
   if(early.length)saveInk();tinhMepNet();renderInk();measure();
   if(inkMaxX>W+2&&!daBaoNetNgoai&&!zbox.on){daBaoNetNgoai=true;toast("Còn nét ở ngoài mép phải · kéo 2 ngón qua trái để xem")}
 }
-let saveT=0,jT=0;
+let saveT=0,jT=0,dangGhiNet=Promise.resolve(true);   /* dangGhiNet: lần ghi nét gần nhất, để chờ trước khi đổi bản */
 /* Ghi các nét đang có; nét vừa ghi thành nét đã biết */
 function luuNet(c,dangDong=false){
   const v=serializeInk(c,strokes,inkOthers),biet=netDaBiet;netDaBiet=new Set(biet);for(const s of v)netDaBiet.add(s.i);
-  inkDirty=false;idbPutInk(c.key,v,biet,dangDong);
+  inkDirty=false;dangGhiNet=idbPutInk(c.key,v,biet,dangDong);
 }
 function saveInk(){
   inkDirty=true;xinGiuDuLieu();const c=inkCtx;tinhMepNet();
@@ -11057,6 +11070,7 @@ function openMenu(keepScroll=false){
       `<button class="btn ghost" data-action="saoLuuFile">${ic("download")}Sao lưu bài viết ra file</button>
       <button class="btn ghost" data-action="chonFileKhoiPhuc">${ic("upload")}Khôi phục từ file sao lưu</button>
       ${window.self===window.top?`<button class="btn ghost" data-action="luuHinhPng">${ic("image")}Lưu trang này thành hình (PNG)</button>`:""}<div style="height:12px"></div>`);
+    if(CO_SW)h+=grp("may","download","Ứng dụng trên máy",phanCaiMay());
     h+=`<p class="ver" style="text-align:center;color:var(--muted);font-size:13px;margin:16px 0 4px">${VERSION}</p>`;
   }
   h+=`<button class="btn" data-action="dongBang">Về trang viết</button>`;
@@ -14087,6 +14101,77 @@ HANH_DONG.chaoQuayLai = () => {
   else { if (chao) chao.kieu = null; veChao1(); }
 };
 HANH_DONG.chaoBoQua = () => closeSheets();
+/* ================== CÀI LÊN MÁY, CHẠY KHÔNG CẦN MẠNG, BẢN MỚI (bản 0.20) ==================
+   sw.js cất ứng dụng vào máy. Có bản mới thì tải sẵn rồi hỏi; bấm Cập nhật mới lưu nét, đổi bản và tải lại trang. */
+const CO_SW = /^https?:$/.test(location.protocol) && window.self === window.top && "serviceWorker" in navigator;
+let swDK = null, moiCai = null, dangDoiBan = false, swKiemLuc = 0;
+const chayNhuUngDung = () => navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+const banDangCho = () => !!(swDK && swDK.waiting && swDK.active);
+
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); moiCai = e; });
+window.addEventListener("appinstalled", () => { moiCai = null; toast("Đã cài Tập viết lên máy"); });
+
+function hienBanMoi() {
+  if (!banDangCho() || dangDoiBan) return;
+  if (live || zbox.live || exporting) { setTimeout(hienBanMoi, 3000); return; }   /* đang viết dở thì chờ */
+  document.getElementById("banMoi").classList.add("on");
+}
+if (CO_SW) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(dk => {
+  swDK = dk; swKiemLuc = Date.now();
+  const theo = w => { if (w) w.addEventListener("statechange", () => { if (w.state === "installed") setTimeout(hienBanMoi, 0); }); };
+  theo(dk.installing); dk.addEventListener("updatefound", () => theo(dk.installing));
+  setTimeout(hienBanMoi, 1500);
+}).catch(() => {});   /* trình duyệt không cho cất: ứng dụng vẫn chạy như khi có mạng */
+/* Mở suốt nhiều giờ: quay lại ứng dụng thì hỏi bản mới, mỗi giờ nhiều nhất một lần */
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || !swDK || Date.now() - swKiemLuc < 36e5) return;
+  swKiemLuc = Date.now(); swDK.update().catch(() => {});
+});
+
+HANH_DONG.deSauBanMoi = () => document.getElementById("banMoi").classList.remove("on");
+HANH_DONG.capNhatBan = async () => {
+  if (dangDoiBan) return;
+  if (exporting || restoring) { toast("Đang xử lý dữ liệu, bạn chờ xong rồi cập nhật"); return; }
+  if (live) endStroke(); if (zbox.live) endZBoxStroke();
+  dangDoiBan = true;
+  flushSave();
+  /* Nét chưa nằm được trong kho hay bản tạm thì không tải lại trang */
+  if (await dangGhiNet === false && inkCtx && !docTam(inkCtx.key)) { dangDoiBan = false; toast("Chưa lưu được nét viết nên chưa cập nhật — bạn sao lưu trước"); return; }
+  const w = swDK && swDK.waiting; let xong = false;
+  const taiLai = () => { if (!xong) { xong = true; location.reload(); } };
+  if (!w) { taiLai(); return; }
+  w.addEventListener("statechange", () => { if (w.state === "activated") taiLai(); });
+  w.postMessage({ viec: "doiBan" });
+  setTimeout(taiLai, 5000);
+};
+HANH_DONG.kiemBanMoi = async () => {
+  if (!swDK) return;
+  try { await swDK.update(); swKiemLuc = Date.now(); } catch (e) { toast("Chưa kiểm tra được, bạn thử lại khi có mạng"); return; }
+  if (banDangCho()) openMenu(true); else toast(swDK.installing ? "Có bản mới, đang tải về" : "Bạn đang dùng bản mới nhất");
+};
+HANH_DONG.caiLenMay = async () => {
+  if (moiCai) { const m = moiCai; moiCai = null; try { await m.prompt(); } catch (e) { huongDanCai(); } return; }
+  huongDanCai();
+};
+function huongDanCai() {
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const buoc = ios ? ["Bấm nút Chia sẻ của Safari (ô vuông có mũi tên lên).", "Chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>."]
+    : /SamsungBrowser/.test(ua) ? ["Bấm biểu tượng tải xuống ở thanh địa chỉ, nếu có.", "Không thấy thì mở menu của Samsung Internet, chọn <b>Thêm trang vào</b>, rồi chọn <b>Màn hình chờ</b>."]
+    : ["Mở menu của trình duyệt (nút ba chấm).", "Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>."];
+  document.getElementById("genBox").innerHTML = `${dauBang(ic("download") + " Cài lên máy")}
+  <ol style="margin:8px 0 12px;padding-left:22px;line-height:1.7">${buoc.map(b => `<li>${b}</li>`).join("")}</ol>
+  <div class="prog">${ios ? "Trên iPhone, iPad, ứng dụng đã cài lưu bài riêng, không thấy bài viết trong Safari. Muốn đem bài qua, bạn vào Hồ sơ → Dữ liệu để sao lưu, rồi khôi phục trong ứng dụng đã cài." : "Đã cài rồi thì trình duyệt không hỏi lại: bạn tìm biểu tượng chữ a trên màn hình máy."}</div>
+  <button type="button" class="btn" data-action="dongBang">Về trang viết</button>`;
+  openSheet("gen");
+}
+/* Phần Ứng dụng trên máy trong Hồ sơ */
+function phanCaiMay() {
+  if (!CO_SW) return "";
+  const caiRoi = chayNhuUngDung();
+  return `<div class="prog" style="margin:4px 0 8px">${swDK && swDK.active ? "Ứng dụng đã cất trong máy: không có mạng vẫn mở và viết được." : "Ứng dụng chưa cất xong trong máy. Bạn mở lại một lần khi có mạng."}</div>
+    ${caiRoi ? "" : `<button type="button" class="btn ghost" data-action="caiLenMay">${ic("download")}Cài lên máy</button>`}
+    ${banDangCho() ? `<button type="button" class="btn" data-action="capNhatBan">Có bản mới · Cập nhật</button>` : `<button type="button" class="btn ghost" data-action="kiemBanMoi">${ic("replay")}Kiểm tra bản mới</button>`}<div style="height:12px"></div>`;
+}
 /* ================== KHỞI ĐỘNG ================== */
 function resize(){
   if(exporting){pendingResize=true;return}
@@ -14111,12 +14196,6 @@ function meo(s){if(document.querySelector(".sheet.open")){setTimeout(()=>meo(s),
     if(od&&!localStorage.getItem("qs1:done")){localStorage.setItem("qs1:done",od);done=new Set(JSON.parse(od))}
     if(oc&&!localStorage.getItem("qs1:custom"))localStorage.setItem("qs1:custom",oc);
     if(od||oc)setTimeout(()=>toast("Đã nhận tiến độ và bài tự do từ bản 3"),1200)}catch(e){}store.set("importedV3",true)}
-  /* Đăng ký PWA Manifest động để cài lên màn hình chính Samsung Phone / Galaxy Tab */
-  try{
-    const mf={name:"Tập viết chữ đẹp",short_name:"Tập viết",display:"standalone",background_color:"#F7F2E7",theme_color:"#F7F2E7"};
-    const lk=document.createElement("link");lk.rel="manifest";lk.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(mf));
-    document.head.appendChild(lk);
-  }catch(_){}
   if(!GS.get("v45Tip",false)){GS.set("v45Tip",true);setTimeout(()=>meo("Mẹo: mở ① Xem rồi chọn Tự tô từng nét để tập từng nét bằng S Pen"),3800)}
   if(!GS.get("v42Init",false)){S.favBar=false;saveS();GS.set("v42Init",true);setTimeout(()=>meo("Mẹo: nhấn giữ nút Viết để chọn nhanh viết yêu thích"),1800)}
   applyTheme();
