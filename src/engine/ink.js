@@ -175,10 +175,10 @@ function simplifyStroke(pts,tol=0.35){
   const stack=[[0,pts.length-1]];
   while(stack.length){
     const[a,b]=stack.pop();if(b-a<2)continue;
-    const ax=pts[a][0],ay=pts[a][1],bx=pts[b][0],by=pts[b][1],dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)||1;
+    const A=pts[a],B=pts[b];
     let maxD=-1,idx=-1;
     for(let i=a+1;i<b;i++){
-      const d=Math.abs((pts[i][0]-ax)*dy-(pts[i][1]-ay)*dx)/L;
+      const d=Math.sqrt(segDist2(pts[i][0],pts[i][1],A,B));   /* đo tới đoạn thẳng, không phải đường thẳng kéo dài: vòng khép kín và nét rê ngược không bị mất phần giữa */
       const dp=Math.abs((pts[i][2]||.5)-((pts[a][2]||.5)+(pts[b][2]||.5))/2)*4.5;
       const sc=d+dp;
       if(sc>maxD){maxD=sc;idx=i}
@@ -484,6 +484,13 @@ function openPenHelp(){document.getElementById("genBox").innerHTML=`<h3>Chưa nh
   <button class="btn ghost" data-action="dongBang">Giữ nguyên</button>`;openSheet("gen")}
 /* Hành động tắt chế độ Chỉ nhận S Pen từ hộp hướng dẫn */
 HANH_DONG.tatChiNhanSPen=()=>{S.penOnly=false;saveS();closeSheets();toast("Đã tắt Chỉ nhận S Pen — viết và ngón tay đều dùng được")};
+/* S.penOnly: true chỉ nhận viết cảm ứng; false nhận cả ngón tay; "auto" (mặc định) nhận ngón tay cho tới khi máy gặp viết cảm ứng lần đầu */
+function chiNhanViet(){return S.penOnly===true||(S.penOnly==="auto"&&!!GS.get("penSeen",false))}
+function gapViet(){if(GS.get("penSeen",false))return;GS.set("penSeen",true);if(S.penOnly==="auto")toast("Đã nhận ra viết cảm ứng · từ giờ tay tựa lên màn hình không để lại nét")}
+/* Bỏ nét ngón tay đang viết dở (đặt thêm ngón thứ hai, hoặc viết cảm ứng vừa chạm xuống) */
+function boNetTay(){
+  if(live.erase){if(gomHen){cancelAnimationFrame(gomHen);gomHen=0}gomCho.length=0;gomTruoc=null;clearFx()}
+  if(live.redo0)redoStack=live.redo0;live=null;paperSoundStop();if(history.length)strokes=history.pop();renderInk()}
 function startPinch(){
   const pts=[...touches.values()];if(pts.length<2)return;
   const r=ink.getBoundingClientRect();
@@ -500,11 +507,12 @@ ink.addEventListener("pointerdown",e=>{
     touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(touches.size>=2&&(!live||live.fromTouch)){
       e.preventDefault();
-      if(live&&live.fromTouch){if(live.erase){if(gomHen){cancelAnimationFrame(gomHen);gomHen=0}gomCho.length=0;gomTruoc=null;clearFx()}if(live.redo0)redoStack=live.redo0;live=null;paperSoundStop();if(history.length)strokes=history.pop();renderInk()}
+      if(live&&live.fromTouch)boNetTay();
       startPinch();return;
     }
   }
   /* Lỗi 1: đang có nét bút thì bỏ qua mọi điểm chạm khác (lòng bàn tay, ngón tay) */
+  if(e.pointerType==="pen"){gapViet();if(live&&live.fromTouch)boNetTay()}   /* viết cảm ứng được ưu tiên: vệt lòng bàn tay chạm trước thì bỏ */
   if(live&&e.pointerId!==live.pid)return;
   if(e.pointerType==="touch"&&touches.size===1&&tapOnMeas(e)){openScoreReport();return}
   if(zbox.on&&layout&&e.pointerType==="touch"&&touches.size===1){
@@ -516,8 +524,7 @@ ink.addEventListener("pointerdown",e=>{
     renderInk();return;
   }
   if(e.pointerType!=="pen"&&tapOnMeas(e)){openScoreReport();return}
-  if(e.pointerType==="pen"&&!GS.get("penSeen",false))GS.set("penSeen",true);
-  const isPen=e.pointerType==="pen"||e.pointerType==="mouse"||(!S.penOnly);
+  const isPen=e.pointerType==="pen"||e.pointerType==="mouse"||!chiNhanViet();
   if(!isPen){fingerStart={x:e.clientX,y:e.clientY,t:Date.now()};return}
   if(e.pointerType==="pen")pinch=null;
   e.preventDefault();try{ink.setPointerCapture(e.pointerId)}catch(_){}
@@ -605,9 +612,9 @@ function endStroke(e){
   if(fingerStart&&e){
     const dx=e.clientX-fingerStart.x,dy=e.clientY-fingerStart.y;
     if(view.z<=1.01&&S.fingerSwipe&&Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-fingerStart.t<650)go(dx<0?1:-1);
-    else if(S.penOnly&&!GS.get("penSeen",false)&&Math.hypot(dx,dy)>12&&++penMiss>=2){penMiss=0;openPenHelp()}
+    else if(chiNhanViet()&&!GS.get("penSeen",false)&&Math.hypot(dx,dy)>12&&++penMiss>=2){penMiss=0;openPenHelp()}
     else if(Math.abs(dx)<8&&Math.abs(dy)<8&&Date.now()-fingerStart.t<450&&openModelAt(e)){}
-    else if(S.penOnly&&Math.abs(dx)<8&&Math.abs(dy)<8&&Date.now()-lastPalmToast>25000){
+    else if(chiNhanViet()&&Math.abs(dx)<8&&Math.abs(dy)<8&&Date.now()-lastPalmToast>25000){
       lastPalmToast=Date.now();
       toast("Đang bật Chỉ nhận S Pen · tách 2 ngón để phóng to trang");
     }

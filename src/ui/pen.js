@@ -89,12 +89,12 @@ function penTap(forceOpen=false){
   <div class="penGrid">${PEN_TYPES.map(p=>`<button class="pcard ${S.penType===p.id?"on":""}" data-action="chonLoaiViet" data-loai="${escHtml(p.id)}"><span class="pic">${ic(p.ic)}</span><span class="pnm">${p.name}</span><span class="psb">${p.sub}</span></button>`).join("")}</div>
 
   <div class="ph">2. Màu mực (12 màu + tự chọn)</div>
-  <div class="swGrid">${INK_META.map(([c,nm])=>`<span class="sw ${S.color===c?"on":""}" title="${nm}" style="background:${T.ink[c]}" data-action="chonMauViet" data-mau="${escHtml(c)}"></span>`).join("")}</div>
-  <div class="row" style="padding:8px 0"><span>Chọn màu khác</span><label class="swPick" style="${isCustomCol?`background:${S.color};border-style:solid`:""}" title="Chọn màu bất kỳ"><span style="font-size:16px;display:flex">${isCustomCol?ic("check"):ic("plus")}</span><input type="color" value="${isCustomCol?S.color:inkColor(S.color)}" data-doi="chonMauVietTuChon"></label></div>
+  <div class="swGrid">${INK_META.map(([c,nm])=>`<span class="sw ${S.color===c?"on":""}" role="button" tabindex="0" aria-label="${nm}" title="${nm}" style="background:${T.ink[c]}" data-action="chonMauViet" data-mau="${escHtml(c)}"></span>`).join("")}</div>
+  <div class="row" style="padding:8px 0"><span>Chọn màu khác</span><label class="swPick" style="${isCustomCol?`background:${S.color};border-style:solid`:""}" title="Chọn màu bất kỳ"><span style="font-size:16px;display:flex">${isCustomCol?ic("check"):ic("plus")}</span><input type="color" aria-label="Chọn màu bất kỳ" value="${isCustomCol?S.color:inkColor(S.color)}" data-doi="chonMauVietTuChon"></label></div>
 
   <div class="ph">3. Cỡ nét (${S.width})</div>
   <div class="wPills">${WIDTH_PRESETS.map(w=>`<button class="wpill ${Math.abs(S.width-w)<0.05?"on":""}" data-w="${w}" data-action="chonCoNet"><span style="height:${Math.max(2,Math.min(11,w*1.15))}px"></span>${w}</button>`).join("")}</div>
-  <div class="row"><span>Chỉnh chi tiết cỡ nét</span><div class="stepper"><button data-action="tangGiamCoNet" data-buoc="-0.2">−</button><input id="wRange" type="range" min="0.6" max="16" step="0.2" value="${S.width}" data-nhap="coViet"><button data-action="tangGiamCoNet" data-buoc="0.2">+</button><b id="wv">${S.width}</b></div></div>
+  <div class="row"><span>Chỉnh chi tiết cỡ nét</span><div class="stepper"><button data-action="tangGiamCoNet" data-buoc="-0.2" aria-label="Nét mảnh hơn">−</button><input id="wRange" aria-label="Cỡ nét" type="range" min="0.6" max="16" step="0.2" value="${S.width}" data-nhap="coViet"><button data-action="tangGiamCoNet" data-buoc="0.2" aria-label="Nét đậm hơn">+</button><b id="wv">${S.width}</b></div></div>
 
   <div class="ph">4. Cảm biến và tính năng S Pen</div>
   ${showPressure?`<div class="row"><span>Lực nhấn 4096 mức</span><div class="seg"><button class="${S.pressure?"on":""}" data-action="batLucNhan" data-bat="1">Thanh đậm</button><button class="${!S.pressure?"on":""}" data-action="batLucNhan" data-bat="0">Nét đều</button></div></div>`:""}
@@ -145,7 +145,7 @@ function eraserTap(forceOpen=false){
   document.getElementById("eraserBox").innerHTML=`${dauBang("Gôm và xóa trang")}
   <div class="row"><span>Kiểu xóa</span><div class="seg">${[["part","Xóa từng đoạn"],["stroke","Xóa cả nét"],["vung","Khoanh vùng"]].map(([v,t])=>`<button type="button" class="${S.eraseMode===v?"on":""}" data-action="kieuGom" data-kieu="${v}">${t}</button>`).join("")}</div></div>
   <div class="prog" style="margin-top:6px">${{part:"<b>Xóa từng đoạn</b>: đưa gôm tới đâu xóa tới đó, như cục gôm thật.",stroke:"<b>Xóa cả nét</b>: chạm vào nét nào là xóa trọn nét đó.",vung:"<b>Khoanh vùng</b>: vẽ một vòng quanh chỗ cần xóa, nhấc viết là các nét bên trong được xóa."}[S.eraseMode]||""}</div>
-  <div class="row"><span>Cỡ đầu gôm</span><div class="stepper"><button data-action="tangGiamCoGom" data-buoc="-4">−</button><input id="eRange" type="range" min="8" max="36" step="2" value="${S.eraserR||16}" data-nhap="coGom"><button data-action="tangGiamCoGom" data-buoc="4">+</button><b id="ev">${S.eraserR||16}px</b></div></div>
+  <div class="row"><span>Cỡ đầu gôm</span><div class="stepper"><button data-action="tangGiamCoGom" data-buoc="-4" aria-label="Gôm nhỏ hơn">−</button><input id="eRange" aria-label="Cỡ đầu gôm" type="range" min="8" max="36" step="2" value="${S.eraserR||16}" data-nhap="coGom"><button data-action="tangGiamCoGom" data-buoc="4" aria-label="Gôm lớn hơn">+</button><b id="ev">${S.eraserR||16}px</b></div></div>
   <div class="row"><span>Gôm xong tự quay về viết</span><div class="seg"><button type="button" class="${S.gomVeViet?"on":""}" data-action="gomVeViet" data-bat="1">Bật</button><button type="button" class="${S.gomVeViet?"":"on"}" data-action="gomVeViet" data-bat="0">Tắt</button></div></div>
   <button class="btn danger" data-action="xacNhanXoaTrang">Xóa cả trang</button>
   <button class="btn primary" data-action="dongBang">Xong</button>`;

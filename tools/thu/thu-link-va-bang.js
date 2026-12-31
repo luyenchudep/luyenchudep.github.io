@@ -1,10 +1,12 @@
-/* Link chia sẻ hỏng hay đúng, và các bảng mở chen nhau: node tools/thu/thu-link-va-bang.js */
+/* Link chia sẻ hỏng hay đúng, và các bảng mở chen nhau: node tools/thu/thu-link-va-bang.js [link | bang]   (không ghi phần nào thì chạy cả hai) */
 (async () => {
   const M = await require('./trinh-duyet.js')(), { js, ngu } = M; let dat = 0, tong = 0;
   const la = (t, ok, x) => { tong++; if (ok) dat++; console.log((ok ? "ĐẠT  " : "HỎNG ") + t, ok ? "" : JSON.stringify(x)); };
   const u = process.env.TRANG || "/index.html"; await M.kho(412, 891); await M.donDep(u);
   const mo = async o => { const ma = await js(`return await maHoaCfg(${JSON.stringify(o)})`); await M.mo("/trang.html"); await M.mo(u + "#cfg=" + ma); await ngu(1500); };
   const kc = () => js("return SCRIPT"), hash = () => js("return location.hash");
+  const phan = process.argv[2] || "";
+  if (phan !== "bang") {
   for (const [ten, o] of [["sai phiên bản", { v: 99, script: "th", scope: "bai", lessons: ["th-c1"] }], ["sai phạm vi", { v: 1, script: "th", scope: "sai" }], ["sai khổ", { v: 1, script: "qs", scope: "tatca", preset: "khongco" }], ["sai màu", { v: 1, script: "qs", scope: "tatca", mau: "x" }], ["bài không có trong kiểu chữ", { v: 1, script: "th", scope: "bai", lessons: ["khongco"] }], ["tự gõ rỗng", { v: 1, script: "th", scope: "tugo", text: " " }], ["kiểu chữ lạ", { v: 1, script: "zz", scope: "tatca" }], ["kiểu chữ là mảng", { v: 1, script: ["th"], scope: "tatca" }], ["cfg kiểu __proto__", { v: 1, script: "__proto__", scope: "tatca" }]]) {
     await mo(o); la("link hỏng (" + ten + "): giữ Thanh đậm, báo lỗi, bỏ link", await kc() === "td" && await hash() === "" && await js(`return document.getElementById("toast").textContent.length>10&&!document.querySelector(".sheet.open")`), [await kc(), await hash(), await js(`return document.getElementById("toast").textContent`)]);
     if (await kc() !== "td") { await js(`setScript("td")`); await ngu(1500); }
@@ -13,6 +15,8 @@
     await mo(o); await ngu(1500); la("link đúng (" + ten + "): mở đúng kiểu chữ và màn PDF", await kc() === s && await js(`return khuDang_()`.replace("khuDang_()", `(document.querySelector(".sheet.open")||{}).id==="gen"`)), [await kc()]);
   }
   if (await kc() !== "td") { await js(`setScript("td")`); await ngu(1500); }
+  }
+  if (phan !== "link") {
   await js("closeSheets();openLesson(3,'to')"); await ngu(300);
   /* làm chậm kho dữ liệu để thấy lỗi chen bảng */
   await js(`window._mocu=idb.transaction.bind(idb);window._cham=()=>{idb.transaction=(...a)=>{const t=window._mocu(...a);if(a[0]!=="j")return t;return {objectStore:n=>{const s=t.objectStore(n);return {put:(...b)=>s.put(...b),openCursor:()=>{const r={};const c=s.openCursor();c.onsuccess=()=>{const kq=c.result;r.result=kq?{value:kq.value,continue:()=>{}}:null;setTimeout(()=>{r.result=null;r.onsuccess&&r.onsuccess()},500)};return r}}},set oncomplete(f){t.oncomplete=f},set onerror(f){t.onerror=f},set onabort(f){t.onabort=f}}}};window._cham()`);
@@ -35,5 +39,6 @@
   const anh = `const c=document.createElement("canvas");c.width=c.height=20;c.getContext("2d").fillRect(0,0,9,9);const b=await new Promise(r=>c.toBlob(r,"image/png"));const f=new File([b],"a.png",{type:"image/png"});`;
   await js("closeSheets();await openPaper()"); await js(anh + `savePaper({files:[f],value:""})`); await ngu(2500); la("lưu hình khi còn ở bảng: bảng có hình mới", /Kiểm tra trên giấy/.test(await dau()), await dau());
   await js("closeSheets();await openPaper()"); await js(anh + `savePaper({files:[f],value:""});closeSheets()`); await ngu(2500); la("lưu hình rồi rời đi: không chen vào, vẫn báo đã lưu", await dau() === "" && await js(`return /Đã lưu/.test(document.getElementById("toast").textContent)`), await dau());
+  }
   la("không lỗi JavaScript", !M.loi.length, M.loi.slice(0, 3)); console.log(dat + "/" + tong); await M.dong(); process.exit(dat === tong ? 0 : 1);
 })().catch(e => { console.error(e); process.exit(1); });

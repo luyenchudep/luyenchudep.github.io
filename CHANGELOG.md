@@ -1,5 +1,16 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.19.0 (31/12/2026): màn chào cho người mới, chấm điểm lại từ đầu
+
+- **Màn chào cho người mới:** lần đầu mở, ứng dụng hỏi bạn tập cho ai và viết bằng gì. Bé học tiểu học vào chữ Sao Mai trên 4 ô li; người lớn chọn Thanh đậm kiểu Pháp hoặc Nét đều. Chạm nhiều nhất 3 lần là viết được. Người đang dùng không gặp màn này.
+- **Tự nhận ngón tay hay viết cảm ứng:** người mới viết được bằng ngón tay ngay. Khi ứng dụng gặp viết cảm ứng thì chỉ nhận viết, tay tựa lên màn hình không để lại nét. Bạn đổi được ở Hồ sơ, mục Chỉ nhận S Pen (Tự nhận, Bật, Tắt). Cài đặt cũ của bạn giữ nguyên.
+- **Cách chấm điểm mới:** điểm trang và điểm độ mượt trở lại. Máy so từng chữ với đường nét mẫu, so độ nghiêng với chính chữ đó, và nhận ra khi bạn viết giống một chữ khác. Viết khít mẫu được từ 95 điểm. Trang chỉ có từ và câu thì đo độ nghiêng, độ mượt, chưa tính điểm.
+- **Không còn mất nét khép kín:** khi viết liền một vòng trở về đúng chỗ bắt đầu (o, 0, 8), nét có thể bị thu lại gần như biến mất. Nay đã sửa.
+- **Màu giấy Tối dễ đọc hơn:** chữ trên các nút xanh lá và nút đỏ rõ hơn.
+- **Cỡ chữ giao diện:** chọn Vừa, Lớn hoặc Rất lớn ở Hồ sơ, mục Hiển thị.
+- **Dùng được bằng bàn phím:** phím Esc đóng bảng đang mở, phím Tab đi qua từng nút trong bảng, phím Enter chọn. Nút đang chọn có viền rõ.
+- **Trình đọc màn hình:** các nút, bảng và lời báo đều có tên; nút đang bật được đọc là đang bật.
+
 ## Bản 0.18.2 (30/12/2026): giữ nét viết an toàn hơn
 
 - **Mở cùng một bài ở hai thẻ không còn mất nét:** nét viết ở cả hai thẻ đều được giữ. Quay lại thẻ cũ thì thấy luôn nét vừa viết ở thẻ kia.

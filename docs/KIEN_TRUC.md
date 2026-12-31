@@ -1,6 +1,6 @@
 # Kiến trúc và kế hoạch phát triển ứng dụng Tập viết chữ đẹp
 
-Bản tài liệu 1.2 · Cập nhật …/…/2026 · Áp dụng cho mã nguồn từ bản 0.18.2
+Bản tài liệu 1.2 · Cập nhật …/…/2026 · Áp dụng cho mã nguồn từ bản 0.19.0
 
 Tài liệu này mô tả ứng dụng được tổ chức thế nào, dữ liệu nằm ở đâu, và các bản sắp tới sẽ làm gì. Ai muốn góp ý hay góp mã thì đọc tài liệu này trước.
 
@@ -254,7 +254,7 @@ Chưa làm: `font`, `z`, `gray`. Trường `links` chưa đọc từ `cfg` mà t
 - Mở link: nếu kiểu chữ trong link khác kiểu đang mở thì đổi kiểu rồi tải lại trang (giữ link); sau đó mở đúng bài, mở màn Tạo tập viết PDF đã điền sẵn tùy chọn, rồi xóa phần `#cfg=` khỏi thanh địa chỉ. Link hỏng hoặc cấu hình sai thì báo bằng lời dễ hiểu, app vẫn mở bình thường.
 - Màn **Tạo tập viết PDF** (`openPdfModal` trong `src/engine/pdf-export.js`) chọn được: nội dung (Bài này, Chọn bài, Cả phần, Cả giáo trình, Luyện thêm, Bài tự do, Tự gõ, Trang ghi chép, Trang kiểm tra), danh sách khổ chia 5 nhóm (và Tự nhập theo mm), Tô hay Chép, kiểu dòng kẻ, trang bìa, tên người tập, mẫu chữ tra nhanh, màu, độ đậm chữ tô, lề thanh công cụ, mũi tên. Có khung xem trước trang đầu, nút tạo PDF và nút chép đường link.
 
-### 5.4. Phông chữ của người dùng (dự kiến bản 0.19)
+### 5.4. Phông chữ của người dùng (dự kiến sau bản 1.0)
 
 | Mục | Cách làm |
 |---|---|
@@ -278,6 +278,13 @@ Chưa làm: `font`, `z`, `gray`. Trường `links` chưa đọc từ `cfg` mà t
 - **Bản tạm `tam:<khóa nét>` trong localStorage:** ghi khi kho IndexedDB lỗi hoặc khi trang sắp đóng, dạng `{b: mã nét đã biết, n: các nét}`. Lần mở bài sau, `docNet` gộp bản tạm vào kho rồi xóa.
 - **Kho bị trình duyệt đóng giữa chừng:** `idbPutInk` và `idbGetInk` tự mở lại kho rồi thử thêm một lần.
 - **Sao lưu nhiều dữ liệu:** `chiaSaoLuu` chia thành nhiều file (`phan`, `soPhan`), mỗi file dưới mức ứng dụng nạp lại được.
+
+### 5.7. Chấm điểm (`src/engine/measure.js`, bản 0.19)
+
+- **Hình chữ:** mỗi chữ hay nét đơn trên trang được so hai chiều với đường tâm trong `DUCTUS` (`chamChu`): khoảng cách trung bình, chỗ lệch nhất, hướng nét, độ lớn nhỏ, cao thấp. `chamCoSoSanh` so thêm với các chữ dễ lẫn; giống một chữ khác hơn hẳn thì điểm không quá 55.
+- **Độ nghiêng** so với góc của chính các chữ trên dòng, **độ mượt** so với độ rung của chữ mẫu, nên chữ có nhiều nét cong không bị trừ oan.
+- **Điểm trang** = hình chữ 60%, độ nghiêng 25%, độ mượt 15%. Trang không có dòng chữ đơn hay nét đơn thì không có điểm trang.
+- **Giới hạn:** các cặp vốn gần như trùng hình (I và l, c và nét cong hở phải, chữ hoa và chữ thường cùng dáng) không phân biệt được bằng hình.
 
 ## 6. Hai cách dùng: tải vở làm sẵn và tự tạo vở
 
@@ -310,6 +317,7 @@ src/
   main.js                  // khởi động
   style/fonts.css          // phông nhúng cho màn hình
   style/app.css            // giao diện
+  style/man-chao.css       // màn chào người mới
   data/icons.js            // biểu tượng
   data/scripts-td.js       // giáo trình Thanh đậm
   data/scripts-qs.js       // giáo trình Nét đều
@@ -347,10 +355,12 @@ src/
   ui/float-bar.js          // bảng nổi
   ui/nut-chung.js          // hàm xử lý HANH_DONG cho các nút cố định trong app.html
   ui/khu.js                // khung 4 khu, gắn sự kiện data-action, datCongCu (congCuRail/Noi/Ben, gon), nút Trở về (popstate)
+  ui/tro-nang.js           // bàn phím (Esc, Enter), tiêu điểm khi mở bảng, aria-pressed
+  ui/man-chao.js           // màn chào lần đầu: tập cho ai, kiểu chữ, viết bằng gì
 font/README.md             // chỉ đường tới repo font tap-viet-fonts (font, trang gõ thử, giấy phép đã chuyển sang đó)
 tools/build.js             // gộp src/ thành index.html (--check để kiểm)
 tools/kiem-hanh-dong.js    // kiểm tra sự kiện data-action / HANH_DONG và chặn on…= trong mã
-tools/thu/                 // phép thử mở ứng dụng trong Chrome ẩn: dữ liệu, phần chung, link và bảng (chạy trong CI, cần Node 22)
+tools/thu/                 // phép thử mở ứng dụng trong Chrome ẩn: dữ liệu, phần chung, link và bảng, người mới, chấm điểm (chạy trong CI, cần Node 22)
 tools/kiem-tieuhoc.js      // kiểm dữ liệu, chữ hoa, bộ vẽ và độ mượt chỗ nối Sao Mai
 tools/font/sinh-font.js    // sinh font Sao Mai Tập Viết (Regular, Italic, Bold, Nét đứt) từ src/data/scripts-th.js, ghi ra thư mục --ra (VD ../tap-viet-fonts/fonts/ttf)
 tools/font/sinh-font-vd.js // sinh font Xoan (Regular, Italic, Bold, Nét đứt) bằng bộ vẽ thanh đậm, ghi ra thư mục --ra (VD ../tap-viet-fonts/fonts/ttf)
@@ -408,10 +418,13 @@ Người dùng vẫn nhận **một tệp HTML** như hiện nay.
 | | Phát hành đủ 10 file font miễn phí (SIL OFL 1.1): **Sao Mai Tập Viết** và **Xoan** (Regular, Italic, Bold, Nét đứt Regular và Italic); từ bản sau, font chuyển sang repo riêng tap-viet-fonts | Cài và gom đúng họ trong Word, LibreOffice, Canva; đủ bảng chữ tiếng Việt và ghép dấu tổ hợp |
 | | Đổi tên hiển thị của ứng dụng thành **Tập viết chữ đẹp** (ứng dụng dùng được với mọi viết cảm ứng và ngón tay, không chỉ S Pen) | Tiêu đề tài liệu, thẻ chia sẻ và tên cài lên màn hình chính thống nhất là **Tập viết chữ đẹp** |
 | **0.18.2** *(đã xong)* | Chống mất nét (mục 5.6), hỏi trước khi khôi phục, dàn nhanh đoạn văn dài, tạm ẩn điểm tổng, đưa phép thử trình duyệt vào CI | Kho đứt hoặc mở hai thẻ đều không mất nét; 4.000 ký tự dàn dưới 0,5 giây |
-| **0.19** | Nạp font của người dùng (.ttf, .otf) | Font đủ dấu xuất tập viết PDF đúng; font thiếu dấu được báo |
+| **0.19** *(đã xong)* | Màn chào người mới, tự nhận ngón tay hay viết cảm ứng (`S.penOnly` = `"auto"`), chấm điểm mới (mục 5.7), màu giấy Tối, cỡ chữ giao diện, bàn phím, trình đọc màn hình | Mở lần đầu tới nét đầu tiên không quá 3 lần chạm; nét mẫu từ 95 điểm, viết sai chữ dưới 60 |
+| **0.20** | Cài được lên máy, chạy không cần mạng | Tắt mạng vẫn mở và lưu được |
+| **0.21** | Tách lớp nền (lưu trữ, file, chia sẻ, toàn màn hình), dựng thử ứng dụng Android | Mọi phép thử cũ vẫn đạt; độ trễ nét không kém Chrome |
 | | Thử nghiệm trên máy thật (điện thoại, máy đọc sách, máy tính bảng) và in giấy thật đo thước 50 mm | Đạt danh sách kiểm tra ở mục 10 trên máy thật và giấy in |
 | **1.0** | GitHub tự tạo bộ vở làm sẵn, trang cuối có link và mã QR | Releases có đủ tệp, đúng tên |
 | | Hướng dẫn dùng cho từng loại máy | |
+| **Sau 1.0** | Nạp font của người dùng (.ttf, .otf) | Font đủ dấu xuất tập viết PDF đúng; font thiếu dấu được báo |
 
 ## 9. Quy ước chung
 

@@ -13,7 +13,7 @@ function resize(){
 }
 let rT=0;window.addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(resize,150)});
 document.addEventListener("contextmenu",e=>e.preventDefault());
-/* Mẹo: chờ tới khi không còn bảng nào mở rồi mới hiện, không đè lên bảng Nhập môn lần đầu */
+/* Mẹo: chờ tới khi không còn bảng nào mở rồi mới hiện, không đè lên màn chào lần đầu */
 function meo(s){if(document.querySelector(".sheet.open")){setTimeout(()=>meo(s),3000);return}toast(s)}
 (async()=>{
   try{await Promise.all([document.fonts.load("400 20px 'PS'","Tập viết ỡ Ổ"),document.fonts.load("400 20px 'AL'","Tập viết ỡ"),document.fonts.load("500 20px 'QS'","Aăâđ Tập viết ỡ")]);await document.fonts.ready}catch(e){}
@@ -35,6 +35,10 @@ function meo(s){if(document.querySelector(".sheet.open")){setTimeout(()=>meo(s),
   if(paperDue()&&store.get("paperLast",null))setTimeout(()=>toast("Đã 2 tuần rồi — tới lúc kiểm tra chữ trên giấy (☰ → Hồ sơ → Kiểm tra trên giấy)"),2500);
   let ok=false;try{localStorage.setItem("td1:probe","1");ok=localStorage.getItem("td1:probe")==="1"}catch(e){}
   if(!ok)document.getElementById("warn").style.display="block";
-  if(!store.get("seenGuide3",false)&&!location.hash.startsWith("#cfg=")){store.set("seenGuide3",true);setTimeout(openNhapMon,300)}
+  /* Lần đầu mở app: màn chào 2 câu hỏi. Lần đầu qua một kiểu chữ khác: chỉ nhắc chỗ có bài Nhập môn, không mở chen vào trang viết. */
+  if(canChao())setTimeout(moManChao,300);
+  else if(GS.get("chaoXong",false))setTimeout(nhacNguoiMoi,600);
+  else if(!store.get("seenGuide3",false)&&!location.hash.startsWith("#cfg="))setTimeout(()=>meo("Kiểu chữ này có bài Nhập môn riêng · mở trong Giáo trình"),900);
+  if(!location.hash.startsWith("#cfg="))store.set("seenGuide3",true);
   apDungCfgTuLink();
 })();

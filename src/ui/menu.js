@@ -32,8 +32,8 @@ function curPartName(){if(cur.li<NREAL)return LESSONS[cur.li].part;const p=COURS
 function partBlock(p,openSet,setName,liStyle){
   const n=p.lessons.length,k=p.lessons.filter(l=>done.has(l.id)).length,isCur=cur.li<NREAL&&LESSONS[cur.li].part===p.part;
   let h=`<details class="part ${isCur?"cur":""}" data-p="${escHtml(p.part)}" data-tap="${escHtml(setName)}" ${openSet.has(p.part)?"open":""} data-mo="moPhanBai"><summary><span class="pn">${p.part}</span><span class="pc ${k===n?"full":""}">${k}/${n}</span></summary>`;
-  for(const l of p.lessons){const idx=LESSONS.indexOf(l);
-    h+=`<div class="li ${idx===cur.li?"cur":""}" data-action="moBai" data-i="${idx}">${ckIcon(l.id)}<span>${idx+1}. ${l.t}</span>${liStyle?"":`<span class="sz">${({L:"cỡ lớn",M:"cỡ vừa",S:"cỡ nhỏ",thuong:"cỡ thường",nho:"cỡ nhỏ"}[l.z]||"")}</span><button type="button" class="liPdf" data-action="pdfBai" data-id="${escHtml(l.id)}" aria-label="Xuất PDF bài này" title="Xuất PDF bài này">${ic("download")}</button>`}</div>`}
+  for(const l of p.lessons){const idx=LESSONS.indexOf(l),isCurL=idx===cur.li,isDone=done.has(l.id);
+    h+=`<div class="li ${isCurL?"cur":""}"><button type="button" class="liMo" data-action="moBai" data-i="${idx}"${isCurL?' aria-current="true"':""}>${ckIcon(l.id)}<span>${idx+1}. ${l.t}</span>${isDone?`<span class="anChu"> (đã tập)</span>`:""}${liStyle?"":`<span class="sz">${({L:"cỡ lớn",M:"cỡ vừa",S:"cỡ nhỏ",thuong:"cỡ thường",nho:"cỡ nhỏ"}[l.z]||"")}</span>`}</button>${liStyle?"":`<button type="button" class="liPdf" data-action="pdfBai" data-id="${escHtml(l.id)}" aria-label="Xuất PDF bài này" title="Xuất PDF bài này">${ic("download")}</button>`}</div>`}
   return h+`</details>`}
 /* Hành động đóng mở phần bài, mở bài và xuất PDF bài trong mục lục */
 HANH_DONG.moPhanBai=el=>{const s=el.dataset.tap==="sidePartOpen"?sidePartOpen:partOpen;if(s)s[el.open?"add":"delete"](el.dataset.p)};
@@ -67,6 +67,7 @@ function openMenu(keepScroll=false){
     h+=grp("hien","sliders","Hiển thị",
       `<div class="row"><span>Màu giấy</span><div class="seg">${[["sepia","Ấm"],["light","Sáng"],["dark","Tối"],["eink","Trắng đen"]].map(([v,t])=>`<button class="${S.theme===v?"on":""}" data-action="chonMauGiay" data-mau="${escHtml(v)}">${t}</button>`).join("")}</div></div>`+
       seg("Màu nhấn","accent",[["blue","Xanh mực"],["black","Đen"]])+
+      seg("Cỡ chữ giao diện","coChu",[["vua","Vừa"],["lon","Lớn"],["ratlon","Rất lớn"]])+
       `<div class="row"><span>Cỡ dòng kẻ</span><div class="stepRow" style="min-width:190px"><button data-action="doiCoDong" data-d="-1" aria-label="Thu nhỏ cỡ dòng">${ic("minus")}</button><b>${Math.round(S.scale*100)}%</b><button data-action="doiCoDong" data-d="1" aria-label="Phóng to cỡ dòng">${ic("plus")}</button></div></div>`+
       (SC.GOC?`<div class="row"><span>Độ nghiêng của chữ</span><div class="seg">${SC.GOC.map(g=>`<button class="${GOC_CHU===g?"on":""}" data-action="chonGocChu" data-goc="${g}">${g?"Nghiêng "+g+"°":"Đứng"}</button>`).join("")}</div></div>`:"")+
       (VE_NET?"":seg("Kiểu dòng kẻ","gridStyle",[["french","Lưới xiên Pháp"],["oly4","4 ô li Việt Nam"]]))+
@@ -79,7 +80,8 @@ function openMenu(keepScroll=false){
       `<div class="row"><span>Thanh viết yêu thích trên trang</span><div class="seg"><button class="${S.favBar?"on":""}" data-action="batThanhVietYeuThich" data-bat="1">Hiện</button><button class="${!S.favBar?"on":""}" data-action="batThanhVietYeuThich" data-bat="0">Ẩn</button></div></div>`+
       `<div class="prog" style="margin:4px 0 6px">Không cần hiện: nhấn giữ nút Viết ở thanh dưới là chọn nhanh được 4 viết yêu thích.</div>`+
       `<div class="row"><span>Nút trên thân S Pen</span><div class="seg">${[["eraser","Gôm"],["undo","Hoàn tác"],["fav","Đổi viết"]].map(([v,t])=>`<button class="${(S.sideBtn||"eraser")===v?"on":""}" data-action="chonNutThanPen" data-gt="${escHtml(v)}">${t}</button>`).join("")}</div></div>`+
-      seg("Chỉ nhận S Pen","penOnly",[[true,"Bật"],[false,"Tắt"]])+
+      seg("Chỉ nhận S Pen","penOnly",[["auto","Tự nhận"],[true,"Bật"],[false,"Tắt"]])+
+      `<div class="prog" style="margin:4px 0 6px">Tự nhận: viết được bằng ngón tay; khi ứng dụng gặp S Pen thì chỉ nhận S Pen, tay tựa lên màn hình không để lại nét.</div>`+
       `<div class="row"><span>Phóng to trang giấy</span><div class="seg"><button class="${view.z<=1.01?"on":""}" data-action="mucPhongTrang" data-z="1">100%</button><button class="${view.z>1.01&&view.z<1.75?"on":""}" data-action="mucPhongTrang" data-z="1.5">150%</button><button class="${view.z>=1.75?"on":""}" data-action="mucPhongTrang" data-z="2">200%</button></div></div>`+
       seg("Vuốt ngón tay lật trang","fingerSwipe",[[true,"Bật"],[false,"Tắt"]])+
       `<div class="prog" style="margin:4px 0 6px">Nên tắt vuốt ngón tay để khi tựa tay viết không bị nhảy trang.</div>`+
@@ -123,7 +125,7 @@ HANH_DONG.saoLuuFile=()=>backup();
 HANH_DONG.chonFileKhoiPhuc=()=>document.getElementById("restoreFile").click();
 HANH_DONG.luuHinhPng=()=>savePng();
 HANH_DONG.chonGocChu=el=>datGocChu(Number(el.dataset.goc));
-function setS(k,v){S[k]=v;saveS();if(k==="leftHand"||k==="accent")applyTheme();if(["scale","trace","rowArrows","measure","arrowStyle","xBand","gridStyle"].includes(k))show(true);openMenu(true)}
+function setS(k,v){S[k]=v;saveS();if(k==="leftHand"||k==="accent"||k==="coChu")applyTheme();if(["scale","trace","rowArrows","measure","arrowStyle","xBand","gridStyle"].includes(k))show(true);openMenu(true)}
 function openCustom(){document.getElementById("customText").value=store.get("custom","");
   const pb=document.getElementById("customPrevBtn");if(pb)pb.style.display=store.get("customPrev","").trim()?"block":"none";
   openSheet("custom")}
