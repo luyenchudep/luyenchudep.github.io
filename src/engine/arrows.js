@@ -53,7 +53,7 @@ function simpleMarks(ch,r=.13){
   const net=D.flatMap(st=>st.r.flatMap(q=>aCatmull(q,8))),ten=[],da=[],nua=CO_DAM?.11:.05,K=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
   const gan=(P,x,y)=>{let m=9;for(const p of P){const d=(p[0]-x)**2+(p[1]-y)**2;if(d<m*m)m=Math.sqrt(d)}return m};
   const timTen=(run,dau)=>{const cl=aCatmull(run),L=aLen(cl);if(L<.3)return null;let tot=null,ng=-1e9;
-    for(const l of [.55,.42,.3])for(let a=0;a<=Math.min(L-l,dau?.55:L*.6);a+=.08){const q=aHead(aTrim(cl,a,0),l),m=q.length-1;if(m<2)continue;
+    for(const l of [.55,.42,.3])for(let a=0;a<=Math.min(L-l,dau?.95:L*.6);a+=.08){const q=aHead(aTrim(cl,a,0),l),m=q.length-1;if(m<2)continue;
       let quay=0;for(let n=1;n<m;n++){let g=Math.atan2(q[n+1][1]-q[n][1],q[n+1][0]-q[n][0])-Math.atan2(q[n][1]-q[n-1][1],q[n][0]-q[n-1][0]);if(g>Math.PI)g-=2*Math.PI;if(g<-Math.PI)g+=2*Math.PI;quay+=Math.abs(g)}
       if(quay>1.9)continue;
       for(const ben of [1,-1])for(const xa of [nua+.1,nua+.16,nua+.24]){const o=aOffset(q,ben*xa/ARROW.off);if(aLen(o)<.24)continue;

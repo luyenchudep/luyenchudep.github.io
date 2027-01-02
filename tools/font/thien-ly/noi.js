@@ -20,18 +20,18 @@ function nhanCao(c,nets){if('acdđgoơq'.includes(c))return{E:[.15,.87],K:[.05,.
  if('mnvy'.includes(c))return{E:[.27,1],K:[.1,1],bu:-.1,nets:[{...nets[0],d:nets[0].d.replace("M 0 .5 C .08 .8 .17 1 .27 1","M .27 1")},...nets.slice(1)]};
  if('ijtuưw'.includes(c))return{E:[.225,.97],K:[.14,.84],bu:-.06,nets:nets.slice(1)};
  if(c==='r')return{E:[.3,1.1],K:[.2,.92],bu:-.1,nets:nets.slice(1),cham:1};
- if(c==='s')return{E:[.38,1.16],K:[.28,.98],bu:-.14,nets:nets.slice(1)};
+ if(c==='s')return{E:[.35,1.22],K:[.25,1.02],bu:-.14,nets:nets.slice(1)};
  if('bfhklp'.includes(c)){const k=cat(nets[0].d,c==='p'?.55:.42);return{E:k.E,K:k.K,bu:-.06,nets:[{...nets[0],d:k.d},...nets.slice(1)]}}
  return{E:[.02,.78],K:[-.1,.74],bu:-.02,nets}}
 /* chữ hoa không có nét hất nối: chỗ đặt chữ sau [chữ thấp, chữ có khuyết trên] */
-const KE={B:[2.04,2.05],D:[2.06,2.15],'Đ':[2.06,2.15],F:[1.38,1.7],I:[1.14,1.5],N:[1.7,2.2],O:[1.72,1.82],'Ơ':[1.78,2.02],P:[1.3,1.85],S:[1.42,1.5],T:[1.16,1.6],V:[1.2,1.8],W:[1.96,2.55]};
+const KE={B:[2.04,2.05],D:[2.06,2.15],'Đ':[2.06,2.15],F:[1.38,1.7],I:[1.14,1.5],N:[1.7,2.2],O:[1.72,1.82],'Ơ':[1.78,2.02],P:[1.3,1.85],S:[1.38,1.56],T:[1.16,1.6],V:[1.2,1.8],W:[1.96,2.55]};
 /* chữ hoa nối thẳng nhưng có nét phía trên bên phải: nới thêm [khi chữ sau có dấu, khi có khuyết trên] */
 const NOI={H:[.14,.16],K:[.1,.3],X:[.1,.28],M:[.04,.06],A:[.04,.06],L:[0,.06],C:[0,.06],E:[0,.06]};
 window.NOI_CAO={VONG_CAO,nhanCao};
 const HOA=c=>CHU[c]&&CHU[c].hoa;
 window.noiChu=function(s){const ds=tachChu(s).map(([c,d])=>[c,d,0,CHU[c]&&CHU[c].net]);
  for(let i=0;i+1<ds.length;i++){const a=ds[i],b=ds[i+1];if(b[0]===' '){const c=ds[i+2];if(c&&(HOA(c[0])||'acdđeêgoơqxz'.includes(c[0])))b[2]=.2;continue}if(a[0]===' '||!CHU[b[0]])continue;const chu=/\p{L}/u.test(b[0]);if(/[”’]/.test(b[0])){b[2]=/[.,!?…]/.test(a[0])?-.45:-.3;continue}
-  if(KE[a[0]]&&chu&&!HOA(b[0])){const cao='bfhkl'.includes(b[0]),dau=b[1].some(k=>k!=='nang');b[2]=KE[a[0]][cao?1:0]-CHU[a[0]].r+(dau&&'VWNT'.includes(a[0])?(a[0]==='T'?.14:.22):0);continue}
+  if(KE[a[0]]&&chu&&!HOA(b[0])){const cao='bfhkl'.includes(b[0]),dau=b[1].some(k=>k!=='nang');b[2]=KE[a[0]][cao?1:0]-CHU[a[0]].r+(dau&&'VWNTS'.includes(a[0])?(a[0]==='T'?.14:.22):0);continue}
   if(NOI[a[0]]&&chu&&!HOA(b[0])){const u=NOI[a[0]];b[2]='bfhkl'.includes(b[0])?u[1]:b[1].some(k=>k!=='nang')?u[0]:0;continue}
   const v=VONG_CAO[a[0]];if(!v||!chu||HOA(b[0])){if(!chu&&!v&&!KE[a[0]])b[2]=/[-–)”’]/.test(b[0])?-.06:.06;continue}
   const n=nhanCao(b[0],b[3]),dx=CHU[a[0]].r+n.bu+(CHU[b[0]].x0||0),[x1,y1,x2,y2]=[n.E[0]+dx,n.E[1],n.K[0]+dx,n.K[1]];
