@@ -1,6 +1,6 @@
 # ✍️ Tập viết chữ đẹp
 
-Luyện chữ đẹp tiếng Việt với bốn kiểu chữ: Thanh đậm kiểu Pháp, Nét đều, Sao Mai Tập Viết (chữ tiểu học) và Chữ Việt thanh đậm, ngay trên điện thoại hay máy tính bảng.
+Luyện chữ đẹp tiếng Việt với bốn kiểu chữ: Chữ thảo thanh đậm, Nét đều, Sao Mai Tập Viết (chữ tiểu học) và Chữ Việt thanh đậm, ngay trên điện thoại hay máy tính bảng.
 
 Bạn viết bằng S Pen, viết cảm ứng khác hay ngón tay lên màn hình. Ứng dụng chỉ cho bạn từng nét: đặt viết ở đâu, kéo theo hướng nào, nét nào viết trước, nét nào viết sau. Muốn tập trên giấy thì in tập viết ra khổ A4, A5, hoặc chép vào máy reMarkable, Samsung Notes.
 
@@ -24,7 +24,7 @@ Nên mở bằng Chrome hoặc Samsung Internet, rồi vào Hồ sơ → Ứng d
 </p>
 <p align="center"><sub>Tô · Chép · Xem viết chậm · Tự tô từng nét</sub></p>
 
-> **Bản 0.20.6, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới kiểm trên trình duyệt giả lập, chưa thử trên máy thật và chưa in thử trên giấy. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
+> **Bản 0.21.0, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới kiểm trên trình duyệt giả lập, chưa thử trên máy thật và chưa in thử trên giấy. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
 
 ---
 
@@ -32,12 +32,12 @@ Nên mở bằng Chrome hoặc Samsung Internet, rồi vào Hồ sơ → Ứng d
 
 ### Bốn bộ bài tập, tổng cộng 177 bài
 
-- **Thanh đậm kiểu Pháp**, nghiêng 28 độ: 47 bài, chia làm 10 phần, có nét khuyết trên đầy đủ cho *l, h, k, b, f*. Bắt đầu từ các nét cơ bản, rồi tới chữ thường, chữ có dấu (kể cả những chữ mang hai dấu chồng lên nhau như ẫ, Ở, Ữ), cách nối chữ và chữ hoa. Tiếp đó là từ theo chủ đề, câu, số và dấu câu, chép Truyện Kiều, và cuối cùng là viết nhanh, ghi chép trên trang chia ba ô.
+- **Chữ thảo thanh đậm**, nghiêng 37 độ: 47 bài, chia làm 10 phần, có nét khuyết trên đầy đủ cho *l, h, k, b, f*. Bắt đầu từ các nét cơ bản, rồi tới chữ thường, chữ có dấu (kể cả những chữ mang hai dấu chồng lên nhau như ẫ, Ở, Ữ), cách nối chữ và chữ hoa. Tiếp đó là từ theo chủ đề, câu, số và dấu câu, chép Truyện Kiều, và cuối cùng là viết nhanh, ghi chép trên trang chia ba ô.
 - **Chữ nét đều**, nghiêng 10 độ: 40 bài, chia làm 10 phần. Gồm chữ thường và chữ hoa theo nhóm nét, dấu tiếng Việt, chữ số, tục ngữ, ca dao, ghi chép hằng ngày (ký hiệu, dàn ý, lịch tuần, biên bản, thư ngắn) và chép thơ.
 - **Sao Mai Tập Viết** (chữ tiểu học), chữ đứng nét đều: 61 bài, chia làm 11 phần, theo mẫu chữ viết dạy ở trường tiểu học (29 chữ thường, 29 chữ hoa, 10 chữ số và dấu thanh). Dùng lưới 4 ô li với cỡ Thường (2 ô li) và cỡ Nhỏ (1 ô li), dòng tô nét đứt, nối chữ mượt trong tiếng, và tập viết PDF in đúng 1 ô li = 2 mm.
 - **Chữ Việt thanh đậm**, nghiêng 15 độ (đổi được sang chữ đứng 0 độ): 29 bài, chia làm 7 phần, dựa trên mẫu chữ viết tiểu học kết hợp nét lên mảnh, xuống đậm trên lưới 4 ô li (cỡ Thường và cỡ Nhỏ). Gồm nét cơ bản thanh đậm, chữ thường theo nhóm nét, nối chữ, chữ số và dấu câu, chữ hoa chuẩn, trình bày tựa bài, đoạn văn và bài thơ, cùng bài tổng hợp tự chấm 10 điểm và hướng dẫn chuyển kỹ năng lên bảng phấn.
 
-Cả bốn kiểu chữ đều có hướng dẫn thứ tự nét và lưu tiến độ riêng (riêng Thanh đậm kiểu Pháp và Nét đều gồm 404 chữ và nét).
+Cả bốn kiểu chữ đều có hướng dẫn thứ tự nét và lưu tiến độ riêng (riêng Chữ thảo thanh đậm và Nét đều gồm 622 chữ và nét).
 
 Từ và dòng tập trong các bài đều có nghĩa và chỉ dùng những chữ đã học trước đó; cả bốn bộ phủ đủ các vần tiếng Việt thường gặp.
 
@@ -130,8 +130,9 @@ Lệnh `node tools/build.js --check` cho biết `index.html` có đúng là bả
 ## Giấy phép
 
 - **Mã nguồn** theo giấy phép MIT: bạn được tự do dùng, chia sẻ và sửa. Xem file [`LICENSE`](LICENSE).
-- **Phông chữ:** ứng dụng nhúng ba phông chữ mở, cùng theo giấy phép SIL Open Font License 1.1:
-  - Pinyon Script cho chữ Thanh đậm kiểu Pháp (đã vẽ thêm khuyết trên cho *l, h, k*).
+- **Phông chữ:** ứng dụng nhúng bốn phông chữ mở, cùng theo giấy phép SIL Open Font License 1.1:
+  - Thiên Lý cho Chữ thảo thanh đậm, do dự án tự vẽ.
+  - Pinyon Script cho bộ chữ cũ của Chữ thảo thanh đậm (đã vẽ thêm khuyết trên cho *l, h, k*), giữ lại để xem các trang đã viết trước bản 0.21.
   - Allura cho chữ viết nhanh.
   - Quicksand cho chữ nét đều và giao diện. Vì đã được cắt bớt nên phông này phải đổi tên thành TV Sans, theo đúng quy định của giấy phép.
 

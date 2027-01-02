@@ -6,8 +6,8 @@
 (async () => {
   const M = await require('./trinh-duyet.js')(), { js, ngu } = M; let dat = 0, tong = 0;
   const la = (t, ok, x) => { tong++; if (ok) dat++; console.log((ok ? 'ĐẠT  ' : 'HỎNG ') + t, ok ? '' : JSON.stringify(x)); };
-  /* chữ K kiểu Pháp: nét mảnh đi lên nằm sát thân đậm chưa viết, chỗ kẹp giữa là phần thân đậm chứ không phải vệt hở */
-  const MUC = 12, RIENG = { td: { K: 36 } };
+  /* Chữ thảo thanh đậm: nét mảnh băng qua thân đậm chưa viết, chỗ kẹp giữa là phần thân đậm chứ không phải vệt hở (đã xem hình từng chữ) */
+  const MUC = 12, RIENG = { td: { Y: 20, Ý: 20, Ỳ: 20, Ỷ: 20, Ỹ: 20, Ỵ: 20, Ÿ: 20, L: 17, Æ: 14, '&': 13 } };
   await M.kho(820, 1180, 1); await M.donDep();
   for (const kc of process.argv[2] ? [process.argv[2]] : ['td', 'qs', 'th', 'vd']) {
     if (kc !== 'td') { await js(`setScript('${kc}')`); await ngu(1800); }

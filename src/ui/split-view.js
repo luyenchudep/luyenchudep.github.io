@@ -32,7 +32,7 @@ function renderSidePane(){
   let h=`<h3 style="font-size:18px;margin-bottom:6px">${cur.li>=NREAL?l.t:"Bài "+(cur.li+1)+" · "+l.t}</h3>`;
   if(st)h+=`<div class="goal" style="font-size:14.5px">${st[0]}</div>`;
   if(animList.length)h+=`<div class="sideAct"><button class="btn primary" data-action="moTheHocNet" data-chedo="watch">${ic("play")}Xem viết chậm</button><button class="btn ghost" data-action="moTheHocNet" data-chedo="quiz">${ic("pen")}Tự tô nét</button></div>`;
-  if(items.length&&l.f!=="AL")h+=`<h4 style="margin-top:10px">Thứ tự nét</h4>${LEGEND}<canvas id="sideCardCv"></canvas>`;
+  if(items.length&&l.f!=="AL")h+=`<h4 style="margin-top:10px">${coChuDon(items)?"Thứ tự nét":"Mẫu chữ"}</h4>${coChuDon(items)?LEGEND:""}<canvas id="sideCardCv"></canvas>`;
   if(st&&st[1].length)h+=`<h4>Cách viết</h4><ul>${st[1].map(t=>`<li style="font-size:14.5px">${t}</li>`).join("")}</ul>`;
   if(st&&st[2].length)h+=`<h4>Lỗi hay gặp</h4><ul>${st[2].map(t=>`<li style="font-size:14.5px">${t}</li>`).join("")}</ul>`;
   box.innerHTML=h;

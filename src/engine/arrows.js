@@ -40,31 +40,45 @@ function drawArrows(ctx,ch,x0,b,xh,dark){
     placed.push([cx,cy]);ctx.fillStyle=col;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
     ctx.fillStyle="#fff";ctx.font=`700 ${r*1.38}px 'QS',sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(num,cx,cy+r*.05)}
   ctx.restore()}
-/* Cách 1 · tối giản: chấm xanh đặt bút + mũi tên ngắn + chấm đỏ dừng bút */
+/* Kiểu đơn giản: mũi tên mảnh chạy dọc ngoài nét chữ và một con số nhỏ đặt ở chỗ trống gần đầu mũi tên, không có chấm tròn che chữ */
 function aLen(p){let s=0;for(let i=1;i<p.length;i++)s+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return s}
 function aHead(p,maxl){const o=[p[0]];let acc=0;for(let i=1;i<p.length;i++){const d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(d<1e-9)continue;
   if(acc+d>=maxl){const t=(maxl-acc)/d;o.push([p[i-1][0]+(p[i][0]-p[i-1][0])*t,p[i-1][1]+(p[i][1]-p[i-1][1])*t]);return o}acc+=d;o.push(p[i])}return o}
-function simpleMarks(ch){return(DUCTUS[ch]||[]).map((st,k)=>{const arrows=[];
-  st.r.forEach((run,j)=>{const side=Array.isArray(st.s)?st.s[j]:st.s,cl=aCatmull(run),L=aLen(cl);if(L<.12)return;
-    let a0=j?.04:.26;if(L<a0+.15)a0=0;const seg=aHead(aTrim(aOffset(cl,side),a0,0),Math.min(.55,Math.max(.18,L*.6)));if(seg.length>1)arrows.push(seg)});
-  const all=st.r.flatMap(r=>aCatmull(r));return[k+1,all[0],arrows,aLen(all)>.45&&!st.mark?all[all.length-1]:null]})}
+/* Chọn chỗ thoáng nhất cho mũi tên và số của từng nét: thử cả hai bên nét, xa gần và sớm muộn khác nhau, chấm điểm theo khoảng cách
+   tới nét chữ, mũi tên và số đã đặt. Nét dài có thêm mũi tên không số cho đoạn sau nếu còn chỗ trống; dấu nhỏ chỉ ghi số.
+   r: nửa cỡ số (đơn vị thân chữ). Nhớ kết quả theo từng chữ nên chỉ tính một lần. */
+const _choSo=new WeakMap();
+function simpleMarks(ch,r=.13){
+  const D=DUCTUS[ch];if(!D)return[];const khoa=r.toFixed(2);let nho=_choSo.get(D);if(!nho)_choSo.set(D,nho={});if(nho[khoa])return nho[khoa];
+  const net=D.flatMap(st=>st.r.flatMap(q=>aCatmull(q,8))),ten=[],da=[],nua=CO_DAM?.11:.05,K=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const gan=(P,x,y)=>{let m=9;for(const p of P){const d=(p[0]-x)**2+(p[1]-y)**2;if(d<m*m)m=Math.sqrt(d)}return m};
+  const timTen=(run,dau)=>{const cl=aCatmull(run),L=aLen(cl);if(L<.3)return null;let tot=null,ng=-1e9;
+    for(const l of [.55,.42,.3])for(let a=0;a<=Math.min(L-l,dau?.55:L*.6);a+=.08){const q=aHead(aTrim(cl,a,0),l),m=q.length-1;if(m<2)continue;
+      let quay=0;for(let n=1;n<m;n++){let g=Math.atan2(q[n+1][1]-q[n][1],q[n+1][0]-q[n][0])-Math.atan2(q[n][1]-q[n-1][1],q[n][0]-q[n-1][0]);if(g>Math.PI)g-=2*Math.PI;if(g<-Math.PI)g+=2*Math.PI;quay+=Math.abs(g)}
+      if(quay>1.9)continue;
+      for(const ben of [1,-1])for(const xa of [nua+.1,nua+.16,nua+.24]){const o=aOffset(q,ben*xa/ARROW.off);if(aLen(o)<.24)continue;
+        let hoNet=9,hoTen=9;for(let n=0;n<o.length;n+=2){hoNet=Math.min(hoNet,gan(net,o[n][0],o[n][1]));hoTen=Math.min(hoTen,gan(ten,o[n][0],o[n][1]),gan(da,o[n][0],o[n][1])-r)}
+        const ho=Math.min(0,hoNet-nua-.08),diem=ho*14+Math.min(0,hoTen-.14)*8-a*(dau?.9:.2)-Math.max(0,.5-aLen(o))*1.6-quay*.12-(xa-nua)*.6;
+        if(diem>ng){ng=diem;tot={o,thoang:ho>-.045&&hoTen>.08}}}}
+    return tot&&tot.thoang?tot.o:null};
+  const timSo=neo=>{let tot=null,ng=-1e9;
+    for(const R of [r+.05,r+.1,r+.18,r+.28,r+.42,r+.6])for(let g=0;g<24;g++){const x=neo[0]+R*Math.cos(g*Math.PI/12),y=neo[1]+R*Math.sin(g*Math.PI/12);
+      const a=Math.min(0,gan(net,x,y)-r-nua-.02),b=Math.min(0,gan(ten,x,y)-r-.03),c=da.length?Math.min(0,gan(da,x,y)-2*r-.06):0,diem=a*8+b*8+c*9-R*.5;
+      if(diem>ng){ng=diem;tot=[x,y]}}
+    return tot};
+  const ds=D.map((st,k)=>({so:k+1,st,arrows:[]}));
+  for(const d of ds){const{st}=d,dai=st.r.reduce((a,q)=>a+aLen(aCatmull(q)),0),o=dai<.62?null:timTen(st.r[0],true);
+    if(o){ten.push(...o);d.arrows.push(o)}da.push(d.cho=timSo(o?o[0]:aCatmull(st.r[0])[0]))}
+  for(const d of ds){let dem=0;for(const run of d.st.r.slice(1)){if(dem>1||aLen(aCatmull(run))<.9)continue;const o=timTen(run,false);if(o){ten.push(...o);d.arrows.push(o);dem++}}}
+  return nho[khoa]=ds}
 function drawSimple(ctx,ch,x0,b,xh,dark){
-  if(!DUCTUS[ch])return;const eink=themeName()==="eink",paper=(THEMES[themeName()]||THEMES.sepia).paper;
-  const nhat=eink&&exporting;   /* PDF trắng đen: mũi tên xám, số trong vòng rỗng, để không lẫn với nét chữ */
-  const red=nhat?"#6E6E6E":eink?"#000000":dark?ARROW.redDark:ARROW.red,green=eink?"#000000":dark?"#38D371":"#15803D";
-  const T=p=>[x0+p[0]*xh,b-p[1]*xh],lw=Math.max(1.5,.058*xh),marks=simpleMarks(ch);
-  ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
-  for(const[,,arrows,end]of marks){ctx.strokeStyle=red;ctx.fillStyle=red;ctx.lineWidth=lw;
-    for(const seg of arrows){ctx.beginPath();let s=T(seg[0]);ctx.moveTo(s[0],s[1]);for(const q of seg.slice(1)){const t=T(q);ctx.lineTo(t[0],t[1])}ctx.stroke();
-      const A=T(seg[Math.max(0,seg.length-3)]),B=T(seg[seg.length-1]),L=Math.hypot(B[0]-A[0],B[1]-A[1])||1,ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L,h=Math.max(6,.21*xh),w=h*.56;
-      ctx.beginPath();ctx.moveTo(B[0]+ux*h*.35,B[1]+uy*h*.35);ctx.lineTo(B[0]-ux*h*.65-uy*w,B[1]-uy*h*.65+ux*w);ctx.lineTo(B[0]-ux*h*.65+uy*w,B[1]-uy*h*.65-ux*w);ctx.closePath();ctx.fill()}
-    if(end){const e=T(end);ctx.beginPath();ctx.arc(e[0],e[1],Math.max(2.6,.085*xh),0,7);ctx.fill()}}
-  const r=Math.max(6.8,.18*xh),placed=[];
-  for(const[num,start]of marks){let[cx,cy]=T(start);
-    for(let it=0;it<30;it++){const q=placed.find(q=>Math.hypot(cx-q[0],cy-q[1])<r*2.1);if(!q)break;let vx=cx-q[0],vy=cy-q[1],d=Math.hypot(vx,vy);if(d<1e-3){vx=-1;vy=-1;d=1.41}cx+=vx/d*r*.5;cy+=vy/d*r*.5}
-    placed.push([cx,cy]);ctx.fillStyle=paper;ctx.beginPath();ctx.arc(cx,cy,r*1.2,0,7);ctx.fill();
-    ctx.fillStyle=nhat?"#FFFFFF":green;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
-    if(nhat){ctx.strokeStyle="#000000";ctx.lineWidth=Math.max(1,r*.14);ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke()}
-    ctx.fillStyle=nhat?"#000000":"#fff";ctx.font=`700 ${r*1.38}px 'QS',sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(num,cx,cy+r*.05)}
+  if(!DUCTUS[ch])return;const eink=themeName()==="eink";
+  const red=eink?(exporting?"#5A5A5A":"#000000"):dark?ARROW.redDark:ARROW.red;
+  const co=Math.max(exporting?.3*xh:10.5,Math.min(.34*xh,15)),T=p=>[x0+p[0]*xh,b-p[1]*xh],lw=Math.max(1,.028*xh),marks=simpleMarks(ch,co*.4/xh);
+  ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=ctx.fillStyle=red;ctx.lineWidth=lw;
+  for(const{arrows}of marks)for(const seg of arrows){ctx.beginPath();const s=T(seg[0]);ctx.moveTo(s[0],s[1]);for(const q of seg.slice(1)){const t=T(q);ctx.lineTo(t[0],t[1])}ctx.stroke();
+    const A=T(seg[Math.max(0,seg.length-4)]),B=T(seg[seg.length-1]),L=Math.hypot(B[0]-A[0],B[1]-A[1])||1,ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L,h=Math.max(4,.14*xh),w=h*.38;
+    ctx.beginPath();ctx.moveTo(B[0]+ux*h*.5,B[1]+uy*h*.5);ctx.lineTo(B[0]-ux*h*.5-uy*w,B[1]-uy*h*.5+ux*w);ctx.lineTo(B[0]-ux*h*.5+uy*w,B[1]-uy*h*.5-ux*w);ctx.closePath();ctx.fill()}
+  ctx.font=`700 ${co}px 'QS',sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=eink?"#000000":red;
+  if(marks.length>1||marks[0].arrows.length)for(const{so,cho}of marks){const c=T(cho);ctx.fillText(so,c[0],c[1]+co*.04)}
   ctx.restore()}
-

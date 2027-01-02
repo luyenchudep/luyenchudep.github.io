@@ -26,7 +26,7 @@
   await M.bam('[data-kieu=qs].chaoNut'); await M.bam('[data-action=chaoQuayLai]'); la('quay lại đúng câu trước', /kiểu chữ nào/.test(await mo()), await mo());
   await M.bam('[data-action=chaoQuayLai]'); la('quay lại câu 1', /tập viết cho ai/.test(await mo()), await mo());
   await M.bam('[data-kieu=nl].chaoNut'); await M.bam('[data-kieu=td].chaoNut'); await M.bam('.chaoNut[data-gt=viet]'); await ngu(400);
-  la('người lớn: Thanh đậm kiểu Pháp, chỉ nhận viết cảm ứng', await js(`return SCRIPT==='td'&&S.penOnly===true`) && await mo() === '', await mo());
+  la('người lớn: Chữ thảo thanh đậm, chỉ nhận viết cảm ứng', await js(`return SCRIPT==='td'&&S.penOnly===true`) && await mo() === '', await mo());
   await keo(); la('ngón tay không ra nét', await js('return strokes.length') === 0); await M.viet(150, 470); la('viết cảm ứng ra nét', await js('return strokes.length') === 1);
 
   await trong(); await M.bam('[data-kieu=nl].chaoNut'); await M.bam('[data-kieu=qs].chaoNut'); await M.bam('.chaoNut[data-gt=tay]'); await ngu(2200); await keo();

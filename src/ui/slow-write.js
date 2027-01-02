@@ -1,6 +1,6 @@
 /* ================== SỔ TAY, HOẠT ẢNH BÚT VIẾT MẪU & NHẬP MÔN ================== */
 const LEGEND_FULL=`<div class="leg"><span><i class="dot">1</i>đặt viết, thứ tự nét</span><span><i class="ln"></i>kéo xuống, nhấn</span><span><i class="ln d"></i>đưa lên, nhẹ tay</span></div>`;
-const LEGEND_SIMPLE=`<div class="leg"><span><i class="dot" style="background:#15803D">1</i>đặt viết, số = thứ tự</span><span><i class="ln" style="width:18px"></i>hướng viết</span><span><i class="dot" style="width:10px;height:10px"></i>dừng viết</span></div>`;
+const LEGEND_SIMPLE=`<div class="leg"><span><b class="so">1</b>thứ tự nét</span><span><i class="ln manh"></i>chỗ bắt đầu và hướng viết</span></div>`;
 let LEGEND=LEGEND_SIMPLE;
 function cardItems(l){
   const out=[],rows=lessonRows(l);if(!rows)return out;
@@ -13,6 +13,7 @@ function cardItems(l){
     if(w){const cl=w.replace(/[,.?!;:]/g,"");if(cl&&!out.includes(cl))out.push(cl)}
     if(out.length>=3)break}
   return out}
+const coChuDon=ds=>ds.some(x=>x[0]==="~"||[...x].length===1);   /* chỉ chữ đơn và nét đơn mới có số, mũi tên */
 function drawCard(cv,items,fam){
   if(!cv.parentElement||cv.parentElement.clientWidth<80)return;   /* khung đang ẩn hoặc quá hẹp: không vẽ */
   const Wc=cv.parentElement.clientWidth-2,d=Math.min(devicePixelRatio||1,3),F=FONTS[fam||SC.font],th=VE_NET;
@@ -21,7 +22,8 @@ function drawCard(cv,items,fam){
   const hoa=th&&items.some(it=>it[0]!=="~"&&/\p{Lu}/u.test(it)),coTH=th?thCoBaiDangMo()||2:0;
   if(th){const r=Math.max(0,...items.filter(it=>it[0]!=="~").map(doRongTH));if(r)xh=Math.min(xh,(Wc-24)/(r+1.6))}
   const fs=xh/F.x,dTH=th?thDongOLi(coTH,hoa):null;
-  const them=th&&coTH===1&&!hoa?.5:0,up=(th?dTH.tren/coTH+them:2.3)*xh,dn=(th?(dTH.cao-dTH.tren)/coTH+them:1.3)*xh,pitch=up+dn+(th?12:10),ctx=cv.getContext("2d");
+  const dTL=laTL(F.fam)?soDongTL(items.map(it=>it[0]==="~"?["stroke",it.slice(1)]:["pair",it])):null;
+  const them=th&&coTH===1&&!hoa?.5:0,up=(th?dTH.tren/coTH+them:dTL?dTL.tren:2.3)*xh,dn=(th?(dTH.cao-dTH.tren)/coTH+them:dTL?dTL.duoi:1.3)*xh,pitch=up+dn+(th?12:10),ctx=cv.getContext("2d");
   ctx.font=fnt(fs,F.fam);
   const widths=items.map(it=>it[0]==="~"?(STROKES[it.slice(1)].w+1.3)*xh:mw(it,fs,F.fam)+xh*1.2);
   const rows=[];let row=[],x=0;
@@ -32,7 +34,7 @@ function drawCard(cv,items,fam){
   ctx.fillStyle=cardTheme.paper;ctx.fillRect(0,0,Wc,Hc);
   const m={xh,fs,asc:fs*F.asc,desc:fs*F.desc,tan:Math.tan(F.slant*Math.PI/180),co:thCoBaiDangMo(),hoa},save=T,saveL=layout;T=cardTheme;layout={padL:12,safeSide:12};
   rows.forEach((r,i)=>{const b=6+up+i*pitch;guides(ctx,b,m,6,Wc-6);
-    for(const[it,x0]of r){const x=x0+xh*.9+(it==="g"||it[0]==="j"?xh*.5:0);
+    for(const[it,x0]of r){const x=x0+(dTL?Math.max(.9,Math.min(1.5,dTL.trai+.1)):.9+(it==="g"||it[0]==="j"?.5:0))*xh;
       if(it[0]==="~"){drawBasic(ctx,it.slice(1),x,b,xh,cardTheme.model,m.tan);drawGuide(ctx,it,x,b,xh,dark)}
       else{text(ctx,it,x,b,fs,cardTheme.model,F.fam);arrowsOnText(ctx,it,x,b,fs,xh,F.fam)}}});
   T=save;layout=saveL}
@@ -233,7 +235,7 @@ function drawPenTip(ctx,tip){
   ctx.restore();
 }
 function drawStartBadge(ctx,pt,num,active,dark,paper,pulse=0){
-  const r=active?9.5:7;
+  const r=active?7.5:6;
   ctx.save();
   if(active&&pulse>0){
     const pr=r+3+pulse*11,al=Math.max(0,(1-pulse)*.55);
@@ -243,7 +245,7 @@ function drawStartBadge(ctx,pt,num,active,dark,paper,pulse=0){
   ctx.globalAlpha=active?1:.62;
   ctx.fillStyle=paper;ctx.beginPath();ctx.arc(pt[0],pt[1],r+1.8,0,7);ctx.fill();
   ctx.fillStyle=themeName()==="eink"?"#000000":(dark?"#38D371":"#15803D");ctx.beginPath();ctx.arc(pt[0],pt[1],r,0,7);ctx.fill();
-  ctx.fillStyle="#fff";ctx.font=`700 ${active?12:10}px 'QS',sans-serif`;
+  ctx.fillStyle="#fff";ctx.font=`700 ${active?10.5:9}px 'QS',sans-serif`;
   ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(num,pt[0],pt[1]+0.5);
   ctx.restore();
 }
@@ -416,10 +418,9 @@ function drawAnimFrame(){
   if(memHold){
     drawGuide(ctx,ch,xR,b,xh,dark);
   }else{
-    for(let s=0;s<=curIdx&&s<total;s++){
-      const st=animState.strokes[s];
-      drawStartBadge(ctx,TpR(st.runs[0].pts[0]),s+1,!doneAll&&s===curIdx,dark,ct.paper);
-    }
+    /* chỉ chấm chỗ bắt đầu của nét đang viết; viết xong cả chữ thì hiện số và mũi tên mảnh như ở sơ đồ */
+    if(doneAll)drawGuide(ctx,ch,xR,b,xh,dark);
+    else drawStartBadge(ctx,TpR(animState.strokes[curIdx].runs[0].pts[0]),curIdx+1,true,dark,ct.paper);
   }
   if(activeTip)drawPenTip(ctx,activeTip);
 

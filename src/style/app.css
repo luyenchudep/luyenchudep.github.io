@@ -399,6 +399,7 @@ textarea{
 }
 .leg .ln{width:26px;border-top:2.5px solid #d21f1a}
 .leg .ln.d{border-top-style:dashed}
+.leg .so{color:#c91c17;font-size:15px}.leg .ln.manh{width:20px;border-top-width:1.5px}body.dark .leg .so{color:#ff7870}body.eink .leg .so{color:#000}
 
 .animBox{
   background:var(--soft);border:1.5px solid var(--line);border-radius:14px;

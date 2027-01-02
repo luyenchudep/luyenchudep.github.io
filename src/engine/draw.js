@@ -31,12 +31,13 @@ function guides(ctx,b,m,x0,x1,vien){
   ctx.lineWidth=1;ctx.strokeStyle=T.desc;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(gx0,b+m.desc);ctx.lineTo(gx1,b+m.desc);ctx.stroke();
   ctx.setLineDash([]);
 }
-function text(ctx,s,x,b,fs,color,fam){if(laPhongTH(fam))return veChuoiTH(ctx,s,x,b,fs,color,color===traceColor());const F=FONTS[fam||SC.font];ctx.font=fnt(fs,fam);ctx.fillStyle=color;ctx.textBaseline="alphabetic";
+function text(ctx,s,x,b,fs,color,fam){if(laPhongTH(fam))return veChuoiTH(ctx,s,x,b,fs,color,color===traceColor());if(laTL(fam))return veChuTL(ctx,hinhChu(s,fam),x,b,fs,color);const F=FONTS[fam||SC.font];ctx.font=fnt(fs,fam);ctx.fillStyle=color;ctx.textBaseline="alphabetic";
   if(F.skew){const tn=Math.tan(F.slant*Math.PI/180);ctx.save();ctx.transform(1,0,-tn,1,tn*b,0);ctx.fillText(s,x,b);ctx.restore()}else ctx.fillText(s,x,b)}
-/* mũi tên trên cả một chuỗi chữ: mỗi chữ đặt theo vị trí đo được */
+/* Mũi tên chỉ vẽ cho chữ đơn. Từ và câu để sạch: số và mũi tên của nhiều chữ sát nhau sẽ chồng lên nhau, che mất nét. */
 function arrowsOnText(ctx,s,x,b,fs,xh,fam){
-  if(fam==="AL")return;if(laPhongTH(fam))return muiTenChuoiTH(ctx,s,x,b,xh);ctx.font=fnt(fs,fam);const chars=[...s];let pre="";
-  for(const ch of chars){const x0=x+ctx.measureText(pre).width;if(DUCTUS[ch])drawGuide(ctx,ch,x0,b,xh,themeName()==="dark");pre+=ch}}
+  if(fam==="AL"||[...s.normalize("NFC")].length>1)return;if(laPhongTH(fam))return muiTenChuoiTH(ctx,s,x,b,xh);ctx.font=fnt(fs,fam);const tl=laTL(fam),chars=[...hinhChu(s,fam)];let pre="";
+  for(const ch of chars){const x0=x+(tl?ctx.measureText(pre+ch).width-ctx.measureText(ch).width:ctx.measureText(pre).width);   /* Thiên Lý: tính cả khoảng cách riêng của cặp chữ */
+    if(DUCTUS[ch])drawGuide(ctx,ch,x0,b,xh,themeName()==="dark");pre+=ch}}
 /* nét cơ bản thanh đậm — bề rộng theo hướng viết xuống */
 function samplePath(d){
   const pts=[];let c=null;
@@ -68,6 +69,7 @@ function drawBasicQS(ctx,kind,x,b,xh,color,tan){
 function drawBasic(ctx,kind,x0,b,xh,color,tan){
   if(SCRIPT==="qs")return drawBasicQS(ctx,kind,x0,b,xh,color,tan);
   if(VE_NET)return veNetCoBanTH(ctx,kind,x0,b,xh,color,color===traceColor());
+  if(BO_CHU==="moi")return veNetCoBanTL(ctx,kind,x0,b,xh,color);
   if(!STROKES[kind])return;
   const pts=samplePath(STROKES[kind].d),n=pts.length,thick=.24*xh,thin=Math.max(.05*xh,1.1);
   let ws=pts.map((p,i)=>{const a=pts[Math.max(0,i-1)],c=pts[Math.min(n-1,i+1)];const dx=c[0]-a[0],dy=c[1]-a[1];
@@ -105,9 +107,12 @@ function tagText(ctx,s,b,m){
 }
 /* Tiểu học trong PDF: bề ngang chừa cho nhãn cuối dòng */
 const coNhanTH=m=>Math.max(13,Math.min(22,Math.round(m.xh*.42)));
-function chuaNhan(ctx,row,m){if(!exporting||!VE_NET||!row.tag)return 0;ctx.font=`600 ${coNhanTH(m)}px 'QS',sans-serif`;return ctx.measureText(row.tag).width+m.xh*.3}
+function chuaNhan(ctx,row,m){
+  /* Thiên Lý: dấu của chữ hoa cao hơn đường đỉnh chữ nên cũng phải né nhãn cuối dòng */
+  if(laTL(m.fam)&&row.tag&&cur.mode==="to"&&typeof row.s==="string"&&[...row.s.normalize("NFC")].some(c=>(tamChuTL(c)||[0,0,0,0])[3]>2.72)){ctx.font="600 13px 'QS',sans-serif";return ctx.measureText(row.tag).width*(exporting?1.6:1)+4}
+  if(!exporting||!VE_NET||!row.tag)return 0;ctx.font=`600 ${coNhanTH(m)}px 'QS',sans-serif`;return ctx.measureText(row.tag).width+m.xh*.3}
 function repCopies(ctx,row,b,m,fn){
-  const w=mw(row.s,m.fs,m.fam),stp=w+repGap(m.fs),lim=W-layout.padR-chuaNhan(ctx,row,m)-(VE_NET?m.xh*2.4*m.tan:0);let n=0;
+  const w=mw(row.s,m.fs,m.fam),stp=w+repGap(m.fs),lim=W-layout.padR-(layout.duPhai||0)-chuaNhan(ctx,row,m)-(VE_NET?m.xh*2.4*m.tan:0);let n=0;
   const toiDa=VE_NET&&[...row.s].length===1&&/\p{Lu}/u.test(row.s)?4:Infinity;   /* Sao Mai: dòng một chữ hoa chỉ 4 chữ, viết kỹ cho đỡ mỏi tay */
   for(let x=layout.padL;(x+w<=lim||n<1)&&n<toiDa;x+=stp,n++)fn(x,n)
 }
@@ -127,7 +132,7 @@ function drawRow(ctx,row,b,m,mode){
     tagText(ctx,"viết: "+row.s,b,m);
     return}
   if(row.k==="hint"){
-    /* Cách 2: Hiển thị chữ/nét gợi ý đầu dòng bằng đúng font chuẩn (Pinyon / Quicksand nghiêng 10° / AL) */
+    /* Cách 2: Hiển thị chữ/nét gợi ý đầu dòng bằng đúng font chuẩn của kiểu đang tập */
     const src=row.src;
     if(src&&src.k==="stroke"){
       drawBasic(ctx,src.s,padL+m.xh*.4,b,m.xh,T.model,m.tan);
@@ -142,12 +147,11 @@ function drawRow(ctx,row,b,m,mode){
     return}
   /* Tăng ngưỡng độ mờ tối thiểu cho mắt 46+ không bị chìm chữ */
   const alpha=row.lv===2?.56:row.lv===3?.36:1,tc=traceColor();
-  if(row.k==="model"){text(ctx,row.s,padL,b,m.fs,T.model,fam);if(S.rowArrows&&!(exporting&&[...row.s].length>1))arrowsOnText(ctx,row.s,padL,b,m.fs,m.xh,fam)}
+  if(row.k==="model"){text(ctx,row.s,padL,b,m.fs,T.model,fam);if(S.rowArrows)arrowsOnText(ctx,row.s,padL,b,m.fs,m.xh,fam)}
   else if(row.k==="trace"){ctx.globalAlpha=alpha;text(ctx,row.s,padL,b,m.fs,tc,fam);ctx.globalAlpha=1}
   else if(row.k==="rep"){
-    const muiTen=S.rowArrows&&!(exporting&&[...row.s].length>1);   /* PDF: chỉ chữ đơn có mũi tên, từ dài thì mũi tên dồn thành cục */
     repCopies(ctx,row,b,m,(x,n)=>{const mod=row.model&&!n;ctx.globalAlpha=mod?1:alpha;text(ctx,row.s,x,b,m.fs,mod?T.model:tc,fam);ctx.globalAlpha=1;
-      if(mod&&muiTen)arrowsOnText(ctx,row.s,x,b,m.fs,m.xh,fam)})}
+      if(mod&&S.rowArrows)arrowsOnText(ctx,row.s,x,b,m.fs,m.xh,fam)})}
   else if(row.k==="dots")repCopies(ctx,row,b,m,x=>startDot(ctx,row.s,x,b,m,dark));
   else if(row.k==="stroke"||row.k==="sdots"){
     const sw=STROKES[row.s].w*m.xh,stp=sw+Math.max(m.xh*.9,14);let n=0;
