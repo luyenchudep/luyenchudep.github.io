@@ -1,5 +1,9 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.20.4 (02/01/2027): vẽ lại dấu của ý, ỳ, ỷ kiểu Pháp
+
+- **Dấu thanh của ý, ỳ, ỷ (Thanh đậm kiểu Pháp):** đường nét của dấu nay uốn cong theo đúng nét mực, thay vì đi thẳng và lệch ra mép.
+
 ## Bản 0.20.3 (02/01/2027): vẽ lại bảy chữ thường kiểu Pháp
 
 - **Đường nét khít chữ mẫu:** f, g, j, n, p, q, y của Thanh đậm kiểu Pháp và các chữ y có dấu được vẽ lại, đầu viết nay chạy đúng giữa nét mực thay vì lệch sang một bên.
