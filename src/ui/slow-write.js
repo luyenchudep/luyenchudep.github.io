@@ -256,9 +256,23 @@ function ensureAnimGlyph(cv,ch,xPos,b,xh,fs,tan,F,d,Wc,Hc,dark,ct){
     animGlyph={key,model:mk(ct.model),act:mk(dark?"#82B4FF":tn==="eink"?"#555555":"#184E9E")};
   }
 }
-/* Tô theo vùng (v0.10.2): mỗi điểm mực của chữ mẫu được giao cho điểm gần nhất trên đường nét,
-   nhớ nét thứ mấy và vị trí dọc theo nét. Hoạt hình hiện điểm mực khi bút đi qua vị trí đó,
-   nên chữ luôn được tô đủ 100% và đúng thứ tự nét, kể cả các phần nét mảnh nằm xa đường nét. */
+/* Tô theo vùng: mỗi điểm mực của chữ mẫu nhớ nét thứ mấy và vị trí dọc theo nét sẽ tô nó. Hoạt hình hiện điểm mực khi viết đi qua vị trí đó,
+   nên chữ luôn được tô đủ 100% và đúng thứ tự nét, kể cả các phần nét mảnh nằm xa đường nét.
+   Từ bản 0.20.2: điểm mực thuộc về lượt đầu tiên quét qua nó, xét theo bề rộng của nét mực ở chỗ đó (beRongNet), nên chỗ hai nét cắt nhau
+   hay nét rê ngược không bị hở. Điểm không lượt nào quét tới thì giao cho điểm gần nhất trên đường nét. */
+/* Bề rộng nét mực về bên trái và bên phải của từng điểm trên đường nét, tính bằng điểm ảnh. Q: các điểm [x, y, vị trí dọc nét] của một nét.
+   Chỗ băng qua nét khác, bề rộng đo được phình lên trong một đoạn ngắn: lấy nhỏ nhất rồi lớn nhất trong một cửa sổ để bỏ đoạn phình đó. */
+function beRongNet(Q,muc,cua){
+  const n=Q.length,T=[new Float32Array(n),new Float32Array(n)],HUONG=16;
+  const tia=(x,y,ux,uy,max)=>{let l=0;while(l<max&&muc(x+ux*(l+1),y+uy*(l+1)))l++;return l};
+  for(let i=0;i<n;i++){const[x,y]=Q[i];if(!muc(x,y)){T[0][i]=T[1][i]=1e9;continue}   /* ra ngoài nét mực một chút: lấy theo điểm bên cạnh */
+    const a=Q[Math.max(0,i-2)],b=Q[Math.min(n-1,i+2)],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!L){T[0][i]=T[1][i]=1e9;continue}
+    const ux=(b[1]-a[1])/L,uy=-(b[0]-a[0])/L;let gan=1e9;
+    for(let k=0;k<HUONG/2;k++){const c=Math.cos(k*Math.PI*2/HUONG),e=Math.sin(k*Math.PI*2/HUONG),l=tia(x,y,c,e,gan);gan=Math.min(gan,l+tia(x,y,-c,-e,gan))}
+    const max=gan*1.15+1;   /* gan: chỗ hẹp nhất của nét mực đi qua điểm này, đúng cả khi đường nét lệch tâm */T[0][i]=tia(x,y,ux,uy,max);T[1][i]=tia(x,y,-ux,-uy,max)}
+  const loc=(A,f)=>{const o=new Float32Array(n);let d=0,c=0;for(let i=0;i<n;i++){while(Q[i][2]-Q[d][2]>cua)d++;while(c<n-1&&Q[c+1][2]-Q[i][2]<=cua)c++;let v=A[d];for(let j=d+1;j<=c;j++)v=f(v,A[j]);o[i]=v}return o};
+  return T.map(A=>loc(loc(A,Math.min).map(v=>v>1e8?0:v),Math.max));
+}
 let revealOwn=null;
 function revealOwnerMap(src,Tp,d,all){
   const p0=Tp([0,0]),p1=Tp([1,1]);
@@ -272,12 +286,23 @@ function revealOwnerMap(src,Tp,d,all){
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(full[(y*W+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
   if(x1<0){revealOwn={key,imgs:new Map(),bx:0,by:0,bw:1,bh:1,pix:new Int32Array(0),sk:new Uint16Array(0),st:new Float32Array(0)};revealOwn.img=sc.getImageData(0,0,1,1);revealOwn.imgs.set(src,revealOwn.img);return revealOwn}
   const bw=x1-x0+1,bh=y1-y0+1;
-  const P=[];all.forEach((st,k)=>{for(const run of st.runs)run.pts.forEach((q,n)=>{const t=Tp(q);P.push(t[0]*d,t[1]*d,k,run.startAt+run.cum[n])})});
-  const np=P.length/4,pix=[],sk=[],stt=[];
+  let buoc=.5,xaNhat=0;const P=[],het=[],muc=(x,y)=>{x=Math.round(x);y=Math.round(y);return x>=0&&y>=0&&x<W&&y<H&&full[(y*W+x)*4+3]>127};
+  all.forEach((st,k)=>{const Q=[];for(const run of st.runs)run.pts.forEach((q,n)=>{const t=Tp(q);Q.push([t[0]*d,t[1]*d,run.startAt+run.cum[n]])});
+    const[A,B]=beRongNet(Q,muc,.22);
+    const r2=v=>(v+1.5)**2;
+    Q.forEach((q,i)=>{const a=Q[Math.max(0,i-2)],b=Q[Math.min(Q.length-1,i+2)];xaNhat=Math.max(xaNhat,A[i]+1.5,B[i]+1.5);if(i)buoc=Math.max(buoc,Math.hypot(q[0]-Q[i-1][0],q[1]-Q[i-1][1]));
+      P.push(q[0],q[1],k,q[2],b[1]-a[1],a[0]-b[0],r2(A[i]),r2(B[i]))});het.push(P.length/8)});
+  const np=P.length/8,D=Float64Array.from(P),pix=[],sk=[],stt=[];
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
     if(full[(y*W+x)*4+3]<=8)continue;
-    let best=1e18,bi=0;for(let n=0;n<np;n++){const dx=P[n*4]-x,dy=P[n*4+1]-y,dd=dx*dx+dy*dy;if(dd<best){best=dd;bi=n}}
-    pix.push((y-y0)*bw+(x-x0));sk.push(P[bi*4+2]);stt.push(P[bi*4+3])}
+    let best=1e18,bi=0,luot=1e18,li=-1,cuoi=0;
+    for(let n=0;n<np;n++){const m=n*8,dx=x-D[m],dy=y-D[m+1],dd=dx*dx+dy*dy;if(dd<best){best=dd;bi=n}
+      if(li>=0&&(D[m+2]!==D[li*8+2]||D[m+3]-cuoi>.15))break;   /* hết lượt quét đầu tiên */
+      if(dd<=(dx*D[m+4]+dy*D[m+5]>=0?D[m+6]:D[m+7])){cuoi=D[m+3];if(dd<luot-1.5){luot=dd;li=n}}
+      else if(li<0){const nhay=Math.floor((Math.sqrt(dd)-Math.max(Math.sqrt(best),xaNhat))/buoc)-1;   /* còn xa nét thì nhảy qua các điểm chắc chắn không tới */
+        if(nhay>0)n=Math.min(n+nhay,het[D[m+2]]-1)}}
+    if(li>=0)bi=li;
+    pix.push((y-y0)*bw+(x-x0));sk.push(P[bi*8+2]);stt.push(P[bi*8+3])}
   revealOwn={key,imgs:new Map(),bx:x0,by:y0,bw,bh,pix:Int32Array.from(pix),sk:Uint16Array.from(sk),st:Float32Array.from(stt)};
   revealOwn.img=sc.getImageData(x0,y0,bw,bh);revealOwn.imgs.set(src,revealOwn.img);
   return revealOwn;

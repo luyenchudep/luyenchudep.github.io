@@ -24,7 +24,7 @@ Nên mở bằng Chrome hoặc Samsung Internet, rồi vào Hồ sơ → Ứng d
 </p>
 <p align="center"><sub>Tô · Chép · Xem viết chậm · Tự tô từng nét</sub></p>
 
-> **Bản 0.20.1, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới kiểm trên trình duyệt giả lập, chưa thử trên máy thật và chưa in thử trên giấy. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
+> **Bản 0.20.2, đang thử nghiệm.** Ứng dụng đã chạy qua các bài kiểm tra tự động trên trình duyệt nhưng chưa được nhiều người dùng thử trên máy thật; những thay đổi của bản này mới kiểm trên trình duyệt giả lập, chưa thử trên máy thật và chưa in thử trên giấy. Cách chấm điểm và độ nhạy khi tự tô từng nét có thể còn phải chỉnh. Bạn dùng thấy chỗ nào chưa ổn, rất mong bạn góp ý.
 
 ---
 
