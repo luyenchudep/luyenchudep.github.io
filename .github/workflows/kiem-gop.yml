@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        phep-thu: [thu-du-lieu.js net, thu-du-lieu.js khac, thu-chung.js td, thu-chung.js qs, thu-chung.js th, thu-link-va-bang.js link, thu-link-va-bang.js bang, thu-nguoi-moi.js, thu-cai-may.js, thu-cham-diem.js td, thu-cham-diem.js qs, thu-cham-diem.js th, thu-cham-diem.js vd]
+        phep-thu: [thu-du-lieu.js net, thu-du-lieu.js khac, thu-chung.js td, thu-chung.js qs, thu-chung.js th, thu-link-va-bang.js link, thu-link-va-bang.js bang, thu-nguoi-moi.js, thu-cai-may.js, thu-net-mau.js, thu-cham-diem.js td, thu-cham-diem.js qs, thu-cham-diem.js th, thu-cham-diem.js vd]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
