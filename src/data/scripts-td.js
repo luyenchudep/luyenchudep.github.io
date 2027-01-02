@@ -20,12 +20,12 @@ SCRIPTS.td = {
       "part": "Phần 2 · Chữ thường theo nhóm nét",
       "lessons": [
         {"id":"c1","t":"Nhóm móc dưới: i, u, t","z":"L","nd":2,"note":"Ba chữ đều có thân kéo đậm xuống rồi móc tròn ở chân. Nét hất đi thẳng lên tới đầu thân rồi mới kéo xuống. Viết trọn thân chữ rồi mới nhấc viết chấm i và gạch ngang t.","rows":[["rep","i"],["rep","u"],["rep","t"],["rep","tu"]],"up":0.896,"dn":0.384},
-        {"id":"c2","t":"Nhóm móc trên: n, m, v, x","z":"L","nd":2,"note":"Đỉnh móc tròn mềm ở đường nét đứt, thân kéo thẳng theo đường xiên. Sau đó ghép ngay thành từ ngắn với nhóm móc dưới.","rows":[["rep","n"],["rep","m"],["rep","v"],["rep","x"],["pair","in  tin  tim  vui  xin"]],"up":0.896,"dn":0.384},
+        {"id":"c2","t":"Nhóm móc trên: n, m, v, x","z":"L","nd":2,"note":"Đỉnh móc tròn mềm ở đường nét đứt, thân kéo thẳng theo đường xiên. Chữ v kết bằng một vòng nhỏ ngay dưới đường nét đứt, xoay chậm và nhẹ tay. Sau đó ghép thành từ ngắn với nhóm móc dưới.","rows":[["rep","n"],["rep","m"],["rep","v"],["rep","x"],["pair","in  tin  tim  vui  xin"]],"up":0.896,"dn":0.384},
         {"id":"c3","t":"Nhóm chữ tròn: o, a, c, e","z":"L","nd":2,"note":"Cùng một khuôn vòng bầu dục nghiêng: cạnh trái đậm, cạnh phải mảnh. Giữ chiều ngang của o và a bằng nhau.","rows":[["rep","o"],["rep","a"],["rep","c"],["rep","e"],["pair","ao  cau  cam  em  mai"]],"up":0.896,"dn":0.384},
         {"id":"c4","t":"Chữ tròn có thân: d, g, q, p","z":"L","nd":2,"note":"Giữ nguyên vòng bầu dục cỡ chuẩn rồi gắn thân dài sát cạnh phải: d cao hai thân chữ; g có khuyết dưới, q và p kéo thẳng xuống gần đường chấm dưới.","rows":[["rep","d"],["rep","g"],["rep","q"],["rep","p"],["pair","dao  giao  quen  pin  vang"]],"up":0.896,"dn":0.384},
         {"id":"c5","t":"Khuyết trên: l, h, k, b","z":"L","nd":2,"note":"Đưa nét lên mảnh tới đường mờ trên cùng, quay gọn ở đỉnh rồi kéo thân đậm thẳng xuống một mạch, giao nhau gần đường nét đứt.","rows":[["rep","l"],["rep","h"],["rep","k"],["rep","b"],["pair","hoa lan  ban mai  an khang  long lanh"]],"up":0.896,"dn":0.384},
         {"id":"c6","t":"Khuyết dưới và chữ riêng: y, r, s","z":"L","nd":2,"note":"Chữ y dùng khuyết dưới, cắt ở dưới đường chân một chút. Chú ý phân biệt r (vai ngang ngắn ở đỉnh) và s (lưng cong phình nhẹ về phải).","rows":[["rep","y"],["rep","r"],["rep","s"],["pair","hoa sen  sao mai  tre xanh  chim bay"]],"up":0.896,"dn":0.384},
-        {"id":"td-c7","t":"Chữ nước ngoài: f, w, j, z và ôn chữ thường","z":"L","note":"Bốn chữ này vẫn thuộc các nhóm nét đã học: f có khuyết trên và dưới, w là hai móc dưới, j là khuyết dưới, z đứng gọn trên đường chân và lượn nhẹ ở hai đầu.","rows":[["rep","f"],["rep","w"],["rep","j"],["rep","z"],["pair","file  web  wifi  jean  size  zoom"],["pair","thanh cao  vinh quang  giao thoa  lung linh"]],"up":0.896,"dn":0.384}
+        {"id":"td-c7","t":"Chữ nước ngoài: f, w, j, z và ôn chữ thường","z":"L","note":"Bốn chữ này vẫn thuộc các nhóm nét đã học: f có khuyết trên và dưới, w là hai móc dưới rồi kết bằng vòng nhỏ như b và v, j là khuyết dưới, z đứng gọn trên đường chân và lượn nhẹ ở hai đầu.","rows":[["rep","f"],["rep","w"],["rep","j"],["rep","z"],["pair","file  web  wifi  jean  size  zoom"],["pair","thanh cao  vinh quang  giao thoa  lung linh"]],"up":0.896,"dn":0.384}
       ]
     },
     {
@@ -1213,7 +1213,7 @@ SCRIPTS.td = {
     ],
     "c2": [
       "Viết đều nhóm móc trên n, m, v, x và ghép tiếng không dấu với i, u, t đã học.",
-      ["Đưa lên mảnh, uốn tròn ở đỉnh rồi kéo đậm thẳng xuống; các chân của n, m cách đều nhau.","Chữ v kết thúc bằng nét móc ngang ở đường giữa; chữ x viết thân đậm trước, rồi nhấc viết kéo nét chéo mảnh từ dưới lên, cắt ngang giữa thân."],
+      ["Đưa lên mảnh, uốn tròn ở đỉnh rồi kéo đậm thẳng xuống; các chân của n, m cách đều nhau.","Chữ v kết bằng vòng nhỏ rồi đưa nét ra ngang; chữ x viết thân đậm trước, rồi nhấc viết kéo nét chéo mảnh từ dưới lên, cắt ngang giữa thân."],
       ["Đỉnh chữ n, m bị nhọn như chữ v ngược hoặc hai vòm của m rộng hẹp không đều.","Kéo nét nối cuối chữ v tụt xuống đường chân thay vì dừng ở nửa trên thân chữ."]
     ],
     "c3": [
@@ -1228,7 +1228,7 @@ SCRIPTS.td = {
     ],
     "c5": [
       "Giữ độ cao và độ hẹp của khuyết trên đồng nhất ở cả bốn chữ l, h, k, b.",
-      ["Kéo thân đậm thẳng một mạch từ đỉnh xuống đường chân, không dừng giữa chừng.","Chữ k thắt vòng nhỏ gọn ở nửa trên thân chữ; chữ b dừng nét móc ngang ở đường giữa."],
+      ["Kéo thân đậm thẳng một mạch từ đỉnh xuống đường chân, không dừng giữa chừng.","Chữ k thắt vòng nhỏ gọn ở nửa trên thân chữ; chữ b kết bằng một vòng nhỏ ngay dưới đường nét đứt: tới đó viết chậm lại, xoay nhẹ tay, không nhấn."],
       ["Khuyết trên phình quá lớn hoặc cong võng không song song với đường xiên.","Chỗ thắt của chữ k quá lớn gần bằng thân chữ hoặc tụt xuống đường chân."]
     ],
     "c6": [
