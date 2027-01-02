@@ -1,5 +1,10 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.20.3 (02/01/2027): vẽ lại bảy chữ thường kiểu Pháp
+
+- **Đường nét khít chữ mẫu:** f, g, j, n, p, q, y của Thanh đậm kiểu Pháp và các chữ y có dấu được vẽ lại, đầu viết nay chạy đúng giữa nét mực thay vì lệch sang một bên.
+- **Dùng chung mọi nơi:** Xem viết chậm, Tự tô từng nét, mũi tên chỉ hướng và chấm điểm đều theo đường nét mới. Số nét và thứ tự nét giữ nguyên.
+
 ## Bản 0.20.2 (02/01/2027): hết vệt hở khi Xem viết chậm
 
 - **Hết vệt hở:** khi tô dần, chỗ hai nét cắt nhau hay nét rê ngược không còn hở; phần mực được tô theo đúng bề rộng của nét đang viết. Áp dụng cho Xem viết chậm và Tự tô từng nét, ở cả bốn kiểu chữ.
