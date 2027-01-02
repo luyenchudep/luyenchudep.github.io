@@ -69,6 +69,7 @@ function openMenu(keepScroll=false){
       seg("Màu nhấn","accent",[["blue","Xanh mực"],["black","Đen"]])+
       seg("Cỡ chữ giao diện","coChu",[["vua","Vừa"],["lon","Lớn"],["ratlon","Rất lớn"]])+
       `<div class="row"><span>Cỡ dòng kẻ</span><div class="stepRow" style="min-width:190px"><button data-action="doiCoDong" data-d="-1" aria-label="Thu nhỏ cỡ dòng">${ic("minus")}</button><b>${Math.round(S.scale*100)}%</b><button data-action="doiCoDong" data-d="1" aria-label="Phóng to cỡ dòng">${ic("plus")}</button></div></div>`+
+      (BO_CHU&&(coBaiChuCu||BO_CHU==="cu")?`<div class="row"><span>Bộ chữ mẫu</span><div class="seg">${[["cu","Chữ cũ"],["moi","Chữ mới"]].map(([v,t])=>`<button class="${BO_CHU===v?"on":""}" data-action="chonBoChu" data-bo="${v}">${t}</button>`).join("")}</div></div><div class="prog" style="margin:4px 0 6px">Bài viết theo chữ nào thì nằm riêng ở chữ đó. Chọn Chữ cũ để xem lại trang đã viết trước bản 0.21.</div>`:"")+
       (SC.GOC?`<div class="row"><span>Độ nghiêng của chữ</span><div class="seg">${SC.GOC.map(g=>`<button class="${GOC_CHU===g?"on":""}" data-action="chonGocChu" data-goc="${g}">${g?"Nghiêng "+g+"°":"Đứng"}</button>`).join("")}</div></div>`:"")+
       (VE_NET?"":seg("Kiểu dòng kẻ","gridStyle",[["french","Lưới xiên Pháp"],["oly4","4 ô li Việt Nam"]]))+
       seg("Tô dải màu thân chữ","xBand",[[true,"Bật"],[false,"Tắt"]])+
@@ -125,6 +126,7 @@ HANH_DONG.kiemTraSPen=()=>openPenTest();
 HANH_DONG.saoLuuFile=()=>backup();
 HANH_DONG.chonFileKhoiPhuc=()=>document.getElementById("restoreFile").click();
 HANH_DONG.luuHinhPng=()=>savePng();
+HANH_DONG.chonBoChu=el=>datBoChu(el.dataset.bo);
 HANH_DONG.chonGocChu=el=>datGocChu(Number(el.dataset.goc));
 function setS(k,v){S[k]=v;saveS();if(k==="leftHand"||k==="accent"||k==="coChu")applyTheme();if(["scale","trace","rowArrows","measure","arrowStyle","xBand","gridStyle"].includes(k))show(true);openMenu(true)}
 function openCustom(){document.getElementById("customText").value=store.get("custom","");

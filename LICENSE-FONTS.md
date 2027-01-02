@@ -1,12 +1,13 @@
 # Giấy phép của các phông chữ
 
-Tệp `index.html` có nhúng sẵn ba phông chữ. Phông nào cũng đã được cắt bớt, chỉ giữ những chữ ứng dụng cần dùng. Cả ba đều phát hành theo giấy phép **SIL Open Font License 1.1**, gọi tắt là OFL. Toàn văn giấy phép nằm trong thư mục [`licenses/`](licenses/).
+Tệp `index.html` có nhúng sẵn bốn phông chữ. Phông nào cũng đã được cắt bớt, chỉ giữ những chữ ứng dụng cần dùng. Cả bốn đều phát hành theo giấy phép **SIL Open Font License 1.1**, gọi tắt là OFL. Toàn văn giấy phép nằm trong thư mục [`licenses/`](licenses/).
 
 Giấy phép MIT của mã nguồn **không** áp dụng cho các phông chữ này.
 
 | Phông chữ | Dùng cho | Dòng bản quyền ghi trong phông | Giấy phép |
 |---|---|---|---|
-| Pinyon Script | Chữ thanh đậm (đã vẽ thêm khuyết trên cho l, h, k) | Copyright 2022 The PinyonScript Project Authors (https://github.com/SorkinType/Pinyon) | [`licenses/OFL-pinyonscript.txt`](licenses/OFL-pinyonscript.txt) |
+| Thiên Lý | Chữ thảo thanh đậm | Copyright 2027 The Tap Viet Fonts Project Authors (https://github.com/luyenchudep/tap-viet-fonts) | [`licenses/OFL-thienly.txt`](licenses/OFL-thienly.txt) |
+| Pinyon Script | Bộ chữ cũ của Chữ thảo thanh đậm (đã vẽ thêm khuyết trên cho l, h, k) | Copyright 2022 The PinyonScript Project Authors (https://github.com/SorkinType/Pinyon) | [`licenses/OFL-pinyonscript.txt`](licenses/OFL-pinyonscript.txt) |
 | Allura | Chữ viết nhanh | Copyright 2010 The Allura Project Authors (https://github.com/googlefonts/allura) | [`licenses/OFL-allura.txt`](licenses/OFL-allura.txt) |
 | Quicksand, nay mang tên **TV Sans** | Chữ nét đều và giao diện | Copyright 2019 The Quicksand Project Authors (https://github.com/andrew-paglinawan/QuicksandFamily.git), with Reserved Font Name "Quicksand" | [`licenses/OFL-quicksand.txt`](licenses/OFL-quicksand.txt) |
 
@@ -19,6 +20,10 @@ Quicksand có một tên dành riêng (Reserved Font Name), chính là chữ "Qu
 - TV Sans vẫn phát hành theo OFL 1.1 như bản gốc.
 
 Pinyon Script và Allura không có tên dành riêng, nên vẫn giữ tên cũ.
+
+## Thiên Lý là phông tự vẽ
+
+Từ bản 0.21, chữ mẫu của Chữ thảo thanh đậm dùng phông Thiên Lý. Mọi chữ được dựng từ đường tâm nét và độ rộng nét viết riêng cho dự án, không lấy đường viền của phông nào khác. Mã sinh phông nằm ở [`tools/font/thien-ly/`](tools/font/thien-ly/).
 
 ## Pinyon Script đã được sửa
 

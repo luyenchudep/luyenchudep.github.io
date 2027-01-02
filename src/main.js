@@ -16,7 +16,7 @@ document.addEventListener("contextmenu",e=>e.preventDefault());
 /* Mẹo: chờ tới khi không còn bảng nào mở rồi mới hiện, không đè lên màn chào lần đầu */
 function meo(s){if(document.querySelector(".sheet.open")){setTimeout(()=>meo(s),3000);return}toast(s)}
 (async()=>{
-  try{await Promise.all([document.fonts.load("400 20px 'PS'","Tập viết ỡ Ổ"),document.fonts.load("400 20px 'AL'","Tập viết ỡ"),document.fonts.load("500 20px 'QS'","Aăâđ Tập viết ỡ")]);await document.fonts.ready}catch(e){}
+  try{await Promise.all([document.fonts.load("400 20px 'PS'","Tập viết ỡ Ổ"),document.fonts.load("400 20px 'TL'","Tập viết ỡ Ổ"),document.fonts.load("400 20px 'AL'","Tập viết ỡ"),document.fonts.load("500 20px 'QS'","Aăâđ Tập viết ỡ")]);await document.fonts.ready}catch(e){}
   if(SCRIPT==="qs"&&!store.get("importedV3",false)){try{
     const od=localStorage.getItem("tv3:done"),oc=localStorage.getItem("tv3:custom");
     if(od&&!localStorage.getItem("qs1:done")){localStorage.setItem("qs1:done",od);done=new Set(JSON.parse(od))}
@@ -35,4 +35,6 @@ function meo(s){if(document.querySelector(".sheet.open")){setTimeout(()=>meo(s),
   else if(!store.get("seenGuide3",false)&&!location.hash.startsWith("#cfg="))setTimeout(()=>meo("Kiểu chữ này có bài Nhập môn riêng · mở trong Giáo trình"),900);
   if(!location.hash.startsWith("#cfg="))store.set("seenGuide3",true);
   apDungCfgTuLink();
+  /* Người đã tập trước bản 0.21: báo một lần là chữ mẫu đã đổi và chỗ xem lại trang cũ */
+  if(await timBaiChuCu()&&BO_CHU==="moi"&&!GS.get("baoChuMoi",false)){GS.set("baoChuMoi",true);setTimeout(()=>meo("Chữ mẫu đã đổi sang bộ mới. Trang bạn đã viết còn nguyên: mở Hồ sơ → Hiển thị → Bộ chữ mẫu, chọn Chữ cũ"),1200)}
 })();

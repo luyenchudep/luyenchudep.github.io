@@ -162,6 +162,7 @@ async function exportPdfMot(cfg, tuyChon = {}) {
     /* Tạm gán thông số trang in */
     W = pr.pxW; H = pr.pxH; T = pdfTheme; S.theme = mono ? "eink" : "light";
     S.gridStyle = c.grid; S.rowArrows = c.arrows; S.arrowStyle = "simple"; S.xBand = !mono; S.trace = "dark";
+    MM_PDF = mmPx;
     S.scale = kt.thanL * mmPx / 22;   /* cỡ L của chữ thanh đậm là 22 đơn vị; cỡ khác và kiểu nét đều theo tỷ lệ đó */
 
     if (c.scope === "ghichep" || c.scope === "kiemtra") return await xuatTrangKhongBai(c, pr, doc, mctx, { padL, padR, t: kt.giay ? 10 * mmPx : 5 * mmPx, b: kt.giay ? 10 * mmPx : 4 * mmPx }, tuyChon, baoTienDo);
@@ -177,13 +178,19 @@ async function exportPdfMot(cfg, tuyChon = {}) {
       let up = Math.max(l.up || F.asc + .25, F.asc + .05), dn = Math.max(l.dn || F.desc + .1, F.desc + .03);
       let unit = (up + dn) * m.fs + m.xh * (SCRIPT !== "td" ? .72 : .48);
       if (VE_NET) { const bd = thBuocDong(m.co, m.hoa); unit = bd.unit * m.fs; up = bd.up; }
+      /* Thiên Lý: chiều cao dòng theo chữ có trong bài; nét đầu dòng vươn qua trái được lấn ra lề giấy, không lấn vào thanh công cụ của máy */
+      let leTrai = padL + kt.vien, duPhai = 0;
+      if (laTL(m.fam)) {
+        const d = soDongTL(dongBai), mep = !kt.giay && c.barSide === "left" ? padL : 1.2 * mmPx;
+        up = d.tren * F.x; unit = (d.tren + d.duoi + d.them) * m.xh; leTrai = Math.max(leTrai, mep + d.trai * m.xh); duPhai = Math.max(0, TL_PHAI * m.xh - padR + 1.2 * mmPx);
+      }
       /* Gợi ý chỉ ghi ở trang đầu của bài, các trang sau để trọn chỗ viết */
       mctx.font = `500 ${kt.coGoiY}px 'QS',sans-serif`;
       const goiY = l.note ? tinhDongChu(mctx, "Gợi ý: " + l.note, W - padL - padR) : [], padT = kt.padT;
       const soDong = day => Math.max(1, Math.floor((H - padT - day) / unit + 1e-6));
       const ppDau = soDong(kt.day + (goiY.length ? goiY.length * kt.coGoiY * 1.3 + 1.2 * mmPx : 0)), ppSau = soDong(kt.day);
-      const avail = Math.max(60, W - padL - padR - 2 * kt.vien);
-      const rLayout = { m, padL: padL + kt.vien, padR: padR + kt.vien, padT, unit, perPage: ppSau, up, safeSide: Math.min(padL, padR) };
+      const avail = Math.max(60, W - leTrai - padR - kt.vien - duPhai);
+      const rLayout = { m, padL: leTrai, padR: padR + kt.vien, duPhai, padT, unit, perPage: ppSau, up, safeSide: Math.min(padL, padR) };
       layout = rLayout;
       const lMode = l.id === "review" ? "nho" : c.mode;
       const groups = []; for (const r of dongBai) groups.push(...groupsFor(r, m, avail, lMode));
@@ -269,7 +276,7 @@ async function exportPdfMot(cfg, tuyChon = {}) {
     return { blob, banDo, soTrang: c.a5x2 ? Math.ceil(pdfPages.length / 2) : pdfPages.length, tieuDe, cfg: c };
   } finally {
     S.theme = saveTheme; W = saveW; H = saveH; layout = saveLayout; T = saveT; S.gridStyle = saveSGrid; S.rowArrows = saveSArrows; S.xBand = saveSXBand; S.scale = saveScale; S.trace = saveSTrace; S.arrowStyle = saveSMuiTen;
-    luyenRounds = saveLR; frozenLuyen = saveFL; frozenReview = saveFR; LUYEN.rows = saveLRows; REVIEW.rows = saveRRows;
+    MM_PDF = 0; luyenRounds = saveLR; frozenLuyen = saveFL; frozenReview = saveFR; LUYEN.rows = saveLRows; REVIEW.rows = saveRRows;
     pdfBusyFlag = false; exporting = false;
     /* Xem trước không đổi trang viết: chỉ dựng lại khi cửa sổ vừa đổi cỡ trong lúc chạy */
     if (!tuyChon.xemTruoc || pendingResize) { pendingResize = false; resize(); }

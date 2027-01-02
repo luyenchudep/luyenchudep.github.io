@@ -37,7 +37,7 @@ function veChao1() {
         `</button>` +
         `<button type="button" class="chaoNut" data-action="chaoAi" data-kieu="nl">` +
           `${ic("fountain")}` +
-          `<span><b>Người lớn luyện chữ đẹp</b><small>Chọn chữ thanh đậm kiểu Pháp hoặc chữ nét đều</small></span>` +
+          `<span><b>Người lớn luyện chữ đẹp</b><small>Chọn chữ thảo thanh đậm hoặc chữ nét đều</small></span>` +
         `</button>` +
       `</div>` +
       `<button type="button" class="btn ghost" data-action="chaoBoQua">Bỏ qua, vào trang viết</button>` +
@@ -54,7 +54,7 @@ function veChaoKieu() {
       `<div class="chaoDs">` +
         `<button type="button" class="chaoNut" data-action="chaoKieu" data-kieu="td">` +
           `${ic("fountain")}` +
-          `<span><b>Thanh đậm kiểu Pháp</b><small>Có nét mảnh nét đậm, hợp để viết nắn nót</small></span>` +
+          `<span><b>Chữ thảo thanh đậm</b><small>Có nét mảnh nét đậm, hợp để viết nắn nót</small></span>` +
         `</button>` +
         `<button type="button" class="chaoNut" data-action="chaoKieu" data-kieu="qs">` +
           `${ic("gel")}` +

@@ -1,5 +1,14 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.21.0 (02/01/2027): chữ thảo thanh đậm với bộ chữ tự vẽ
+
+- **Chữ mẫu mới:** chữ thảo thanh đậm nay dùng Thiên Lý, bộ chữ do dự án tự vẽ, nghiêng 37 độ, nét mảnh và nét đậm tách bạch, có đủ dấu tiếng Việt. Các chữ trong một từ nối liền nhau, kể cả sau *o, v, b*.
+- **Tên mới:** "Thanh đậm kiểu Pháp" đổi thành **Chữ thảo thanh đậm**. Tiến độ học giữ nguyên.
+- **Trang đã viết còn nguyên:** nét bạn viết theo chữ mẫu cũ được giữ riêng. Máy nào có trang cũ thì trong Hồ sơ → Hiển thị có thêm nút **Chữ cũ / Chữ mới** để mở lại.
+- **Thứ tự nét dễ nhìn hơn, ở cả bốn kiểu chữ:** bỏ chấm tròn đè lên chữ, thay bằng con số nhỏ và mũi tên mảnh đặt ở chỗ trống cạnh nét. Từ và câu để sạch, không còn mũi tên chồng lên nhau.
+- **Dễ viết theo hơn:** các vòng quay nhỏ ở đỉnh móc, đỉnh khuyết và chân chữ được nới êm, nét đậm thon lại một chút; *s, t* bớt lần nhấc viết, *x, r* đơn giản hơn, móc các chữ hoa mở ra.
+- **Lời dặn các bài** sửa lại cho khớp với dáng chữ mới. Tập viết PDF cũng dùng chữ mới.
+
 ## Bản 0.20.6 (02/01/2027): sửa lời dặn đặt giấy ở Sao Mai
 
 - **Đặt giấy cho chữ đứng:** phần nhập môn của Sao Mai nay dặn đặt giấy hoặc máy thẳng trước ngực, thay vì nghiêng qua trái như trước, vì Sao Mai là chữ đứng.

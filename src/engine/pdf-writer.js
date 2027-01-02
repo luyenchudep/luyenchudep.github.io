@@ -136,7 +136,8 @@ class PdfCtx{
       gl.push({g:gg,ch:cps.slice(i,i+took).join(""),i});i+=took}
     const m=this.m,fo=FD?this.doc.font(fam):null;
     let o=`q ${m.map(pdfN4).join(" ")} cm ${this._col(this.fillStyle,"ca")}`;
-    if(FD&&wt>=600){/* trình duyệt tự làm đậm (phông chỉ có một độ đậm): mô phỏng bằng viền cùng màu */
+    if(FD&&this.vienChu)o+=` ${this._col(this.fillStyle,"CA")} ${pdfN4(this.vienChu)} w 1 j 2 Tr`;   /* viền thêm cho nét mảnh */
+    else if(FD&&wt>=600){/* trình duyệt tự làm đậm (phông chỉ có một độ đậm): mô phỏng bằng viền cùng màu */
       const r=fs<=9?1/24:fs>=36?1/32:1/24+(1/32-1/24)*(fs-9)/27;
       o+=` ${this._col(this.fillStyle,"CA")} ${pdfN4(fs*r)} w 1 j 2 Tr`}
     let run=null;
@@ -144,7 +145,7 @@ class PdfCtx{
     for(const G of gl){const px=pos(G.i);
       if(G.g===null){flush();const st=this.doc.stencil(this.font,G.ch);
         if(st)o+=` q ${pdfN(st.w)} 0 0 ${pdfN(-st.h)} ${pdfN(x0+px+st.ox)} ${pdfN(yb-st.top+st.h)} cm /${st.name} Do Q`;continue}
-      fo.used.set(G.g,G.ch);
+      fo.used.set(G.g,chuThat(G.ch));
       if(!run)run={x:px,a:[],pen:px};
       else{const d=px-run.pen;if(Math.abs(d)>.004)run.a.push(pdfN(-d*1000/fs))}
       run.a.push("<"+G.g.toString(16).padStart(4,"0")+">");

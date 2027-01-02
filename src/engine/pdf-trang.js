@@ -145,7 +145,7 @@ function veHoaVan(ctx, cx, cy, r, lat, mm, k) {
 function chuBia(ctx, s, cx, y, xh, rong, mau) {
   const F = FONTS[SC.font], khung = fs => {   /* khung mực thật: nét đầu và nét cuối của chữ nghiêng vươn ra ngoài bề ngang chữ */
     const w = mw(s, fs, SC.font); if (VE_NET) return SC.dam ? VD.khung(s).map(v => v * fs) : [0, w];
-    ctx.font = fnt(fs, SC.font); const q = ctx.measureText(s), n = F.skew ? Math.tan(F.slant * Math.PI / 180) : 0;
+    ctx.font = fnt(fs, SC.font); const q = ctx.measureText(hinhChu(s, SC.font)), n = F.skew ? Math.tan(F.slant * Math.PI / 180) : 0;
     return [-q.actualBoundingBoxLeft - n * Math.max(0, q.actualBoundingBoxDescent), q.actualBoundingBoxRight + n * q.actualBoundingBoxAscent];
   };
   let fs = xh / F.x, [a, b] = khung(fs); if (!(b > a)) return; if (b - a > rong) { const h = rong / (b - a); fs *= h; a *= h; b *= h; }
@@ -202,7 +202,7 @@ function veTrangMauChu(ctx, pr, kt, ke, t, tayTrai, coNut) {
   /* Cỡ chữ chung: chữ cao nhất (có dấu) và chữ rộng nhất đều nằm trong ô */
   /* Thanh đậm, nét đều: đo khung mực thật vì nét nghiêng vươn ra ngoài bề ngang chữ; cỡ chữ chung cho mọi trang mẫu */
   const khung = ch => { if (th) { const w = mw(ch, 100, SC.font); return SC.dam ? VD.khung(ch).map(v => v * 100) : [0, w]; } ctx.font = fnt(100, SC.font); const q = ctx.measureText(ch), n = F.skew ? Math.tan(F.slant * Math.PI / 180) : 0; return [-q.actualBoundingBoxLeft - n * Math.max(0, q.actualBoundingBoxDescent), q.actualBoundingBoxRight + n * q.actualBoundingBoxAscent]; };
-  const tren = th ? 3.6 : F.asc * 1.12, duoi = th ? 1.5 : F.desc;
+  const caoTL = laTL() ? soDongTL(t.moi.map(o => ["pair", o.ch])) : null, tren = th ? 3.6 : caoTL ? caoTL.tren * F.x : F.asc * 1.12, duoi = th ? 1.5 : F.desc;
   let fs = cao * .8 / (tren + duoi); for (const o of t.moi) { const [a, b] = khung(o.ch); fs = Math.min(fs, t.canh * .86 * 100 / (b - a)); }
   t.o.forEach((o, k) => {
     const x = padL + (k % t.cot) * t.canh, y = t.dau + Math.floor(k / t.cot) * cao, b = y + cao * .1 + tren * fs;

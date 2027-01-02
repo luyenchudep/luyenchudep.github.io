@@ -9,8 +9,8 @@ function fontOf(l){return FONTS[l.f||SC.font]}
 function sizeFor(l){const F=fontOf(l),xh=(XH[l.z]||XH[Z_MAC_DINH]||Object.values(XH)[0])*S.scale,fs=xh/F.x;
   return {xh,fs,asc:fs*F.asc,desc:fs*F.desc,tan:Math.tan(F.slant*Math.PI/180),fam:F.fam,F,co:VE_NET?thCo(l.z):undefined,hoa:VE_NET?thCoHoa(l):undefined}}
 function traceColor(){return T.trace[S.trace]||T.trace.dark}
-function fnt(fs,fam){const F=FONTS[fam||SC.font];return `${F.wt} ${fs}px '${F.fam}'`}
-function mw(t,fs,fam){if(laPhongTH(fam))return doRongTH(t)*fs;bctx.font=fnt(fs,fam);return bctx.measureText(t).width}
+function fnt(fs,fam){const F=FONTS[fam||SC.font];return `${F.wt} ${fs}px '${F.fam}'${F.fam==="TL"?",'PS'":""}`}   /* ký tự lạ người dùng tự gõ mà Thiên Lý chưa có thì mượn Pinyon */
+function mw(t,fs,fam){if(laPhongTH(fam))return doRongTH(t)*fs;bctx.font=fnt(fs,fam);return bctx.measureText(hinhChu(t,fam)).width}
 
 function wrap(text,maxW,fs,fam){
   const rong=mw(text,fs,fam);if(rong<=maxW)return [text];
@@ -110,9 +110,11 @@ function computePages(l,mode,scale,Hh,ppOverride,v3){
   if(v3){safeSide=14;padL=14+(l.f?0:m.xh*.35);padR=10;padT=8;padB=4;unit=(up+dn)*m.fs+m.xh*(SCRIPT!=="td"?.6:.35)}
   else{safeSide=W<520?24:18;padL=safeSide+(l.f?0:m.xh*.35);padR=safeSide;[padT,padB]=leTrang(Hh,mode);unit=(up+dn)*m.fs+m.xh*(SCRIPT!=="td"?.68:.44)}
   if(VE_NET){const bd=thBuocDong(m.co,m.hoa);unit=bd.unit*m.fs;up=bd.up}   /* Tiểu học: các dòng 4 ô li nối liền nhau */
+  let duPhai=0;
+  if(laTL(m.fam)){const d=soDongTL(dongBai);up=d.tren*F.x;unit=(d.tren+d.duoi+d.them)*m.xh;padL=Math.max(padL,6+d.trai*m.xh);duPhai=Math.max(0,TL_PHAI*m.xh-padR+4)}
   const perPage=ppOverride||Math.max(1,Math.floor((Hh-padT-padB)/unit));
-  const avail=Math.max(80,W-padL-padR-6);
-  const lay={m,padL,padR,padT,unit,perPage,up,safeSide};
+  const avail=Math.max(80,W-padL-padR-6-duPhai);
+  const lay={m,padL,padR,padT,unit,perPage,up,safeSide,duPhai};
   const groups=[];
   const hideM=l.id==="review";
   dongBai.forEach((r,i)=>groupsFor(r,m,avail,mode).forEach((g,j)=>{g.forEach((row,k)=>{row.rid=i+"."+j+"."+k;

@@ -9,6 +9,7 @@ function key(){const l=LESSONS[cur.li];let id=l.id;
   if(l.nd)id+="~"+l.nd;   /* nội dung bài đã đổi (nd): nét viết trên nội dung cũ nằm ở khóa cũ, được cất lại chứ không xóa */
   if(id==="review")id+="@"+today();else if(id==="luyen")id+="@"+strHash((frozenLuyen||[]).join("|"));else if(id==="free")id+="@"+strHash(store.get("custom",""));
   if(SC.GOC&&GOC_CHU!==SC.GOC[0])id+="~g"+GOC_CHU;   /* mỗi độ nghiêng giữ nét viết riêng */
+  if(BO_CHU==="moi"&&!l.f)id+="~tl";   /* chữ mẫu mới: nét viết theo bộ chữ cũ nằm yên ở khóa cũ, mở lại bằng nút Chữ cũ */
   return `ink6:${id}:${cur.mode}`}
 /* ---- Không để mất nét (bản 0.18.2) ----
    Mỗi nét có mã riêng (i). Khi lưu, app đọc lại bản ghi trong kho rồi mới ghi: nét có trong kho mà thẻ này chưa từng biết
@@ -75,6 +76,20 @@ async function xemNetTheKhac(){
 /* Xin trình duyệt giữ dữ liệu lâu dài, không tự dọn khi máy thiếu chỗ. Xin sau khi đã có nét đầu tiên, mỗi lần mở app một lần. */
 let daXinGiu=false;
 function xinGiuDuLieu(){if(daXinGiu)return;daXinGiu=true;try{const g=navigator.storage;if(g&&g.persist)g.persisted().then(co=>co||g.persist()).catch(()=>{})}catch(_){}}
+/* Máy có trang nào viết theo bộ chữ cũ của Chữ thảo thanh đậm hay không; có thì bảng Hồ sơ hiện nút Chữ cũ / Chữ mới.
+   Chỉ tính bài dùng chữ mẫu td (năm bài ghi chép nhanh dùng chữ khác, không đổi) và còn nét thật. */
+let coBaiChuCu=false;
+async function timBaiChuCu(){
+  if(!BO_CHU)return false;
+  const khac=new Set(LESSONS.filter(l=>l.f).map(l=>l.id));
+  const laCu=k=>{const m=String(k).match(/^td1:(?:tam:)?ink(?:m?3|5|6):([^:]+):/);return !!m&&!/~tl$/.test(m[1])&&!khac.has(m[1].replace(/[~@].*$/,""))};
+  const coNet=v=>Array.isArray(v)?v.length>0:!!(v&&Array.isArray(v.n)&&v.n.length);
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(laCu(k))try{if(coNet(JSON.parse(localStorage.getItem(k))))return coBaiChuCu=true}catch(_){}}
+  if(!khoNetMo()){idb=null;await openIDB()}
+  if(!khoNetMo())return false;
+  return coBaiChuCu=await new Promise(res=>{try{const r=idb.transaction("ink").objectStore("ink").openCursor(IDBKeyRange.bound("td1:","td1;"));
+    r.onsuccess=()=>{const c=r.result;if(!c)return res(false);if(laCu(c.key)&&coNet(c.value))return res(true);c.continue()};r.onerror=()=>res(false)}catch(_){res(false)}});
+}
 let inkCtx=null,inkOthers=[];
 function anchorsOf(lay,rows){const out=[];(rows||[]).forEach((r,i)=>{if(r.rid){const b=lay.padT+i*lay.unit+lay.up*lay.m.fs;out.push(VE_NET?{rid:r.rid,rid0:r.rid0,b,t:b-thTamDong(lay.up,lay.unit,lay.m.fs)}:{rid:r.rid,rid0:r.rid0,b})}});return out}
 function normStroke(s,c){
@@ -127,8 +142,9 @@ async function loadInk(){
   strokes=[];history=[];redoStack=[];inkOthers=[];inkDirty=false;renderInk();
   if(!idb)await openIDB();
   const doc=await docNet(c.key);let data=doc.ds,moiGop=false;
-  if(!data){data=await gopNetHaiChieu(c);moiGop=!!data}
-  if(!data)data=await migrateLegacy(c);
+  if(!/~tl:/.test(c.key)){   /* bài theo chữ mẫu mới không có nét từ các bản cũ */
+    if(!data){data=await gopNetHaiChieu(c);moiGop=!!data}
+    if(!data)data=await migrateLegacy(c)}
   if(seq!==loadSeq)return;
   data=ganMaNet((Array.isArray(data)?data:[]).filter(s=>s&&typeof s==="object"));netDaBiet=new Set(data.map(s=>s.i));
   if(moiGop||doc.canGhi)idbPutInk(c.key,data,netDaBiet).then(ok=>{if(ok&&doc.cu)try{localStorage.removeItem(PFX+c.key)}catch(_){}});

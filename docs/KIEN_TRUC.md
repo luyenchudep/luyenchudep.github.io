@@ -1,6 +1,6 @@
 # Kiến trúc và kế hoạch phát triển ứng dụng Tập viết chữ đẹp
 
-Bản tài liệu 1.2 · Cập nhật …/…/2026 · Áp dụng cho mã nguồn từ bản 0.20.6
+Bản tài liệu 1.2 · Cập nhật …/…/2026 · Áp dụng cho mã nguồn từ bản 0.21.0
 
 Tài liệu này mô tả ứng dụng được tổ chức thế nào, dữ liệu nằm ở đâu, và các bản sắp tới sẽ làm gì. Ai muốn góp ý hay góp mã thì đọc tài liệu này trước.
 
@@ -43,7 +43,7 @@ Nguyên tắc nền: **một bộ máy vẽ, nhiều đầu ra.** Màn hình và
 | Giữ bộ xuất PDF dạng vectơ đang có, nâng cấp chứ không viết lại |
 | Mã nguồn chia nhiều tệp cho dễ sửa, khi phát hành thì gộp lại thành một tệp HTML chạy được không cần mạng |
 | Cỡ chữ tính theo milimét thật trên mọi khổ. Ba nút cỡ L, M, S giữ lại để chọn nhanh, mỗi nút ứng với một cỡ tính bằng mm |
-| Mỗi kiểu chữ (Thanh đậm kiểu Pháp, Nét đều, Sao Mai Tập Viết, Chữ Việt thanh đậm) có giáo trình riêng |
+| Mỗi kiểu chữ (Chữ thảo thanh đậm, Nét đều, Sao Mai Tập Viết, Chữ Việt thanh đậm) có giáo trình riêng |
 | Giáo trình tiểu học theo mẫu chữ viết trong trường tiểu học (Quyết định 31/2002/QĐ-BGD&ĐT), kiểu chữ đứng, nét đều. Chữ mẫu dựng từ đường tâm nét để tô được theo nét đứt |
 | Dấu thanh đặt theo kiểu cũ: hòa, khỏe, thủy. Dùng viết tắt chuẩn (VD, SL), không dùng kiểu nhắn tin (ko, đc, vs) |
 | Nét đi ngược lại trên nét cũ (như h, n, m: kéo sổ xuống rồi rê ngược lên uốn móc) được tính là nét riêng, có số riêng. Nét chỉ đổi hướng mà không đi lại trên nét cũ (như v) vẫn là một nét |
@@ -55,7 +55,7 @@ Nguyên tắc nền: **một bộ máy vẽ, nhiều đầu ra.** Màn hình và
 |---|---|---|
 | Giáo trình hai kiểu chữ | `SCRIPTS` (`td` = thanh đậm, `qs` = nét đều) | Đã có, dạng dữ liệu |
 | Đường đi của nét từng chữ | `DUCTUS` trong `SCRIPTS` | Đã soát và sửa số nét, thứ tự nét ở bản 0.10.2; vẽ lại 26 chữ hoa kiểu Pháp ở bản 0.20.1, các chữ b, h, k, l, w ở bản 0.20.2 và f, g, j, n, p, q, y ở bản 0.20.3, mọi dấu ở bản 0.20.4 và 0.20.5; kiểm bằng `tools/thu/thu-net-mau.js`; phần tô dần kiểm bằng `tools/thu/thu-vet-ho.js` |
-| Số đo phông chữ | `FONTS` (Pinyon Script, Allura, Quicksand) | Đã có |
+| Số đo phông chữ | `FONTS` (Thiên Lý, Pinyon Script, Allura, Quicksand) | Đã có |
 | Phông nhúng vào PDF | `PDFF` | Đã có, nhưng làm sẵn từ trước, chưa nạp được phông mới lúc đang chạy |
 | Bộ xuất PDF vectơ | `assembleVectorPdf`, `PdfDoc` | Đã có: nhúng phông, tìm được chữ, mục lục chạm được |
 | Khổ trang | `KHO_TRANG` (`src/data/presets.js`): rm2, rmpp, rmppm, a4, a5, sn, và khổ tự nhập | Tính bằng mm từ bản 0.11; `PDF_PRESETS` dựng tự động từ đây |
@@ -123,7 +123,7 @@ SCRIPTS[kiểu] = {
 
 Kiểu dòng trong `rows`: `stroke` (nét), `pair` (cặp chữ, câu), `rep` (lặp chữ), `blank` (dòng trống).
 
-Hiện có bốn kiểu: `td` (Thanh đậm kiểu Pháp), `qs` (Nét đều), `th` (Sao Mai Tập Viết, chữ tiểu học, từ bản 0.12; tên hiện trong app là "Sao Mai"; xem mục 5.1.1) và `vd` (Chữ Việt thanh đậm, từ bản 0.18; tên hiện trong app là "Việt thanh đậm"; xem mục 5.1.2).
+Hiện có bốn kiểu: `td` (Chữ thảo thanh đậm; tới bản 0.20 tên là Thanh đậm kiểu Pháp; xem mục 5.1.3), `qs` (Nét đều), `th` (Sao Mai Tập Viết, chữ tiểu học, từ bản 0.12; tên hiện trong app là "Sao Mai"; xem mục 5.1.1) và `vd` (Chữ Việt thanh đậm, từ bản 0.18; tên hiện trong app là "Việt thanh đậm"; xem mục 5.1.2).
 
 ### 5.1.1. Giáo trình tiểu học Sao Mai Tập Viết (`th`)
 
@@ -171,6 +171,15 @@ Mỗi nét trong `DUCTUS` có dạng `{ r: [đoạn 1, đoạn 2, …], s: phía
   - `GOC_CHU`: độ nghiêng hiện hành của kiểu chữ có nhiều độ nghiêng (`SC.GOC`, với `vd` là `[15, 0]`, mặc định `15` độ). Đổi độ nghiêng qua `datGocChu()` sẽ lưu nét viết hiện tại và tải lại trang để tính lại toàn bộ hình và số đo.
 - **Dữ liệu và bộ vẽ thanh đậm (`src/data/scripts-vd.js`, `src/engine/vd-render.js`):** `SCRIPTS.vd` kế thừa bảng đường tâm nét `SCRIPTS.th.CHU` với `font: "VD"`, `dam: true`, `GOC: [15, 0]`, gồm 29 bài trong 7 phần. Bộ vẽ `vd-render.js` lấy mẫu dày dọc đường tâm nét, tính bề rộng theo hướng kéo viết (nét kéo xuống đậm, nét đưa lên và ngang mảnh, kết hợp tinh chỉnh riêng từng chữ trong `SC.BE_RONG`), dựng thành đường viền kín rồi áp độ nghiêng `GOC_CHU`. Nhờ dựng từ đường viền kín, tập viết PDF xuất ra vẫn là nét vectơ; dòng Tô vẽ chữ thanh đậm nhạt màu.
 - **Khóa nét theo độ nghiêng (`~g0` trong `src/engine/ink.js`):** khi kiểu chữ có `SC.GOC` và độ nghiêng đang chọn khác mặc định (`GOC_CHU !== SC.GOC[0]`), mã bài trong khóa lưu nét `ink6:<bài>:<chế độ>` gắn thêm hậu tố `~g<GOC_CHU>` (như `~g0` khi chọn chữ đứng 0°). Nhờ vậy nét viết ở chữ nghiêng 15° và chữ đứng 0° luôn tách riêng, không đè lên nhau.
+
+#### 5.1.3. Chữ thảo thanh đậm và phông Thiên Lý (bản 0.21)
+
+- **Hai bộ chữ mẫu:** `BO_CHU` là `"moi"` (Thiên Lý, mã phông `TL`, mặc định) hoặc `"cu"` (Pinyon Script, mã `PS`), lưu ở khóa `td1:boChu`. Đổi bộ chữ thì tải lại trang.
+- **Khóa nét:** nét viết theo bộ mới nằm ở khóa có hậu tố `~tl` (`ink6:<bài>~tl:<chế độ>`). Nét viết trước bản 0.21 nằm yên ở khóa cũ và chỉ mở bằng bộ chữ cũ. Các bài dùng phông khác (có `l.f`) không đổi khóa.
+- **Nút Chữ cũ / Chữ mới** chỉ hiện khi `timBaiChuCu()` thấy máy còn trang viết theo chữ cũ.
+- **Nối chữ:** mỗi chữ có thêm hình dùng khi chữ trước kết thúc ở trên cao (sau o, v, w, b…), đặt ở vùng mã riêng từ U+E000. `hinhChu()` chọn hình lúc vẽ; `chuThat()` đổi ngược về chữ thật để chép chữ từ PDF ra vẫn đúng.
+- **Chiều cao dòng** tính theo chữ có trong bài (`soDongTL`), vì chữ hoa có dấu cao hơn chữ thường nhiều.
+- **Ba file tự sinh:** `style/font-thien-ly.css`, `data/pdff-tl.js`, `data/thien-ly.js`; không sửa tay, chạy lại `tools/font/thien-ly/`.
 
 ### 5.2. Khổ trang (thay `PDF_PRESETS` ở bản 0.11)
 
@@ -330,14 +339,18 @@ src/
   style/cai-may.css        // thanh báo bản mới
   sw.js                    // khuôn service worker, build.js điền số bản rồi ghi ra sw.js ở gốc repo
   data/icons.js            // biểu tượng
-  data/scripts-td.js       // giáo trình Thanh đậm
+  data/scripts-td.js       // giáo trình Chữ thảo thanh đậm
   data/scripts-qs.js       // giáo trình Nét đều
   data/scripts-th.js       // giáo trình Tiểu học (th)
   data/scripts-vd.js       // giáo trình Chữ Việt thanh đậm (vd), dùng chung đường nét với th
   data/fonts.js            // số đo phông (FONTS)
   data/presets.js          // khổ trang theo mm (KHO_TRANG)
   data/pdff.js             // phông nhúng vào PDF (PDFF)
-  engine/arrows.js         // mũi tên hướng viết, chấm đặt viết
+  data/pdff-tl.js          // Thiên Lý nhúng vào PDF (tự sinh)
+  data/thien-ly.js         // đường tâm nét và bảng hình nối chữ của Thiên Lý (tự sinh)
+  style/font-thien-ly.css  // Thiên Lý cho màn hình (tự sinh)
+  engine/thien-ly.js       // nối chữ, chiều cao dòng, nét mảnh tối thiểu của Thiên Lý
+  engine/arrows.js         // số thứ tự nét và mũi tên hướng viết, tự tìm chỗ trống quanh chữ
   engine/script-select.js  // chọn kiểu chữ
   engine/storage.js        // lưu trữ, cài đặt
   engine/layout.js         // hình học chữ, bài ôn, phân trang
@@ -378,6 +391,7 @@ tools/font/sinh-font.js    // sinh font Sao Mai Tập Viết (Regular, Italic, B
 tools/font/sinh-font-vd.js // sinh font Xoan (Regular, Italic, Bold, Nét đứt) bằng bộ vẽ thanh đậm, ghi ra thư mục --ra (VD ../tap-viet-fonts/fonts/ttf)
 tools/font/chung.js        // bản quyền, phiên bản, hậu kỳ bảng thông số dùng chung cho hai bộ sinh
 tools/kiem-viet-thanh-dam.js // phép kiểm bộ vẽ Chữ Việt thanh đậm (chạy trong CI)
+tools/font/thien-ly/       // sinh font Thiên Lý: node sinh_font.js, rồi python dong_font.py (cần fontTools); kiểm bằng kiem_font.py, do_dau.js
 tools/font/khuyet-pinyon.js // vẽ khuyết trên cho l, h, k từ phông Pinyon Script gốc (tools/font/goc/)
 index.html                 // file phát hành, chạy được không cần mạng; không sửa tay
 ```
@@ -432,7 +446,8 @@ Người dùng vẫn nhận **một tệp HTML** như hiện nay.
 | **0.18.2** *(đã xong)* | Chống mất nét (mục 5.6), hỏi trước khi khôi phục, dàn nhanh đoạn văn dài, tạm ẩn điểm tổng, đưa phép thử trình duyệt vào CI | Kho đứt hoặc mở hai thẻ đều không mất nét; 4.000 ký tự dàn dưới 0,5 giây |
 | **0.19** *(đã xong)* | Màn chào người mới, tự nhận ngón tay hay viết cảm ứng (`S.penOnly` = `"auto"`), chấm điểm mới (mục 5.7), màu giấy Tối, cỡ chữ giao diện, bàn phím, trình đọc màn hình | Mở lần đầu tới nét đầu tiên không quá 3 lần chạm; nét mẫu từ 95 điểm, viết sai chữ dưới 60 |
 | **0.20** *(đã xong)* | Cài được lên máy, chạy không cần mạng, báo bản mới (mục 5.8) | Tắt mạng vẫn mở và lưu được; đổi bản không mất nét |
-| **0.21** | Tách lớp nền (lưu trữ, file, chia sẻ, toàn màn hình), dựng thử ứng dụng Android | Mọi phép thử cũ vẫn đạt; độ trễ nét không kém Chrome |
+| **0.21** | Chữ thảo thanh đậm dùng phông tự vẽ Thiên Lý, nghiêng 37 độ (mục 5.1.3); số và mũi tên thứ tự nét vẽ lại cho thoáng | Trang viết theo chữ cũ còn nguyên; ba kiểu chữ kia không đổi |
+| **0.22** | Tách lớp nền (lưu trữ, file, chia sẻ, toàn màn hình), dựng thử ứng dụng Android | Mọi phép thử cũ vẫn đạt; độ trễ nét không kém Chrome |
 | | Thử nghiệm trên máy thật (điện thoại, máy đọc sách, máy tính bảng) và in giấy thật đo thước 50 mm | Đạt danh sách kiểm tra ở mục 10 trên máy thật và giấy in |
 | **1.0** | GitHub tự tạo bộ vở làm sẵn, trang cuối có link và mã QR | Releases có đủ tệp, đúng tên |
 | | Hướng dẫn dùng cho từng loại máy | |
