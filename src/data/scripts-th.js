@@ -2196,7 +2196,8 @@ SCRIPTS.th = {
       "p": [
         "Lưng thẳng, ngực không tì vào mép bàn, hai chân đặt vững trên sàn.",
         "Mắt cách màn hình hoặc trang giấy khoảng 25 tới 30 cm, chừng một gang tay lớn của người lớn.",
-        "Tay trái giữ nhẹ máy tính bảng hoặc góc giấy. Giấy đặt hơi nghiêng qua trái cho thuận tay."
+        "Sao Mai là chữ đứng nên đặt giấy hoặc máy thẳng trước ngực, mép dưới song song với mép bàn. Tay không cầm viết giữ nhẹ góc giấy hoặc máy.",
+        "<b>Bé thuận tay trái</b>: đặt giấy hoặc máy lệch qua bên trái người một chút, rồi xoay nhẹ qua phải theo chiều kim đồng hồ. Bàn tay để dưới dòng đang viết, cổ tay thẳng, không vòng lên trên, để nhìn rõ chữ và không quệt tay vào nét vừa viết."
       ]
     },
     {
