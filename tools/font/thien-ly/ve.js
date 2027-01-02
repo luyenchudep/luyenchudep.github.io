@@ -1,11 +1,11 @@
 /* Dựng viền: bề rộng theo hướng kéo viết trong hệ ĐỨNG, mép nét tính trong hệ NGHIÊNG nên nét mảnh đều. */
 const W_DAM=.168,W_MANH=.03;
 function mau(d,nghieng,sx){const t=d.match(/[MLC]|-?\d*\.?\d+(?:e-?\d+)?/g),p=[];let i=0,x=0,y=0,op;
- const them=(a,b)=>p.push({x:a,y:b});
+ let u=-1;const them=(a,b,c=Math.max(0,u))=>p.push({x:a,y:b,u:c});
  while(i<t.length){if(/[MLC]/.test(t[i]))op=t[i++];const n=()=>+t[i++];
   if(op==='M'){x=n();y=n();them(x,y)}
-  else if(op==='L'){const a=n(),b=n(),k=Math.max(8,Math.ceil(Math.hypot(a-x,b-y)/.01));for(let j=1;j<=k;j++)them(x+(a-x)*j/k,y+(b-y)*j/k);x=a;y=b}
-  else{const c=[n(),n(),n(),n(),n(),n()],k=90;for(let j=1;j<=k;j++){const s=j/k,u=1-s;them(u*u*u*x+3*u*u*s*c[0]+3*u*s*s*c[2]+s*s*s*c[4],u*u*u*y+3*u*u*s*c[1]+3*u*s*s*c[3]+s*s*s*c[5])}x=c[4];y=c[5]}}
+  else if(op==='L'){const a=n(),b=n(),k=Math.max(8,Math.ceil(Math.hypot(a-x,b-y)/.01));u++;for(let j=1;j<=k;j++)them(x+(a-x)*j/k,y+(b-y)*j/k,u+j/k);x=a;y=b}
+  else{const c=[n(),n(),n(),n(),n(),n()],k=90,V=++u;for(let j=1;j<=k;j++){const s=j/k,u=1-s;them(u*u*u*x+3*u*u*s*c[0]+3*u*s*s*c[2]+s*s*s*c[4],u*u*u*y+3*u*u*s*c[1]+3*u*s*s*c[3]+s*s*s*c[5],V+s)}x=c[4];y=c[5]}}
  const q=p.filter((a,k)=>!k||Math.hypot(a.x-p[k-1].x,a.y-p[k-1].y)>1e-6);
  q.forEach(a=>{a.X=a.x*sx+a.y*nghieng;a.Y=a.y});return q}
 function vien(net,nghieng,sx,he=1){if(net.tron)return[Array.from({length:28},(_,j)=>[net.x*sx+net.y*nghieng+net.tron*Math.cos(j*Math.PI/14),net.y+net.tron*Math.sin(j*Math.PI/14)])];he*=net.he||1;const p=mau(net.d,nghieng,sx),n=p.length,s=[0];
@@ -13,6 +13,8 @@ function vien(net,nghieng,sx,he=1){if(net.tron)return[Array.from({length:28},(_,
  const tt=(i,a,b)=>{const u=p[Math.max(0,i-1)],v=p[Math.min(n-1,i+1)],dx=v[a]-u[a],dy=v[b]-u[b],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]};
  let w=p.map((_,i)=>{if(net.thon)return .03+.09*Math.pow(1-s[i]/T,1.1);
   const ty=tt(i,'x','y')[1],f=Math.pow(Math.max(0,-ty),1.9);return W_MANH+((net.dauNho?.1:W_DAM)*he-W_MANH)*f});
+ /* be: [[vị trí, độ đậm 0..1]...], vị trí = số thứ tự đoạn cong + phần đã đi; dùng khi nét phải thon dài hơn cách tính theo hướng */
+ if(net.be)w=p.map(({u})=>{const b=net.be;let j=0;while(j<b.length-1&&b[j+1][0]<u)j++;const[a,f]=b[j],[c,g]=b[j+1]||[a+1,f],m=Math.min(1,Math.max(0,(u-a)/(c-a)));return W_MANH+(W_DAM*he-W_MANH)*(f+(g-f)*m*m*(3-2*m))});
  if(net.manh)w=w.map(()=>W_MANH*(net.he||1));
  if(!net.thon){const S=net.dauNho?.035:.1,g=w.slice();w=w.map((_,i)=>{let a=0,b=0;
   for(let D=-1;D<=1;D+=2)for(let k=D<0?i:i+1;k>=0&&k<n&&Math.abs(s[k]-s[i])<3*S;k+=D){const d=(s[k]-s[i])/S,ds=(s[Math.min(n-1,k+1)]-s[Math.max(0,k-1)])/2,e=Math.exp(-d*d/2)*ds;a+=g[k]*e;b+=e}return a/b});

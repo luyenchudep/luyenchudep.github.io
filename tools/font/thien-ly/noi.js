@@ -20,7 +20,7 @@ function nhanCao(c,nets){if('acdđgoơq'.includes(c))return{E:[.15,.87],K:[.05,.
  if('mnvy'.includes(c))return{E:[.27,1],K:[.1,1],bu:-.1,nets:[{...nets[0],d:nets[0].d.replace("M 0 .5 C .08 .8 .17 1 .27 1","M .27 1")},...nets.slice(1)]};
  if('ijtuưw'.includes(c))return{E:[.225,.97],K:[.14,.84],bu:-.06,nets:nets.slice(1)};
  if(c==='r')return{E:[.3,1.1],K:[.2,.92],bu:-.1,nets:nets.slice(1),cham:1};
- if(c==='s')return{E:[.35,1.22],K:[.25,1.02],bu:-.14,nets:nets.slice(1)};
+ if(c==='s')return{E:[.28,1.28],K:[.21,1.08],bu:-.1,nets:nets.slice(1)};
  if('bfhklp'.includes(c)){const k=cat(nets[0].d,c==='p'?.55:.42);return{E:k.E,K:k.K,bu:-.06,nets:[{...nets[0],d:k.d},...nets.slice(1)]}}
  return{E:[.02,.78],K:[-.1,.74],bu:-.02,nets}}
 /* chữ hoa không có nét hất nối: chỗ đặt chữ sau [chữ thấp, chữ có khuyết trên] */
