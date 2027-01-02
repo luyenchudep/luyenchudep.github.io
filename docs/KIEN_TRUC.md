@@ -1,6 +1,6 @@
 # Kiến trúc và kế hoạch phát triển ứng dụng Tập viết chữ đẹp
 
-Bản tài liệu 1.2 · Cập nhật …/…/2026 · Áp dụng cho mã nguồn từ bản 0.20.0
+Bản tài liệu 1.2 · Cập nhật …/…/2026 · Áp dụng cho mã nguồn từ bản 0.20.1
 
 Tài liệu này mô tả ứng dụng được tổ chức thế nào, dữ liệu nằm ở đâu, và các bản sắp tới sẽ làm gì. Ai muốn góp ý hay góp mã thì đọc tài liệu này trước.
 
@@ -54,7 +54,7 @@ Nguyên tắc nền: **một bộ máy vẽ, nhiều đầu ra.** Màn hình và
 | Thành phần | Tên trong mã | Tình trạng |
 |---|---|---|
 | Giáo trình hai kiểu chữ | `SCRIPTS` (`td` = thanh đậm, `qs` = nét đều) | Đã có, dạng dữ liệu |
-| Đường đi của nét từng chữ | `DUCTUS` trong `SCRIPTS` | Đã soát và sửa số nét, thứ tự nét ở bản 0.10.2 |
+| Đường đi của nét từng chữ | `DUCTUS` trong `SCRIPTS` | Đã soát và sửa số nét, thứ tự nét ở bản 0.10.2; vẽ lại 26 chữ hoa kiểu Pháp ở bản 0.20.1, kiểm bằng `tools/thu/thu-net-mau.js` |
 | Số đo phông chữ | `FONTS` (Pinyon Script, Allura, Quicksand) | Đã có |
 | Phông nhúng vào PDF | `PDFF` | Đã có, nhưng làm sẵn từ trước, chưa nạp được phông mới lúc đang chạy |
 | Bộ xuất PDF vectơ | `assembleVectorPdf`, `PdfDoc` | Đã có: nhúng phông, tìm được chữ, mục lục chạm được |

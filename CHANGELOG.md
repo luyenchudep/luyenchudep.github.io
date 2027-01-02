@@ -1,5 +1,12 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.20.1 (02/01/2027): vẽ lại đường nét chữ hoa kiểu Pháp
+
+- **Đường nét khít chữ mẫu:** 26 chữ hoa của Thanh đậm kiểu Pháp và các chữ hoa có dấu được vẽ lại, đường viết nay đi đúng giữa nét mực.
+- **Sửa thứ tự và chiều viết:** vòng nhỏ dưới chân Q, D, Đ, Z đi mép dưới trước rồi mới vòng lên mép trên; vòng lớn của G đưa lên ở nét mảnh, kéo xuống ở nét đậm; nét ngang và thân phải của H viết liền một nét.
+- **Thêm phần nét còn thiếu:** nét mở đầu của U, Ư, chỗ bắt đầu nét 2 của Y, vòng móc cuối của N, W. Dấu hỏi của ỉ (Thanh đậm kiểu Pháp, Nét đều) và dấu ngã của ĩ (Nét đều) không còn bị co ngắn.
+- **Dùng chung mọi nơi:** Xem viết chậm, Tự tô từng nét, mũi tên chỉ hướng và chấm điểm đều theo đường nét mới.
+
 ## Bản 0.20.0 (31/12/2026): cài được lên máy, chạy không cần mạng
 
 - **Chạy không cần mạng:** mở ứng dụng trên web một lần khi có mạng, từ lần sau tắt mạng vẫn mở, viết và lưu được.
