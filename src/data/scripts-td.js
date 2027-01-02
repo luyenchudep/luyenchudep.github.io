@@ -19,12 +19,12 @@ SCRIPTS.td = {
     {
       "part": "Phần 2 · Chữ thường theo nhóm nét",
       "lessons": [
-        {"id":"c1","t":"Nhóm móc dưới: i, u, t","z":"L","nd":2,"note":"Ba chữ đều có thân kéo đậm xuống rồi móc tròn ở chân. Viết trọn thân chữ rồi mới nhấc viết chấm i và gạch ngang t.","rows":[["rep","i"],["rep","u"],["rep","t"],["rep","tu"]],"up":0.896,"dn":0.384},
+        {"id":"c1","t":"Nhóm móc dưới: i, u, t","z":"L","nd":2,"note":"Ba chữ đều có thân kéo đậm xuống rồi móc tròn ở chân. Nét hất đi thẳng lên tới đầu thân rồi mới kéo xuống. Viết trọn thân chữ rồi mới nhấc viết chấm i và gạch ngang t.","rows":[["rep","i"],["rep","u"],["rep","t"],["rep","tu"]],"up":0.896,"dn":0.384},
         {"id":"c2","t":"Nhóm móc trên: n, m, v, x","z":"L","nd":2,"note":"Đỉnh móc tròn mềm ở đường nét đứt, thân kéo thẳng theo đường xiên. Sau đó ghép ngay thành từ ngắn với nhóm móc dưới.","rows":[["rep","n"],["rep","m"],["rep","v"],["rep","x"],["pair","in  tin  tim  vui  xin"]],"up":0.896,"dn":0.384},
         {"id":"c3","t":"Nhóm chữ tròn: o, a, c, e","z":"L","nd":2,"note":"Cùng một khuôn vòng bầu dục nghiêng: cạnh trái đậm, cạnh phải mảnh. Giữ chiều ngang của o và a bằng nhau.","rows":[["rep","o"],["rep","a"],["rep","c"],["rep","e"],["pair","ao  cau  cam  em  mai"]],"up":0.896,"dn":0.384},
         {"id":"c4","t":"Chữ tròn có thân: d, g, q, p","z":"L","nd":2,"note":"Giữ nguyên vòng bầu dục cỡ chuẩn rồi gắn thân dài sát cạnh phải: d cao hai thân chữ; g có khuyết dưới, q và p kéo thẳng xuống gần đường chấm dưới.","rows":[["rep","d"],["rep","g"],["rep","q"],["rep","p"],["pair","dao  giao  quen  pin  vang"]],"up":0.896,"dn":0.384},
         {"id":"c5","t":"Khuyết trên: l, h, k, b","z":"L","nd":2,"note":"Đưa nét lên mảnh tới đường mờ trên cùng, quay gọn ở đỉnh rồi kéo thân đậm thẳng xuống một mạch, giao nhau gần đường nét đứt.","rows":[["rep","l"],["rep","h"],["rep","k"],["rep","b"],["pair","hoa lan  ban mai  an khang  long lanh"]],"up":0.896,"dn":0.384},
-        {"id":"c6","t":"Khuyết dưới và chữ riêng: y, r, s","z":"L","nd":2,"note":"Chữ y dùng khuyết dưới, cắt ở dưới đường chân một chút. Chú ý phân biệt r (vai ngang có móc nhỏ) và s (lưng cong phình nhẹ về phải).","rows":[["rep","y"],["rep","r"],["rep","s"],["pair","hoa sen  sao mai  tre xanh  chim bay"]],"up":0.896,"dn":0.384},
+        {"id":"c6","t":"Khuyết dưới và chữ riêng: y, r, s","z":"L","nd":2,"note":"Chữ y dùng khuyết dưới, cắt ở dưới đường chân một chút. Chú ý phân biệt r (vai ngang ngắn ở đỉnh) và s (lưng cong phình nhẹ về phải).","rows":[["rep","y"],["rep","r"],["rep","s"],["pair","hoa sen  sao mai  tre xanh  chim bay"]],"up":0.896,"dn":0.384},
         {"id":"td-c7","t":"Chữ nước ngoài: f, w, j, z và ôn chữ thường","z":"L","note":"Bốn chữ này vẫn thuộc các nhóm nét đã học: f có khuyết trên và dưới, w là hai móc dưới, j là khuyết dưới, z đứng gọn trên đường chân và lượn nhẹ ở hai đầu.","rows":[["rep","f"],["rep","w"],["rep","j"],["rep","z"],["pair","file  web  wifi  jean  size  zoom"],["pair","thanh cao  vinh quang  giao thoa  lung linh"]],"up":0.896,"dn":0.384}
       ]
     },
@@ -45,7 +45,7 @@ SCRIPTS.td = {
         {"id":"j2","t":"Nối vào chữ tròn","z":"M","nd":2,"note":"Nét nối từ chữ trước dừng ở giữa thân, chạm nhẹ lưng chữ tròn (a, ă, â, o, ô, ơ, c, d, g, q); nhấc viết đặt ở góc 1 giờ rồi vòng bầu dục.","rows":[["rep","mùa"],["rep","nắng"],["rep","ngọt"],["rep","mộc"],["rep","tiếng"],["pair","mùa thu  nắng sớm  ngọt ngào  mộc mạc"]],"up":0.896,"dn":0.384},
         {"id":"j3","t":"Nối ngang sau o, v, w, b","z":"M","nd":2,"note":"Bốn chữ o, v, w, b (và ô, ơ) đều kết thúc ở đường nét đứt phía trên, nên nét nối đi ngang nhẹ qua chữ sau chứ không hạ về đường chân.","rows":[["rep","ong"],["rep","vườn"],["rep","biển"],["rep","búp"],["rep","vượt"],["pair","vườn hoa  biển rộng  búp sen  ong mật"]],"up":0.896,"dn":0.384},
         {"id":"j4","t":"Nối khuyết","z":"M","nd":2,"note":"Từ chữ trước đưa nét nối mảnh đi thẳng một mạch lên đỉnh khuyết trên; từ khuyết dưới đưa nét lên, cắt thân chữ ở dưới đường chân một chút rồi nối tiếp.","rows":[["rep","lành"],["rep","khéo"],["rep","bình"],["rep","giấy"],["rep","thiệp"],["pair","lành mạnh  khéo léo  giấy trắng  bình an"]],"up":0.896,"dn":0.384},
-        {"id":"j5","t":"Từ liền một nét","z":"M","nd":2,"note":"Viết trọn cả tiếng không nhấc viết giữa chừng; xong hết thân chữ mới nhấc viết gạch t, đ, chấm i và đặt dấu từ trái qua phải.","rows":[["rep","thiêng"],["rep","linh"],["rep","mượt"],["rep","nghiệp"],["pair","bình minh  thanh lịch  siêng năng  tĩnh mịch"],["pair","một chút  kịp lúc  chính trực  giúp đỡ"]],"up":0.896,"dn":0.384}
+        {"id":"j5","t":"Từ liền một nét","z":"M","nd":2,"note":"Viết liền tay cả tiếng, chỉ nhấc viết ở chữ cần đặt viết lại như a, d, g, q, s, x; xong hết thân chữ mới gạch t, đ, chấm i và đặt dấu từ trái qua phải.","rows":[["rep","thiêng"],["rep","linh"],["rep","mượt"],["rep","nghiệp"],["pair","bình minh  thanh lịch  siêng năng  tĩnh mịch"],["pair","một chút  kịp lúc  chính trực  giúp đỡ"]],"up":0.896,"dn":0.384}
       ]
     },
     {
@@ -53,9 +53,9 @@ SCRIPTS.td = {
       "lessons": [
         {"id":"hA","t":"Thân đậm có móc chân: P, B, R, F, T","z":"L","nd":2,"note":"Năm chữ dùng chung nét thân đậm từ đường trên cùng kéo xuống, nhả lực quay móc tròn gọn ở chân trái.","rows":[["rep","P"],["rep","B"],["rep","R"],["rep","F"],["rep","T"],["pair","Phương  Bình Phước  Fansipan  Tân Phú"]],"up":0.896,"dn":0.384},
         {"id":"hB","t":"Vòng trên và thân dài: I, J, S, G","z":"L","nd":2,"note":"Đưa vòng mở đầu phía trên thật nhẹ tay rồi mới kéo thân đậm xuống; riêng J và G kéo sâu xuống đường chấm dưới.","rows":[["rep","I"],["rep","J"],["rep","S"],["rep","G"],["pair","Sa Pa  Sóc Trăng  Gò Tháp  Giang"]],"up":0.896,"dn":0.384},
-        {"id":"hC","t":"Vòng bầu dục lớn: O, C, E, D, Q, L","z":"L","nd":2,"note":"Mở rộng vòng bầu dục ngược chiều kim đồng hồ cao chạm đường trên cùng; D, L có nút thắt nhỏ gọn sát đường chân, Q có đuôi lượn ngang.","rows":[["rep","O"],["rep","C"],["rep","E"],["rep","D"],["rep","Q"],["rep","L"],["pair","Cần Thơ  Eo Gió  Quảng Bình  Lào Cai"]],"up":0.896,"dn":0.384},
-        {"id":"hD","t":"Nét lên dài, đỉnh nhọn: A, M, N, V, W","z":"L","nd":2,"note":"Đưa nét lên mảnh thật dài và thẳng, dừng đổi hướng gọn ở đỉnh nhọn rồi mới nhấn đậm kéo xuống.","rows":[["rep","A"],["rep","M"],["rep","N"],["rep","V"],["rep","W"],["pair","An Giang  Mỹ Tho  Nha Trang  Vũng Tàu"]],"up":0.896,"dn":0.384},
-        {"id":"hE","t":"Hai thân song song: H, K, U, X, Y, Z","z":"L","nd":2,"note":"Giữ hai nét chính song song theo đường xiên mờ, nối nhau bằng nét ngang hoặc nét móc mềm gọn.","rows":[["rep","H"],["rep","K"],["rep","U"],["rep","X"],["rep","Y"],["rep","Z"],["pair","Hà Nội  Huế  Kiên Giang  Yên Bái"]],"up":0.896,"dn":0.384},
+        {"id":"hC","t":"Vòng bầu dục lớn: O, C, E, D, Q, L","z":"L","nd":2,"note":"O, C, E, Q mở vòng bầu dục ngược chiều kim đồng hồ, cao chạm đường trên cùng; D, L kéo thân đậm xuống trước, thắt nút nhỏ sát đường chân rồi mới đi tiếp; Q có đuôi lượn ngang.","rows":[["rep","O"],["rep","C"],["rep","E"],["rep","D"],["rep","Q"],["rep","L"],["pair","Cần Thơ  Eo Gió  Quảng Bình  Lào Cai"]],"up":0.896,"dn":0.384},
+        {"id":"hD","t":"Nét lên dài, đỉnh nhọn: A, M, N, V, W","z":"L","nd":2,"note":"A, M, N mở đầu bằng móc nhỏ rồi đưa nét mảnh thật dài lên đỉnh, đổi hướng gọn mới nhấn đậm kéo xuống. V, W thì ngược lại: kéo thân đậm xuống trước rồi mới đưa nét mảnh lên.","rows":[["rep","A"],["rep","M"],["rep","N"],["rep","V"],["rep","W"],["pair","An Giang  Mỹ Tho  Nha Trang  Vũng Tàu"]],"up":0.896,"dn":0.384},
+        {"id":"hE","t":"Hai nét chính: H, K, U, X, Y, Z","z":"L","nd":2,"note":"H, U, Y có hai thân song song theo đường xiên mờ; K có nhánh tựa vào thân; X là hai nét cong tựa lưng nhau ở giữa; Z đổi hướng ở hai góc.","rows":[["rep","H"],["rep","K"],["rep","U"],["rep","X"],["rep","Y"],["rep","Z"],["pair","Hà Nội  Huế  Kiên Giang  Yên Bái"]],"up":0.896,"dn":0.384},
         {"id":"d2","t":"Chữ hoa có dấu: Ă, Â, Ê, Ô, Ơ, Ư, Đ","z":"M","nd":2,"note":"Dấu phụ trên chữ hoa vẫn giữ kích cỡ nhỏ gọn như chữ thường, đặt sát phía trên đỉnh chữ và canh giữa gọn gàng.","rows":[["rep","Ă"],["rep","Â"],["rep","Ê"],["rep","Ô"],["rep","Ơ"],["rep","Ư"],["rep","Đ"],["pair","Âu Cơ  Ô Môn  Đà Lạt  Đà Nẵng"]],"up":0.906,"dn":0.384},
         {"id":"h5","t":"Chữ hoa ghép chữ thường","z":"M","nd":2,"note":"Phần lớn chữ hoa đứng riêng thanh thoát; chữ thường kế tiếp bắt đầu ngay sát bên phải, không kéo nét nối dài gượng ép.","rows":[["rep","Bến Tre"],["rep","Hạ Long"],["rep","Phú Quốc"],["rep","Ninh Bình"],["rep","Đồng Tháp"],["rep","Quy Nhơn"]],"up":0.896,"dn":0.384}
       ]
@@ -1208,12 +1208,12 @@ SCRIPTS.td = {
     ],
     "c1": [
       "Viết đúng tỉ lệ nhóm móc dưới: i và u cao 1 thân chữ, t cao 1 thân rưỡi.",
-      ["Kéo thân đậm song song đường xiên, nhả lực sát đường chân để tạo móc nhỏ rồi đưa nét ra mảnh.","Với chữ u, giữ hai nét đậm song song nhau; viết xong thân mới nhấc viết chấm i, gạch t."],
+      ["Kéo thân đậm song song đường xiên, nhả lực sát đường chân để tạo móc nhỏ rồi đưa nét ra mảnh.","Gạch ngang chữ t nằm phía trên đường nét đứt một chút. Với chữ u, giữ hai nét đậm song song nhau; viết xong thân mới nhấc viết chấm i, gạch t."],
       ["Chấm i đặt quá lớn hoặc lệch khỏi hướng đường xiên của thân chữ.","Gạch ngang chữ t kéo quá dài, quá dày hoặc đặt quá sát đường nét đứt."]
     ],
     "c2": [
       "Viết đều nhóm móc trên n, m, v, x và ghép tiếng không dấu với i, u, t đã học.",
-      ["Đưa lên mảnh, uốn tròn ở đỉnh rồi kéo đậm thẳng xuống; các chân của n, m cách đều nhau.","Chữ v kết thúc bằng nét móc ngang ở đường giữa; chữ x kéo nét chéo lên mảnh cắt gọn giữa thân."],
+      ["Đưa lên mảnh, uốn tròn ở đỉnh rồi kéo đậm thẳng xuống; các chân của n, m cách đều nhau.","Chữ v kết thúc bằng nét móc ngang ở đường giữa; chữ x viết thân đậm trước, rồi nhấc viết kéo nét chéo mảnh từ dưới lên, cắt ngang giữa thân."],
       ["Đỉnh chữ n, m bị nhọn như chữ v ngược hoặc hai vòm của m rộng hẹp không đều.","Kéo nét nối cuối chữ v tụt xuống đường chân thay vì dừng ở nửa trên thân chữ."]
     ],
     "c3": [
@@ -1233,7 +1233,7 @@ SCRIPTS.td = {
     ],
     "c6": [
       "Hoàn tất 22 chữ thường gốc tiếng Việt với y, r, s và viết cụm từ thiên nhiên không dấu.",
-      ["Chữ y bắt đầu bằng móc trên rồi kéo khuyết dưới chạm đường chấm dưới, giao nhau ở dưới đường chân một chút.","Chữ r hơi nhô nhẹ trên đường nét đứt tạo vai gọn; chữ s đưa lên mảnh rồi nhấn đậm bụng cong."],
+      ["Chữ y bắt đầu bằng móc trên rồi kéo khuyết dưới chạm đường chấm dưới, giao nhau ở dưới đường chân một chút.","Chữ r hơi nhô nhẹ trên đường nét đứt tạo vai gọn; chữ s đưa nét mảnh lên đỉnh nhọn, quay xuống nhấn đậm bụng cong, rồi nhấc viết kéo nét hất ra."],
       ["Viết nhầm dáng giữa r và s, hoặc kéo vai chữ r quá rộng.","Khuyết dưới chữ y quá rộng làm vướng vào dòng chữ phía dưới."]
     ],
     "td-c7": [
@@ -1288,7 +1288,7 @@ SCRIPTS.td = {
     ],
     "j5": [
       "Rèn độ liền mạch khi viết tiếng dài và từ hai tiếng trọn nhịp tay.",
-      ["Đọc nhẩm cả tiếng trước khi đặt viết; giữ nhịp lên mảnh – xuống đậm đều tới tận chữ cuối.","Chỉ nhấc viết khi hết tiếng (hoặc gặp chữ tròn cần lia viết) rồi mới bổ sung toàn bộ dấu phụ và dấu thanh."],
+      ["Đọc nhẩm cả tiếng trước khi đặt viết; giữ nhịp lên mảnh – xuống đậm đều tới tận chữ cuối.","Gặp chữ a, d, g, q, s, x thì nhấc viết nhẹ rồi đặt lại đúng chỗ; hết tiếng mới thêm dấu phụ và dấu thanh."],
       ["Dừng giữa tiếng để chấm i hay gạch t làm nét nối sau bị gãy nhịp.","Chừa khoảng cách giữa hai tiếng quá hẹp hoặc rộng hơn một chữ o."]
     ],
     "hA": [
@@ -1303,7 +1303,7 @@ SCRIPTS.td = {
     ],
     "hC": [
       "Giữ vòng bầu dục lớn tròn đầy, nghiêng đều cho sáu chữ hoa O, C, E, D, Q, L.",
-      ["Bắt đầu từ trên đi ngược chiều kim đồng hồ, nhấn đậm nhất ở giữa cạnh trái vòng.","Nút thắt ở chân D, L và đuôi lượn của Q viết nhỏ và nằm gọn sát đường chân, không đẩy thân chữ bay lên."],
+      ["O, C, E, Q: bắt đầu từ trên đi ngược chiều kim đồng hồ, nhấn đậm nhất ở giữa cạnh trái vòng. D, L: nhấn đậm ở thân kéo xuống.","Nút thắt ở chân D, L và đuôi lượn của Q viết nhỏ và nằm gọn sát đường chân, không đẩy thân chữ bay lên."],
       ["Vòng bầu dục lớn dựng thẳng đứng hoặc bị dẹt, thiếu độ căng ở cạnh trái.","Nút thắt chân D, L hay đuôi Q quá lớn làm mất sự thanh thoát của thân chữ."]
     ],
     "hD": [
@@ -1312,9 +1312,9 @@ SCRIPTS.td = {
       ["Đỉnh chữ bị bo tròn thay vì nhọn gọn, hoặc nét đưa lên bị nhấn đậm.","Chân chữ A, M, N choãi quá rộng khiến chữ bị bè ngang."]
     ],
     "hE": [
-      "Hoàn tất 26 chữ hoa cơ bản với nhóm hai thân song song H, K, U, X, Y, Z.",
-      ["Canh khoảng cách hai nét chính của H, U, X cân đối, song song theo đường xiên mờ.","Nhánh giữa chữ K gặp nhau gọn gần đường nét đứt; đuôi Y kéo khuyết xuống đường chấm dưới, Z đứng gọn trên đường chân."],
-      ["Hai nét chính chụm lại ở đáy hoặc choãi rộng dần ra.","Nét cắt ngang của H, X quá đậm làm nặng giữa chữ."]
+      "Hoàn tất 26 chữ hoa cơ bản với nhóm hai nét chính H, K, U, X, Y, Z.",
+      ["Canh hai thân của H, U, Y song song theo đường xiên mờ; hai nét cong của X chạm nhau gọn ở giữa chữ.","Nhánh giữa chữ K gặp nhau gọn gần đường nét đứt; đuôi Y kéo khuyết xuống đường chấm dưới, Z đứng gọn trên đường chân."],
+      ["Hai nét chính chụm lại ở đáy hoặc choãi rộng dần ra.","Nét ngang của H quá đậm, hoặc hai nét của X chồng lên nhau quá dài làm nặng giữa chữ."]
     ],
     "d2": [
       "Hoàn tất đủ 29 chữ hoa tiếng Việt với mũ, trăng, móc và gạch Đ.",
@@ -1423,7 +1423,8 @@ SCRIPTS.td = {
       "p": [
         "Mỗi chữ thanh đậm gồm ba phần: <b>nét đậm</b> (kéo xuống, nhấn viết), <b>nét nối</b> (đưa lên, nhẹ tay, mảnh như sợi chỉ) và <b>nét chuyển</b> ở giữa hai loại trên.",
         "Nét đậm luôn bắt đầu và kết thúc bằng nét mảnh: tăng lực dần, rồi thả lực dần. Đừng nhấn hết lực ngay từ điểm đặt viết.",
-        "Mọi nét đậm trên trang nên có cùng một độ dày."
+        "Mọi nét đậm trên trang nên có cùng một độ dày.",
+        "Nét đậm nhạt và đầu thân cắt ngang là do ngòi viết mềm tạo ra. Nếu dùng viết gel hay viết chì, bạn chỉ cần viết đúng dáng chữ, không cần tô cho đậm."
       ],
       "demo": ["~down","~under","~oval"]
     },

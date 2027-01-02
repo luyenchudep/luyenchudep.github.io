@@ -1,5 +1,5 @@
 /* Dựng viền: bề rộng theo hướng kéo viết trong hệ ĐỨNG, mép nét tính trong hệ NGHIÊNG nên nét mảnh đều. */
-const W_DAM=.168,W_MANH=.03;
+const W_DAM=.152,W_MANH=.03;
 function mau(d,nghieng,sx){const t=d.match(/[MLC]|-?\d*\.?\d+(?:e-?\d+)?/g),p=[];let i=0,x=0,y=0,op;
  let u=-1;const them=(a,b,c=Math.max(0,u))=>p.push({x:a,y:b,u:c});
  while(i<t.length){if(/[MLC]/.test(t[i]))op=t[i++];const n=()=>+t[i++];
