@@ -158,6 +158,7 @@ function ghiGlif(g) {
     }
     dong.push(`\t<unicode hex="${ma.toString(16).toUpperCase().padStart(4, '0')}"/>`);
   }
+  for (const a of g.anchors || []) dong.push(`\t<anchor x="${tron(a.x)}" y="${tron(a.y)}" name="${thoatThuocTinh(a.name)}"/>`);
   const dsVien = [];
   for (const vien of g.contours || []) {
     const dsDiem = doiDuongVien(vien, g.name);
