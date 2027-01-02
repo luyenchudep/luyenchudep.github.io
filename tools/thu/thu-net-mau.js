@@ -15,6 +15,8 @@
         o.push([ch,+xa(muc,P).toFixed(3),+xa(P,muc).toFixed(3)])}return o`);
     const hoa = r.filter(x => kc === 'td' && /\p{Lu}/u.test(x[0]) && x[0].normalize('NFD').length === 1 && x[0] !== 'Đ');
     if (kc === 'td') la(`td: ${hoa.length} chữ hoa có đường nét khít chữ mẫu`, hoa.length === 26 && hoa.every(x => x[1] <= .2 && x[2] <= .12), hoa.filter(x => !(x[1] <= .2 && x[2] <= .12)));
+    const thuong = r.filter(x => kc === 'td' && 'bhklw'.includes(x[0]));
+    if (kc === 'td') la('td: b, h, k, l, w có đường nét khít chữ mẫu', thuong.length === 5 && thuong.every(x => x[1] <= .2 && x[2] <= .04), thuong);
     la(`${kc}: ${r.length} chữ không thiếu nét`, r.length > 150 && r.every(x => x[1] <= .35), r.filter(x => !(x[1] <= .35)));
   }
   la('không lỗi JavaScript', !M.loi.length, M.loi.slice(0, 3)); console.log(dat + '/' + tong); await M.dong(); process.exit(dat === tong ? 0 : 1);

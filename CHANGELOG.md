@@ -1,5 +1,10 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.20.2 (02/01/2027): hết vệt hở khi Xem viết chậm
+
+- **Hết vệt hở:** khi tô dần, chỗ hai nét cắt nhau hay nét rê ngược không còn hở; phần mực được tô theo đúng bề rộng của nét đang viết. Áp dụng cho Xem viết chậm và Tự tô từng nét, ở cả bốn kiểu chữ.
+- **Vẽ lại đường nét b, h, k, l, w kiểu Pháp:** đường viết của năm chữ thường này trước đây nằm lệch ra ngoài nét mực, nay đi đúng giữa nét.
+
 ## Bản 0.20.1 (02/01/2027): vẽ lại đường nét chữ hoa kiểu Pháp
 
 - **Đường nét khít chữ mẫu:** 26 chữ hoa của Thanh đậm kiểu Pháp và các chữ hoa có dấu được vẽ lại, đường viết nay đi đúng giữa nét mực.
