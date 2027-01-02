@@ -1,5 +1,10 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.20.6 (02/01/2027): sửa lời dặn đặt giấy ở Sao Mai
+
+- **Đặt giấy cho chữ đứng:** phần nhập môn của Sao Mai nay dặn đặt giấy hoặc máy thẳng trước ngực, thay vì nghiêng qua trái như trước, vì Sao Mai là chữ đứng.
+- **Bé thuận tay trái:** có lời dặn riêng về cách đặt giấy, xoay giấy và giữ bàn tay để nhìn rõ chữ, không quệt tay vào nét vừa viết.
+
 ## Bản 0.20.5 (02/01/2027): vẽ lại mọi dấu kiểu Pháp
 
 - **Mọi dấu của Thanh đậm kiểu Pháp:** dấu sắc, huyền, hỏi, ngã, dấu mũ, dấu ă và móc của ơ, ư được vẽ lại ở cả chữ thường lẫn chữ hoa. Đường nét nay đi đúng giữa nét mực; trước đây dấu mũ lệch nhiều nhất.

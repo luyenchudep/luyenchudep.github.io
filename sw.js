@@ -3,7 +3,7 @@
    - Chỉ trả lời cho trang chính và các file trong FILE. Địa chỉ khác (VD /tap-viet-fonts/) đi thẳng ra mạng như thường.
    - Bản mới nằm chờ; chỉ thay bản cũ khi người dùng bấm Cập nhật, hoặc khi mọi thẻ đã đóng. */
 "use strict";
-const BAN="b608aa7a565e",BAM="2cf74db61bdaee2c5f591f4ec09ca3266c9522e2b4f072c1cc0ae9802be11dd6",FILE=["manifest.webmanifest","bieu-tuong/192.png","bieu-tuong/512.png","bieu-tuong/phu-kin-512.png","bieu-tuong/apple-180.png"];
+const BAN="90501e761939",BAM="7da97d85792957501efeee157e285000b1f23a3209088027916984f7fd58ad1d",FILE=["manifest.webmanifest","bieu-tuong/192.png","bieu-tuong/512.png","bieu-tuong/phu-kin-512.png","bieu-tuong/apple-180.png"];
 const DAU="tap-viet-",KHO=DAU+BAN,GOC=new URL("./",self.location).pathname;
 async function cat(){
   const kho=await caches.open(KHO);
