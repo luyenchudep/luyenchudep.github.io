@@ -1,5 +1,10 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.21.1 (02/01/2027): vòng nhỏ cuối chữ b, v, w
+
+- **Vòng nhỏ cuối chữ *b, v, w* dễ viết hơn:** vòng to và thoáng hơn, chỗ quay gắt nhất được nới rộng, vẫn nghiêng theo chữ. Nét nối từ vòng này sang chữ sau được chỉnh theo, cả trong tập viết PDF.
+- **Lời dặn** ở các bài có chữ *b, v, w* nói thêm cách viết vòng nhỏ này.
+
 ## Bản 0.21.0 (02/01/2027): chữ thảo thanh đậm với bộ chữ tự vẽ
 
 - **Chữ mẫu mới:** chữ thảo thanh đậm nay dùng Thiên Lý, bộ chữ do dự án tự vẽ, nghiêng 37 độ, nét mảnh và nét đậm tách bạch, có đủ dấu tiếng Việt. Các chữ trong một từ nối liền nhau, kể cả sau *o, v, b*.

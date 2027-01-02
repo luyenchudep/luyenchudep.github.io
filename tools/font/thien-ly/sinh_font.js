@@ -25,7 +25,7 @@ function chuoiCua(ch,kieu){if(COBAN.includes(ch))return[[ch,[],0,CHU[ch].net]];i
   if(kieu.includes('v')){const n=nhanCao(c,nets);bu=n.bu;nets=n.nets;const xs=-D-bu-x0;
     nets=[P(`M ${xs} ${Y_NOI} C ${xs+.15} ${Y_NOI-.03} ${n.K[0]} ${n.K[1]} ${n.E[0]} ${n.E[1]}`,{manh:1,...(n.cham?{cuoi:'cham'}:{})}),...nets]}
   if(kieu.includes('r')){const v=VONG_CAO[c],i=v[3]+(kieu.includes('v')?1+(nets.length-1-C.net.length):0);
-    if(!/^M \S+ \.98 C/.test(nets[i].d)&&!/^M \.42 1 C \.3/.test(nets[i].d))throw Error('sai nét vòng '+ch+kieu);
+    if(!/^M \S+ 1\.005 C/.test(nets[i].d)&&!/^M \.42 1 C \.3/.test(nets[i].d))throw Error('sai nét vòng '+ch+kieu);
     nets[i]=P(v[0].trim().replace(/\S+$/,String(Y_NOI)),{manh:1})}
   return[[c,dau,bu,nets]]}
 function vien(ra){const c=new Clip.Clipper(),R=v=>Math.round(v*U*TL);
