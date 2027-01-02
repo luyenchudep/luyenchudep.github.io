@@ -391,7 +391,7 @@ tools/font/sinh-font.js    // sinh font Sao Mai Tập Viết (Regular, Italic, B
 tools/font/sinh-font-vd.js // sinh font Xoan (Regular, Italic, Bold, Nét đứt) bằng bộ vẽ thanh đậm, ghi ra thư mục --ra (VD ../tap-viet-fonts/fonts/ttf)
 tools/font/chung.js        // bản quyền, phiên bản, hậu kỳ bảng thông số dùng chung cho hai bộ sinh
 tools/kiem-viet-thanh-dam.js // phép kiểm bộ vẽ Chữ Việt thanh đậm (chạy trong CI)
-tools/font/thien-ly/       // sinh font Thiên Lý: node sinh_font.js, rồi python dong_font.py (cần fontTools); kiểm bằng kiem_font.py, do_dau.js
+tools/font/thien-ly/       // sinh font Thiên Lý: node sinh_font.js, rồi python dong_font.py (cần fontTools); kiểm bằng kiem_font.py, do_dau.js; xuất UFO cho repo font: sinh_font.js --day-du, rồi xuat_ufo.js <thư mục sources>
 tools/font/khuyet-pinyon.js // vẽ khuyết trên cho l, h, k từ phông Pinyon Script gốc (tools/font/goc/)
 index.html                 // file phát hành, chạy được không cần mạng; không sửa tay
 ```

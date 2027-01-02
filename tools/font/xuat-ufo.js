@@ -182,4 +182,4 @@ function xuatUfo(thuMuc, font, kieu, ghep, win, moTa) {
   return { duongDan, soGlyph: glyphs.length, soDiemTruoc, soDiemSau, lechLonNhat };
 }
 
-module.exports = { thuMucUfo, xuatUfo, khungDoc };
+module.exports = { thuMucUfo, xuatUfo, khungDoc, vietFea };

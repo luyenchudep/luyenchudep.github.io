@@ -35,6 +35,8 @@ const DUONG=(ds,cx,cy,k)=>ds.map(r=>{let A=0;for(let i=0;i<r.length;i++){const a
 /* dấu thanh chồng lên dấu mũ (nằm bên phải, chếch lên) và lên dấu trăng (nằm ngay giữa, phía trên): [lệch ngang, lệch cao].
    Hai dấu luôn hở nhau ít nhất 0,08 thân chữ; kiểm bằng do_dau.js */
 const CHONG_MU={sac:[.27,.22],huyen:[.34,.2],hoi:[.24,.2],nga:[.14,.44]},CHONG_TRANG={sac:[-.15,.43],huyen:[-.33,.43],hoi:[-.32,.43],nga:[-.17,.43]};
+/* dấu chỉ có trong bản font phát hành, khai trong ky_tu_them.js */
+const DAU_THEM={};
 /* chuỗi: mảng [chữ, [dấu...], khoảng cách bù] → vòng kín và bề ngang */
 function dungChuoi(ds,goc){const th=goc*Math.PI/180,t=Math.tan(th),sx=Math.cos(28*Math.PI/180)/Math.cos(th);let x=0;const ra=[],tam=[];   /* tam: đường tâm nét theo thứ tự viết, cho mũi tên và chấm điểm */
  for(const[c,dau=[],bu=0,nets]of ds){if(c===' '){x+=.62+bu;continue}x+=bu;const C=CHU[c];x+=C.x0||0;
@@ -43,9 +45,9 @@ function dungChuoi(ds,goc){const th=goc*Math.PI/180,t=Math.tan(th),sx=Math.cos(2
     if(n.tron){const X=cx+(n.x||0),Y=y+(n.y||0);tam.push({d:[[X,Y]],dau:k});ra.push(Array.from({length:28},(_,j)=>[X+n.tron*Math.cos(j*Math.PI/14),Y+n.tron*Math.sin(j*Math.PI/14)]));continue}
     tam.push({d:mau(n.d,t*ng,1).map(q=>[1.22*q.X+cx,1.22*q.Y+y]),dau:k});
     ra.push(...vien(n,t*ng,1).map(r=>r.map(([X,Y])=>[1.22*X+cx,1.22*Y+y])))}};
-  const day=C.hoa?2.68:1.2,coMu=dau.includes('mu')||dau.includes('trang'),thanh=dau.length;
+  const day=C.day??(C.hoa?2.68:1.2),coMu=dau.includes('mu')||dau.includes('trang'),thanh=dau.length;
   if(C.cham&&!dau.some(k=>k!=='nang'))dat('cham',0,1.46);
-  for(const k of dau){if(k==='mu')dat(k,0,day,.12);else if(k==='trang')dat(k,0,day,.12);else if(k==='nang')dat(k,0,-.38);else if(k==='cedilla')dat(k,0,-.4);else if(k==='haicham')dat(k,0,day+.22);
+  for(const k of dau){const them=DAU_THEM[k];if(them)dat(k,them.dx?them.dx(c,C):0,them.y(C,day),them.ng);else if(k==='mu')dat(k,0,day,.12);else if(k==='trang')dat(k,0,day,.12);else if(k==='nang')dat(k,0,-.38);else if(k==='cedilla')dat(k,0,-.4);else if(k==='haicham')dat(k,0,day+.22);
    else if(dau.includes('mu'))dat(k,CHONG_MU[k][0],day+CHONG_MU[k][1]);
    else if(dau.includes('trang'))dat(k,CHONG_TRANG[k][0],day+CHONG_TRANG[k][1]);else dat(k,0,day)}
   x+=C.r}
