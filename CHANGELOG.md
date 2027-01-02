@@ -1,5 +1,10 @@
 # Những thay đổi qua từng bản
 
+## Bản 0.20.5 (02/01/2027): vẽ lại mọi dấu kiểu Pháp
+
+- **Mọi dấu của Thanh đậm kiểu Pháp:** dấu sắc, huyền, hỏi, ngã, dấu mũ, dấu ă và móc của ơ, ư được vẽ lại ở cả chữ thường lẫn chữ hoa. Đường nét nay đi đúng giữa nét mực; trước đây dấu mũ lệch nhiều nhất.
+- **Dùng chung mọi nơi:** Xem viết chậm, Tự tô từng nét, mũi tên chỉ hướng và chấm điểm đều theo đường nét mới. Thứ tự và chiều viết của dấu giữ nguyên.
+
 ## Bản 0.20.4 (02/01/2027): vẽ lại dấu của ý, ỳ, ỷ kiểu Pháp
 
 - **Dấu thanh của ý, ỳ, ỷ (Thanh đậm kiểu Pháp):** đường nét của dấu nay uốn cong theo đúng nét mực, thay vì đi thẳng và lệch ra mép.
